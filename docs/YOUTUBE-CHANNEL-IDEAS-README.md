@@ -12,17 +12,18 @@ Owner-supplied destinations:
 
 No account access, channel analytics, upload capability or existing video inventory has been verified here. This document proposes content; it does not upload, schedule, message or claim a social integration is live.
 
-## Daily output: at least10 videos across the five brands
+## Daily output: at least 10 animated briefs across the five brands
 
-Planning interpretation: **10 total per day**, covering every brand, rather than10per brand. Base schedule: **5 shorts plus5 medium lessons daily**, one of each format per faculty. That is70 releases/week:35 shorts and35 medium videos. More is optional only after quality/capacity is proven.
+Planning interpretation: **10 total per day**, covering every brand, rather than 10 per brand. After reviewing the owner’s two animated references, the base schedule is **5 short concepts plus 5 brief animated explainers daily**, one pair per brand. That is 70 releases/week: 35 concepts and 35 brief explainers. See [animated video direction](ANIMATED-VIDEO-STYLE.md) for the observed examples and original-production specification. More is optional only after quality/capacity is proven.
 
 | Format | Target length, not a platform limit | Purpose | Production deliverables |
 |---|---|---|---|
-| Short |30–60seconds | One question, one demonstration, one takeaway | Vertical master, readable captions, clean opening frame, related full lesson link |
-| Medium |4–8 minutes | Explain, demonstrate, test, discuss limits | Wide master, chapters, accurate captions, transcript, references, practice task |
+| Animated concept |30–60 seconds | One question, one demonstration, one takeaway | Vertical master, readable captions, clean opening frame, related full lesson link |
+| Brief animated explainer |60–90 seconds | Show a process in two or three states and explain one takeaway | Vertical master, readable diagram, captions, transcript, references and practice link |
+| Optional deeper lesson |4–8 minutes | Full native walkthrough or source-based discussion | Wide master, chapters, captions, transcript and real practice |
 | Optional later feature |12–25 minutes | Complete build, discussion or research showcase | Reviewed outline, credible contributors, evidence and publication consent |
 
-A short and medium can come from the same researched topic, but each must stand alone and teach something. Do not upload meaningless variations to meet a quota. Platform format rules, link features and scheduling API limits need checking at implementation time.
+A concept and brief explainer can come from the same researched topic, but each must stand alone and teach something. Do not upload meaningless variations to meet a quota. Platform format rules, link features and scheduling API limits need checking at implementation time.
 
 ## Daily ten-slot run sheet
 
@@ -35,15 +36,15 @@ Use the audience's actual analytics to choose publication times and timezone; do
 |03|AI|Understand the Machine|Short|Code/data/model concept with evidence|
 |04|Evangelist|Read in Context|Short|Passage, source and interpretive context|
 |05|Politics|Civic Clarity|Short|Institution or evidence distinction|
-|06|Elektroniker|Build and Explain|Medium|Real native lab walkthrough|
-|07|Trading|Decisions in Practice|Medium|Worked case with assumptions|
-|08|AI|From Data to Evidence|Medium|Reproducible coding/data exercise|
-|09|Evangelist|Study with Sources|Medium|Careful reading and attributed interpretation|
-|10|Politics|Public Questions, Public Evidence|Medium|Source-based policy/civic case|
+|06|Elektroniker|Build and Explain|Brief animation|Real native lab walkthrough|
+|07|Trading|Decisions in Practice|Brief animation|Worked case with assumptions|
+|08|AI|From Data to Evidence|Brief animation|Reproducible coding/data exercise|
+|09|Evangelist|Study with Sources|Brief animation|Careful reading and attributed interpretation|
+|10|Politics|Public Questions, Public Evidence|Brief animation|Source-based policy/civic case|
 
-## First seven-day topic calendar ·70distinct deliverables
+## First seven-day topic calendar · 70 distinct deliverables
 
-Each cell is **short → medium**, with two distinct edits/learning experiences. These topics map to the curriculum's actual departments, not arbitrary name matching.
+Each cell is **short concept → brief animated explainer**, with two distinct edits/learning experiences. These topics map to the curriculum's actual departments, not arbitrary name matching.
 
 | Day | ⚡ Elektroniker | 📈 Trading | 🤖 AI | ✝️ Evangelist | 🏛️ Politics |
 |---|---|---|---|---|---|
@@ -79,33 +80,33 @@ Select a rights-cleared passage, show edition/book/chapter/verse, and read the n
 
 Name a specific jurisdiction and publicly documented institution. Show one sourced responsibility, distinguish the other branches, and ask viewers to verify the primary source. Avoid treating one country's structure as universal or inventing a current officeholder.
 
-###06 · Elektroniker medium: “Build the5Vdivider”
+###06 · Elektroniker brief explainer: “See the 5 V divider”
 
-0:00question and circuit;0:30units/safe-simulation boundary;1:10hand calculation;2:10actual native Simulator build;3:40inspect result;4:30change R₂and predict;5:30unloaded-model/tolerance limitations;6:15practice and course link. Record real cursor/actions and exported native evidence. Check audio, units and digits before release.
+0–5s: show the question and labelled circuit; 5–20s: total resistance and current; 20–40s: animate the voltage drops; 40–60s: change R₂ and compare; 60–75s: explain the unloaded ideal model; 75–90s: recap and link the native practice. A longer real Simulator build is an optional companion. Check every unit, value and animation state.
 
-###07 · Trading medium: “A budget you can explain”
+###07 · Trading brief explainer: “A budget you can explain”
 
 Frame a fictional small project, list assumptions, separate fixed/variable costs, compute two fee scenarios, test a downside case and explain the decision. Publish a clean template with original formulas and an accessible table. Do not insert fictional business performance as testimony.
 
-###08 · AI medium: “A split you can trust”
+###08 · AI brief explainer: “A split you can trust”
 
 Use an owned or permissively licensed small dataset. State prediction time, partition before fitting transformations, fit only on training, choose model on validation, evaluate once on held-out data, show limitations. Publish the exact code/data licence and versions. Do not claim metrics until reproduced.
 
-###09 · Evangelist medium: “A passage in its setting”
+###09 · Evangelist brief explainer: “A passage in its setting”
 
 State edition and question; read the literary unit; explain relevant historical/genre context with citations; compare one attributed interpretation; distinguish belief and evidence; invite a reading exercise. Use actual licensed text and reviewed references, not AI-invented quotations.
 
-###10 · Politics medium: “Map a public institution”
+###10 · Politics brief explainer: “Map a public institution”
 
 Choose a jurisdiction and verified primary sources; draw the roles and checks; walk a bounded hypothetical policy question; identify who is accountable and what remains uncertain; give a source-checking exercise. Separate civic teaching from campaign advocacy and date current facts.
 
 ## Production system to sustain volume
 
-At5×6-minute medium videos daily, the channel needs about30 finished medium minutes plus shorts every day, roughly210 medium minutes/week. That excludes research, practical setup, recording, editing, caption correction and review. A single person may not sustainably deliver this from scratch. Pilot the workflow before committing publicly to permanent daily output.
+For illustration, five 45-second concepts plus five 75-second explainers equals 10 finished minutes/day, or 70 finished minutes/week. The actual briefs may be 30–90 seconds each. Longer lessons add separate workload. That excludes research, practical setup, recording, editing, caption correction and review. A single person may not sustainably deliver this from scratch. Pilot the workflow before committing publicly to permanent daily output.
 
 Create a buffer of rights-cleared, reviewed releases; batch by faculty and reusable set. A practical weekly pipeline:
 
-1. Academic/editorial lead chooses35 substantive topics and outcome mappings. Each produces a medium lesson plus a purposeful short.
+1. Academic/editorial lead chooses35 substantive topics and outcome mappings. Each produces an animated explainer plus a purposeful shorter concept.
 2. Subject reviewer checks claims, demonstrations, citations and practical boundaries before recording.
 3. Presenter records in batches; product operator captures actual native work; retain clean source masters.
 4. Editor creates wide and vertical versions, clear titles, readable annotations and natural sound; music only when licensed and not obscuring instruction.
@@ -119,7 +120,7 @@ Staffing roles can overlap, but final review must not be a blind automated appro
 
 One recognisable HB brand, restrained gold/navy, faculty accent and short topic label. A thumbnail should make one useful promise; no fake lecturer, campus, client, certification or result. Use real native screens and genuine demonstrations. Cinematic wide shots introduce the topic but should not consume teaching time.
 
-Playlists: five faculty hubs; department collections; versioned course series in lesson order; practical-build series; research/project showcases; shorts linked to corresponding medium lessons. Display course identifiers in descriptions and metadata, not as noisy on-screen decoration. Proposed playlists are not claimed to exist.
+Playlists: five faculty hubs; department collections; versioned course series in lesson order; practical-build series; research/project showcases; short concepts linked to corresponding brief explainers and optional deeper lessons. Display course identifiers in descriptions and metadata, not as noisy on-screen decoration. Proposed playlists are not claimed to exist.
 
 Keep original English masters initially; German/Yorùbá/Pidgin subtitles or separate reviewed language editions follow actual reviewer capacity. Never label an unreviewed translation as approved course content. Preserve source rights and speaker consent for every edition.
 

@@ -90,7 +90,9 @@ University owns the canonical lesson and version. Optional YouTube playlist mirr
 
 Every asset records faculty/department/course/module/lesson identifiers; title; teaching outcome; speaker/reviewer; source rights; captions; revision; thumbnail; platform IDs; publish status and canonical URL. Include consent/embargo flags for project or thesis showcases. Do not post private grades, account details, unconsented learner images or unreleased research.
 
-See the separate [YouTube Channel Ideas README](YOUTUBE-CHANNEL-IDEAS-README.md) for a10 video/day editorial and production plan across all brands.
+See the separate [YouTube Channel Ideas README](YOUTUBE-CHANNEL-IDEAS-README.md) for a 10 video/day editorial and production plan across all brands.
+
+The owner’s subsequent animated examples refine the social format to five short concepts plus five 60–90 second animated explainers daily. See [animated teaching direction](ANIMATED-VIDEO-STYLE.md). Longer course lectures remain separate reviewed teaching assets.
 
 ## UI/UX from entrance to graduation
 

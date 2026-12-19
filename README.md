@@ -19,7 +19,8 @@ The original proposal below is retained and extended by the [one integrated Univ
 - [New interactive campus](proposal/campus.html): clean moving entrance → faculty → department → course → module → lesson, searchable catalogue, learner dashboard, library and project/thesis publication journey.
 - [Complete curriculum map](docs/CURRICULUM-MAP.md) and [machine-readable catalogue](curriculum/catalogue.json): named subjects/modules, prerequisites, hours, portfolio evidence, assessment and content-readiness gaps.
 - [Compact account and private learning-record contract](docs/ACCOUNT-AND-LEARNING-RECORDS.md): consistent small account steps, clear save destinations, server-enforced user separation and real acceptance tests.
-- [YouTube Channel Ideas](docs/YOUTUBE-CHANNEL-IDEAS-README.md): five shorts plus five medium videos daily across the brands, a70 release weekly topic calendar, first-day scripts and a realistic review/publishing pipeline.
+- [Animated teaching direction](docs/ANIMATED-VIDEO-STYLE.md): timestamped review of the owner’s two circuit examples and original animated formats for every brand.
+- [YouTube Channel Ideas](docs/YOUTUBE-CHANNEL-IDEAS-README.md): five short concepts plus five brief animated explainers daily across the brands, a 70-release weekly topic calendar, first-day scripts and a realistic review/publishing pipeline.
 
 The new interface includes an **original EE101 worked lesson, functioning voltage-divider calculation and explained formative feedback**. Other lesson screens clearly identify their production briefs; no screenshot or generic film is presented as a running lab or finished lecture. The original multilingual Studio remains available below and through the new footer.
 
