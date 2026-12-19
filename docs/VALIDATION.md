@@ -1,5 +1,17 @@
 # Proposal validation
 
+## Integrated campus extension
+
+The new campus has **366 passing automated checks** in `scripts/check-campus.cjs`: five faculties,25departments,50course designs,200modules and800unique lesson briefs; prerequisites, workload sums and rubric totals; faculty/department/course/module navigation; catalogue search and combined filters/empty state; actual5Vdivider arithmetic and changed-resistance result; explained formative feedback; account-policy dialog/Escape; dashboard/library/research/support; and72geometry cases across320/390/844/1440widths and dark/light themes. No page errors or failed local requests. Exact result: [campus-validation.json](campus-validation.json).
+
+The original prototype was independently rerun:31checks and24language/theme/layout cases passed. Existing assertions were preserved; the scripts now accept `PROPOSAL_BASE_URL` to run against a normal local HTTP server when browser policy blocks `file://`. No browser security flags or TLS bypass were used.
+
+Six new screenshots are captured from the actual new HTML: entrance, faculty, course, lesson, dashboard and mobile. The entrance, lesson and mobile captures were visually inspected; no fabricated screenshot is used. All assets/scripts are locally owned, with the original corporate-image provenance retained. Browser packages are not bundled.
+
+Reproduce the new checks: serve the repository on4511, set `NODE_PATH` to an installed playwright-core location, and run `node scripts/check-campus.cjs`. Override `CAMPUS_BASE_URL` or `PRODUCT_TEST_CHROMIUM` if needed. Rebuild catalogue and curriculum map with `python3 curriculum/build_catalogue.py`; the builder compiles authored course/module topics into lesson-production briefs, not finished teaching content.
+
+The new campus is English-only. It does not collect credentials, enrol students, persist progress, produce lecture videos, issue grades or claim accreditation. The sample calculation and feedback are real browser interactions but are not a full native circuit simulator or an assessed learning record. Two-user backend privacy, LMS integration, email and full accessibility conformance remain future implementation acceptance checks.
+
 This checks the review package, not a production LMS or institutional accreditation.
 
 - JavaScript syntax checked with `node --check proposal/app.js`.

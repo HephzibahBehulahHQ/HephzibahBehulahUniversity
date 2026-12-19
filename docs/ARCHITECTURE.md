@@ -1,5 +1,9 @@
 # Independent campus architecture
 
+Current combined requirements: [Integrated University plan](INTEGRATED-UNIVERSITY-PLAN.md), [Account/learning-record contract](ACCOUNT-AND-LEARNING-RECORDS.md) and [versioned curriculum](../curriculum/catalogue.json). Add faculty→department→programme→course version→module→lesson relationships to the academic model below. Shared outcomes and cross-faculty courses reference a canonical course version; do not duplicate academic records.
+
+External publishing is optional: University stores authorised originals, transcripts and publication metadata; YouTube mirrors reviewed lessons; LinkedIn and Global link to consented public evidence. Their outage/deletion cannot break core campus content or private records. Do not put social tokens in public assets. No social connection or upload is implemented in the prototype.
+
 ## Recommended approach
 
 Use **Moodle as the candidate academic system of record**, with a locally owned HB prospectus and a custom fixed learning workspace. Validate them in a pilot before committing. Moodle's documented assignments, gradebook, roles, completion, competencies, multilingual support and external-tool integration address real academic needs. Open edX is an alternative for a course-at-scale strategy but adds operational complexity; a wholly bespoke LMS creates the highest records/assessment maintenance burden. Neither alternative has been installed here. Choose a currently supported release only after checking security/support schedules at implementation time.

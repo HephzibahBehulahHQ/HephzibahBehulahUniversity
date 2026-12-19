@@ -6,6 +6,29 @@
 
 > **OWNER REVIEW PROPOSAL — NOT A PRODUCTION UNIVERSITY.** This repository contains the researched concept, academic design and interactive visual prototype. No enrolment, recognised degrees, accreditation or appointed faculty is claimed. Implementation and deployment await your approval.
 
+## Updated integrated plan · faculties to lessons
+
+The original proposal below is retained and extended by the [one integrated University plan](docs/INTEGRATED-UNIVERSITY-PLAN.md). The new prospectus consistently uses **faculty → department → programme → course → module → lesson → lab → assessment**. “School” in the original documents means the same broad faculty level.
+
+**Five faculties ·25 departments ·50 initial course designs ·200 module plans ·800 lesson briefs.** These are explicit curriculum designs, not50 finished courses, recorded videos or an operating university. Each department has a foundation and an applied course. Qualified teaching, real recordings, assessment services and institutional approvals remain required.
+
+![New clean campus entrance](proposal/assets/campus-landing.png)
+
+### See the complete experience
+
+- [New interactive campus](proposal/campus.html): clean moving entrance → faculty → department → course → module → lesson, searchable catalogue, learner dashboard, library and project/thesis publication journey.
+- [Complete curriculum map](docs/CURRICULUM-MAP.md) and [machine-readable catalogue](curriculum/catalogue.json): named subjects/modules, prerequisites, hours, portfolio evidence, assessment and content-readiness gaps.
+- [Compact account and private learning-record contract](docs/ACCOUNT-AND-LEARNING-RECORDS.md): consistent small account steps, clear save destinations, server-enforced user separation and real acceptance tests.
+- [YouTube Channel Ideas](docs/YOUTUBE-CHANNEL-IDEAS-README.md): five shorts plus five medium videos daily across the brands, a70 release weekly topic calendar, first-day scripts and a realistic review/publishing pipeline.
+
+The new interface includes an **original EE101 worked lesson, functioning voltage-divider calculation and explained formative feedback**. Other lesson screens clearly identify their production briefs; no screenshot or generic film is presented as a running lab or finished lecture. The original multilingual Studio remains available below and through the new footer.
+
+![Faculty and department exploration](proposal/assets/campus-faculty.png)
+
+![Example learning workspace](proposal/assets/campus-lesson.png)
+
+YouTube, LinkedIn and the corporate website are optional public distribution channels. University owns its content and records, and private work stays private. Owner-supplied links and the consent/rights/publication workflow are in the integrated plan. No external account has been connected or updated by this proposal.
+
 ![Proposed University landing page](proposal/assets/landing-desktop.png)
 
 ## What I recommend building
@@ -52,7 +75,7 @@ Corporate navy and gold, the approved HB mark, five exact brand identities, clea
 
 ### Open the interactive prototype locally
 
-Download this review branch, run `python3 -m http.server 8080` in the repository and visit `http://localhost:8080/proposal/`. No installation or external assets are required. The prototype does not collect accounts, award grades or store student data. Read [visual/brand notes](docs/BRAND-AND-UX.md).
+Download this review branch, run `python3 -m http.server 4511` in the repository and visit `http://localhost:4511/proposal/campus.html` for the integrated campus or `http://localhost:4511/proposal/` for the original multilingual Studio. No installation or external assets are required. The prototypes do not collect accounts, award grades or store student data. Read [visual/brand notes](docs/BRAND-AND-UX.md).
 
 ## The real foundation beneath the design
 

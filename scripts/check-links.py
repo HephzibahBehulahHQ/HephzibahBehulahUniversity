@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 root=Path(__file__).resolve().parents[1]
 count=0
-for p in [root/'README.md',*root.glob('docs/*.md'),root/'proposal/index.html']:
+for p in [root/'README.md',*root.glob('docs/*.md'),*root.glob('proposal/*.html')]:
  text=p.read_text()
  targets=re.findall(r'\]\(([^)]+)\)',text) if p.suffix=='.md' else re.findall(r'(?:href|src)="([^"]+)"',text)
  for target in targets:
