@@ -28,7 +28,7 @@ The new interface includes an **original EE101 worked lesson, functioning voltag
 
 ![Example learning workspace](proposal/assets/campus-lesson.png)
 
-YouTube, LinkedIn and the corporate website are optional public distribution channels. University owns its content and records, and private work stays private. Owner-supplied links and the consent/rights/publication workflow are in the integrated plan. No external account has been connected or updated by this proposal.
+**YouTube is the primary video classroom and public broadcast home for the online University.** All five faculties organise their teaching videos, demonstrations, public messages and live sessions through the owner’s main channel. The University website connects those videos to courses, labs, assessments and private learning records. LinkedIn, X, Facebook, Instagram and the corporate website extend public distribution; University keeps original media, transcripts and records, and private work stays private. Owner-supplied links and the consent/rights/publication workflow are in the integrated plan. No external account has been connected or updated by this proposal.
 
 ![Proposed University landing page](proposal/assets/landing-desktop.png)
 

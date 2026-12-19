@@ -2,7 +2,7 @@
 
 Current combined requirements: [Integrated University plan](INTEGRATED-UNIVERSITY-PLAN.md), [Account/learning-record contract](ACCOUNT-AND-LEARNING-RECORDS.md) and [versioned curriculum](../curriculum/catalogue.json). Add faculty→department→programme→course version→module→lesson relationships to the academic model below. Shared outcomes and cross-faculty courses reference a canonical course version; do not duplicate academic records.
 
-External publishing is optional: University stores authorised originals, transcripts and publication metadata; YouTube mirrors reviewed lessons; LinkedIn and Global link to consented public evidence. Their outage/deletion cannot break core campus content or private records. Do not put social tokens in public assets. No social connection or upload is implemented in the prototype.
+YouTube is the owner-selected primary teaching-video and public broadcast platform, not an optional promotional mirror. University course pages reference verified YouTube video/playlist IDs in curriculum order. University stores authorised source masters, accessible transcripts, enrolments, evidence and academic records. LinkedIn, X, Facebook, Instagram and Global distribute selected public content. Platform outage/deletion must have an accessible fallback and must not corrupt private learning records. Do not put social tokens in public assets. No social connection or upload is implemented in the prototype.
 
 ## Recommended approach
 

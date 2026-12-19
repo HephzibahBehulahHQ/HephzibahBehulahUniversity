@@ -12,6 +12,18 @@ Owner-supplied destinations:
 
 No account access, channel analytics, upload capability or existing video inventory has been verified here. This document proposes content; it does not upload, schedule, message or claim a social integration is live.
 
+## YouTube is the University’s main video classroom
+
+The owner’s main channel carries **all planned University teaching-video series and public broadcasts** across the five faculties: short animated concepts, brief explanations, complete course lectures, native demonstrations, live tutorials/Q&A, public announcements and consented project/research presentations. It is the central teaching and communication channel, not merely an advertising mirror.
+
+Organise one main channel as faculty hubs → department playlists → ordered course playlists → module/lesson videos. A proposed lesson identity might be `Elektroniker / Electrical Foundations / EE101 / M2 / L1`, with a friendly public title and the formal IDs in metadata. Do not promise nested YouTube playlist functionality: faculty/department hierarchy is also maintained by the University’s own catalogue, linking separate actual playlists.
+
+The daily ten-animation baseline is the discovery/microlearning stream, not the complete curriculum. Full lectures, tutorials and public messages also publish to YouTube as production capacity allows. The University website embeds or links the same teaching videos, with readable lesson text, accessible transcript, practice, real native lab launch, private submissions, tutor feedback and progress. A video view alone is not assessed mastery.
+
+Public announcements can use channel videos and community features where available. Private student messages, grades, confidential staff communications, OTPs and unconsented thesis material remain inside protected University services. Preserve local authorised media masters and transcripts for continuity. Do not use an unlisted link as the only access control for a restricted course.
+
+X, Facebook, Instagram and LinkedIn receive selected platform-appropriate versions or summaries, leading back to the main YouTube channel and relevant University lesson. Their handles and publishing permissions must be supplied/verified before connection. No account is connected and no publishing is performed by this document.
+
 ## Daily output: at least 10 animated briefs across the five brands
 
 Planning interpretation: **10 total per day**, covering every brand, rather than 10 per brand. After reviewing the owner’s two animated references, the base schedule is **5 short concepts plus 5 brief animated explainers daily**, one pair per brand. That is 70 releases/week: 35 concepts and 35 brief explainers. See [animated video direction](ANIMATED-VIDEO-STYLE.md) for the observed examples and original-production specification. More is optional only after quality/capacity is proven.
@@ -148,7 +160,7 @@ Post fewer curated LinkedIn summaries than YouTube clips: one useful daily insig
 
 For subjects and theses use a publication checklist: supervisor/academic approval; author consent; participant consent where applicable; licence; redaction; embargo; reproducibility; source/version; correction contact. Keep draft thesis, raw sensitive data, private feedback and grades out of social media. If a programme cannot yet award an authorised degree, call the work a project or capstone accurately.
 
-YouTube deletion, private visibility or platform outage must not remove access to a paid/enrolled learner's essential lesson. University keeps authorised originals/transcripts and a local accessible route. Social channels promote and mirror; they do not hold the only academic record.
+YouTube deletion, private visibility or platform outage must not remove access to a paid/enrolled learner's essential lesson. University keeps authorised originals/transcripts and a local accessible route. YouTube remains the main video classroom; the University retains the academic record and accessible fallback, and other social channels extend distribution.
 
 ## AI assistance and quality
 

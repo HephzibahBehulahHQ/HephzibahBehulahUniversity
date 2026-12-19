@@ -86,13 +86,17 @@ The owner's supplied channels are:
 
 These URLs are owner-supplied; channel inventories, API connections and profile edit access have not been verified. No social account connection or publishing is performed by this plan.
 
-University owns the canonical lesson and version. Optional YouTube playlist mirrors link back to its course and transcript. LinkedIn publishes a professional summary, article or consented student/research showcase. The corporate website promotes genuinely offered courses and faculty introductions. Deleting any optional social connection must not break lessons, records or accounts. Keep licensed local originals and accessible transcripts within the University's storage/service boundary; do not make a YouTube-only player the sole way to finish a course.
+The owner selects **YouTube as the primary video classroom and public broadcast home** for this online University. Teaching animations, complete lectures, real demonstrations, live sessions, public announcements and consented showcases belong in the main channel, organised by faculty, department and course playlists. University owns the canonical academic lesson/version and connects each module to its actual YouTube video and transcript. LinkedIn, X, Facebook, Instagram and the corporate website distribute public summaries and versions; they do not replace the main channel. Keep licensed source masters and accessible transcripts within the University storage/service boundary, with a learner fallback if a video is unavailable. Accounts, assessment, private messages and records remain University-owned. Watching YouTube does not itself constitute verified enrolment or a passed assessment.
 
 Every asset records faculty/department/course/module/lesson identifiers; title; teaching outcome; speaker/reviewer; source rights; captions; revision; thumbnail; platform IDs; publish status and canonical URL. Include consent/embargo flags for project or thesis showcases. Do not post private grades, account details, unconsented learner images or unreleased research.
 
 See the separate [YouTube Channel Ideas README](YOUTUBE-CHANNEL-IDEAS-README.md) for a 10 video/day editorial and production plan across all brands.
 
 The owner’s subsequent animated examples refine the social format to five short concepts plus five 60–90 second animated explainers daily. See [animated teaching direction](ANIMATED-VIDEO-STYLE.md). Longer course lectures remain separate reviewed teaching assets.
+
+### Primary YouTube classroom organisation
+
+One main channel, five faculty hubs, department playlists, ordered course series, module/lesson labels, practical demonstrations, live tutorial/Q&A replays and a public University Updates series. Public messages use video announcements and channel community features where actually available. Essential enrolment-specific/private notices also need a protected learner inbox; no public student data. The website player links to the same actual YouTube lesson; captions, transcript, exercise, native tool launch and assessment sit beside it. Free public viewers can learn on YouTube; enrolled learners use the website for the full academic journey.
 
 ## UI/UX from entrance to graduation
 
