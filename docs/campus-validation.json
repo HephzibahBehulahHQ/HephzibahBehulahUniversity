@@ -1,0 +1,13 @@
+{
+  "checks": 366,
+  "counts": {
+    "faculties": 5,
+    "departments": 25,
+    "courses": 50,
+    "modules": 200,
+    "lessonBriefs": 800
+  },
+  "pageErrors": [],
+  "failedRequests": [],
+  "scope": "Design only; no real authentication, enrolment, video production, academic review or LMS acceptance"
+}
