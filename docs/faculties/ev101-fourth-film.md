@@ -73,7 +73,7 @@ You can defend a different choice. Write your own title. Under it, give one vers
 
 **Suggested title.** Which title fits the Good Samaritan story? | EV101-M4-L1
 
-**Description draft.** Compare two readings of Luke 10, test them against the verses and revise a title. Follow the Biblical Studies path above at Hephzibah Behulah University. Include the verified [lesson destination](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV101/EV101-M4-L1), the three source links and actual chapter times after integration. The [Evangelist playlist](https://www.youtube.com/playlist?list=PLPEMHlqVFLRg) is the intended destination. Verify the return link, playlist order, signed-out playback, captions and accessible campus notes before reporting the pair complete.
+**Description draft.** Compare two readings of Luke 10, test them against the verses and revise a title. Follow the Biblical Studies path above at Hephzibah Behulah University. Include the verified [lesson destination](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV101/EV101-M4-L1), the three source links and actual chapter times after integration. The [Evangelist playlist](https://www.youtube.com/playlist?list=PLJ9hLccyuX10) is the intended destination. Verify the return link, playlist order, signed-out playback, captions and accessible campus notes before reporting the pair complete.
 
 **Thumbnail.** Draw Ada holding the two paper titles over the open book. Use “Which title fits?” as the single large headline. Keep the clock and the fold-out plan distinct. Compose separate vertical and wide covers.
 

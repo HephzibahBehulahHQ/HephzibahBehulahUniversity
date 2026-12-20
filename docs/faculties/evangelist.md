@@ -2,7 +2,7 @@
 
 **EV101-M3-L1** · Biblical Studies · Reading the Bible in Context · Module 3, Close reading · Foundation
 
-[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV101/EV101-M3-L1) · [Existing film](https://www.youtube.com/watch?v=w-_U9UTQN1I) · [Evangelist playlist](https://www.youtube.com/playlist?list=PLPEMHlqVFLRg)
+[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV101/EV101-M3-L1) · [Existing film](https://www.youtube.com/watch?v=3koYXuQ5_f4) · [Evangelist playlist](https://www.youtube.com/playlist?list=PLJ9hLccyuX10)
 
 ## A close reading of Luke 10
 
