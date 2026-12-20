@@ -1,5 +1,11 @@
 # University handoff
 
+## codex/hbu-five-film-review · 20 December 2026
+
+The [video desk](video/2026-12-21.md) lists one approved trailer and five narrated study films awaiting review. Compare each archive to its SHA-256 before extraction. No YouTube publication or scheduling. The three additional offline players passed a combined 97 transcript jumps at each width (320 and 1440 pixels), with metadata durations 200.021, 150.016 and 180.011 seconds. The v2 Trading and sensor archives supersede the first cuts. Listen to the 4.442 V readout at 03:00 in EE101 before approval. Retain the academic, visual, rights, accessibility and owner holds. Use the existing faculty playlists only after clearance.
+
+#232 Pages run 50676482698 succeeded. Live sensor scoring, separate reasoning, reset and downloads passed. EV101 reading navigation, feedback, downloads and retries passed on four lessons at both widths.
+
 ## codex/hbu-video-desk · 20 December 2026
 
 [Upload queue and checksums](video/2026-12-21.md) · All 16 archived files matched local originals by SHA-256. Only the welcome v2 has owner approval. Leave YouTube unchanged until resumed. See production/welcome/README.md. MASTER-GOAL and UNIVERSITY-DATABASE now reflect the two-member test below. Campus HTML selects the tested #230 sensor explanation and #231 optional reading exercise. Verify both after deployment.
