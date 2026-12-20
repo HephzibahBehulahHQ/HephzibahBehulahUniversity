@@ -1,5 +1,11 @@
 # University handoff
 
+## codex/hbu-tr103-document-workshop · TR103-M4-L4
+
+[Trading decision brief](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR103/TR103-M4-L4) · proposal/tr103-assumptions.js and proposal/campus.html. Write a fictional delivery plan, select nine shops and €5 per shop, download the text draft and confirm a €3 loss. Either revise a copy in a text editor or use AdigunFreeDocEditor in a new tab. Direct guest Studio → New → Blank Docs → File → Export DOCX → Open in a fresh tab retained fictional text and bold formatting and allowed edits. Save before the guest timer expires. The campus link sends no answers. No document upload or automatic account connection.
+
+At 320 and 1440 pixels the branch passed keyboard opening, blank draft focus, draft and evidence download, 5/5 with and without a revision, invalidation after editing, retry and reload clearing. Lesson 3 retains the original practice. After deployment repeat checks with the live 3097eef script. Human grading and film release are separate.
+
 ## codex/hbu-video-desk · 20 December 2026
 
 [Upload queue and checksums](video/2026-12-21.md) · All 16 archived files matched local originals by SHA-256. Only the welcome v2 has owner approval. Leave YouTube unchanged until resumed. See production/welcome/README.md. MASTER-GOAL and UNIVERSITY-DATABASE now reflect the two-member test below. Campus HTML selects the tested #230 sensor explanation and #231 optional reading exercise. Verify both after deployment.
