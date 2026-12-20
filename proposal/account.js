@@ -36,8 +36,9 @@
       el('send').onclick=sendCode;
       panel.querySelector('form').onsubmit=e=>{e.preventDefault();verify(el('otp').value)};
     }else{
-      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
+      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><button id="receipts">EE101 submission receipts</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
       panel.querySelector('strong').textContent=address;
+      el('receipts').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected practice file without uploading it?'))run(send=>receipts(send))};
       el('progress').onclick=()=>{if(!el('local')?.files.length || confirm('Leave the selected file on this device without uploading it?'))run(send=>checklist(send))};
       if(request)panel.querySelectorAll('input,button,select').forEach(x=>x.disabled=true);
       el('module').value=module;
@@ -181,6 +182,54 @@
     refresh();
     panel.querySelector('summary').focus();
     dialog.scrollTop=0;
+  }
+
+  async function receipts(post,submission){
+    const res=await post('/functions/v1/hephzibah-university-receipt',submission||{action:'latest'});
+    if(!res)return;
+    if(!res.ok){
+      if(res.code===401){end();show();note('Sign in again to check the latest receipt.');return}
+      if(res.code===403){note('An active membership and EE101 enrolment are required. Keep your draft on this device.');return}
+      if(res.code===409){note(res.data?.status==='unchanged'?'This evidence already matches the last attempt.':'Attempt changed. Reload the latest receipt before submitting again.');return}
+      note('Delivery unconfirmed. Keep your draft and reload the latest receipt before retrying.');return;
+    }
+    const data=res.data,empty=data.status==='empty';
+    const {open,checked,fields,activity,download}=window.EELoadCase;
+    if(!empty&&(data.status!=='ok'||!Number.isSafeInteger(data.attempt)||data.attempt<1||
+      typeof data.receipt!=='string'||!data.receipt||!Number.isFinite(Date.parse(data.submittedAt))))throw Error();
+    const evidence=empty?null:checked(data);
+    const attempt=empty?1:data.attempt+1;
+    stage='receipt';
+    panel.innerHTML='<h3 tabindex="-1">EE101 · Loaded divider</h3><p id="receipt-owner"></p><p id="receipt-state"></p>'+
+      '<button id="get-receipt">Download latest receipt</button><button id="latest">Reload latest receipt</button>'+
+      '<p>Choose your downloaded assignment. Review every answer below. Submission keeps a private copy and a permanent attempt number. Revisions create new attempts. Keep your own receipt. A receipt does not award a grade.</p>'+
+      '<label>Assignment file<input type="file" id="case-file" accept=".json,application/json"></label>'+
+      '<div id="case-review"></div><button id="case-back">Back to files</button>';
+    el('receipt-owner').textContent=address;
+    el('receipt-state').textContent=empty?'No submitted attempts.':'Attempt '+data.attempt+' received '+new Date(data.submittedAt).toLocaleString()+' · '+data.receipt;
+    if(empty)el('get-receipt').remove();
+    else el('get-receipt').onclick=()=>download({activity,attempt:data.attempt,submittedAt:data.submittedAt,receipt:data.receipt,evidence},activity+'-receipt-'+data.attempt+'.json');
+    el('latest').onclick=()=>run(send=>receipts(send));
+    el('case-back').onclick=()=>{stage='files';show();cloud()};
+    const file=el('case-file'),review=el('case-review');
+    file.onchange=async()=>{
+      const selected=file.files[0];review.replaceChildren();if(!selected)return;
+      const active=()=>file.isConnected&&file.files[0]===selected&&stage==='receipt'&&!request;
+      let payload;
+      try{payload=await open(selected)}catch{if(active())note('Choose a valid loaded divider draft.');return}
+      if(!active())return;
+      [...fields.map((f,i)=>f+' · '+payload.answers[i]),payload.reason].forEach(value=>{
+        const row=document.createElement('p');row.textContent=value;review.append(row);
+      });
+      const button=document.createElement('button');button.textContent='Submit attempt '+attempt;
+      button.onclick=()=>{
+        if(!active()||!button.isConnected||!confirm('Submit EE101 attempt '+attempt+' for '+address+' to the University? Earlier attempts will remain on record.'))return;
+        run(send=>receipts(send,{action:'submit',attempt,evidence:payload}));
+      };
+      review.append(button);note('Review this file. Nothing has been submitted yet.');
+    };
+    note(empty?'Ready to review a draft.':'Latest receipt confirmed.');
+    panel.querySelector('h3').focus();dialog.scrollTop=0;
   }
 
   function sendCode(){

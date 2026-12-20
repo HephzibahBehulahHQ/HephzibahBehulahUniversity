@@ -1,5 +1,9 @@
 # University handoff
 
+## EE101 receipts · codex/ee101-private-receipts
+
+Read [the receipt contract](UNIVERSITY-DATABASE.md#ee101-independent-assignment-and-receipts) for deployed services, tests, evidence and open approvals. The course links to the new assignment through proposal/campus.js and load-case.js. Member files uses account.js. The allowance for static assets is scripts/build-campus.cjs. Run node scripts/check-assignment.cjs with CAMPUS_BASE_URL set to the campus root and PRODUCT_TEST_CHROMIUM set to the test browser. Browser eligibility and receipt results are simulated. No real student enrolment exists. Verify live Pages after merge and record the deployment in the PR. Continue independent course review and approved two-user testing before accepting real coursework.
+
 ## EE101 checklist · codex/ee101-study-checklist
 
 The course, My Study Space and each lesson now share a tab-only checklist. Download to a device before leaving. Open checklist imports the exact current text format, including member downloads, into this tab only. It never writes to the member record. Opening member files requires clearing the separate marks before sign-in. These self-reports do not prove completion, enrolment or a grade. Actual private account isolation and formal assessment remain separate acceptance checks.
