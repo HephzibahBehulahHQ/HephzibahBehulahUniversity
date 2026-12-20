@@ -6,6 +6,8 @@ EE101 students can import their downloaded checklist in My study progress, previ
 
 ## Politics self-study
 
+[Law and Public Accountability](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/PO105) adds 16 lessons on legislative sources, due process, records and public claims. Four formative assessments lead to a reproducible public-evidence dossier. The 24-hour estimate includes independent work. Academic review and course films remain open. The campus now has 23 four-module self-study paths alongside EE101. The catalogue still contains 50 designs.
+
 [PO204](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/PO204) covers access to a relocated market, regional development data, negotiation and institutional reform. Four modules include 16 lessons, four formative checks and a portfolio exercise. The 40 hours are a study estimate. Film coverage and academic approval remain pending.
 
 ## Laboratory precision and cash timing
@@ -26,9 +28,9 @@ Deliver and operate the entire University, from first visit through verified lea
 
 The owner resumed coordinated faculty work after the EE101 measurement release. Follow the [faculty register](FACULTY-TEAM.md) and [mandatory reference gate](ANIMATED-VIDEO-STYLE.md#mandatory-reference-gate). [PR 18](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/pull/18) records successful deployment and live checks. The seven-stage goal remains open.
 
-[EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/EE101) now pairs each module with a 128-second film, totalling 8 min 32 sec. The 12-hour study estimate over 1–2 weeks includes reading, practice and labs. The course has 16 lessons, four sets of notes, four three-question practice assessments with feedback, the AdigunSimulator workshop and a sensor challenge. Practice does not confer credit.
+[EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/EE101) has five films across four modules, totalling 10 min 40 sec. The 12-hour study estimate over 1–2 weeks includes reading, practice and labs. The course has 16 lessons, four sets of notes, four three-question practice assessments with feedback, the AdigunSimulator workshop and a sensor challenge. Practice does not confer credit.
 
-[Module 4](EE101-METER.md) is fourth in the signed-out Elektroniker playlist. See [the nine public videos and five playlists](YOUTUBE-PUBLISHING.md). Use one playlist per faculty and keep department, course and lesson navigation on campus. The [preceding deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50621261040) is the fallback. Check Pages runs and the measurement PR for deployment evidence.
+[Module 4](EE101-METER.md) is fourth in the signed-out Elektroniker playlist. See [the ten public videos and five playlists](YOUTUBE-PUBLISHING.md). Use one playlist per faculty and keep department, course and lesson navigation on campus. The [preceding deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50621261040) is the fallback. Check Pages runs and the measurement PR for deployment evidence.
 
 Keep student records within hephzibah_university in the existing HQ project. Private practice was tested with synthetic records. Owner sign-in with a personal code remains unverified. Keep enrolment closed pending end-to-end testing. Formal grading, faculty review, certificates and wider course approval remain open.
 

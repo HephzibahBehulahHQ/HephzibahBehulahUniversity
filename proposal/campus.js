@@ -39,6 +39,10 @@ const units={
   'PO204-M2':window.DevelopmentStudy,
   'PO204-M3':window.NegotiationStudy,
   'PO204-M4':window.ReformStudy,
+  'PO105-M1':window.LegalSourcesStudy,
+  'PO105-M2':window.RightsStudy,
+  'PO105-M3':window.TransparencyStudy,
+  'PO105-M4':window.PublicClaimsStudy,
   'PO202-M1':window.PluralismStudy,
   'PO202-M2':window.RepresentationStudy,
   'PO202-M3':window.LeadershipStudy,
@@ -107,6 +111,7 @@ function unitAfter(course,m,l){
     const briefs={
       EE102:'Prepare an editable drawing for a fictional installation, a component schedule and an inspection rationale. Match each symbol to a unique reference. Reconcile load assumptions with the schedule, distinguish simulated protection results from field evidence and record any unresolved inspection exception. Include your revision history. Keep this exercise on screen.',
       AI201:'Submit a runnable offline application, input contract, version history and test evidence. Compare expected and actual outputs for valid, invalid and boundary inputs. Trace an integration failure to the interface and explain the limits of your tests.',
+      PO105:'Prepare a reproducible public-evidence dossier. Record the version and date of each source, distinguish a right from a finding, identify who holds the records and show how revised totals affect your claim. Include the limits of your evidence. Keep this a research exercise without giving legal advice.',
       PO204:'Write a diplomatic case study and negotiation reflection. Compare rotation terms, document the two voting stages and identify participation barriers. Revise your offer after an objection. Explain how you would measure whether regional proposals receive consideration.',
       PO104:'Write a source-based diplomatic case study and negotiation reflection. Distinguish the roles of the parties and institutions. Use a trade indicator, explain its limitations and compare two peaceful options. Identify one change you would make to your negotiating position in light of the evidence.',
       EE103:'Submit an editable PLC project for a simulated display, its input and output map, transition table and timing assumptions. Map Show and Visible to commands and separate feedback. Trace a fault, its retention, recovery and restart. Include the simulated results and unresolved cases. Keep this exercise offline.',
