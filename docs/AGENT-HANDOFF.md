@@ -1,5 +1,9 @@
 # University handoff
 
+## HBU entrance · codex/hbu-entrance-chapters
+
+The signed-out channel Home now displays only University films. The institutional manager has accepted. Keep access records private. The campus header uses the same avatar in proposal/assets/HBU-logo.png, allowlisted by scripts/build-campus.cjs. The motto and direct channel link are in campus.js. Campus HTML loads the new styles and cinema.js chapter controls. Set CAMPUS_BASE_URL to the campus root and run scripts/check-entrance.cjs. Pre-release Playwright confirmed the avatar, motto, live count, 160 mappings, keyboard seek and close. See PR for public results. Existing films have sixteen eight-second scenes. When longer films arrive, read actual cue times before extending the chapter index. Continue academic reviews and real account checks.
+
 ## HBU channel and AI103 · codex/hbu-channel-ai-evaluation
 
 Official [YouTube classroom](https://www.youtube.com/@HephzibahBehulahUniversity) verified signed out with the motto, gold HB mark, five faculty playlists and campus link. Banner and avatar in docs/brand. Keep channel ID UC3J6RK3_enS5KpaUbfPXrUA stable. Check current permissions in Studio privately. Campus, cinema, EE101 and teaching docs use the new handle. The AI playlist opens XpkxsOne2Ao. Review clickable return links in Studio where account features allow.
