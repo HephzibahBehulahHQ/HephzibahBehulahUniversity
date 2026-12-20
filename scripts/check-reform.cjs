@@ -46,6 +46,13 @@ async function verifyReform(t) {
     await fit();
     await record('#refm-results','statements',['6/6 statements','Delta Forum','The rule counts all 31 members in the denominator.']);
     await go('Check your reasoning',4);
+    check((await t.innerText('article.lesson')).includes('24 ratifications, including three of the four founders'),'assessment tally');
+    const extension = t.locator('#refm-extension');
+    check((await extension.innerText()).includes('Portfolio · Source-based diplomatic case study and negotiation reflection'),'independent task');
+    await extension.locator('summary').press('Enter');
+    const reasoning = extension.locator('details p');
+    check(await reasoning.isVisible() && (await reasoning.innerText()).includes('rate is undefined'),'independent reasoning');
+    await fit();
     for (const [j,k] of [2,2,0,1,2].entries()) await pick('q'+j,k);
     await t.fill('#refm-quiz textarea','   ');
     await t.click('#refm-quiz button');
@@ -59,7 +66,7 @@ async function verifyReform(t) {
     check(!await t.innerText('#refm-feedback'),'stale feedback');
     await t.click('#refm-quiz button');
     await fit();
-    await record('#refm-feedback','answers',['5/5 choices','Unscored brief',note]);
+    await record('#refm-feedback','answers',['5/5 choices','Unscored brief',note,'Independent work','the priorities of two delegations']);
     await t.fill('#refm-quiz textarea','Revised');
     check(!await t.innerText('#refm-feedback'),'stale brief');
     await go('Review the amendment rule',1);
