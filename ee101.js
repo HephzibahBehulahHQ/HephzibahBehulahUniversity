@@ -86,7 +86,7 @@
     </details>`;
   }
 
-  const transcript = window.stories[0].scenes.map(([title,text],i)=>[i*8,text]);
+  const transcript = window.stories.find(e=>e.key==='divider').scenes.map(([title,text],i)=>[i*8,text]);
 
   function workedCase() {
     return `<div class="ee-panel">

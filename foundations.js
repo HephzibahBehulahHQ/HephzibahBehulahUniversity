@@ -121,6 +121,7 @@
     const next=n<4?url(m,n+1):m<4?url(m+1,1):'#/course/EE101';
     return `<div class="pilot"><div class="ee-tabs">${steps.map((s,i)=>`<a href="${url(m,i+1)}" ${n===i+1?'aria-current="step"':''}>0${i+1} · ${s}</a>`).join('')}</div>
     <div class="eyebrow">EE101 / MODULE 0${m}</div><h1>${u.titles[n-1]}</h1>
+    ${m===1&&n===1?filmLesson(window.stories.find(e=>e.id==='EE101-M1-L1')).replace('<h1>','<h2>').replace('</h1>','</h2>'):''}
     ${page}${n>2?record:''}
     <a class="ee-link" href="${u.source[1]}" target="_blank" rel="noopener noreferrer">${u.source[0]} ↗</a>
     <div class="ee-actions ee-next"><a href="${n>1?url(m,n-1):'#/module/EE101/EE101-M'+m}">← ${n>1?steps[n-2]:'Module'}</a>
