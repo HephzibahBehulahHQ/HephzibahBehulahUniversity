@@ -6,7 +6,7 @@ Branch codex/ev104-needs-study from 7ca9a4ecad34fbe6a3e7973dd272228ea097319f. Th
 
 L1 distinguishes the reading task from the proposed purchase. L2 checks that 8 + 3 + 1 = 12 cards from 20 attendees, a 60% response rate. Eight of twelve replies prioritise quiet reading. Eight visitors did not reply. Four current seats would leave four waiting at eight simultaneous requests. Two extra places would reduce that estimate to two. The trial is a separate hypothetical scenario. Compare unmet demand across both activities to catch displacement.
 
-L3 key B A C B C A. Counts are recorded, gaps require assumptions and preferences of nonrespondents remain unknown. L4 key C B A C B. Seven simultaneous requests for six seats leave one waiting. Review the unscored proposal for a named record, denominator, existing resource, missing voice, explicit assumption, supervised test, comparison and reason to revise. Use fictional totals only. No participant contact or collection of real records.
+L3 key B A C B C A. Counts are recorded, gaps require assumptions and preferences of nonrespondents remain unknown. L4 key C B A C B. Seven simultaneous requests for six free seats leave one waiting. Review the unscored proposal for a named record, denominator, existing resource, missing voice, explicit assumption, supervised test, comparison and reason to revise. Use fictional totals only. No participant contact or collection of real records.
 
 ## Future film concept · EV104-M2-L1
 
@@ -40,3 +40,19 @@ The last two results are equal for different reasons. Ask which observation coul
 The private comparison file includes each prediction, the reason and the trial decision. It carries no credit. Edits clear stale feedback and leaving resets the attempt count. The lesson has no media dependency.
 
 Isolated browser checks passed 36 prediction options, three actions, all four lesson routes, keyboard, validation, retry and export contents in memory at the tested layouts. Coordinator to refresh the module script version, record shared handoff and run `node scripts/check-needs-study.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM against the integrated campus for actual downloads at 320 and 1440. Subject review and release are pending.
+
+## L4 · Who gains a place and who loses one?
+
+Branch `codex/ev104-matched-access`. The [assessment](../../proposal/needs-study.js) now specifies that all six approved seats are free in the single-arrival question. The unscored proposal asks for a comparison across two Tuesdays at 18:00. Five new requests for each activity are separate from Tuesday’s original priority survey. The alternative changes one assumption on paper.
+
+| Case | Reading places free | Readers waiting | Rehearsal places free | Rehearsal requests unmet | Total unmet |
+|---|---:|---:|---:|---:|---:|
+| Before | 4 − 2 = 2 | 3 | 5 | 0 | 3 |
+| Trial | 6 − 3 = 3 | 2 | 3 | 2 | 4 |
+| Alternative occupancy | 6 − 2 = 4 | 1 | 3 | 2 | 3 |
+
+Ask why equal totals can conceal a change in who loses access. Count each activity separately. The comparison cannot identify a causal effect or tell us how long anyone waited. Accept alternative supervised proposals with explicit assumptions, a measure for each activity and a stopping condition. Keep all personal details out.
+
+The five existing choices alone determine the self-check score. The optional worked comparison opens after checking. The private assessment file carries both scenarios, the written answer and the comparison. The practice record stays separate.
+
+Verified the three pairs independently and checked all 243 answer combinations in an isolated browser. The four lesson routes, keyboard disclosure, blank validation, retry, retained draft, stale result clearing and text export contents passed at 320 and 1440. Coordinator to refresh the module script version, record shared handoff and run `node scripts/check-needs-study.cjs` for actual downloads during integration. Academic review and release remain pending.
