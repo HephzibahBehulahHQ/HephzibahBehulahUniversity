@@ -471,7 +471,8 @@ function bindCatalogue(){
       return terms.every(q=>words.includes(q));
     });
     el('results').innerHTML=matches.length?matches.map(courseCard).join(''):'<p class="empty">No courses match these filters. Clear a filter or try a different search.</p>';
-    el('results-count').textContent=matches.length+(matches.length===1?' course':' courses')+' · '+matches.filter(x=>readyModules(x.c)).length+' available for self-study';
+    Object.assign(el('results-count').dataset,{total:matches.length,ready:matches.filter(x=>readyModules(x.c)).length});
+    Gate.localize();
   }
   function bind(){
     for(const [key,id] of Object.entries(fields)){
@@ -557,6 +558,7 @@ if(type==='lesson'&&id==='EE101'&&sub==='EE101-M3-L3')window.EE101Parallel.mount
 if(type==='dashboard'||(id==='EE101' && (type==='course'||type==='lesson'))) EEStudyPlan.mount();
 if(type==='lesson')units[sub?.split('-L')[0]]?.mount();
 if(document.querySelector('#review')) attachReview(window.stories.find(e=>e.id===sub));
+Gate.localize();
 const target=app.querySelector('.tree .branch:last-of-type .lesson-feature')||[...app.querySelectorAll('.tree .branch')].pop();
 if(target && innerWidth<=840)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 if(type==='lesson'||type==='welcome')enableTranscriptNavigation(app);
@@ -577,7 +579,8 @@ function account(){
   modal.querySelector('a').onclick=()=>modal.close();
   modal.showModal();
 }
-document.querySelector('#account').onclick=account;document.querySelector('#close').onclick=()=>modal.close();document.querySelector('#theme').onclick=()=>Gate.setTheme(document.body.classList.contains('light')?'dark':'light');document.querySelector('#motion').onclick=e=>{const paused=document.body.classList.toggle('paused');e.currentTarget.textContent=paused?'▷':'II';e.currentTarget.setAttribute('aria-label',paused?'Resume background animation':'Pause background animation')};document.querySelector('#search').onclick=()=>{location.hash='/catalogue';setTimeout(()=>document.querySelector('#query')?.focus(),0)};document.addEventListener('click',e=>{if(e.target.id==='dashboard-account')account()});window.addEventListener('hashchange',render);render();
+document.querySelector('#account').onclick=account;document.querySelector('#close').onclick=()=>modal.close();document.querySelector('#theme').onclick=()=>Gate.setTheme(document.body.classList.contains('light')?'dark':'light');document.querySelector('#motion').onclick=e=>{const paused=document.body.classList.toggle('paused');e.currentTarget.textContent=paused?'▷':'II';Gate.localize()};document.querySelector('#search').onclick=()=>{location.hash='/catalogue';setTimeout(()=>document.querySelector('#query')?.focus(),0)};document.addEventListener('click',e=>{if(e.target.id==='dashboard-account')account()});document.querySelector('#campus-language').onchange=e=>Gate.selectLanguage(e.target.value);
+window.addEventListener('hashchange',render);render();
 
 function facultyPractice(id){
   const cards={
