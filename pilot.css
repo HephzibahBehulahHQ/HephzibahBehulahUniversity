@@ -151,3 +151,12 @@
 #module-check legend{max-width:100%;font-weight:700;line-height:1.55}
 #studio-check input{display:block;color:var(--text);background:var(--bg);border:1px solid currentColor;border-radius:.5rem;font:inherit;width:min(95%,15rem);padding:.6rem;margin:.5rem 0 1rem}
 #studio-check output{display:block;margin:1rem 0}
+
+.study-plan{margin:1rem 0;min-width:0;overflow-wrap:anywhere}
+.study-plan .study-mark{display:flex;align-items:center;gap:.65rem;cursor:pointer;margin:1rem 0}
+.study-plan .study-mark input{width:1.35rem;height:1.35rem;accent-color:var(--gold)}
+.study-plan progress{display:block;width:100%;height:.85rem;margin:.75rem 0;accent-color:#238879}
+.study-plan .study-next[hidden]{display:none}
+.study-plan .study-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.study-plan .study-actions button{max-width:100%;white-space:normal;min-height:44px}
+.study-plan output{display:block;margin-top:.7rem}
