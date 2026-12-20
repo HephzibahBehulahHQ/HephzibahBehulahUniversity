@@ -268,8 +268,8 @@
         pair.onclick=()=>{
           if(kept.length!==2||!note.value.trim())return;
           download('comparison',['Hephzibah Behulah University · '+id+'-L3',u.title,notice,
-            ...kept.map((record,i)=>'Run '+(i+1)+'\\n'+record.text),
-            'Revision rationale\\n'+note.value.trim(),...u.refs.map(pair=>pair.join(' · '))].join('\\n\\n'));
+            ...kept.map((record,i)=>'Run '+(i+1)+'\n'+record.text),
+            'Revision rationale\n'+note.value.trim(),...u.refs.map(pair=>pair.join(' · '))].join('\n\n'));
         };
         for(const [j,key] of ['a','b'].entries())get(key).onclick=()=>{
           inputs.forEach((field,k)=>field.value=u.cases[j][k]);
@@ -291,7 +291,7 @@
           }
           const keep=document.createElement('button');keep.type='button';keep.textContent='Keep this result';
           keep.onclick=()=>{
-            const text=[label,...lines].join('\\n');
+            const text=[label,...lines].join('\n');
             kept.push({key:values.join(','),text});
             const details=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p');
             summary.textContent='Run '+kept.length+' · '+value+' '+u.unit;
