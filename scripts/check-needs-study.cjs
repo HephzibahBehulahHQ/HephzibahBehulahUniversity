@@ -2,7 +2,7 @@ async function verifyNeedsStudy(t) {
   const check = (v,m) => { if (!v) throw Error(m); };
   const fit = async () => check(await t.evaluate(() =>
     document.documentElement.scrollWidth <= innerWidth &&
-    [...document.querySelectorAll('.lesson, #evn-arrivals fieldset, #evn-study fieldset, #evn-feedback')].every(e=>e.scrollWidth<=e.clientWidth+1)
+    [...document.querySelectorAll('.lesson, #evn-arrivals fieldset, #evn-study fieldset, #evn-feedback, #evn-arrival-review')].every(e=>e.scrollWidth<=e.clientWidth+1)
   ), 'Overflow on '+t.url());
   const go = async (label,n) => {
     await t.getByRole('link',{name:label+' →',exact:true}).click();
@@ -52,7 +52,18 @@ async function verifyNeedsStudy(t) {
     for await(const part of await file.createReadStream())parts.push(part);
     const comparison=Buffer.concat(parts).toString('utf8');
     check(['EV104-M2-L1','Attempt 2','Your prediction · 0','two people lose rehearsal access','No credit'].every(v=>comparison.includes(v)),'Comparison content');
-    await go('Check the room plan',2);
+    const bridge=t.getByRole('navigation',{name:'Continue the needs study'});
+    const prompt=['Seven readers arrive together','Six quiet seats are free','rehearsal access at the same time','name one assumption'];
+    const screen=await review();
+    check(prompt.every(x=>screen.includes(x)&&comparison.includes(x))&&comparison.includes('EV104-M2-L4')&&screen.includes('do not carry over automatically'),'Transfer and privacy');
+    check(await bridge.getByRole('link',{name:/Continue to Lesson 2/}).getAttribute('href')==='#/lesson/EV104/EV104-M2-L2','Direct worked case');
+    await bridge.getByRole('link',{name:/Jump to Lesson 4/}).press('Enter');
+    await t.locator('#evn-study textarea').waitFor();
+    check((await t.innerText('#evn-study')).includes('Seven readers arrive together')&&await t.inputValue('#evn-study textarea')==='','New proposal');
+    await fit();
+    await t.getByRole('navigation',{name:'Resume the needs study'}).getByRole('link',{name:/Return to Lesson 2/}).press('Enter');
+    await t.locator('#evn-case').waitFor();
+    check(t.url().endsWith('#/lesson/EV104/EV104-M2-L2'),'Return route');
     const summary=t.locator('#evn-case summary').nth(2);
     await summary.press('Enter');
     check((await t.locator('#evn-case details[open]').innerText()).includes('six seats'),'Keyboard reveal');
