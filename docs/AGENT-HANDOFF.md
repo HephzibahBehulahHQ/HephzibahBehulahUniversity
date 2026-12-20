@@ -6,6 +6,10 @@ Start with the active [master goal](MASTER-GOAL.md). The campus is live through 
 
 Start with [the owner rules](../AGENTS.md). Follow [PR #2](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/pull/2) from `codex/ee101-classroom-pilot` based on `4e69d5cc497903b6e21d506b4629f30d3d2c4cf8`. Verify main and the deployment independently. The owner has requested incremental releases.
 
+## Data infrastructure
+
+Read [the University database boundary](UNIVERSITY-DATABASE.md). The four tables and policies are deployed. Do not create a new project or silently import local records. The website has no working account flow yet.
+
 ## Electrical Foundations
 
 All 16 EE101 routes now have authored self-study materials. Modules 1, 3 and 4 use [foundations.js](../proposal/foundations.js). Module 2 retains its divider, film and existing JSON format. These files are local practice records. There is no enrolment, submission, review decision or credential attached to them.
@@ -17,7 +21,7 @@ Pending for EE101 are independent subject and accessibility review, additional t
 ## What works
 
 - The [animated entrance](../proposal/assets/pilot-landing.jpg) leads into the catalogue, EE101 and the film library. A pause control and reduced motion preference stop the background animation.
-- [EE101 module 2](../proposal/assets/pilot-lesson.jpg) offers four distinct lessons with a silent animated explanation, a worked power and load example, an interactive divider, feedback, two predicted trials and portable JSON practice files. Reload clears the draft. Learners can reopen their downloaded file. No accounts or submissions exist.
+- [EE101 module 2](../proposal/assets/pilot-lesson.jpg) offers four distinct lessons with a silent animated explanation, a worked power and load example, an interactive divider, feedback, two predicted trials and portable JSON practice files. Reload clears the draft. Learners can reopen their downloaded file. This exercise does not submit work to a server.
 - The [six pilot films](../proposal/assets/pilot-frames.jpg) cover all five faculties, including a separate family story. Each has 16 timed scenes, a caption file and a transcript. They link to the public channel. All six public watch IDs and all five faculty playlists were verified while signed out. The EE101 upload uses custom cover art. Further custom thumbnail uploads required advanced access, so the remaining YouTube videos use frames from the lessons. All six custom covers are available in proposal/assets and on campus. The simulator link launches a separate site without exchanging data.
 - The original catalogue is intact with five faculties, 25 departments, 50 course designs, 200 modules and 800 lesson briefs. The briefs still require development and review.
 
