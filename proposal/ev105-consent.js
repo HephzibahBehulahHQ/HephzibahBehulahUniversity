@@ -63,18 +63,18 @@ window.EVConsent = (() => {
 
   const practice = [
     ["An agreement for private review is applied to public promotion.",["Purpose and scope","Genuine choice","Withdrawal and retention"],0,"Public promotion is an additional purpose."],
-    ["A singer must agree to appear or lose a place.",["Purpose and scope","Genuine choice","Withdrawal and retention"],1,"A penalty undermines the freedom to refuse."],
     ["Nobody can find a route to revoke agreement.",["Purpose and scope","Genuine choice","Withdrawal and retention"],2,"Withdrawal needs a practical route."],
     ["The invitation omits the public video channel.",["Purpose and scope","Genuine choice","Withdrawal and retention"],0,"The audience and destination matter to scope."],
-    ["A person who declines is still captured by the room microphone.",["Purpose and scope","Genuine choice","Withdrawal and retention"],1,"The refusal needs to work in practice."],
-    ["The recording is kept indefinitely without a review plan.",["Purpose and scope","Genuine choice","Withdrawal and retention"],2,"Retention should be justified and reviewed."]
+    ["A singer must agree to appear or lose a place.",["Purpose and scope","Genuine choice","Withdrawal and retention"],1,"A penalty undermines the freedom to refuse."],
+    ["The recording is kept indefinitely without a review plan.",["Purpose and scope","Genuine choice","Withdrawal and retention"],2,"Retention should be justified and reviewed."],
+    ["A person who declines is still captured by the room microphone.",["Purpose and scope","Genuine choice","Withdrawal and retention"],1,"The refusal needs to work in practice."]
   ];
   const assessment = [
-    ["Why might Article 9 matter here?",["Every choir member holds identical beliefs","The recording may reveal religious beliefs","A song is always anonymous"],1,"The context may reveal specially protected information. Assess the actual case."],
     ["What does the private agreement establish about a public clip?",["Public permission remains unestablished","Any upload is approved","All other rights are settled"],0,"The private choice covers the described purpose."],
-    ["How should the plan address a refusal?",["Record first and ask later","Exclude the singer from membership","Offer a genuine recording-free route"],2,"Choice must work for voices as well as images."],
     ["What follows withdrawal in this consent-based case?",["Ignore it until publication","Stop the affected consent-based use and review the files","Assume all previous lawful use became unlawful"],1,"The team needs a documented response and retention review."],
-    ["What belongs in the classroom export?",["A fictional plan with roles and checkpoints","Real signed forms","An actual choir recording"],0,"Keep personal records and actual media out of the exercise."]
+    ["Why might Article 9 matter here?",["Every choir member holds identical beliefs","The recording may reveal religious beliefs","A song is always anonymous"],1,"The context may reveal specially protected information. Assess the actual case."],
+    ["What belongs in the classroom export?",["A fictional plan with roles and checkpoints","Real signed forms","An actual choir recording"],0,"Keep personal records and actual media out of the exercise."],
+    ["How should the plan address a refusal?",["Record first and ask later","Exclude the singer from membership","Offer a genuine recording-free route"],2,"Choice must work for voices as well as images."]
   ];
   const evidence = 'Respond to the transfer task above. Cite two precise sources or sections, justify a conclusion, address a plausible objection and qualify your claim.';
   const extension = "A proposed public clip excludes a singer’s image but includes their distinctive voice. Their agreement covered private review only. Draft a release decision and a fallback. Include music rights, accessibility, a withdrawal route and a dated review checkpoint.";

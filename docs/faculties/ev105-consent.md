@@ -6,7 +6,7 @@ Branch codex/ev105-consent from d63d937674f5835e226504314b50b842f0982d70. The ca
 
 A fictional adult choir in the EU is considering a private rehearsal recording and a public concert clip. Build a plan that respects different choices. Use only invented examples. Never record anyone for this exercise. The classroom case and editorial arguments are original. Distinguish source, interpretation and application. Never grade personal convictions or imply ecclesial approval.
 
-L3 key A B C A B C. L4 key B A C B A. Each valid check advances the page-local counter. Exports include prior score where available. Navigation resets the count.
+L3 key A C A B C B. L4 key A B B A C. Each valid check advances the page-local counter. Exports include prior score where available. Navigation resets the count.
 
 ## Transfer and review
 
