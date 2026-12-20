@@ -37,6 +37,11 @@ window.NegotiationStudy = (() => {
     answers.map((a,k)=>'<label><input type="radio" name="nego-'+name+'" value="'+k+'" required> '+a+'</label>').join('')+'</fieldset>';
   const privacy = '<p>Independent practice carries no credit. Entries clear when you leave. Download your text record first and reopen it in a text editor. It stays on your device. Leave personal details out.</p>';
 
+  const task = 'Keep the second-round limits of 75 and 40. A joint service is now offered for 109 units. Find the feasible range for North and a split with equal savings. Write an opening position and a revised offer. Explain how the improved fallback affected West’s bargaining position.';
+  const extension = '<section class="ai-day" id="nego-extension"><h2>Negotiate a lower price</h2>'+
+    '<p>'+task+'</p><p>Keep your response in your own notes. The answers file includes this task and your brief.</p>'+
+    '<details><summary>Check your independent work</summary><p>North can pay 69 to 75 inclusive because 109 − 40 = 69. North pays 72 and West pays 37 for equal savings of three each. West can reject a contribution above 40. Before recommending the revised deal, verify that the lower-priced service offers the same coverage, delivery time and quality.</p></details></section>';
+
   function layout(i) {
     if (i===1) return reading;
     if (i===2) return worked;
@@ -47,7 +52,7 @@ window.NegotiationStudy = (() => {
     if (i===4) return '<h1>Negotiation cases · Evidence check</h1><div class="read">'+notice+reference+privacy+
       '<form class="ai-form" id="nego-quiz">'+quiz.map(([q,a],j)=>choices('q'+j,(j+1)+'. '+q,a)).join('')+
       '<label>Write a negotiation brief. Cite the case and concept source, derive the first range and compare two fairness principles. Explain the second round and propose a change that respects both mandates.<textarea maxlength="1800" rows="6" required></textarea></label>'+
-      '<button>Check my answers</button></form><section class="ai-form" id="nego-feedback" aria-live="polite"></section></div>';
+      '<button>Check my answers</button></form><section class="ai-form" id="nego-feedback" aria-live="polite"></section>'+extension+'</div>';
     return '';
   }
 
@@ -71,7 +76,7 @@ window.NegotiationStudy = (() => {
     const record = ['Hephzibah Behulah University · PO204-M3 · Negotiation cases · Independent practice only',title,
       'North Key and West Key, fictional 2030 · Joint bill 120. Limits 75 and 65 initially, then 75 and 40.',
       'Harvard Law School Program on Negotiation, What Is Distributive Negotiation? · '+source,...lines,guidance];
-    if (note) record.push('Unscored brief',note);
+    if (note) record.push('Unscored brief',note,'Independent work',task);
     add('button','Download text record').onclick = () => {
       const a = document.createElement('a');
       a.download = 'PO204-M3-'+file+'.txt';
