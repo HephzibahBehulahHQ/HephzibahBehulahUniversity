@@ -46,6 +46,12 @@ async function verifyNegotiation(t) {
     await fit();
     await record('#nego-results','statements',['6/6 statements','North Key and West Key','West would pay five more than its independent cost.']);
     await go('Check your reasoning',4);
+    const extension = t.locator('#nego-extension');
+    check((await extension.innerText()).includes('Negotiate a lower price'),'independent task');
+    await extension.locator('summary').press('Enter');
+    const reasoning = extension.locator('details p');
+    check(await reasoning.isVisible() && (await reasoning.innerText()).includes('69 to 75'),'independent reasoning');
+    await fit();
     for (const [j,k] of [1,1,2,0,1].entries()) await pick('q'+j,k);
     await t.fill('#nego-quiz textarea','   ');
     await t.click('#nego-quiz button');
@@ -59,7 +65,7 @@ async function verifyNegotiation(t) {
     check(!await t.innerText('#nego-feedback'),'stale feedback');
     await t.click('#nego-quiz button');
     await fit();
-    await record('#nego-feedback','answers',['5/5 choices','Unscored brief',note]);
+    await record('#nego-feedback','answers',['5/5 choices','Unscored brief',note,'Independent work','109 units']);
     await t.fill('#nego-quiz textarea','Revised');
     check(!await t.innerText('#nego-feedback'),'stale brief');
     await go('Review the bargaining range',1);
