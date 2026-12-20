@@ -14,7 +14,7 @@ async function verifyPilot(page) {
       const v=document.querySelector('video');
       const track=v.textTracks[0];
       track.mode='hidden';
-      for(let n=0;n<100&&!track.cues?.length;n++) await new Promise(r=>setTimeout(r,40));
+      for(let n=0;n<300&&(track.cues?.length??0)<16;n++) await new Promise(r=>setTimeout(r,40));
       return [v.duration,v.videoWidth,v.videoHeight,track.cues?.length,track.cues?.[15]?.endTime];
     });
     check(data.join(',')==='128,1080,1920,16,128',e.key+' '+data);

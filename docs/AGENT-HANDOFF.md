@@ -1,5 +1,11 @@
 # University handoff
 
+## Faculty practice release
+
+Branch codex/five-faculty-practice adds a worked case, question and expandable explanation after each of EE101-M4-L1, TR102-M3-L1, AI103-M4-L1, EV101-M3-L1 and PO101-M2-L1 in proposal/campus.js. The campus HTML requests the new script. See docs/faculties/ for teaching notes from this branch and PRs 22 and 23. The Evangelist lesson follows Luke 10:29–37, checked independently. Its faculty contributor takes over after the Bible release. No video or playlist changes.
+
+Open each lesson at 320 and 1440 pixels. Check the existing player, closed answer, reveal text and horizontal fit. All ten combinations passed before deployment. The earlier pilot test sampled a partially loaded caption track. scripts/check-pilot.cjs now waits for all 16 cues. Verify the Pages run and signed-out lesson checks before recording live status. Review the [faculty register](FACULTY-TEAM.md) before further work. All future films still require the two timestamped reference checks.
+
 The owner resumed coordinated faculty work after the EE101 measurement release. Follow the [faculty register](FACULTY-TEAM.md) and [mandatory reference gate](ANIMATED-VIDEO-STYLE.md#mandatory-reference-gate). [PR 18](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/pull/18) records successful deployment and live checks. The seven-stage goal remains open.
 
 [EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/EE101) now pairs each module with a 128-second film, totalling 8 min 32 sec. The 12-hour study estimate over 1–2 weeks includes reading, practice and labs. The course has 16 lessons, four sets of notes, four three-question practice assessments with feedback, the AdigunSimulator workshop and a sensor challenge. Practice does not confer credit.
