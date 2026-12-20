@@ -1,4 +1,8 @@
 const units={
+  'AI102-M1':window.AI102M1,
+  'AI102-M2':window.AI102M2,
+  'AI102-M3':window.AI102M3,
+  'AI102-M4':window.AI102M4,
   'EV102-M1':window.EVQuestions,
   'EV102-M2':window.EVTraditions,
   'EV102-M3':window.EVEthics,
@@ -109,6 +113,7 @@ function unitAfter(course,m,l){
       return out;
     }
     const briefs={
+      AI102:'Collect the R1 source rows, cleaning log, exported SQL and ordered results. Reconcile all six tickets and explain the effects of the missing time and unmapped desk. Compare the mean and median under two scenarios and recommend one follow-up check.',
       EE102:'Prepare an editable drawing for a fictional installation, a component schedule and an inspection rationale. Match each symbol to a unique reference. Reconcile load assumptions with the schedule, distinguish simulated protection results from field evidence and record any unresolved inspection exception. Include your revision history. Keep this exercise on screen.',
       AI201:'Submit a runnable offline application, input contract, version history and test evidence. Compare expected and actual outputs for valid, invalid and boundary inputs. Trace an integration failure to the interface and explain the limits of your tests.',
       PO105:'Prepare a reproducible public-evidence dossier. Record the version and date of each source, distinguish a right from a finding, identify who holds the records and show how revised totals affect your claim. Include the limits of your evidence. Keep this a research exercise without giving legal advice.',
