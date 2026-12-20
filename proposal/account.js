@@ -109,6 +109,61 @@
   dialog.querySelector('form').addEventListener('submit',e=>{if(!leave())e.preventDefault()});
   window.addEventListener('beforeunload',e=>{if(changed){e.preventDefault();e.returnValue=true}});
 
+  function wireChecklistImport(boxes,refresh){
+    const picker=el('import-checklist'),preview=el('checklist-preview');
+    const summary=el('checklist-summary'),list=el('checklist-additions');
+    const session=generation;
+    let ticket=0, additions=[];
+    function reset(){
+      ticket++;
+      additions=[];
+      preview.hidden=true;
+      list.replaceChildren();
+      summary.textContent='';
+    }
+    picker.onchange=async()=>{
+      const file=picker.files[0];
+      picker.value='';
+      if(!file)return;
+      reset();
+      const id=ticket;
+      const current=()=>session===generation&&dialog.open&&stage==='progress'&&picker.isConnected&&id===ticket;
+      try{
+        const marks=await window.EEStudyPlan.readChecklist(file);
+        if(!current())return;
+        additions=boxes.filter(b=>!b.checked&&marks.has(b.value));
+        if(!additions.length){
+          note('No new lessons in this checklist. Your selections are unchanged.');
+          return;
+        }
+        summary.textContent='Review '+additions.length+' new '+(additions.length===1?'lesson':'lessons')+' before adding to your selections.';
+        additions.forEach(box=>{
+          const item=document.createElement('li');
+          item.textContent=box.value+' · '+box.parentElement.textContent;
+          list.append(item);
+        });
+        preview.hidden=false;
+        note('No changes yet. Choose Add lessons or Cancel import.');
+        summary.focus();
+      }catch{
+        if(current())note('Choose an unmodified EE101 checklist (.txt) up to 16 KB. Your selections are unchanged.');
+      }
+    };
+    el('add-lessons').onclick=()=>{
+      if(!additions.length)return;
+      additions.forEach(box=>{box.checked=true});
+      reset();
+      refresh();
+      picker.focus();
+    };
+    el('cancel-import').onclick=()=>{
+      reset();
+      refresh();
+      picker.focus();
+    };
+    return reset;
+  }
+
   async function checklist(post,update){
     const res=await post('/functions/v1/hephzibah-university-practice',
       {action:'progress',course:'EE101',...update});
@@ -128,7 +183,12 @@
     const checked=new Set(empty?[]:data.reviewed);
     const course=window.HB_CURRICULUM.faculties.flatMap(f=>f.departments).flatMap(d=>d.courses).find(c=>c.id==='EE101');
     stage='progress';changed=false;
-    panel.innerHTML='<h3>Electrical Foundations</h3><p>Tick lessons you have studied. Your checklist is private to your account. These marks carry no academic credit.</p><p id="deadline"></p><button id="backup">Download checklist</button><strong id="total"></strong><progress max="16" aria-labelledby="total"></progress><div id="modules"></div><button id="save-progress">Save progress</button> <button id="reload-progress">Reload</button> <button id="files">Back to files</button>';
+    panel.innerHTML='<h3>Electrical Foundations</h3><p>Tick lessons you have studied. Your checklist is private to your account. These marks carry no academic credit.</p><p id="deadline"></p><button id="backup">Download checklist</button>'+
+      '<label>Import checklist (.txt)<input id="import-checklist" type="file" accept=".txt,text/plain"></label>'+
+      '<p>Review new lessons before adding them. Your current selections stay checked. Choose Save progress to update your account.</p>'+
+      '<div id="checklist-preview" hidden><p id="checklist-summary" tabindex="-1"></p><ul id="checklist-additions"></ul>'+
+      '<button id="add-lessons">Add lessons</button><button id="cancel-import">Cancel import</button></div>'+
+      '<strong id="total"></strong><progress max="16" aria-labelledby="total"></progress><div id="modules"></div><button id="save-progress">Save progress</button> <button id="reload-progress">Reload</button> <button id="files">Back to files</button>';
     el('deadline').textContent='This window closes at '+new Date(expiresAt).toLocaleTimeString()+'. Save or download changes before then, even when offline.';
     const boxes=[];
     const selected=()=>boxes.filter(b=>b.checked).map(b=>b.value);
@@ -150,6 +210,7 @@
       note(changed?'Unsaved changes. Choose Save progress.':empty?'No progress saved yet.':
         'Progress saved '+new Date(data.savedAt).toLocaleString()+' · revision '+version);
     };
+    const resetImport=wireChecklistImport(boxes,refresh);
     course.modules.forEach((m,i)=>{
       const group=document.createElement('details');
       const heading=document.createElement('summary');
@@ -159,7 +220,7 @@
         const label=document.createElement('label');
         const box=document.createElement('input');
         box.type='checkbox';box.value=lesson.id;box.checked=checked.has(lesson.id);
-        box.onchange=refresh;
+        box.onchange=()=>{resetImport();refresh()};
         boxes.push(box);
         label.append(box,(j+1)+' · '+lesson.title);
         group.append(label);
@@ -176,10 +237,12 @@
       el('modules').after(link,document.createElement('br'));
     }
     el('save-progress').onclick=()=>{
+      if(!el('checklist-preview').hidden){el('checklist-summary').focus();note('Choose Add lessons or Cancel import first.');return}
+      resetImport();
       if(!changed){refresh();return}
       run(send=>checklist(send,{revision:version,reviewed:selected()}));
     };
-    el('reload-progress').onclick=()=>{if(leave())run(send=>checklist(send))};
+    el('reload-progress').onclick=()=>{if(leave()){resetImport();run(send=>checklist(send))}};
     el('files').onclick=()=>{if(leave()){changed=false;stage='files';show();cloud()}};
     refresh();
     panel.querySelector('summary').focus();

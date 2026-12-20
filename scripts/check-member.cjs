@@ -51,14 +51,38 @@ async function verifyMember(t){
  await wait('Unsaved changes');
  await wait('This window closes at');
  const backup=t.waitForEvent('download');await loc('#backup').click();
- if((await backup).suggestedFilename()!=='EE101-study-checklist.txt')throw Error('backup');
+ const download=await backup;
+ if(download.suggestedFilename()!=='EE101-study-checklist.txt')throw Error('backup');
+ const chunks=[];
+ for await(const chunk of await download.createReadStream())chunks.push(chunk);
+ const text=Buffer.concat(chunks).toString('utf8');
+ const load=(data,name='EE101-study-checklist.txt')=>loc('#import-checklist').setInputFiles({
+  name,mimeType:'text/plain',buffer:Buffer.from(data)
+ });
  t.once('dialog',d=>d.dismiss());await t.keyboard.press('Escape');
  if(!await loc('#modules input').first().isChecked())throw Error('dismiss');
  await t.context().setOffline(true);await loc('#save-progress').click();await wait('Offline.');await t.context().setOffline(false);
  await loc('#save-progress').click();await wait('Progress saved');
  await loc('#reload-progress').click();await wait('Progress saved');
  if(await loc('a').getAttribute('href')!=='#/lesson/EE101/EE101-M1-L2')throw Error('resume');
- await loc('#modules input').nth(1).check();mode='conflict';await loc('#save-progress').click();await wait('Progress changed elsewhere');
+ const count=calls.length;
+ const second=text.replace('[x] EE101-M1-L1','[ ] EE101-M1-L1').replace('[ ] EE101-M1-L2','[x] EE101-M1-L2');
+ await load(text);await wait('No new lessons');
+ await load(second,'checklist.json');await wait('Choose an unmodified');
+ await load(second.replace('EE101-M1-L2','EE101-M5-L2'));await wait('Choose an unmodified');
+ await load(second);await loc('#checklist-preview').waitFor();
+ if(await loc('#checklist-additions li').count()!==1||!(await loc('#checklist-additions').textContent()).includes('EE101-M1-L2'))throw Error('preview');
+ if(!await loc('#checklist-summary').evaluate(el=>document.activeElement===el))throw Error('preview focus');
+ await loc('#save-progress').click();await wait('Cancel import first');
+ await loc('#cancel-import').click();
+ if(await loc('#modules input').nth(1).isChecked()||!await loc('#modules input').first().isChecked())throw Error('cancel import');
+ await loc('#modules input').nth(2).check();
+ await load(second);await loc('#add-lessons').click();
+ await wait('Unsaved changes');
+ if(await loc('#modules input:checked').count()!==3||calls.length!==count||progress.revision!==1)throw Error('local additive import');
+ await t.context().setOffline(true);await loc('#save-progress').click();await wait('Offline.');await t.context().setOffline(false);
+ if(await loc('#modules input:checked').count()!==3||calls.length!==count)throw Error('offline import');
+ mode='conflict';await loc('#save-progress').click();await wait('Progress changed elsewhere');
  if(!await loc('#modules input').nth(1).isChecked())throw Error('lost edits');
  for(const width of [320,768,1280]){
   await t.setViewportSize({width,height:700});
@@ -67,6 +91,27 @@ async function verifyMember(t){
  mode='ok';t.on('dialog',d=>d.accept());
  await loc('#reload-progress').click();await wait('Progress saved');
  if(await loc('#modules input').nth(1).isChecked())throw Error('conflict reload');
+ await load(second);await loc('#add-lessons').click();await loc('#save-progress').click();await wait('Progress saved');
+ if(progress.revision!==2||progress.reviewed.join(',')!=='EE101-M1-L1,EE101-M1-L2')throw Error('import save');
+ if(await loc('a').getAttribute('href')!=='#/lesson/EE101/EE101-M1-L3')throw Error('resume after import');
+
+ // Resolve a previous file read only after the learner leaves the checklist.
+ await t.evaluate(()=>{
+  const original=window.EEStudyPlan.readChecklist;
+  window.EEStudyPlan.readChecklist=async file=>{
+   const parsed=await original(file);
+   await new Promise(resolve=>{window.finishChecklist=resolve});
+   window.EEStudyPlan.readChecklist=original;
+   return parsed;
+  };
+ });
+ await load(text.replace('[ ] EE101-M2-L1','[x] EE101-M2-L1'));
+ await t.waitForFunction(()=>typeof window.finishChecklist==='function');
+ await loc('#files').click();await wait('No cloud copy');
+ await loc('#progress').click();await wait('Progress saved');
+ await t.evaluate(()=>{window.finishChecklist();delete window.finishChecklist});
+ await wait('Progress saved');
+ if(await loc('#checklist-preview').isVisible()||await loc('#modules input:checked').count()!==2)throw Error('stale preview');
  await loc('#files').click();await wait('No cloud copy');
  const choose=async()=>loc('#local').setInputFiles({name:'EE101-M1.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'hbu.ee101.experiment/1',module:1,trials:[],note:'ok'}))});
  await choose();await loc('#upload').click();await wait('Cloud revision 1');

@@ -15,6 +15,11 @@
     });
     return result;
   }
+  // Parse only. Each caller chooses its own destination and confirmation flow.
+  async function readChecklist(file){
+    if(file.size>16384||!file.name.toLowerCase().endsWith('.txt'))throw Error();
+    return decode(await file.text());
+  }
   function forget(){
     pending++;studied.clear();dirty=false;
     document.querySelectorAll('.study-plan').forEach(node=>node.remove());
@@ -97,8 +102,7 @@
       const ticket=++pending;
       const current=()=>ticket===pending&&section.isConnected;
       try{
-        if(file.size>16384||!file.name.toLowerCase().endsWith('.txt'))throw Error();
-        const restored=decode(await file.text());
+        const restored=await readChecklist(file);
         if(!current())return;
         if((studied.size||dirty)&&!confirm('Replace the tab checklist with '+restored.size+' studied lessons from this file?'))return;
         studied=restored;dirty=false;
@@ -107,5 +111,5 @@
     };
     refresh();
   }
-  window.EEStudyPlan={mount};
+  window.EEStudyPlan={mount,readChecklist};
 })();
