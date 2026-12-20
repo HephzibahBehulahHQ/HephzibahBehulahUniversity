@@ -14,13 +14,17 @@ module.exports=async function verifyEE101Summary(page){
   const startedSlow=new Promise(resolve=>notifySlow=resolve);
   const gate=new Promise(resolve=>release=resolve);
   const started=new Promise(resolve=>waiting=resolve);
-  const calls=[],unexpected=[];
+  const calls=[],unexpected=[],auth=[];
+  let releaseChecklist,startChecklist;
+  const checklistStarted=new Promise(resolve=>startChecklist=resolve);
+  const checklistGate=new Promise(resolve=>releaseChecklist=resolve);
   const intercept=async route=>{
     const req=route.request(),path=new URL(req.url()).pathname;
     const send=(json,status=200)=>route.fulfill({status,json,headers:{
       'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}});
     if(req.method()==='OPTIONS')return send({});
     const body=req.postDataJSON()||{};
+    if(path.startsWith('/auth/'))auth.push(path);
     if(path.endsWith('/otp')&&body.create_user===false)return send({});
     if(path.endsWith('/verify'))return send({access_token:'synthetic',expires_in:900});
     if(path.endsWith('/logout'))return send({});
@@ -40,6 +44,10 @@ module.exports=async function verifyEE101Summary(page){
       if(mode==='slow'){
         notifySlow();await slow;
         return send({status:'empty'}).catch(()=>{});
+      }
+      if(mode==='late-checklist'){
+        startChecklist();await checklistGate;
+        return send({status:'ok',reviewed:ids,revision:9,savedAt:at}).catch(()=>{});
       }
       if(mode==='network')return route.abort('failed');
       if(mode==='inactive')return send({status:'inactive'},403);
@@ -94,7 +102,7 @@ module.exports=async function verifyEE101Summary(page){
     const box=node.getBoundingClientRect(),dialog=node.closest('dialog').getBoundingClientRect();
     return box.top>=dialog.top&&box.bottom<=dialog.bottom&&box.left>=dialog.left&&box.right<=dialog.right;
   });
-  const status=loc('summary-status'),retry=loc('summary-refresh');
+  const status=loc('summary-status'),retry=loc('summary-refresh'),checklist=loc('summary-checklist');
   assert(await status.getAttribute('role')==='status'&&await visibleInDialog(status),'visible summary status');
   assert(await panel.locator('h3').evaluate(n=>n===document.activeElement),'summary heading focus');
   await page.keyboard.press('Tab');
@@ -102,7 +110,7 @@ module.exports=async function verifyEE101Summary(page){
   mode='slow';
   await page.keyboard.press('Enter');
   await Promise.race([startedSlow,page.waitForTimeout(5000).then(()=>{throw Error('Missing slow read')})]);
-  assert(await retry.isDisabled()&&await visibleInDialog(status)&&
+  assert(await retry.isDisabled()&&await checklist.isDisabled()&&await visibleInDialog(status)&&
     (await status.innerText()).includes('Checking')&&!(await panel.innerText()).includes('Unavailable'),'loading');
   await page.clock.fastForward(18100);
   await page.locator('#summary-refresh:enabled').waitFor();
@@ -115,6 +123,23 @@ module.exports=async function verifyEE101Summary(page){
   assert(await retry.evaluate(n=>n===document.activeElement)&&await visibleInDialog(retry),'visible retry focus');
   await page.keyboard.press('Tab');
   assert(await loc('summary-back').evaluate(n=>n===document.activeElement),'back after refresh');
+  await page.keyboard.press('Tab');
+  assert(await checklist.evaluate(n=>n===document.activeElement)&&await visibleInDialog(checklist),'visible checklist shortcut');
+  const authCount=auth.length;
+  mode='partial';calls.length=0;
+  await page.keyboard.press('Enter');
+  await loc('total').waitFor();
+  assert((await loc('total').innerText()).startsWith('5 of 16')&&await loc('modules').locator('input:checked').count()===5,'fresh checklist read');
+  assert(calls.join()==='practice'&&auth.length===authCount&&!unexpected.length,'one read without reauthentication or save');
+  assert(await panel.locator('h3').evaluate(n=>n===document.activeElement)&&await visibleInDialog(panel.locator('h3')),'checklist heading focus');
+  await loc('files').click();
+  await loc('local').waitFor();
+  await loc('progress-summary').click();
+  await verify('5 of 16');
+  mode='network';
+  await checklist.click();
+  await page.locator('#summary-checklist:enabled').waitFor();
+  assert(await status.isVisible()&&(await status.innerText()).includes('unavailable')&&!await loc('total').count(),'failed checklist read');
   await refresh('network','Could not confirm your study record.');
   assert(!(await panel.innerText()).includes('Valid · Issued')&&
     !(await panel.innerText()).includes('Checking')&&await visibleInDialog(status),'network failure clears previous results');
@@ -130,6 +155,8 @@ module.exports=async function verifyEE101Summary(page){
   await page.context().setOffline(true);
   try{
     calls.length=0;
+    await checklist.click();
+    assert((await status.innerText()).includes('Reconnect to open')&&!calls.length&&!await loc('total').count(),'offline checklist');
     await loc('summary-refresh').click();
     assert((await status.innerText()).includes('Offline.')&&!calls.length,'offline read');
     assert(!(await panel.innerText()).includes('Revoked · Issued'),'stale offline status');
@@ -158,5 +185,20 @@ module.exports=async function verifyEE101Summary(page){
   await loc('address').waitFor();
   assert(!await loc('summary-study').count()&&!unexpected.length,'inactive membership');
   await page.keyboard.press('Escape');
-  return 'EE101 progress summary · keyboard focus, timeout, network recovery, separate records, restricted access, status changes, no record writes and sign-out isolation passed';
+  await page.clock.fastForward(65000);
+  mode='empty';
+  await login('third@example.invalid');
+  await verify('No saved checklist');
+  const oldButton=await checklist.elementHandle();
+  mode='late-checklist';calls.length=0;
+  await checklist.click();
+  await Promise.race([checklistStarted,page.waitForTimeout(5000).then(()=>{throw Error('Missing checklist read')})]);
+  assert(await checklist.isDisabled(),'pending checklist read');
+  await page.clock.fastForward(901000);
+  await page.waitForFunction(()=>!document.querySelector('#member').open&&!document.querySelector('#summary-checklist'));
+  releaseChecklist();
+  await oldButton.evaluate(node=>node.click());
+  assert(calls.join()==='practice'&&!await loc('total').count()&&!unexpected.length,'expired request or detached shortcut');
+  await oldButton.dispose();
+  return 'EE101 progress summary · direct checklist, same-session read, expiry, keyboard focus, timeout, network recovery, separate records, restricted access, status changes, no record writes and sign-out isolation passed';
 };
