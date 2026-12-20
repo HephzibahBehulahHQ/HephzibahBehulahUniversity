@@ -6,7 +6,7 @@ Branch codex/ev105-rights from f7680565246ef4aebb87003f5067eb123e566b4d. The cat
 
 A fictional student team has a licensed tune and a recording found on a choir page. Build a rights record for a public video without uploading or downloading anything. The classroom case and editorial arguments are original. Distinguish source, interpretation and application. Never grade personal convictions or imply ecclesial approval.
 
-L3 key A B C A B C. L4 key B A C B A. Each valid check advances the page-local counter. Exports include prior score where available. Navigation resets the count.
+L3 key B C A A C B. L4 key C B B A A. Each valid check advances the page-local counter. Exports include prior score where available. Navigation resets the count.
 
 ## Transfer and review
 

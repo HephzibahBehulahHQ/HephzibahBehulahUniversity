@@ -62,18 +62,18 @@ window.EVRights = (() => {
   }
 
   const practice = [
-    ["The author of the underlying melody.",["Composition record","Recording record","Release and credit record"],0,"The melody belongs on the musical work row."],
-    ["Who controls the choir audio file?",["Composition record","Recording record","Release and credit record"],1,"The recording requires its own evidence."],
-    ["A note describing cuts made for the public film.",["Composition record","Recording record","Release and credit record"],2,"The release record should identify changes."],
-    ["The licence attached specifically to Nia’s written tune.",["Composition record","Recording record","Release and credit record"],0,"The case limits that evidence to T."],
     ["The identity of the particular recorded take.",["Composition record","Recording record","Release and credit record"],1,"Different recordings can share a composition."],
-    ["The final placement of creator and licence links.",["Composition record","Recording record","Release and credit record"],2,"Credit placement is a distribution check."]
+    ["A note describing cuts made for the public film.",["Composition record","Recording record","Release and credit record"],2,"The release record should identify changes."],
+    ["The author of the underlying melody.",["Composition record","Recording record","Release and credit record"],0,"The melody belongs on the musical work row."],
+    ["The licence attached specifically to Nia’s written tune.",["Composition record","Recording record","Release and credit record"],0,"The case limits that evidence to T."],
+    ["The final placement of creator and licence links.",["Composition record","Recording record","Release and credit record"],2,"Credit placement is a distribution check."],
+    ["Who controls the choir audio file?",["Composition record","Recording record","Release and credit record"],1,"The recording requires its own evidence."]
   ];
   const assessment = [
-    ["Why hold the proposed choir audio?",["The name is short","Its reuse terms are undocumented","A tune can never be licensed"],1,"The documentation for T leaves R unresolved."],
-    ["Under the assigned BY 4.0 definition, what does timed synchronisation of licensed music with moving images create?",["Adapted material","Proof of ownership","A waiver of all attribution"],0,"Section 1 explicitly addresses synchronisation."],
     ["Where are the sharing conditions stated in the legal code?",["The track title","A comment thread","Section 3"],2,"Section 3 specifies the licence conditions."],
     ["What does a new recording change?",["It erases all rights","It may remove reliance on the old audio","It transfers every right automatically"],1,"Check the underlying work and the new contributions separately."],
+    ["Why hold the proposed choir audio?",["The name is short","Its reuse terms are undocumented","A tune can never be licensed"],1,"The documentation for T leaves R unresolved."],
+    ["Under the assigned BY 4.0 definition, what does timed synchronisation of licensed music with moving images create?",["Adapted material","Proof of ownership","A waiver of all attribution"],0,"Section 1 explicitly addresses synchronisation."],
     ["Which claim can this exercise support?",["The evidence for the proposed use is incomplete","The whole release is cleared","Every unlabelled track is unlawful"],0,"A gap justifies a hold under the exercise rule. A legal conclusion requires more facts."]
   ];
   const evidence = 'Respond to the transfer task above. Cite two precise sources or sections, justify a conclusion, address a plausible objection and qualify your claim.';
