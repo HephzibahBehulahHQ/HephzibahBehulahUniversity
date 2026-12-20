@@ -23,3 +23,11 @@ A cartoon desk clerk sorts six ringing phone icons by repair code. Two pairs sna
 Load [the study](../../proposal/tr103-users.js) before campus.js. Allowlist the file in the build. Register `TR103-M1` with `window.TRUsers`. Reuse the standard start, layout, after and mount calls. Extend path coverage and update AGENT-HANDOFF.md at integration.
 
 In-memory tests passed for navigation, disclosures, partial and full scores, whitespace validation, stale results, retry and text evidence. Run `node scripts/check-tr103-users.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM or call `verifyTRUsers(t)`. Browser tests, mobile and keyboard review, accessibility and independent subject review remain pending. Exports are private text records for a text editor. No import, server submission, live service or credit.
+
+## Transfer and review
+
+Suppose exactly two additional calls were omitted. Each concerned one of the ten due repairs. Give lower and upper bounds on the share of repairs that prompted a call. State why the revised call count cannot settle the share.
+
+Both omitted calls could refer to existing codes, keeping four of ten, or 40%. Two new codes would raise coverage to six of ten, or 60%. Eight calls establish workload. Without their codes the exact share remains unknown.
+
+Ask for a justified revision and a limitation. Each valid check increments a page-local attempt count. Downloads include the previous score where available and the current feedback. Navigation clears the count. The written response stays ungraded.
