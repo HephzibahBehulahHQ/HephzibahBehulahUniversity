@@ -1,5 +1,13 @@
 # University handoff
 
+## codex/hbu-ai102-repair-data · Data Literacy and SQL
+
+[AI102](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/AI102) · proposal/ai102.js, campus.js, campus.html and scripts/build-campus.cjs. All four modules use the same fictional repair desk export. Reconcile the retry and missing time before comparing joins. The five read-only query downloads contain their own six cleaned tickets and two directory rows. The browser uses fixed calculations. It does not execute user SQL. Save private investigation notes and assessment results before leaving.
+
+Run scripts/check-ai102.cjs with Node 26, playwright-core, PRODUCT_TEST_CHROMIUM and CAMPUS_BASE_URL. Branch checks at 320 and 1440 covered 16 lessons, 15 analysis choices, four self-checks with wrong and right answers, retries, downloads and row-for-row comparison of five queries with in-memory SQLite. Confirm on Pages after deployment. No course credit, recorded lectures or instructor review claimed. Subject review and accessible media production remain open.
+
+#240 passed the deployed film library and classroom link checks at both widths on Pages run 50679460259.
+
 ## codex/hbu-faculty-film-library · Five collections
 
 [Video library](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/films) · proposal/cinema.js, campus.js, pilot.css and campus.html. Each faculty links to #/films/{faculty ID}. Open a module, lesson, in-page scene or the existing faculty playlist. Both Evangelist films now appear together. The original six-film frame map stays in the all-films view. Preserve its image coordinates and original order. No YouTube changes or unreleased films.
