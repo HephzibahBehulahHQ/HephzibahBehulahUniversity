@@ -1,5 +1,9 @@
 # University master goal · active
 
+## EE101 checklist recovery and AI103 evidence · codex/hbu-checklist-and-first-calls
+
+EE101 students can import their downloaded checklist in My study progress, preview new lessons and keep existing marks. Add lessons changes the selection locally. Save progress submits the selection. AI103-M4-L3 records the initial predictions separately from practice after the answers appear. Neither exercise awards credit.
+
 ## Politics self-study
 
 [PO204](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/PO204) covers access to a relocated market, regional development data, negotiation and institutional reform. Four modules include 16 lessons, four formative checks and a portfolio exercise. The 40 hours are a study estimate. Film coverage and academic approval remain pending.
