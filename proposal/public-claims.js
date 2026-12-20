@@ -57,9 +57,68 @@ window.PublicClaimsStudy = (() => {
     return '';
   }
 
+  const prompts = [
+    ['headline','Corrected headline','Describe what happened to both the count and the share.'],
+    ['quantities','Quantities and calculations','Show timely replies divided by all enquiries for each month. Distinguish percent change from percentage points.'],
+    ['dates','Dates and baseline','Which months and year are you comparing? Which month comes first?'],
+    ['source','Source and version','Identify the bulletin and the ledger version. Include the definition of a timely reply.'],
+    ['cause','Causal caveat','What can’t this ledger tell you about the new rota? What comparison would help?']
+  ];
+  // The campus renders after(1) beside both reading and classroom layouts.
+  const notebook = '<section class="read" aria-labelledby="pclaim-notebook-title">'+
+    '<h2 id="pclaim-notebook-title">Your evidence notebook</h2>'+
+    '<p>Check the headline as an editor. Leave a record another reader could use to repeat your calculation.</p>'+notice+
+    '<div class="ai-form" id="pclaim-notebook">'+
+    prompts.map(([key,label,hint])=>'<label for="pclaim-note-'+key+'">'+label+'</label>'+
+      '<p id="pclaim-hint-'+key+'">'+hint+'</p>'+
+      '<textarea id="pclaim-note-'+key+'" rows="3" maxlength="1200" autocomplete="off" aria-describedby="pclaim-hint-'+key+'"></textarea>').join('')+
+    '<p>These ungraded notes stay on this page until you leave or reload. The University does not save or submit them. Leave personal details out. Download even a partial draft before leaving. Reopen the text file in a text editor. It remains on this device after sign-out.</p>'+
+    '<button type="button" disabled>Download notebook (.txt)</button>'+
+    '<p role="status" id="pclaim-note-status">Write a note in any field to enable download.</p></div></section>';
+
+  function downloadText(file,lines) {
+    const a = document.createElement('a');
+    a.download = 'PO105-M4-'+file+'.txt';
+    a.href = URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'}));
+    try { a.click(); }
+    finally { setTimeout(()=>URL.revokeObjectURL(a.href),30000); }
+  }
+
+  function mountNotebook(panel) {
+    const fields = prompts.map(([key])=>panel.querySelector('#pclaim-note-'+key));
+    const button = panel.querySelector('button');
+    const status = panel.querySelector('#pclaim-note-status');
+    const values = ()=>fields.map(field=>field.value.trim());
+    const update = ()=>{
+      const count = values().filter(Boolean).length;
+      button.disabled = !count;
+      status.textContent = count ? count+' of 5 fields filled. Download the current draft before leaving.' :
+        'Write a note in any field to enable download.';
+    };
+    panel.oninput = update;
+    update();
+    button.onclick = ()=>{
+      const notes = values();
+      if (!notes.some(Boolean)) return update();
+      const lines = [
+        'Hephzibah Behulah University · PO105-M4-L1 · Evidence notebook · Ungraded draft',
+        'Fictional Rowan Hall · July 2026 · Bulletin A claims the new rota raised the timely share by 25%.',
+        'Ledger B, version 1 · May 36 of 60 · June 45 of 90 booking enquiries. First reply within two working days. The rota began on 1 June 2026.',
+        'Method · UK Office for Statistics Regulation · Intelligent transparency · September 2023 · '+source,
+        ...prompts.map(([,label],i)=>label+'\n'+(notes[i]||'[Not entered]'))
+      ];
+      try {
+        downloadText('L1-notebook',lines);
+        status.textContent = 'Download requested. Check your downloads for PO105-M4-L1-notebook.txt and open it in a text editor.';
+      } catch {
+        status.textContent = 'Could not start the download. Your notes are still here. Copy them into a text editor before leaving.';
+      }
+    };
+  }
+
   function after(i) {
     const next = ['','Recalculate the bulletin','Test six public statements','Check your reasoning','Review the headline'];
-    return '<div class="read">'+(i>1?link(i-1,'Previous lesson'):'')+link(i===4?1:i+1,next[i])+'</div>';
+    return (i===1?notebook:'')+'<div class="read">'+(i>1?link(i-1,'Previous lesson'):'')+link(i===4?1:i+1,next[i])+'</div>';
   }
 
   function report(panel, title, lines, guidance, file, note) {
@@ -78,17 +137,13 @@ window.PublicClaimsStudy = (() => {
       'Rowan Hall, fictional July 2026 · Bulletin A attributes a 25% rise in timely share to a new rota. Ledger B v1 · May 36 of 60 and June 45 of 90 first replies within two working days.',
       'UK Office for Statistics Regulation, Regulatory guidance on intelligent transparency, September 2023 edition, PDF · '+source,...lines,guidance];
     if (note) record.push('Unscored brief',note,'Independent work',task);
-    add('button','Download text record').onclick = () => {
-      const a = document.createElement('a');
-      a.download = 'PO105-M4-'+file+'.txt';
-      a.href = URL.createObjectURL(new Blob([record.join('\n\n')],{type:'text/plain;charset=utf-8'}));
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-    };
+    add('button','Download text record').onclick = () => downloadText(file,record);
     heading.focus();
   }
 
   function mount() {
+    const panel = document.querySelector('#pclaim-notebook');
+    if (panel) mountNotebook(panel);
     const lab = document.querySelector('#pclaim-lab');
     if (lab) {
       const results = document.querySelector('#pclaim-results');
