@@ -142,3 +142,12 @@
 .skip-outline{position:absolute;left:8px;top:8px;transform:translateY(-200%);z-index:1000}
 .skip-outline:focus{position:fixed;transform:none;padding:12px;background:#95e6d6;color:#092637}
 #member #total{display:block;margin-top:8px}
+
+.course-start .meta{display:flex;flex-wrap:wrap;gap:.7em;margin:1em 0}
+.course-start .ee-link{display:inline-block;margin:.75rem}
+.course-notes summary{cursor:pointer;font-weight:700}
+.course-notes li{line-height:1.55;margin:.7em 0}
+#module-check fieldset{min-width:0}
+#module-check legend{max-width:100%;font-weight:700;line-height:1.55}
+#studio-check input{display:block;color:var(--text);background:var(--bg);border:1px solid currentColor;border-radius:.5rem;font:inherit;width:min(95%,15rem);padding:.6rem;margin:.5rem 0 1rem}
+#studio-check output{display:block;margin:1rem 0}
