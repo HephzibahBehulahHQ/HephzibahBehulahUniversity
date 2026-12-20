@@ -1,4 +1,9 @@
 # University handoff
+## EE101 portfolio · codex/hbu-portfolio-route
+
+[Build a portfolio on this device](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/portfolio/EE101) brings together divider trials, a matching editable circuit, meter readings and a written report. Save a draft before leaving. The reviewer preview recalculates results. No account submission, grading or certificate issuance. See [the file contract](EE101-PORTFOLIO.md).
+
+#164 integrates via campus.js, campus.html and scripts/build-campus.cjs. The isolated browser preview passed keyboard review, download, reload, invalid file handling and reopening at 320 and 1440 px. Retest after deployment. Studio verification remains open. Pages 50664191496 served the corrected EE101 and EV101 scripts and both browser suites passed. #165 remains a production script only.
 ## Classroom references and cache correction · codex/hbu-official-classroom
 
 Pages 50663666849 published #162. PO105 passed the four live browser checks and 368 paths at 320 and 1440 px. Two scripts still returned the previous release for their initial query strings. The alternate release=e74d389 responses contained the new reflection and rewrite. Refresh both entry points. Never request a future version of an existing asset on production during a preview. Intercept it in the browser or use an isolated origin. Check public response content after deployment.
