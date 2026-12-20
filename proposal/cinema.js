@@ -5,7 +5,7 @@ function filmShelf(brand) {
     `<a class="card reel" href="${lessonLink(e)}">
       <small>${e.brand} · ${e.id}</small>
       <h2>${e.title}</h2><p>${e.goal}</p>
-      <small>▶ 02:08 · Silent animation</small>
+      <small>▶ 02:08 · ${e.narration?"Narrated animation":"Silent animation"}</small>
     </a>`).join('')+'</div>';
 }
 function filmLesson(e) {
@@ -19,7 +19,7 @@ function filmLesson(e) {
         <a href="films/${e.key}.mp4">Open film</a>
       </video>
       <div>
-        <div class="eyebrow">${e.theme} · 02:08 · SILENT</div>
+        <div class="eyebrow">${e.theme} · 02:08 · ${e.narration?"SYNTHETIC ENGLISH NARRATION":"SILENT"}</div>
         <h2>${e.goal}</h2>
         <p>${e.source}</p>
         ${e.url?'<a class="ee-link" target="_blank" rel="noopener noreferrer" href="'+e.url+'">Read the primary source ↗</a>':''}
@@ -27,7 +27,7 @@ function filmLesson(e) {
       </div>
     </div>
     <details class="ee-details"><summary>Read the timed transcript</summary>
-      ${e.scenes.map(([title,text],i)=>`<p><b>${clockLabel(8*i)} · ${title}</b><br>${text}</p>`).join('')}
+      ${e.scenes.map(([title,text],i)=>`<p><b>${clockLabel(8*i)} · ${title}</b><br>${e.narration?.[i]||text}</p>`).join('')}
     </details>
     <fieldset class="ee-panel quiz"><legend>Check your reasoning</legend>
       <p>${e.prompt}</p>

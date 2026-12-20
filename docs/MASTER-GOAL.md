@@ -1,5 +1,9 @@
 # University master goal · active
 
+## Narrated film release
+
+Branch codex/pip-zuri-narrated adds the [first narrated cartoon](EE101-RIBBONS.md). Current total is ten films, five for EE101 (10 min 40 sec). Existing nine films unchanged. This supersedes older counts. The production record covers source files and voice, captions, artwork, rights, checks and Studio limits. Recheck scripts/check-pilot.cjs and scripts/check-course.cjs against Pages. Verify audio on both platforms. Record results in the PR. Continue independent faculty review and private account testing. Keep enrolment and certification closed until verified.
+
 Deliver and operate the entire University, from first visit through verified learning, teaching operations and responsible publication across all five faculties. The first EE101 pilot is an intermediate milestone. Completing a PR, a demonstration, a video or a deployment never closes the master goal by itself.
 
 ## Current state

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><title>University animation export</title>
 <h1>University animation export</h1>
-<p>Use a secure origin with WebCodecs and an AVC encoder. These silent previews require review.</p>
+<p>Use a secure origin with WebCodecs and an AVC encoder. Use a separate production origin. Narrated exports download the voice model and audio tools. Review the full export before release.</p>
 <label>Episode <select id="episode"></select></label>
 <button id="render">Render MP4</button>
 <output id="status"></output>
 <p><a href="campus.html#/films">Back to the library</a></p>
-<script src="stories.js"></script><script src="renderer.js"></script>
+<script src="stories.js"></script><script src="renderer.js"></script><script src="narration.js"></script>
 <script>
 const select=document.querySelector('#episode'), button=document.querySelector('#render');
 const statusText=document.querySelector('#status');
@@ -20,14 +20,15 @@ button.onclick=async()=>{
     logo.src='assets/hb-official.jpg';
     await logo.decode();
     if(e.scenes.length*sceneSeconds!==duration || duration<120)throw Error('Check timeline');
-    const data=await renderShort(e,logo);
+    const visual=await renderShort(e,logo);
+    const data=e.narration?await addTeacherVoice(visual,e,statusText):visual;
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([data],{type:'video/mp4'}));
     a.download=e.key+'.mp4';
     a.textContent='Save '+a.download;
     statusText.replaceChildren(a);
     const time=i=>'00:'+new Date(i*sceneSeconds*1000).toISOString().slice(14,23);
-    const captions='WEBVTT\n\n'+e.scenes.map(([title,text],i)=>time(i)+' --> '+time(i+1)+'\n'+text+'\n').join('\n');
+    const captions='WEBVTT\n\n'+e.scenes.map(([title,text],i)=>time(i)+' --> '+time(i+1)+'\n'+(e.narration?.[i]||text)+'\n').join('\n');
     const vtt=document.createElement('a');
     vtt.href=URL.createObjectURL(new Blob([captions],{type:'text/vtt'}));
     vtt.download=e.key+'.vtt';
