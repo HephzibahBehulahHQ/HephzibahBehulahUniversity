@@ -9,6 +9,9 @@ module.exports=async function verifyEE101Summary(page){
   const code='00000000-0000-4000-8000-000000000023';
   const ids=Array.from({length:16},(_,i)=>'EE101-M'+(1+Math.floor(i/4))+'-L'+(1+i%4));
   let mode='empty',release,waiting;
+  let releaseSlow,notifySlow;
+  const slow=new Promise(resolve=>releaseSlow=resolve);
+  const startedSlow=new Promise(resolve=>notifySlow=resolve);
   const gate=new Promise(resolve=>release=resolve);
   const started=new Promise(resolve=>waiting=resolve);
   const calls=[],unexpected=[];
@@ -34,6 +37,11 @@ module.exports=async function verifyEE101Summary(page){
     if(body.action==='read')return send({status:'empty'});
     calls.push(service);
     if(service==='practice'){
+      if(mode==='slow'){
+        notifySlow();await slow;
+        return send({status:'empty'}).catch(()=>{});
+      }
+      if(mode==='network')return route.abort('failed');
       if(mode==='inactive')return send({status:'inactive'},403);
       if(mode==='empty')return send({status:'empty'});
       return send({status:'ok',reviewed:mode==='partial'?ids.slice(0,5):ids,revision:7,savedAt:at});
@@ -53,6 +61,7 @@ module.exports=async function verifyEE101Summary(page){
     if(['valid','held','revoked'].includes(mode))return send({status:mode,code,issuedAt:at});
     return send({status:'unknown'});
   };
+  await page.clock.install();
   await page.route('https://*.supabase.co/**',intercept);
   const loc=id=>page.locator('#member #'+id);
   const panel=page.locator('#member section');
@@ -81,6 +90,34 @@ module.exports=async function verifyEE101Summary(page){
   await login('learner@example.invalid');
   await verify('No saved checklist','No submitted attempts','No EE101 certificate on record');
   assert(!calls.includes('review'),'read without receipt');
+  const visibleInDialog=locator=>locator.evaluate(node=>{
+    const box=node.getBoundingClientRect(),dialog=node.closest('dialog').getBoundingClientRect();
+    return box.top>=dialog.top&&box.bottom<=dialog.bottom&&box.left>=dialog.left&&box.right<=dialog.right;
+  });
+  const status=loc('summary-status'),retry=loc('summary-refresh');
+  assert(await status.getAttribute('role')==='status'&&await visibleInDialog(status),'visible summary status');
+  assert(await panel.locator('h3').evaluate(n=>n===document.activeElement),'summary heading focus');
+  await page.keyboard.press('Tab');
+  assert(await retry.evaluate(n=>n===document.activeElement),'keyboard refresh');
+  mode='slow';
+  await page.keyboard.press('Enter');
+  await Promise.race([startedSlow,page.waitForTimeout(5000).then(()=>{throw Error('Missing slow read')})]);
+  assert(await retry.isDisabled()&&await visibleInDialog(status)&&
+    (await status.innerText()).includes('Checking')&&!(await panel.innerText()).includes('Unavailable'),'loading');
+  await page.clock.fastForward(18100);
+  await page.locator('#summary-refresh:enabled').waitFor();
+  releaseSlow();
+  assert((await status.innerText()).includes('timed out')&&await visibleInDialog(status)&&
+    !(await panel.innerText()).includes('Checking'),'timeout with stable status');
+  mode='valid';
+  await page.keyboard.press('Enter');
+  await verify('16 of 16','Feedback released','Valid · Issued');
+  assert(await retry.evaluate(n=>n===document.activeElement)&&await visibleInDialog(retry),'visible retry focus');
+  await page.keyboard.press('Tab');
+  assert(await loc('summary-back').evaluate(n=>n===document.activeElement),'back after refresh');
+  await refresh('network','Could not confirm your study record.');
+  assert(!(await panel.innerText()).includes('Valid · Issued')&&
+    !(await panel.innerText()).includes('Checking')&&await visibleInDialog(status),'network failure clears previous results');
   await refresh('partial','5 of 16','Open My study progress');
   await refresh('restricted','16 of 16','enrolment are required','Unavailable without access');
   assert(!calls.includes('review'),'read without enrolment');
@@ -94,7 +131,7 @@ module.exports=async function verifyEE101Summary(page){
   try{
     calls.length=0;
     await loc('summary-refresh').click();
-    assert((await page.locator('#member output').innerText()).includes('Offline.')&&!calls.length,'offline read');
+    assert((await status.innerText()).includes('Offline.')&&!calls.length,'offline read');
     assert(!(await panel.innerText()).includes('Revoked · Issued'),'stale offline status');
   }finally{await page.context().setOffline(false)}
   await refresh('staff','Unavailable. Refresh to check again.');
@@ -108,17 +145,18 @@ module.exports=async function verifyEE101Summary(page){
   await panel.locator('h3').waitFor({state:'detached'});
   mode='empty';
   // Advance only this isolated page past the existing 60-second request cooldown.
-  await page.clock.setFixedTime(new Date(await page.evaluate(()=>Date.now()+65000)));
+  await page.clock.fastForward(65000);
   await login('second@example.invalid');
   release();
   await verify('No saved checklist','No submitted attempts');
   assert(!(await panel.innerText()).includes('Feedback released'),'late response');
   await loc('summary-back').click();
   await loc('local').waitFor();
+  assert(await status.count()===0&&await page.locator('#member output').innerText()==='No cloud copy for this module.','files status restored');
   mode='inactive';
   await loc('progress-summary').click();
   await loc('address').waitFor();
   assert(!await loc('summary-study').count()&&!unexpected.length,'inactive membership');
   await page.keyboard.press('Escape');
-  return 'EE101 progress summary · separate records, restricted access, status changes, no record writes and sign-out isolation passed';
+  return 'EE101 progress summary · keyboard focus, timeout, network recovery, separate records, restricted access, status changes, no record writes and sign-out isolation passed';
 };
