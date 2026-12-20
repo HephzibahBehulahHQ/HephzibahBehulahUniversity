@@ -28,10 +28,12 @@ window.PythonFiles = (() => {
     ["Why move the temporary file cursor back to zero?",["To clear all the rows","To return to the first character before reading","To remove negative values"],1,"Writing advances the file position. Seeking back allows the next read to start at the beginning."],
     ["What does a valid empty file produce?",["One rejected blank row","A missing-file exception","Zero packs and no rejected lines"],2,"A successful open with no rows gives an empty iteration. No conversion was attempted."]
   ];
+  const transfer="A second program silently skips malformed rows. Design two different files with the same pack total that expose why checking only that total is insufficient. Give the expected rejected line numbers for each.";
+  const explanation="Compare a file with one line containing 8 to a file with a blank first line followed by 8. Both yield one pack. The first rejects nothing and the second must flag line 1. A total-only test would pass even if the second program discarded the evidence needed to correct the input.";
   const assessment='<h1>Review a new file</h1><div class="read"><p>'+scenario+'</p>' + 
     '<p>Use fictional numbers only. This self-check awards no credit. Download your answers for private review before leaving. Editing clears the result.</p>'+
     '<form class="ai-form" id="py-files-test">'+questions.map(([q,options],i)=>'<fieldset><legend>'+q+'</legend>'+options.map((a,j)=>'<label><input required type="radio" name="filesq'+i+'" value="'+j+'"> '+a+'</label>').join('')+'</fieldset>').join('')+
-    '<label>Trace the accepted counts and rejected line numbers. Explain one limit of the input checks and cite the example or reading.<textarea required rows="5" maxlength="1600"></textarea></label><button>Check my answers</button></form><section class="ai-form" id="py-files-feedback"></section></div>';
+    '<h2>Apply the rule to a new case</h2><p>'+transfer+'</p><label>Include your reasoning for the new case in this unscored note. Trace the accepted counts and rejected line numbers. Explain one limit of the input checks and cite the example or reading.<textarea required rows="5" maxlength="1600"></textarea></label><button>Check my answers</button></form><section class="ai-form" id="py-files-feedback"></section></div>';
   function layout(i){return [intro,worked,practice,assessment][i-1]}
 
 
@@ -115,6 +117,7 @@ window.PythonFiles = (() => {
           if(ok)score++;
           return q+' You chose '+opts[choice]+'. '+(ok?'Correct. ':'Review. Answer — '+opts[key]+'. ')+why;
         });
+        lines.push(transfer,'Compare your reasoning. '+explanation);
         lines.push('Only the five choices are scored. Check your note for three packs, rejected lines 2 and 3, a limitation and a source. Edit any answer and check again to retry.');
         show(feedback,score+'/5 · Self-check',[scenario,...lines],'answers','Unscored working\n'+note.value);
       };
