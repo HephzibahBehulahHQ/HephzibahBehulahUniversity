@@ -585,6 +585,21 @@ window.CertificateCheck=CertificateCheck;
       }
       para(block,entry.feedback);el('review-log').append(block);
     }
+    if(data.role==='learner'){
+      const copy=document.createElement('div');
+      copy.innerHTML='<h4>Revise your work</h4>'+
+        '<p id="review-copy-help">Use a private device. This copy contains your four answers and working from this attempt. It stays on your device after sign-out. Keep your receipt separately.</p>'+
+        '<button type="button" id="review-copy" aria-describedby="review-copy-help">Download editable copy</button>'+
+        '<p id="review-copy-status" role="status"></p>'+
+        '<p>After signing out, choose Prepare the independent assignment in EE101, then Open draft. Edit your working and download a new draft. To submit it as a new attempt, return to EE101 submission receipts and confirm separately. Revising a draft leaves this review and any appeal unchanged.</p>';
+      el('review-log').after(copy);
+      const button=el('review-copy');
+      button.onclick=()=>{
+        if(!button.isConnected||request||stage!=='review'||!dialog.open||Date.now()>=expiresAt)return;
+        EELoadCase.download({activity:EELoadCase.activity,evidence},'EE101-load-v1-editable.json');
+        el('review-copy-status').textContent='Download requested. Check your device for EE101-load-v1-editable.json. Nothing was submitted.';
+      };
+    }
     const controls=el('review-choices');
     const scoring=data.actions.some(a=>a==='mark'||a==='resolve');
     if(scoring){
