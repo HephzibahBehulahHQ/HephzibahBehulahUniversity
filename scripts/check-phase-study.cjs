@@ -22,6 +22,7 @@ async function verifyPhase(t){
     await t.locator('article .ai-day summary').first().press('Enter');
     check(await t.locator('article details[open]').first().isVisible(),'keyboard reveal');
     await go('Build the impedance triangle',2);
+    await t.locator('article .ai-day summary').first().press('Enter');
     check((await t.innerText('article')).includes('0.030 W'),'worked case');
     await go('Try the phase lab',3);
     const calc=()=>t.click('#phase-lab button:first-of-type');
