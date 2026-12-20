@@ -1,4 +1,20 @@
 const units={
+  'AI203-M1':window.AI203M1,
+  'AI203-M2':window.AI203M2,
+  'AI203-M3':window.AI203M3,
+  'AI203-M4':window.AI203M4,
+  'EE204-M1':window.EE204M1,
+  'EE204-M2':window.EE204M2,
+  'EE204-M3':window.EE204M3,
+  'EE204-M4':window.EE204M4,
+  'TR204-M1':window.TR204M1,
+  'TR204-M2':window.TR204M2,
+  'TR204-M3':window.TR204M3,
+  'TR204-M4':window.TR204M4,
+  'EV204-M1':window.EV204M1,
+  'EV204-M2':window.EV204M2,
+  'EV204-M3':window.EV204M3,
+  'EV204-M4':window.EV204M4,
   'AI202-M1':window.AI202M1,
   'AI202-M2':window.AI202M2,
   'AI202-M3':window.AI202M3,
@@ -170,6 +186,10 @@ function unitAfter(course,m,l){
       return out;
     }
     const briefs={
+      AI203:'Attach the frozen prediction experiment, held-out report and model card. Compare loss assumptions, layout differences and sensitivity to the monitoring trigger. Identify the limits of the sample.',
+      EE204:'Combine your hourly balances, storage assumptions and demand changes in a virtual planning report. Account for unmet demand and compare the two scenarios.',
+      EV204:'Document the community need, staffing constraint, supervision and review process. Explain what missing outcomes might change. Use fictional roles only.',
+      TR204:'Present a dispatch scenario, route choices and two matched interface trials. Explain command refusals and propose a revision supported by the traces.',
       EV203:'Build a critical timeline. Pair each entry with evidence and commentary on authorship, audience and the limits of interpretation.',
       AI202:'Submit a reproducible archive report with two SQLite queries. Explain the sampling frame, interval assumptions, adjusted comparison and sensitivity to a trial threshold. Document what the observations cannot establish.',
       EE203:'Assemble the state diagram, two contrasting traces, uncertainty analysis and verification cases. Identify the limits of an animation model.',
