@@ -152,7 +152,7 @@ Record reviewer, review date, exact export filename and revision, measured runti
 
 **Original thumbnail plan** — Tola holds the raised stamp between a rising count and two falling share bars. Use the short question “Did the share rise?” and a small “Fictional case” label. Compose portrait and landscape artwork separately and verify legibility.
 
-**Placement** — Only the [Politics faculty playlist](https://www.youtube.com/playlist?list=PLQ4bnZDw_U6w) in catalogue order. [Publishing guidance](../YOUTUBE-PUBLISHING.md) and [AGENTS.md](../../AGENTS.md) currently show different channel IDs. The coordinator must verify the institutional classroom and resolve that discrepancy before any upload. No guessed watch ID, additional playlist or replacement of earlier work.
+**Placement** — Only the [Politics faculty playlist](https://www.youtube.com/playlist?list=PLQ4bnZDw_U6w) in catalogue order. [Publishing guidance](../YOUTUBE-PUBLISHING.md) and [AGENTS.md](../../AGENTS.md) identify the same UniversityHQ channel after #166. Verify the institutional channel ID before uploading. No guessed watch ID, additional playlist or replacement of earlier work.
 
 ## Release hold and handoff
 

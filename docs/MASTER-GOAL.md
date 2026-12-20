@@ -1,4 +1,7 @@
 # University master goal · active
+## EE101 portfolio · codex/hbu-portfolio-route
+
+[Build a portfolio on this device](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/portfolio/EE101) brings together divider trials, a matching editable circuit, meter readings and a written report. Save a draft before leaving. The reviewer preview recalculates results. No account submission, grading or certificate issuance. See [the file contract](EE101-PORTFOLIO.md).
 
 ## EE101 checklist recovery and AI103 evidence · codex/hbu-checklist-and-first-calls
 
