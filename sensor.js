@@ -8,8 +8,11 @@
     ['Parallel paths','Connect the sensor. What is the new output voltage across the lower resistor?','V',4.5,
       'The sensor and the lower resistor share both nodes. Two 6 kΩ paths in parallel give 3 kΩ. The upper and lower sections now split 9 V equally, leaving 4.5 V.'],
     ['Meter limits','A meter displays 4.48 V. Its error limit is ±(0.5% of the displayed value + 2 counts). Each count is 0.01 V. What is the positive magnitude of the limit?','V',0.0424,
-      'Multiply 4.48 by 0.005 and add 0.02 V. The interval runs from 4.4376 V to 4.5224 V. It contains 4.50 V, so this reading is consistent with the loaded circuit.']
+      'Multiply 4.48 V by 0.005 and add 0.02 V for the counts. The positive limit is 0.0424 V.']
   ];
+  const prompt='Is the 4.48 V display compatible with your calculated output after the sensor joins the circuit? Show the two interval endpoints in volts, compare your prediction with them and name one limitation.';
+  const example='The meter interval is 4.48 V ± 0.0424 V, from 4.4376 V to 4.5224 V. My loaded prediction of 4.50 V falls inside. The difference of 0.02 V is smaller than the stated limit, so the two values are compatible under this model. A single compatible reading cannot rule out a systematic offset.';
+  let interpretation='';
   const entries = questions.map(()=>({answer:'',checked:false}));
   function correct(i){
     const value=entries[i].answer.trim().replace(',','.');
@@ -27,14 +30,27 @@
       <p>Use exact values for this virtual circuit. Enter numbers without units. A comma or decimal point works.</p></div>
       <form id="assessment">${questions.map(([topic,prompt,unit],i)=>`<section class="ee-panel"><h2>0${i+1} · ${topic}</h2><label for="q${i}">${prompt} Answer in ${unit}.</label>
       <input id="q${i}" maxlength="24" inputmode="decimal" autocomplete="off" aria-describedby="reason${i}"><p id="reason${i}"></p><a class="ee-link" href="#/lesson/EE101/EE101-M${i+1}-L2">Revisit worked case →</a></section>`).join('')}
+      <section class="ee-panel pilot">
+        <h2>Explain your conclusion · Optional, ungraded</h2>
+        <label for="sensor-interpretation">${prompt}</label>
+        <textarea id="sensor-interpretation" rows="5" maxlength="1200" autocomplete="off" aria-describedby="sensor-help"></textarea>
+        <small id="sensor-help">Try this before checking your answers. Only the four numbers count toward your score. The downloaded report includes your latest explanation. Leave personal details out.</small>
+        <details id="sensor-example" class="ee-details" hidden><summary>Compare with one worked explanation</summary><p>${example}</p></details>
+      </section>
       <div class="ee-actions"><button class="ee-primary">Check answers</button><button type="button" id="report">Download practice report</button><button type="reset">Start again</button></div>
       <p role="status" id="score" tabindex="-1"></p>
-      <p>This exercise stays in this tab until you refresh or close it. Download a copy for your own review. Practice results carry no academic credit.</p></form>`;
+      <p>This exercise stays in this tab until you refresh or close it. Download a copy for your own review. Practice results carry no academic credit.</p></form>
+      <p>The independent assignment uses a different circuit and a separate draft. Your practice answers stay here.</p>
+      <a class="ee-link" href="#/assignment/EE101">Prepare the independent assignment →</a>`;
   }
   function mount(){
     const form=document.querySelector('#assessment');
     const score=form.querySelector('#score');
     const report=form.querySelector('#report');
+    const field=form.querySelector('#sensor-interpretation');
+    const model=form.querySelector('#sensor-example');
+    field.value=interpretation;
+    field.oninput=()=>{interpretation=field.value};
     function refresh(){
       let checked=0,passed=0;
       entries.forEach((entry,i)=>{
@@ -47,6 +63,9 @@
       });
       score.textContent=passed+' correct · '+checked+' of 4 checked';
       report.disabled=checked!==4;
+      model.hidden=report.disabled;
+      if(model.hidden)model.open=false;
+      else score.textContent+=' · Compare your explanation with the worked example above.';
     }
     entries.forEach((entry,i)=>{
       const input=form.querySelector('#q'+i);
@@ -62,7 +81,8 @@
       else{score.textContent+=' · Enter the remaining answers.';form.querySelector('#q'+missing).focus()}
     };
     form.onreset=e=>{
-      if(!confirm('Clear these four practice answers?')){e.preventDefault();return}
+      if(!confirm('Clear your four practice answers and explanation?')){e.preventDefault();return}
+      interpretation='';
       entries.forEach(entry=>{entry.checked=false;entry.answer=''});refresh();
     };
     report.onclick=()=>{
@@ -71,6 +91,9 @@
         const [topic,prompt,unit,,reason]=questions[i];
         lines.push('',topic,prompt,'Your answer in '+unit+' — '+entry.answer,correct(i)?'Correct':'Review',reason);
       });
+      lines.push('','Interpretation · Optional, ungraded',prompt,
+        'Your explanation · '+(interpretation.trim()||'No response provided.'),
+        'Worked explanation · '+example);
       const link=document.createElement('a');
       link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
       link.download='EE101-sensor-practice.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
