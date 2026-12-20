@@ -1,0 +1,199 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Four points on average.
+Can you actually score four?
+
+2
+00:00:05.000 --> 00:00:10.000
+Meet Jo, our captain
+at fictional Harbour Yard.
+
+3
+00:00:10.000 --> 00:00:15.000
+Our team gets two possessions.
+Pick both moves now.
+
+4
+00:00:15.000 --> 00:00:20.000
+Play safe and you score
+two points every time.
+
+5
+00:00:20.000 --> 00:00:25.000
+Attack and you could score
+five, or get nothing.
+
+6
+00:00:25.000 --> 00:00:30.000
+Each attack succeeds
+forty percent of the time in our model.
+
+7
+00:00:30.000 --> 00:00:35.000
+The first result leaves the second
+chance unchanged. That’s independence.
+
+8
+00:00:35.000 --> 00:00:40.000
+Two safe moves give Jo
+four points for certain.
+
+9
+00:00:40.000 --> 00:00:45.000
+What would you expect from
+one attack, on average?
+
+10
+00:00:45.000 --> 00:00:50.000
+[Time to think]
+
+11
+00:00:50.000 --> 00:00:55.000
+Five times zero point four
+gives two expected points.
+
+12
+00:00:55.000 --> 00:01:00.000
+Two attacks average four too.
+Add the two means.
+
+13
+00:01:00.000 --> 00:01:05.000
+But two attacks can score
+only zero, five or ten.
+
+14
+00:01:05.000 --> 00:01:10.000
+Let’s find out how often
+each score turns up.
+
+15
+00:01:10.000 --> 00:01:15.000
+Here are five equally likely
+slots for the first attack.
+
+16
+00:01:15.000 --> 00:01:20.000
+And five for the second,
+across the top.
+
+17
+00:01:20.000 --> 00:01:25.000
+Independence gives us
+twenty-five equally likely pairs.
+
+18
+00:01:25.000 --> 00:01:30.000
+Three miss rows meet three miss columns.
+Nine pairs score zero.
+
+19
+00:01:30.000 --> 00:01:35.000
+Two hit rows cross three miss columns.
+Six pairs score five.
+
+20
+00:01:35.000 --> 00:01:40.000
+Reverse the order and
+six more pairs score five.
+
+21
+00:01:40.000 --> 00:01:45.000
+That’s twelve out of twenty-five,
+or forty-eight percent, scoring five.
+
+22
+00:01:45.000 --> 00:01:50.000
+The four remaining pairs score ten.
+That’s sixteen percent.
+
+23
+00:01:50.000 --> 00:01:55.000
+So zero gets nine out of twenty-five,
+or thirty-six percent.
+
+24
+00:01:55.000 --> 00:02:00.000
+Now Jo needs at least four.
+Which pair would you pick?
+
+25
+00:02:00.000 --> 00:02:05.000
+[Time to think]
+
+26
+00:02:05.000 --> 00:02:10.000
+Two safe moves guarantee four.
+Jo clears the bar every time.
+
+27
+00:02:10.000 --> 00:02:15.000
+Wait! The organiser just
+raised the target to five.
+
+28
+00:02:15.000 --> 00:02:20.000
+Four points now fall short.
+What if we mix moves?
+
+29
+00:02:20.000 --> 00:02:25.000
+Two plus five makes seven.
+A miss leaves just two.
+
+30
+00:02:25.000 --> 00:02:30.000
+For two attacks,
+which tiles reach at least five?
+
+31
+00:02:30.000 --> 00:02:35.000
+[Time to think]
+
+32
+00:02:35.000 --> 00:02:40.000
+Catch the twelve fives
+and all four tens.
+
+33
+00:02:40.000 --> 00:02:45.000
+Sixteen out of twenty-five gives
+a sixty-four percent chance.
+
+34
+00:02:45.000 --> 00:02:50.000
+Same average. Different target.
+That changed Jo’s best choice.
+
+35
+00:02:50.000 --> 00:02:55.000
+What if both attacks always
+share one result instead?
+
+36
+00:02:55.000 --> 00:03:00.000
+Both hit forty percent of the time.
+Otherwise both miss.
+
+37
+00:03:00.000 --> 00:03:05.000
+Still four on average.
+Now ten is much more likely.
+
+38
+00:03:05.000 --> 00:03:10.000
+Try independent attacks again.
+Keep the chance at forty percent.
+
+39
+00:03:10.000 --> 00:03:15.000
+For a target of seven,
+which pair would you choose?
+
+40
+00:03:15.000 --> 00:03:20.000
+Write your reason, then check
+in lesson three’s explorer.
+
