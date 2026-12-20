@@ -36,8 +36,9 @@
       el('send').onclick=sendCode;
       panel.querySelector('form').onsubmit=e=>{e.preventDefault();verify(el('otp').value)};
     }else{
-      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><button id="receipts">EE101 submission receipts</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
+      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><button id="receipts">EE101 submission receipts</button><button id="find-review">Review and appeals</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
       panel.querySelector('strong').textContent=address;
+      el('find-review').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected file on this device?'))findReview()};
       el('receipts').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected practice file without uploading it?'))run(send=>receipts(send))};
       el('progress').onclick=()=>{if(!el('local')?.files.length || confirm('Leave the selected file on this device without uploading it?'))run(send=>checklist(send))};
       if(request)panel.querySelectorAll('input,button,select').forEach(x=>x.disabled=true);
@@ -102,7 +103,7 @@
     }
   }
   let changed=false;
-  const leave=()=>!changed || confirm('Leave without saving your study checklist?');
+  const leave=()=>!changed || confirm(stage==='review'?'Discard your unsent review edits?':'Leave without saving your study checklist?');
   dialog.addEventListener('cancel',e=>{if(!leave())e.preventDefault()});
   dialog.querySelector('form').addEventListener('submit',e=>{if(!leave())e.preventDefault()});
   window.addEventListener('beforeunload',e=>{if(changed){e.preventDefault();e.returnValue=true}});
@@ -184,6 +185,109 @@
     dialog.scrollTop=0;
   }
 
+  function findReview(){
+    stage='review';
+    panel.innerHTML='<h3>EE101 · Review and appeals</h3><p>Enter a receipt from your own submission or an assignment you have been authorised to review.</p><form><label>Receipt ID<input id="receipt-id" autocomplete="off" maxlength="36" required></label><button>Open review</button></form><button id="review-back">Back to files</button>';
+    el('review-back').onclick=()=>{stage='files';show();cloud()};
+    panel.querySelector('form').onsubmit=e=>{
+      e.preventDefault();
+      const id=el('receipt-id').value.trim();
+      if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id)){note('Enter the full receipt ID.');return}
+      run(send=>review(send,id));
+    };
+    note('');el('receipt-id').focus();
+  }
+  async function review(post,receipt,change){
+    const path='/functions/v1/hephzibah-university-review';
+    const res=await post(path,{receipt,...(change||{operation:'read'})});
+    if(!res)return;
+    if(!res.ok){
+      if(res.code===401){end();show();note('Sign in again before checking this receipt.');return}
+      if(res.code===403){changed=false;findReview();note('This review is unavailable to this account.');return}
+      note(res.code===409?'Review changed. Save your notes separately and reload before deciding.':'Update unconfirmed. Keep a copy of your notes and check the review again.');
+      return;
+    }
+    const data=res.data;
+    if(change){
+      if(data.status!=='recorded'||data.revision!==change.prior+1)throw Error();
+      changed=false;findReview();el('receipt-id').value=receipt;
+      note('Recorded revision '+data.revision+'. Open review to see the updated record.');
+      return;
+    }
+    if(data.status!=='ok'||!Array.isArray(data.history)||!Array.isArray(data.actions)||!Number.isSafeInteger(data.revision))throw Error();
+    const evidence=EELoadCase.checked({activity:EELoadCase.activity,evidence:data.evidence});
+    stage='review';changed=false;
+    const names={mark:'Propose marks',approve:'Approve and release',return:'Return for revision',appeal:'Request a review',resolve:'Record appeal decision'};
+    const events={mark:'Proposed marks',approve:'Released result',return:'Returned for revision',appeal:'Appeal requested',resolve:'Appeal decision'};
+    const criteria=['Series current and units','Unloaded voltage','Loaded equivalent and voltage','Percentage and count terms','Interval and interpretation'];
+    panel.innerHTML='<h3 tabindex="-1">EE101 · Loaded divider</h3><p id="review-label"></p><details><summary>Submitted evidence</summary><div id="submitted-work"></div></details><div id="review-log"></div><div id="review-choices"></div><button id="reload-review">Reload review</button> <button id="other-review">Another receipt</button> <button id="review-files">Back to files</button>';
+    const para=(root,value)=>{const p=document.createElement('p');p.textContent=value;root.append(p)};
+    el('review-label').textContent='Attempt '+data.attempt+' · '+data.role+' · '+receipt;
+    const work=el('submitted-work');
+    para(work,'12 V source · 4 kΩ upper · 8 kΩ lower · 8 kΩ parallel load. Meter 5.98 V ±(0.5% of reading + 0.02 V).');
+    EELoadCase.fields.forEach((f,i)=>para(work,f+' · '+evidence.answers[i]));
+    para(work,evidence.reason);
+    if(!data.history.length)para(el('review-log'),data.role==='learner'?'No result has been released.':'No review recorded.');
+    for(const entry of data.history){
+      const block=document.createElement('article');
+      const heading=document.createElement('h4');
+      heading.textContent=events[entry.event]+' · '+new Date(entry.recordedAt).toLocaleString();
+      block.append(heading);
+      if(entry.criteria){
+        const bits=entry.criteria.split('');
+        para(block,bits.filter(x=>x==='1').length+' of 5 points');
+        const list=document.createElement('ol');
+        criteria.forEach((name,i)=>{const row=document.createElement('li');row.textContent=name+' · '+bits[i]+'/1';list.append(row)});
+        block.append(list);
+      }
+      para(block,entry.feedback);el('review-log').append(block);
+    }
+    const controls=el('review-choices');
+    const scoring=data.actions.some(a=>a==='mark'||a==='resolve');
+    if(scoring){
+      const group=document.createElement('fieldset');
+      group.innerHTML='<legend>One point per justified step</legend>';
+      criteria.forEach((name,i)=>{
+        const label=document.createElement('label');
+        label.textContent=name;
+        const select=document.createElement('select');
+        select.innerHTML='<option value="">Choose points</option><option value="0">0 · Not demonstrated</option><option value="1">1 · Demonstrated</option>';
+        select.onchange=()=>{changed=true};label.append(select);group.append(label);
+      });
+      controls.append(group);
+    }
+    if(data.actions.length){
+      const label=document.createElement('label');
+      label.textContent=data.role==='learner'?'What should the independent reviewer reconsider?':data.role==='moderator'?'Reason for returning the proposal. Leave blank to release the proposed marks and feedback.':'Explain each point and how the work could improve.';
+      const feedback=document.createElement('textarea');feedback.rows=4;feedback.maxLength=1500;
+      feedback.oninput=()=>{changed=true};label.append(feedback);controls.append(label);
+      for(const action of data.actions){
+        const button=document.createElement('button');button.textContent=names[action];
+        button.onclick=()=>{
+          const payload={operation:action,prior:data.revision};
+          if(scoring){
+            const values=[...controls.querySelectorAll('select')].map(e=>e.value);
+            if(values.some(v=>!v)){note('Choose a score for every criterion.');return}
+            payload.marks=values.join('');
+          }
+          if(action==='approve'){
+            if(feedback.value.trim()){note('Clear the return reason before approving.');return}
+          }else{
+            payload.message=feedback.value.trim();
+            if(!payload.message){note('Add a reason before continuing.');feedback.focus();return}
+          }
+          if(confirm(names[action]+' for EE101 attempt '+data.attempt+'? This action remains in the review history.'))run(send=>review(send,receipt,payload));
+        };
+        controls.append(button);
+      }
+    }
+    el('reload-review').onclick=()=>{if(leave())run(send=>review(send,receipt))};
+    el('other-review').onclick=()=>{if(leave()){changed=false;findReview()}};
+    el('review-files').onclick=()=>{if(leave()){changed=false;stage='files';show();cloud()}};
+    note('This review closes at '+new Date(expiresAt).toLocaleTimeString()+'. Unsent edits expire with this window.');
+    panel.querySelector('h3').focus();dialog.scrollTop=0;
+  }
+
   async function receipts(post,submission){
     const res=await post('/functions/v1/hephzibah-university-receipt',submission||{action:'latest'});
     if(!res)return;
@@ -207,6 +311,11 @@
       '<div id="case-review"></div><button id="case-back">Back to files</button>';
     el('receipt-owner').textContent=address;
     el('receipt-state').textContent=empty?'No submitted attempts.':'Attempt '+data.attempt+' received '+new Date(data.submittedAt).toLocaleString()+' · '+data.receipt;
+    if(!empty){
+      const button=document.createElement('button');button.textContent='View feedback and appeals';
+      button.onclick=()=>{if(!el('case-file').files.length||confirm('Leave the selected draft on your device?'))run(send=>review(send,data.receipt))};
+      el('get-receipt').after(button);
+    }
     if(empty)el('get-receipt').remove();
     else el('get-receipt').onclick=()=>download({activity,attempt:data.attempt,submittedAt:data.submittedAt,receipt:data.receipt,evidence},activity+'-receipt-'+data.attempt+'.json');
     el('latest').onclick=()=>run(send=>receipts(send));
