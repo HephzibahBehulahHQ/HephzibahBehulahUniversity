@@ -55,6 +55,8 @@
       <strong class="study-count"></strong>
       <progress aria-label="Lessons studied"></progress>
       <a class="ee-link study-next"></a>
+      <p class="study-portfolio" hidden><a class="ee-link" href="#/portfolio/EE101">Open your device portfolio →</a>
+      Start a draft or open EE101-portfolio-v1.json. Your checklist and portfolio stay separate.</p>
       <p>These marks stay in this tab until you refresh, leave campus or open member files. Download a copy to continue later. This does not update your member record or earn credit.</p>
       <div class="study-actions"><button type="button" class="study-download">Download checklist</button>
       <button type="button" class="study-open">Open checklist</button>
@@ -76,6 +78,7 @@
       link.href=next?'#/lesson/EE101/'+next.id:'#/practice/EE101';
       link.textContent=next?'Resume at '+next.id+' · '+next.name.slice(4)+' →':'Try the sensor challenge →';
       link.hidden=next?.id===id || (anchor && !home && !studied.size);
+      q('.study-portfolio').hidden=!!next;
       q('.study-clear').disabled=!studied.size;
       if(home&&!studied.size)link.textContent='Start Electrical Foundations →';
       message.textContent=note||(dirty?'Changes in this tab only. Download an updated checklist.':'');

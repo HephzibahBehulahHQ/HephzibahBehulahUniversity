@@ -109,7 +109,7 @@
   dialog.querySelector('form').addEventListener('submit',e=>{if(!leave())e.preventDefault()});
   window.addEventListener('beforeunload',e=>{if(changed){e.preventDefault();e.returnValue=true}});
 
-  function wireChecklistImport(boxes,refresh){
+  function wireChecklistImport(boxes,refresh,setImportPending){
     const picker=el('import-checklist'),preview=el('checklist-preview');
     const summary=el('checklist-summary'),list=el('checklist-additions');
     const session=generation;
@@ -120,6 +120,7 @@
       preview.hidden=true;
       list.replaceChildren();
       summary.textContent='';
+      setImportPending(false);
     }
     picker.onchange=async()=>{
       const file=picker.files[0];
@@ -127,6 +128,7 @@
       if(!file)return;
       reset();
       const id=ticket;
+      setImportPending(true);
       const current=()=>session===generation&&dialog.open&&stage==='progress'&&picker.isConnected&&id===ticket;
       try{
         const marks=await window.EEStudyPlan.readChecklist(file);
@@ -147,6 +149,8 @@
         summary.focus();
       }catch{
         if(current())note('Choose an unmodified EE101 checklist (.txt) up to 16 KB. Your selections are unchanged.');
+      }finally{
+        if(current()&&preview.hidden)setImportPending(false);
       }
     };
     el('add-lessons').onclick=()=>{
@@ -188,7 +192,10 @@
       '<p>Review new lessons before adding them. Your current selections stay checked. Choose Save progress to update your account.</p>'+
       '<div id="checklist-preview" hidden><p id="checklist-summary" tabindex="-1"></p><ul id="checklist-additions"></ul>'+
       '<button id="add-lessons">Add lessons</button><button id="cancel-import">Cancel import</button></div>'+
-      '<strong id="total"></strong><progress max="16" aria-labelledby="total"></progress><div id="modules"></div><button id="save-progress">Save progress</button> <button id="reload-progress">Reload</button> <button id="files">Back to files</button>';
+      '<strong id="total"></strong><progress max="16" aria-labelledby="total"></progress><div id="modules"></div>'+
+      '<div id="portfolio-next" hidden><p>All 16 lessons are marked studied. This checklist carries no credit. Your portfolio is separate. Start a draft or choose EE101-portfolio-v1.json from your device. No account data will be copied.</p>'+
+      '<button type="button" id="open-portfolio">Sign out and open your device portfolio</button></div>'+
+      '<button id="save-progress">Save progress</button> <button id="reload-progress">Reload</button> <button id="files">Back to files</button>';
     el('deadline').textContent='This window closes at '+new Date(expiresAt).toLocaleTimeString()+'. Save or download changes before then, even when offline.';
     const boxes=[];
     const selected=()=>boxes.filter(b=>b.checked).map(b=>b.value);
@@ -200,17 +207,33 @@
       a.download='EE101-study-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
       note('Download requested. Check your device. This does not save to the cloud.');
     };
+    const handoff=el('portfolio-next');
+    const destination='#/portfolio/EE101';
+    let importPending=false,confirmed=true;
+    function navigation(){
+      const blocked=changed||importPending||!confirmed;
+      const resume=panel.querySelector('a');
+      if(resume)resume.hidden=blocked;
+      handoff.hidden=blocked||location.hash===destination||boxes.length!==16||!boxes.every(b=>checked.has(b.value));
+    }
+    el('open-portfolio').onclick=()=>{
+      if(handoff.hidden||request||!dialog.open||!leave())return;
+      // The existing close handler clears this tab's identity and progress first.
+      dialog.addEventListener('close',()=>{
+        if(!dialog.open&&stage==='email'&&!token)location.hash=destination;
+      },{once:true});
+      dialog.close();
+    };
     const refresh=()=>{
       const values=selected();
       changed=values.length!==checked.size||values.some(id=>!checked.has(id));
       el('total').textContent=values.length+' of 16 lessons studied';
       panel.querySelector('progress').value=values.length;
-      const resume=panel.querySelector('a');
-      if(resume)resume.hidden=changed;
-      note(changed?'Unsaved changes. Choose Save progress.':empty?'No progress saved yet.':
+      navigation();
+      note(changed?'Unsaved changes. Choose Save progress.':!confirmed?'Reload to confirm your saved progress.':empty?'No progress saved yet.':
         'Progress saved '+new Date(data.savedAt).toLocaleString()+' · revision '+version);
     };
-    const resetImport=wireChecklistImport(boxes,refresh);
+    const resetImport=wireChecklistImport(boxes,refresh,pending=>{importPending=pending;navigation()});
     course.modules.forEach((m,i)=>{
       const group=document.createElement('details');
       const heading=document.createElement('summary');
@@ -240,9 +263,10 @@
       if(!el('checklist-preview').hidden){el('checklist-summary').focus();note('Choose Add lessons or Cancel import first.');return}
       resetImport();
       if(!changed){refresh();return}
+      confirmed=false;navigation();
       run(send=>checklist(send,{revision:version,reviewed:selected()}));
     };
-    el('reload-progress').onclick=()=>{if(leave()){resetImport();run(send=>checklist(send))}};
+    el('reload-progress').onclick=()=>{if(leave()){confirmed=false;resetImport();run(send=>checklist(send))}};
     el('files').onclick=()=>{if(leave()){changed=false;stage='files';show();cloud()}};
     refresh();
     panel.querySelector('summary').focus();
