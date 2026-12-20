@@ -1,4 +1,16 @@
 const units={
+  'EV101-M4':window.EVFourth,
+  'EE201-M1':window.RMSStudy,
+  'PO101-M1':window.CitizenshipStudy,
+  'EV104-M2':window.NeedsStudy,
+  'EE201-M2':window.PhaseStudy,
+  'PO101-M2':window.BranchesStudy,
+  'EV104-M3':window.SafeguardingStudy,
+  'EE201-M3':window.FilterStudy,
+  'PO101-M3':window.PublicServicesStudy,
+  'EV104-M4':window.ReferralStudy,
+  'EE201-M4':window.SamplingStudy,
+  'PO101-M4':window.AccountabilityStudy,
   'AI103-M1':window.AIIntro,
   'AI103-M2':window.AISecond,
   'AI103-M3':window.AIThird,
@@ -24,6 +36,16 @@ function unitAfter(course,m,l){
   let out=unit.after(i);
   if(i===m.lessons.length&&next&&units[next.id])out+='<p><a class="ee-link" href="#/lesson/'+course.id+'/'+next.lessons[0].id+'">Next module · '+esc(next.title)+' →</a></p>';
   if(i===m.lessons.length&&!next&&course.modules.every(n=>units[n.id])){
+    if(course.id==='EV101'){
+      out+='<section class="read"><h2>Assemble your course portfolio</h2><p>Choose one passage. Record its reference, genre and historical context. Cite your sources. List two details you can observe directly in the text, then compare two interpretations with verse references for each.</p><p>Explain which reading fits the passage better and why. Name one limit of your evidence. Revisit your first interpretation and explain one revision. Keep the four module exercises with your passage study. This independent exercise is ungraded.</p></section>';
+      return out;
+    }
+    const briefs={
+      EE201:'Use a simulated sinusoidal source. Report RMS voltage, impedance, phase and power with units. Compare filter gain at two frequencies. Choose a sample rate and show how a second frequency could produce the same samples. State the assumptions and one measurement limit.',
+      EV104:'Propose a supervised community service using only fictional details. Summarise what the visitor said, distinguish evidence of need from assumptions, and list available support. Explain safeguarding responsibilities, the limits of your role and how you would confirm a referral. Revise your plan after feedback. Never include a real disclosure or personal details.',
+      PO101:'Write a neutral comparison of two public institutions. Cite a primary source for each. Identify who has authority to decide, whose participation is protected and how residents can challenge a decision. Compare service access with delivery and state one limit of the evidence.'
+    };
+    if(briefs[course.id])return out+'<section class="read"><h2>Assemble your course portfolio</h2><p>'+briefs[course.id]+'</p><p>Keep one worked example from each module with your sources and revisions. This independent exercise is ungraded.</p></section>';
     const focus=course.id==='AI103'?'Define the decision time. Compare your rule with a baseline on unseen days. Identify a field that could leak the answer.':'Reconcile your ledger. Compare shared and independent risks. Explain how the timing of a payment affects cash and identify the evidence you would keep for a dispute.';
     out+='<section class="read"><h2>Assemble your course portfolio</h2><p>Keep one example from each module in a private folder. '+focus+'</p><p>Write a short summary naming your sources, method, numerical results and one limitation. Recheck a result after changing one assumption. Use fictional records only. This independent exercise is ungraded.</p></section>';
   }
@@ -86,6 +108,49 @@ function courseStart(c){
  <a class="ee-link" href="#/assignment/EE101">Prepare the independent assignment →</a>
  </section>`;
 }
+function facultyHome(f){
+  const description={
+    elektroniker:'Trace a circuit, interpret a drawing or test a signal. Explore automation, energy systems and the design of aircraft cabin lighting.',
+    trading:'Follow a payment from a household budget to a market decision. Compare risks, test a business idea and explain the evidence behind your choice.',
+    ai:'Start with code and data. Learn how to test a prediction, recognise unreliable evidence and design responsible software.',
+    evangelist:'Read a passage in context, compare interpretations and explore how listening, history and ethics shape community service.',
+    politics:'Follow a public decision from a resident’s question to a vote, a policy and its effects. Compare institutions and check the evidence behind public claims.'
+  };
+  function programmeCourse(c){
+    const ready=c.modules.filter(m=>c.id==='EE101'||units[m.id]).length;
+    const videos=films.filter(e=>e.id.startsWith(c.id+'-')).length;
+    return `<section class="study-choice">
+      <small>${esc(c.level)} · ${c.hours} study hours · ${c.suggestedWeeks.join('–')} weeks suggested</small>
+      <h3><a href="#/course/${c.id}">${c.id} · ${esc(c.title)} →</a></h3>
+      <p>${ready?ready+' of '+c.modules.length+' modules ready for self-study':'Course outline'}${videos?' · '+videos+(videos===1?' film':' films'):''}</p>
+      <p><strong>Entry</strong> · ${c.prerequisites.map(esc).join(', ')}</p>
+      <ol>${c.modules.map(m=>'<li><a href="#/module/'+c.id+'/'+m.id+'">'+esc(m.title)+'</a></li>').join('')}</ol>
+      <p><strong>Portfolio</strong> · ${esc(c.portfolio)}</p>
+    </section>`;
+  }
+  const courses=f.departments.flatMap(d=>d.courses);
+  const films=window.stories.filter(e=>e.brand===f.brand);
+  const first=courses.find(c=>c.id==='EE101'||units[c.id+'-M1']);
+  const film=films[0];
+  return `<section class="tree faculty-home" data-faculty="${f.id}">
+    <a class="ee-link" href="#/faculties">← All faculties</a>
+    <div class="faculty-intro"><div><div class="tree-label">Faculty of ${esc(f.title)}</div>
+      <h1>${f.icon} ${esc(f.brand)}</h1>
+      <p>${description[f.id]}</p><p>${f.departments.length} departments · ${courses.length} courses · ${films.length} ${films.length===1?'film':'films'}</p>
+      ${first?'<a class="ee-link" href="#/course/'+first.id+'">Study '+first.id+' · '+esc(first.title)+' →</a>':''}
+    </div>
+    ${film?'<a class="faculty-film" href="#/lesson/'+film.id.split('-')[0]+'/'+film.id+'"><img src="assets/'+(film.key==='divider'?'EE101':film.key)+'.png" alt=""><span>▶ '+esc(film.title)+'</span></a>':''}</div>
+    <h2>Departments and programmes</h2>
+    <p>Choose a department to see both courses, entry requirements and modules.</p>
+    ${f.departments.map((d,i)=>`<details class="faculty-path" ${i===0?'open':''}><summary><span>0${i+1}</span> ${esc(d.name)}</summary>
+      <a class="ee-link" href="#/department/${d.id}">${esc(d.programme.title)} →</a>
+      <div class="study-choices">${d.courses.map(programmeCourse).join('')}</div>
+    </details>`).join('')}
+    <section class="faculty-access"><h2>Registration and study access</h2><p>Start any available self-study lesson without an account. New member registration and formal course enrolment are closed. Independent study carries no academic credit or certificate.</p>
+    <a class="ee-link" href="#/dashboard">My study space →</a> <button data-member>Existing member sign-in</button></section>
+    <a class="ee-link faculty-video" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=${facultyPlaylists[f.id]}">${esc(f.brand)} on YouTube ↗</a>
+  </section>`;
+}
 function treeView(f,d,c){
   const level=(label,content)=>'<div class="branch"><div class="tree-label">'+label+'</div>'+content+'</div>';
   const modules=c?c.modules.map((m,i)=>`<details class="topic-group" ${m.lessons.some(l=>window.stories.some(e=>e.id===l.id))?'open':''}>
@@ -126,11 +191,11 @@ const all=F.flatMap(f=>f.departments.flatMap(d=>d.courses.map(c=>({f,d,c}))));
 const find=id=>all.find(x=>x.c.id===id);
 function crumbs(items){return '<div class="crumbs"><a href="#/">Campus</a>'+items.map(([t,h])=>' / '+(h?`<a href="${h}">${esc(t)}</a>`:esc(t))).join('')+'</div>'}
 function heading(k,t,p,status=''){return `<div class="pagehead"><div><div class="eyebrow">${esc(k)}</div><h1>${esc(t)}</h1><p>${esc(p)}</p></div>${status?'<span class="status">'+esc(status)+'</span>':''}</div>`}
-function courseCard({f,d,c}){return `<a class="card" href="${route('course/'+c.id)}"><small>${f.icon} ${f.brand} / ${c.id}</small><span class="arrow">→</span><h2>${esc(c.title)}</h2><p>${esc(d.name)}</p><div class="meta"><span>${c.level}</span><span>${c.hours} hours</span><span>4 modules</span></div><p class="path">${c.id==='EE101'?'Start self-paced course':window.stories.some(e=>e.id.startsWith(c.id+'-'))?'Includes video lesson':'Course outline'} →</p></a>`}
+function courseCard({f,d,c}){return `<a class="card" href="${route('course/'+c.id)}"><small>${f.icon} ${f.brand} / ${c.id}</small><span class="arrow">→</span><h2>${esc(c.title)}</h2><p>${esc(d.name)}</p><div class="meta"><span>${c.level}</span><span>${c.hours} hours</span><span>4 modules</span></div><p class="path">${c.id==='EE101'?'Start self-paced course':c.modules.some(m=>units[m.id])?'Start self-paced study':window.stories.some(e=>e.id.startsWith(c.id+'-'))?'Includes video lesson':'Course outline'} →</p></a>`}
 function render(){const [type,id,sub]=location.hash.replace(/^#\/?/,'').split('/');let html='';
 if(!type){html=`<section class="hero">${entrance()}<div class="eyebrow">HBU · ONLINE CAMPUS</div><h1>Hephzibah Behulah<br><em>University</em></h1><p class="hbu-motto"><span>⚡ Elektroniker</span> <b aria-hidden="true">|</b> <span>📈 Trading</span> <b aria-hidden="true">|</b> <span>🤖 AI</span> <b aria-hidden="true">|</b> <span>✝️ Evangelist</span> <b aria-hidden="true">|</b> <span>🏛️ Politics</span></p><a class="cta" href="#/faculties">Enter the campus <span>→</span></a><div class="doors"><a href="#/lesson/EE101/EE101-M2-L1">Try the EE101 lab →</a><a href="#/films">▶ Watch all ${window.stories.length} videos</a><a href="https://www.youtube.com/@HephzibahBehulahUniversity" target="_blank" rel="noopener noreferrer">HBU on YouTube ↗</a></div></section><div class="container">${treeView()}</div>`;}
 else if(type==='faculties'){html=treeView();}
-else if(type==='faculty'){const f=F.find(x=>x.id===id);if(!f)return missing();html=treeView(f);}
+else if(type==='faculty'){const f=F.find(x=>x.id===id);if(!f)return missing();html=facultyHome(f);}
 else if(type==='department'){const x=all.find(x=>x.d.id===id);if(!x)return missing();html=treeView(x.f,x.d);}
 else if(type==='catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','A path for every curiosity.','Browse 50 course outlines across 25 departments. Look for courses with video lessons.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Try circuits, scripture, policy…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><p class="muted" id="results-count"></p><div id="results" class="grid"></div>`;}
 else if(type==='course'){const x=find(id);if(!x)return missing();html=treeView(x.f,x.d,x.c);}
