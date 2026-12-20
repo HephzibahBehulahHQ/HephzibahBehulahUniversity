@@ -1,5 +1,11 @@
 # University handoff
 
+## Classroom cache and learner evidence · codex/hbu-evidence-return
+
+Pages run 50655978381 succeeded but the public catalogue still showed 22 paths. The edge cached an earlier campus.js at v=145. The release=72f63cfc URL returned the current PO204 mapping. Do not fetch a future production asset URL during a test. Substitute test assets directly or use a separate preview hostname.
+
+#148 preserves a calculated divider reading during simulator return. #146 adds a refund timing exercise. Node verified divider cancellation, discarding, keeping, limits, invalid wiring, late edits and evidence reopen. Browser checks at 320 and 1440 covered exporting the native project, cancelling import and keeping the pending reading on import. The TR102-M4 browser suite passed at both widths. Recheck both exercises, the catalogue count and the four PO204 module suites after release. Academic review and new film coverage remain pending.
+
 ## Peace, Development and Global Governance · codex/hbu-po204-study
 
 [Pages 50655369176](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50655369176) deployed #144. Live EE101 meter endpoints, zero error and invalid precision passed at 320 and 1440, as did the Trading timing, retry and download tests.
