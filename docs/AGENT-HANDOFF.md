@@ -1,5 +1,12 @@
 # University handoff
 
+## codex/hbu-applied-paths · Three additional self-study courses
+
+#251 is live on Pages run 50681946131. All 64 routes passed at both widths. The next group joins #256 EE202, #257 TR201 and #258 EV202. Check all 48 routes with node scripts/check-applied-paths.cjs using CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM. Run again against Pages and check the 50 catalogue cards. Expect 35 self-study paths. Keep EE202 exercise JSON separate from EE101 divider files. Native CAD compatibility is unverified. The optional TR201 document workshop leaves copying and saving under learner control. Keep the text alternative. Academic, rights and accessibility review remain open.
+
+Film review #259 tracks five new narrated cuts and the source dependencies. The release remains unpublished. Do not copy the master files into the student build or upload to YouTube.
+
+
 ## codex/hbu-evidence-paths · AI104, EE104, TR104 and PO205
 
 The preceding #245 release passed live on Pages run 50680784752. This increment connects 16 modules through campus.html, campus.js and the build asset list. The four scripts stay independent. The catalogue shows a self-study start only when all four modules are present. Check both campus entries, then compare the catalogue and course links.

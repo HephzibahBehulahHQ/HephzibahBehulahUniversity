@@ -1,4 +1,16 @@
 const units={
+  'EE202-M1':window.EE202M1,
+  'EE202-M2':window.EE202M2,
+  'EE202-M3':window.EE202M3,
+  'EE202-M4':window.EE202M4,
+  'EV202-M1':window.EV202M1,
+  'EV202-M2':window.EV202M2,
+  'EV202-M3':window.EV202M3,
+  'EV202-M4':window.EV202M4,
+  'TR201-M1':window.TR201M1,
+  'TR201-M2':window.TR201M2,
+  'TR201-M3':window.TR201M3,
+  'TR201-M4':window.TR201M4,
   'AI104-M1':window.AI104M1,
   'AI104-M2':window.AI104M2,
   'AI104-M3':window.AI104M3,
@@ -134,6 +146,7 @@ function unitAfter(course,m,l){
   if(!unit)return '';
   const i=m.lessons.indexOf(l)+1,next=course.modules[course.modules.indexOf(m)+1];
   let out=unit.after(i);
+  if(m.id==='TR201-M4'&&i===4)out+='<section class="read"><h2>Optional document workshop</h2><p>Keep your text download as the original. Open AdigunFreeDocEditor and choose “Try the real document editor”. Copy only your fictional market brief into a blank document. Bold the assumption most likely to change the decision. Revise it, download the DOCX and reopen it. Compare the recommendation with your original. You can complete the same comparison in plain text.</p><a class="ee-link" href="https://adigunfreedoceditor.hephzibahbehulah.com/" target="_blank" rel="noopener noreferrer">Open AdigunFreeDocEditor ↗</a></section>';
   if(i===m.lessons.length&&next&&units[next.id])out+='<p><a class="ee-link" href="#/lesson/'+course.id+'/'+next.lessons[0].id+'">Next module · '+esc(next.title)+' →</a></p>';
   if(i===m.lessons.length&&!next&&course.modules.every(n=>units[n.id])){
     if(course.id==='EV101'){
@@ -141,6 +154,9 @@ function unitAfter(course,m,l){
       return out;
     }
     const briefs={
+      EE202:'Compile a drawing register, component schedule, revised panel layout and verification notes. Trace each revision to a requirement and state what remains unverified outside the virtual exercise.',
+      TR201:'Build an economic evidence brief. Define your market and assumptions, quantify the effect of an externality or policy change and compare your conclusion under a second scenario. Separate the model result from observed evidence.',
+      EV202:'Prepare a comparative case analysis. Explain the context of each passage, contrast two readings and show how each affects a decision. Acknowledge one unresolved objection and revise your recommendation.',
       AI104:'Combine your East Library claim audit, revised instruction, four evaluation decisions and review plan. Cite the applicable record for each claim. Report coverage and grounded precision with denominators. Test a new exception and explain what must remain a human decision.',
       EE104:'Reconstruct the campus energy balance from interval readings. Reconcile imports and exports, compare two demand profiles and show how uncertain readings affect your recommendation. Include units and assumptions.',
       TR104:'Present the rules of your game, the outcomes of a playtest and the reasoning behind one revision. Compare predicted and observed results, identify who might be excluded and design a second test.',
