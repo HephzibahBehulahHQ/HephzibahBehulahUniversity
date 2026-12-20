@@ -50,11 +50,11 @@ async function verifyDiversity(t){
     const pick=(i,k)=>t.locator('#div-test input[name=kiosk'+i+']').nth(k).check();
     const grade=()=>t.click('#div-test button');
     const score=()=>t.innerText('#div-feedback');
-    for(let i=0;i<5;i++)await pick(i,[0,0,2,1,0][i]);
+    for(let i=0;i<5;i++)await pick(i,[0,1,0,0,2][i]);
     await t.fill('#div-test textarea','   ');await grade();check(!await score(),'blank note');
     await t.fill('#div-test textarea','Kiosk exercise, 4% both and 36% any. Check the bridge.');await grade();
     check((await score()).includes('4/5')&&(await score()).includes('Review. Answer — 20%'),'feedback');
-    await pick(0,1);check(!await score(),'stale score');await grade();
+    await pick(0,2);check(!await score(),'stale score');await grade();
     check((await score()).includes('5/5'),'retry');await fit();
     await save('#div-feedback button','answers',['5/5','Kiosk exercise','€12','school kiosks']);
     await go('Revisit the market stalls',1);
