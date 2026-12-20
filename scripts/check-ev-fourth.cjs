@@ -14,7 +14,7 @@ async function verifyEVFourth(t) {
   const fill = async answers => { for (const [j,k] of answers.entries()) await pick(j,k); };
   const submit = async () => t.locator('#ev4-study button').click();
   const feedback = async () => t.innerText('#ev4-feedback');
-  const save = async name => {
+  const save = async (name, terms = []) => {
     const [download] = await Promise.all([t.waitForEvent('download'), t.click('#ev4-save')]);
     check(download.suggestedFilename()==='EV101-M4-'+name+'.txt' && !await download.failure(), 'Download '+name);
     const stream = await download.createReadStream();
@@ -23,6 +23,7 @@ async function verifyEVFourth(t) {
     for await (const chunk of stream) content += chunk;
     check(content.includes('Leviticus 19') && content.includes('No credit') &&
       content.includes('EV101-M4-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
+    check(terms.every(x=>content.includes(x)), 'Rewritten evidence');
     if(name==='assessment') check(content.includes('Luke 10:35 and 37, World English Bible Classic.') && content.includes('Unscored passage study'), 'Record evidence');
   };
   for (const width of [320,1440]) {
@@ -41,6 +42,7 @@ async function verifyEVFourth(t) {
     await go('Sort six reading claims',3);
     await submit();
     check(!await feedback(),'Incomplete classification');
+    check(!await t.locator('#ev4-repair').isVisible(),'No hints before first check');
     await fill([0,0,2,2,1,0]);
     await submit();
     check((await feedback()).includes('5/6') && (await feedback()).includes('Planning is a conclusion'),'Practice explanation');
@@ -50,6 +52,21 @@ async function verifyEVFourth(t) {
     await submit();
     check((await feedback()).includes('6/6'),'Practice revision');
     await save('practice');
+    const revision=t.locator('[name="ev4-rewrite"]');
+    const claim=t.locator('[name="ev4-claim"]');
+    const priest='Luke 10:31 · He passed by. His motive is unstated. <em>Check</em>';
+    const village='Luke 10:33 · The Samaritan felt compassion. No village is given.';
+    await revision.fill(priest);check(!await feedback(),'Stale rewrite');
+    await claim.selectOption('1');check(!await revision.inputValue(),'Separate drafts');
+    await revision.fill(village);await claim.selectOption('0');
+    check(await revision.inputValue()===priest,'Restore draft');
+    await submit();await fit();
+    const terms=[priest,village,'his reason unstated','no home village','Unscored rewrite'];
+    const review=await feedback();
+    check(terms.every(x=>review.includes(x))&&review.includes('6/6')&&!await t.locator('#ev4-feedback em').count(),'Unscored plain text comparison');
+    await save('practice',terms);
+    await t.locator('#ev4-retry').press('Enter');
+    check(!await feedback()&&await revision.inputValue()===priest,'Retain revision on retry');
     await go('Take the interpretation assessment',4);
     await fill([1,0,1,1,0]);
     await t.fill('#ev4-study textarea','   ');
