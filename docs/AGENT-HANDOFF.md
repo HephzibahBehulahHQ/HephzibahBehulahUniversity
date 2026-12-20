@@ -1,6 +1,6 @@
 # University handoff
 
-The [private practice service](UNIVERSITY-DATABASE.md) is deployed in HQ. Active membership and confirmed email are required. Student login, live account separation and end-to-end saving still require verification. No public registration or enrolment has opened.
+The [private practice service](UNIVERSITY-DATABASE.md) is deployed in HQ. Active membership and confirmed email are required. Member files in My study space uses existing-user email codes only. The two HQ templates use shared Hephzibah Behulah wording. Live mail delivery, account separation and end-to-end saving still require verification. No public registration or enrolment has opened.
 
 Public wording follows the student-facing language rule in AGENTS.md. Keep release status in the handoff and PRs. Verify the study space, the saving instructions and the lesson gallery after changes.
 

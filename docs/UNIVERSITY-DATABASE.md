@@ -26,3 +26,9 @@ Migration `hephzibah_university_versioned_practice` matches [practice-file.sql](
 POST JSON to /functions/v1/hephzibah-university-practice from the public campus origin. Send action read and module EE101-M1 through EE101-M4. An empty record starts at revision zero. For action save include document and the previously read revision. On 409 preserve the tab copy and require review. After a timeout reread before retry. The response includes only canonical lab inputs, revision and savedAt. Keep the existing download path available.
 
 Run node scripts/check-practice.mjs and run database/check-practice.sql as a transaction in isolation. Deployment preflight returned 204 and unsigned read returned 401. Rollback checks passed on deployed SQL and advisors reported no findings for this schema. A signed-in end-to-end session is still outstanding.
+
+## Member files
+
+The campus sends an existing-user email challenge with create_user false on explicit request. Sign-in is kept in memory inside the dialog. Closing clears the local identity, drops the in-memory file and requests local logout. The provider may retain an unexpired session if offline. The dialog expires after 15 minutes or earlier on shorter token lifetimes. No account is created, membership granted or file sent automatically.
+
+Active members check the current revision, explicitly choose and confirm a downloaded lab file, and can download a copy for the lab's Open file control. Local files survive logout. Run the exported function in [check-member.cjs](../scripts/check-member.cjs) with an isolated Playwright page on the built campus. It intercepts Auth and practice requests with fixtures before any form submission. No test emails. Test a real account pair separately before opening registration.

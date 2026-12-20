@@ -1,0 +1,165 @@
+(() => {
+  'use strict';
+  const base = 'https://fqcbfnktdvqojyezxeis.supabase.co';
+  const apikey = 'sb_publishable_kUwuugYcMSOUVfSicQE1TQ_2j_B6P8o';
+  const dialog = document.querySelector('#member');
+  const panel = dialog.querySelector('section');
+  const status = dialog.querySelector('output');
+  const el = id => dialog.querySelector('#'+id);
+  let address='', stage='email', token='', revision=null, record=null, module='EE101-M1';
+  let request=null, next=0, timer, expiry, generation=0;
+
+  function note(message){ status.textContent=message; }
+  function cooldown(){
+    clearInterval(timer);
+    const send = el('send');
+    if (!send) return;
+    const update=()=>{
+      const seconds=Math.ceil((next-Date.now())/1000);
+      send.disabled=!!request || seconds>0;
+      send.textContent=seconds>0 ? 'Wait '+seconds+' s' : stage==='code'?'Resend code':'Send sign-in code';
+      if(seconds<=0)clearInterval(timer);
+    };
+    timer=setInterval(update,500);
+    update();
+  }
+  function show(){
+    note('');
+    if(stage==='email'){
+      panel.innerHTML='<p>For active University members only. Registration is closed. Use your existing email to access private Electrical Foundations files. You can study and download lab work without signing in.</p><form><label>Email address<input id="address" type="email" autocomplete="email" maxlength="254" required></label><button id="send">Send sign-in code</button></form>';
+      el('address').value=address;
+      panel.querySelector('form').onsubmit=e=>{e.preventDefault();address=el('address').value.trim();sendCode()};
+    }else if(stage==='code'){
+      panel.innerHTML='<p>If your email is registered, enter the Hephzibah Behulah code sent to <strong></strong>.</p><form><label>Email code<input id="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" required></label><button>Verify code</button></form><button id="send"></button><button id="back">Change email</button>';
+      panel.querySelector('strong').textContent=address;
+      el('back').onclick=()=>{stage='email';show()};
+      el('send').onclick=sendCode;
+      panel.querySelector('form').onsubmit=e=>{e.preventDefault();verify(el('otp').value)};
+    }else{
+      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
+      panel.querySelector('strong').textContent=address;
+      el('module').value=module;
+      el('module').onchange=()=>{module=el('module').value;revision=record=null;el('copy').replaceChildren();note('')};
+      el('read').onclick=()=>cloud();
+      el('exit').onclick=()=>dialog.close();
+    }
+    cooldown();
+    panel.querySelector('input,select')?.focus();
+  }
+
+  function end(){
+    generation++;
+    request?.abort();request=null;
+    clearTimeout(expiry);clearInterval(timer);
+    const previous=token;
+    stage='email';address=token='';record=revision=null;module='EE101-M1';
+    panel.replaceChildren();note('');
+    if(previous)fetch(base+'/auth/v1/logout?scope=local',{
+      method:'POST',headers:{apikey,Authorization:'Bearer '+previous},keepalive:true
+    }).catch(()=>{});
+  }
+  async function run(work){
+    if(request)return;
+    if(!navigator.onLine){note('Offline. Keep your downloaded file and try again when connected.');return}
+    const id=generation;
+    request=new AbortController();
+    const active=request;
+    const timeout=setTimeout(()=>active.abort(),18000);
+    panel.querySelectorAll('input,button,select').forEach(x=>x.disabled=true);
+    note('Working…');
+    try{
+      await work(async(path,body)=>{
+        const response=await fetch(base+path,{method:'POST',signal:active.signal,cache:'no-store',redirect:'error',
+          headers:{apikey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},
+          body:JSON.stringify(body)});
+        const data=await response.json();
+        if(id!==generation || active.signal.aborted)throw Error();
+        if(response.status===429){
+          const retry=response.headers.get('Retry-After');
+          const seconds=Number(retry)||Math.ceil((Date.parse(retry)-Date.now())/1000)||60;
+          next=Date.now()+Math.max(1,seconds)*1000;
+          note('Request limit reached. Wait before trying again.');
+          return null;
+        }
+        return {code:response.status,ok:response.ok,data};
+      },()=>id===generation && !active.signal.aborted);
+    }catch{
+      if(id===generation)note(stage==='files'?'Request unconfirmed. Keep your file and check the cloud copy before retrying.':'Request unconfirmed. Check your connection and your email.');
+    }finally{
+      clearTimeout(timeout);
+      if(id===generation){
+        request=null;
+        panel.querySelectorAll('input,button,select').forEach(x=>x.disabled=false);
+        cooldown();
+      }
+    }
+  }
+  function sendCode(){
+    if(next>Date.now())return;
+    run(async post=>{
+      next=Date.now()+60000;
+      const r=await post('/auth/v1/otp',{email:address,create_user:false});
+      if(!r)return;
+      if(!r.ok){note('Could not send a code. Check your email address and try again later.');return}
+      stage='code';show();
+    });
+  }
+  function verify(code){
+    run(async post=>{
+      const r=await post('/auth/v1/verify',{email:address,token:code,type:'email'});
+      if(!r)return;
+      if(!r.ok||!r.data.access_token){note('Code unavailable or expired. Check your latest email.');return}
+      token=r.data.access_token;
+      expiry=setTimeout(()=>dialog.close(),Math.max(1,Math.min(900,Number(r.data.expires_in)||900))*1000);
+      stage='files';show();
+      await readOrSave(post);
+    });
+  }
+  function cloud(file){
+    run(async(post,current)=>{
+      if(!file)return readOrSave(post);
+      if(file.size>65536){note('Choose a lab file up to 64 KB.');return}
+      let document;
+      try{document=JSON.parse(await file.text())}catch{note('Choose a valid lab JSON file.');return}
+      if(!current())return;
+      await readOrSave(post,{revision,document});
+    });
+  }
+  async function readOrSave(post,save){
+    const r=await post('/functions/v1/hephzibah-university-practice',
+      {module,action:save?'save':'read',...save});
+    if(!r)return;
+    if(!r.ok){
+      if(r.code===401||r.code===403){
+        end();show();note('An active University membership and a current sign-in are required.');return;
+      }
+      note(r.code===409?'Cloud copy changed. Check it again before replacing it.':
+        r.code===400?'Choose the matching EE101 module file.':'Save status unknown. Check the cloud copy again.');
+      return;
+    }
+    const data=r.data;
+    if(data.status!=='empty' && (data.status!=='ok'||!data.document||!Number.isSafeInteger(data.revision)))throw Error();
+    record=data.document||null;revision=data.revision||0;
+    const copy=el('copy');
+    copy.innerHTML=(record?'<button id="download">Download cloud copy</button>':'')+
+      '<p>Choose your downloaded lab JSON. Only inputs and notes are stored. Leave out personal details.</p><label>Device file<input id="local" type="file" accept=".json,application/json"></label><button id="upload">'+(record?'Replace cloud copy':'Save to University cloud')+'</button>';
+    if(record)el('download').onclick=()=>{
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(record)],{type:'application/json'}));
+      a.download=module+'-r'+revision+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      note('Download requested. Use Open file in this module’s Evidence lesson.');
+    };
+    el('upload').onclick=()=>{
+      const file=el('local').files[0];
+      if(!file){note('Choose a device file first.');return}
+      if(confirm('Save '+file.name+' to '+module+' for '+address+'?'+(record?' This replaces your cloud copy.':'')))cloud(file);
+    };
+    note(record?'Cloud revision '+revision+' saved '+new Date(data.savedAt).toLocaleString():'No cloud copy for this module.');
+  }
+  dialog.onclose=end;
+  window.addEventListener('pagehide',()=>{if(dialog.open){dialog.close();end()}});
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-member]')||dialog.open)return;
+    show();dialog.showModal();panel.querySelector('input')?.focus();
+  });
+})();
