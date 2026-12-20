@@ -21,6 +21,24 @@ window.NeedsStudy = (() => {
     '<p>A study hall has four quiet seats and a box of suggestions. Is buying more chairs the right first move?</p>' +
     link(1,'Start the needs study') + link(4,'Needs assessment') + '</section>';
 
+  const arrivals = [
+    ['All eight readers arrive together. Four seats are free.',4,'Eight requests minus four free seats leaves four waiting.'],
+    ['Four readers finish and leave before the next four arrive. Four seats are available.',0,'Each group finds four free seats. The same eight readers create no queue.'],
+    ['This time two of the first four are still reading when the next four arrive. The room still has four seats.',2,'Two seats are free. Four new requests minus two free seats leaves two waiting.'],
+    ['Now assume a supervisor approves six seats. All eight readers arrive together.',2,'Eight requests minus six free seats leaves two waiting. This matches the previous queue for a different reason.']
+  ];
+  const trial = 'A separate trial moves a rehearsal to create six quiet places. Five readers arrive together. Two people lose rehearsal access. What would you recommend?';
+  const actions = ['Keep the change because one quiet seat is spare.', 'Restore the previous layout and compare other times with the supervisor.', 'Count the spare reading seat as a rehearsal place.'];
+  function arrivalLab() {
+    return '<section class="ai-form"><h2>One rush or two waves?</h2>'+
+      '<p>Suppose eight adults each request one quiet seat. These are invented arrival patterns. The cards record priorities only. Predict how many people are waiting immediately after the last arrival in each case. Count seats free just before the last group arrives. Nobody was already waiting.</p>'+
+      '<form class="ai-form" id="evn-arrivals" autocomplete="off">'+arrivals.map(([label],i)=>
+        '<label>'+(i+1)+'. '+label+' Waiting <select name="wave'+i+'" required><option value="">Choose</option>'+
+        Array.from({length:9},(_,j)=>'<option>'+j+'</option>').join('')+'</select></label>').join('')+
+      '<fieldset><legend>'+trial+'</legend>'+actions.map((a,i)=>'<label><input required name="action" type="radio" value="'+i+'"> '+a+'</label>').join('')+'</fieldset>'+
+      '<p>Use fictional figures only. This practice carries no credit. Download your comparison before editing or leaving. Reopen the private file in a text editor.</p>'+
+      '<button>Check my predictions</button></form><section id="evn-arrival-review" aria-live="polite"></section></section>';
+  }
   function opening() {
     return '<h1>What is missing from the study hall?</h1><div class="read" id="evn-open">' +
       '<p>In this fictional case a community centre runs one evening study hour for adults. A volunteer wants to buy chairs. Use the listening skill from Module 1 to ask what visitors want to do and what gets in the way.</p>' +
@@ -32,7 +50,7 @@ window.NeedsStudy = (() => {
       '<h2>Trace the method</h2><ol><li>' + source(0) + '<p>Name the decision, the evidence you need and whose views are missing.</p></li>' +
       '<li>' + source(1) + '<p>List space, people and time already available. Separate an approved resource from a possibility.</p></li>' +
       '<li>' + source(2) + '<p>Describe the task people want to complete before choosing equipment.</p></li></ol>' +
-      '<p>The records and figures are invented for this exercise. Work from these totals only. Do not recruit people or collect personal details.</p></div>';
+      '<p>The records and figures are invented for this exercise. Work from these totals only. Do not recruit people or collect personal details.</p>'+arrivalLab()+'</div>';
   }
 
   const cases = [
@@ -100,6 +118,39 @@ window.NeedsStudy = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
   function mount() {
+    const exercise=document.getElementById('evn-arrivals');
+    if (exercise) {
+      const review=document.getElementById('evn-arrival-review');
+      let attempt=0;
+      exercise.oninput=()=>review.replaceChildren();
+      exercise.onsubmit=event=>{
+        event.preventDefault();
+        if (!exercise.reportValidity()) return;
+        const lines=arrivals.map(([label,answer,why],i)=>{
+          const guess=Number(exercise.elements['wave'+i].value);
+          return label+' Your prediction · '+guess+'. '+(guess===answer?'Correct. ':'Review. ')+why;
+        });
+        const choice=Number(exercise.elements.action.value);
+        lines.push(trial+' You chose “'+actions[choice]+'” '+(choice===1?'Supported. ':'Review. ')+
+          'No reader waits, but two people lose rehearsal access. A reading seat cannot replace rehearsal space. Restore the layout and compare unmet requests for both groups at matching times before trying a different schedule.');
+        lines.push('The cards cannot tell us which arrival pattern occurred. Write down the assumption you would check. Which two cases have the same queue but different capacity? Change an answer to try again.');
+        const title='Arrival comparison · Attempt '+(++attempt);
+        review.innerHTML='<h3 tabindex="-1"></h3><ol></ol><button type="button">Download my comparison</button>';
+        const heading=review.querySelector('h3');
+        heading.textContent=title;
+        for(const line of lines){
+          const item=document.createElement('li');
+          item.textContent=line;
+          review.querySelector('ol').append(item);
+        }
+        review.querySelector('button').onclick=()=>save('arrivals',[
+          'Hephzibah Behulah University · EV104-M2-L1 · Fictional estimates · No credit',title,
+          'Eight readers each request one seat. Count the queue immediately after the final arrival.',...lines
+        ]);
+        heading.focus();
+      };
+      return;
+    }
     const form = document.getElementById('evn-study');
     if (!form) return;
     const output = document.getElementById('evn-feedback');

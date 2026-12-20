@@ -2,7 +2,7 @@ async function verifyNeedsStudy(t) {
   const check = (v,m) => { if (!v) throw Error(m); };
   const fit = async () => check(await t.evaluate(() =>
     document.documentElement.scrollWidth <= innerWidth &&
-    [...document.querySelectorAll('.lesson, #evn-study fieldset, #evn-feedback')].every(e=>e.scrollWidth<=e.clientWidth+1)
+    [...document.querySelectorAll('.lesson, #evn-arrivals fieldset, #evn-study fieldset, #evn-feedback')].every(e=>e.scrollWidth<=e.clientWidth+1)
   ), 'Overflow on '+t.url());
   const go = async (label,n) => {
     await t.getByRole('link',{name:label+' →',exact:true}).click();
@@ -33,6 +33,23 @@ async function verifyNeedsStudy(t) {
     check(await t.locator('#evn-open a').count()===3 && await t.locator('article video').count()===0,'Three sources without film');
     await t.locator('#evn-open summary').press('Enter');
     check((await t.innerText('#evn-open details[open]')).includes('8 of 12'),'Opening reveal');
+    const setWave=(i,n)=>t.selectOption('#evn-arrivals [name=wave'+i+']',String(n));
+    const predict=()=>t.locator('#evn-arrivals button').press('Enter');
+    const review=()=>t.innerText('#evn-arrival-review');
+    await predict();check(!await review(),'No blank predictions');
+    for(const [i,n] of [4,4,2,2].entries())await setWave(i,n);
+    await t.locator('#evn-arrivals input').first().check();await predict();
+    check((await review()).includes('Review. Each group')&&(await review()).includes('two people lose rehearsal access'),'Timing and displacement');
+    await setWave(1,0);check(!await review(),'Clear stale comparison');
+    await t.locator('#evn-arrivals input').nth(1).check();await predict();
+    check((await review()).includes('Attempt 2')&&!(await review()).includes('Review.')&&(await review()).includes('Supported.'),'Retry and zero');
+    await fit();
+    const [file]=await Promise.all([t.waitForEvent('download'),t.click('#evn-arrival-review button')]);
+    check(file.suggestedFilename()==='EV104-M2-arrivals.txt'&&!await file.failure(),'Comparison file');
+    const parts=[];
+    for await(const part of await file.createReadStream())parts.push(part);
+    const comparison=Buffer.concat(parts).toString('utf8');
+    check(['EV104-M2-L1','Attempt 2','Your prediction · 0','two people lose rehearsal access','No credit'].every(v=>comparison.includes(v)),'Comparison content');
     await go('Check the room plan',2);
     const summary=t.locator('#evn-case summary').nth(2);
     await summary.press('Enter');
