@@ -2,7 +2,7 @@ async function verifyNeighbour(t) {
   const check = (v,m) => { if (!v) throw Error(m); };
   const fit = async () => check(await t.evaluate(() =>
     document.documentElement.scrollWidth <= innerWidth &&
-    [...document.querySelectorAll('.lesson, #ev-study fieldset, #ev-feedback')].every(e=>e.scrollWidth<=e.clientWidth+1)
+    [...document.querySelectorAll('.lesson, #ev-study fieldset, #ev-feedback, #ev-compare fieldset, #ev-editions')].every(e=>e.scrollWidth<=e.clientWidth+1)
   ), 'Overflow on '+t.url());
   const go = async (label,n) => {
     await t.getByRole('link',{name:label+' →',exact:true}).click();
@@ -38,6 +38,40 @@ async function verifyNeighbour(t) {
     check(!await frame.locator('details[open]').count(),'Question before model');
     await frame.locator('summary').press('Enter');
     check((await frame.innerText()).includes('Jesus addresses the lawyer both times')&&(await frame.innerText()).includes('verses 36–37'),'Reading with evidence');
+    await fit();
+    const lab=t.locator('#ev-editions');
+    const studio=lab.locator('details');
+    const response=t.locator('#ev-compare-feedback');
+    const form=t.locator('#ev-compare');
+    const note1='World English Bible Classic Luke 10:37 gives direct speech. The lesson paraphrase reports what Jesus tells the lawyer.';
+    const note2='A direct instruction may sound immediate. I cannot infer how every listener responded.';
+    const verifyLink=async (link,url)=>check(await link.getAttribute('href')===url&&await link.getAttribute('target')==='_blank'&&(await link.getAttribute('rel')).includes('noopener'),'Separate tab '+url);
+    await verifyLink(lab.locator('a').first(),'https://ebible.org/eng-web/LUK10.htm');
+    check(!await studio.evaluate(e=>e.open)&& (await lab.innerText()).includes('Return to this University tab'),'Independent reading route');
+    const compare=()=>form.locator('button').press('Enter');
+    await form.locator('[value=edition]').check();
+    await form.locator('[name=detail]').fill('   ');
+    await form.locator('[name=reading]').fill(note2);
+    await compare();
+    check(!await response.innerText(),'Reject blank observation');
+    await form.locator('[name=detail]').fill(note1);
+    await compare();
+    check((await response.innerText()).includes('Review. Retelling'),'Attribution feedback');
+    await form.locator('[value=retelling]').check();
+    check(!await response.innerText(),'Clear stale comparison');
+    await compare();
+    check((await response.innerText()).includes('Correct.')&&await response.locator('p').evaluate(e=>e===document.activeElement),'Revised attribution');
+    const [download]=await Promise.all([t.waitForEvent('download'),response.locator('button').click()]);
+    const parts=[];
+    for await(const part of await download.createReadStream())parts.push(part);
+    const record=Buffer.concat(parts).toString('utf8');
+    check(download.suggestedFilename()==='EV101-M3-comparison.txt'&&['EV101-M3-L1','No credit','unverified',note1,note2].every(x=>record.includes(x))&&!record.includes('American Standard Version'),'Independent comparison evidence');
+    await form.locator('[name=reading]').fill(note2+' Revised.');
+    check(!await response.innerText(),'Stale download');
+    await studio.locator('summary').press('Enter');
+    await verifyLink(studio.locator('a'),'https://adigunbible.hephzibahbehulah.com/');
+    const advice=await studio.innerText();
+    check(['four-minute trial','American Standard Version 1901','falls back','use the open route'].every(x=>advice.includes(x)),'Access and attribution limits');
     await fit();
     await go('Trace the four scenes',2);
     const summary=t.locator('#ev-case summary').nth(2);
