@@ -193,7 +193,7 @@
       '<p>C · ceiling above the seat, W · wall beside the window, P · open page on the table. The sky, seat and overlay colours stay fixed.</p>'+
       (n===2?'<p>Predict the numeric value before reading the frame values in the result.</p>':'<p>Opacity points · '+valuesText(frame)+'</p>');
   }
-  function edit(lab,get,inputs,refresh,u){
+  function edit(lab,get,inputs,refresh,u,download){
     const file=get('open'),note=get('design'),msg=get('status'),time=get('frame');
     const format='EE205-artwork/1';
     let token=0;
@@ -340,7 +340,7 @@
             preview(n,inputs.map(field=>field.valueAsNumber),n===4?Number(get('frame').value):0):
             '<p>Complete every setting within its range to restore the illustration.</p>';
         };
-        if(n===4)edit(lab,get,inputs,refresh,u);
+        if(n===4)edit(lab,get,inputs,refresh,u,download);
         refresh();
         for(const [j,key] of ['a','b'].entries())get(key).onclick=()=>{
           inputs.forEach((field,k)=>field.value=u.cases[j][k]);
