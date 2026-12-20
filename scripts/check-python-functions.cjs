@@ -46,6 +46,7 @@ async function verifyPythonFunctions(t){
     await t.click('#py-functions-lab [type=reset]');
     check(!await result()&&await t.inputValue('#py-functions-lab [name=functions0]')==='8','reset');
     await go('Take the functions assessment',4);
+    check((await t.innerText('article')).includes('Apply the rule to a new case'),'transfer prompt');
     const pick=(i,k)=>t.locator('#py-functions-test input[name=functionsq'+i+']').nth(k).check();
     const grade=()=>t.click('#py-functions-test button');
     const score=()=>t.innerText('#py-functions-feedback');
@@ -54,8 +55,8 @@ async function verifyPythonFunctions(t){
     await t.fill('#py-functions-test textarea','Classroom trace using the supplied badge example.');await grade();
     check((await score()).includes('4/5')&&(await score()).includes("Review. Answer — Five badges, expect one"),'feedback');
     await pick(0,2);check(!await score(),'stale score');await grade();
-    check((await score()).includes('5/5'),'retry');await fit();
-    await save('#py-functions-feedback button','answers',['5/5','Classroom trace','docs.python.org']);
+    check((await score()).includes('5/5')&&(await score()).includes('Count ten should return two'),'retry and transfer feedback');await fit();
+    await save('#py-functions-feedback button','answers',['5/5','Classroom trace','docs.python.org','Count ten should return two']);
     await go('Revisit the contract',1);
   }
   return 'AI101-M3 · four lessons at 320 and 1440, keyboard, functions trials, retries, source and records passed';
