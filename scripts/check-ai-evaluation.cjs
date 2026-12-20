@@ -71,17 +71,27 @@ async function verifyAI(t){
  const restored=await t.innerText('#noon');
  check(restored.includes('Practice after reveal · Attempt 3')&&restored.includes('Days changed since the first calls — none.'),'restored calls still practice');
  await go('Take the assessment →');
- for(let i=0;i<5;i++)await pick('q'+i,[0,2,0,1,2][i]);
+ for(let i=0;i<5;i++)await pick('q'+i,[0,2,0,0,0][i]);
  await t.fill('#ai-test textarea','   ');await t.click('#ai-test button');check(!await t.innerText('#ai-feedback'),'blank evidence');
- await t.fill('#ai-test textarea','08:00 orders, no future totals. Fresh days.');await t.click('#ai-test button');
- check((await t.innerText('#ai-feedback')).includes('4/5'),'score');await fit();
- await pick('q0',1);check(!await t.innerText('#ai-feedback'),'stale score');await t.click('#ai-test button');
- check((await t.innerText('#ai-feedback')).includes('5/5'),'retry');await save('#ai-feedback button','answers');
+ const decision='Use paid orders visible by 08:00. Noon sales reveal the outcome. On ten bakery mornings the cutoff costs 10 and the baseline 8. Compare a frozen rule on later unseen mornings. Ten mornings may not reflect seasonal demand.';
+ await t.fill('#ai-test textarea',decision);await t.click('#ai-test button');
+ const review=await t.innerText('#ai-feedback');
+ const evidence=['2 × 4 + 1 × 2 = 10 units','4 × 2 = 8 units','3 units per false alarm','validation data','loss per morning','new test period'];
+ check(review.includes('2/5')&&evidence.every(x=>review.includes(x)),'cost and selection feedback');await fit();
+ await save('#ai-feedback button','answers',['Self-check 2/5','Correct answer — The baseline','Correct answer — Freeze the cutoff',...evidence]);
+ for(const [index,answer,points] of [[3,1,3],[4,2,4],[0,1,5]]){
+  await pick('q'+index,answer);
+  check(!await t.innerText('#ai-feedback'),'stale score');
+  await t.locator('#ai-test button').press('Enter');
+  check((await t.innerText('#ai-feedback')).includes(points+'/5'),'retry '+index);
+ }
+ await fit();
+ await save('#ai-feedback button','answers',['Self-check 5/5','Unscored decision note',decision,...evidence]);
  await go('Revisit the film →');
  await t.evaluate(()=>location.hash='/library');
  await t.locator('a[href="https://www.youtube.com/@HephzibahBehulahUniversityHQ"]').first().waitFor({state:'attached'});
  }
- return 'AI103 · two widths, four lessons, keyboard, validation, scores, 63 cost comparisons per width, retries, downloads and HBU link passed';
+ return 'AI103 · two widths, four lessons, keyboard, validation, scores, 63 cost comparisons per width, ten-day assessment, retries, downloads and HBU link passed';
 }
 const {chromium}=require('playwright-core');
 (async()=>{
