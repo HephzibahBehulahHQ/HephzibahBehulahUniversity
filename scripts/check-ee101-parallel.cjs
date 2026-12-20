@@ -121,7 +121,8 @@ async function verifyParallelStudio(page,base){
   const copy=await run();
   await run(copy);
   await page.goto(new URL(route,base).href,{waitUntil:'domcontentloaded'});
-  await page.locator('#parallel-lab summary').last().click();
+  const section=page.locator('#parallel-lab details').last();
+  if(!await section.evaluate(el=>el.open))await section.locator('summary').click();
   const project=page.locator('#parallel-project');
   await project.setInputFiles(copy);
   await page.getByText(/Trial B circuit matches/).waitFor();

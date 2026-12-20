@@ -1,5 +1,15 @@
 # University handoff
 
+## EE101 parallel lab, member summary and EV104 · 20 December 2026
+
+#210 connects EV104-M2-L1 predictions to the Lesson 4 service proposal. The 320 and 1440 px checks include the return to Lesson 2 and a downloadable comparison.
+
+#211 adds a read-only progress summary under Member files. Study marks, receipt, released feedback and award status load independently after membership is checked. No enrolment, grade, issuance or account configuration changes. Run scripts/check-ee101-progress-summary.cjs on an isolated fresh page with synthetic responses. The summary, 33 member checks and study plan passed with live account requests blocked. Hosted two-member verification remains open.
+
+#212 adds an optional lab on EE101-M3-L3 and a course link. Run verifyParallel(page, base) from scripts/check-ee101-parallel.cjs. For a live, anonymous product check, run verifyParallelStudio(page, base) on a fresh browser page. The second test now keeps an open instruction panel visible when both checks share a page. Edge preview passed hand calculations, draft replacement and native AdigunSimulator save, reopen and comparison. R3 at 2 kΩ gave 0.003 A and 0.015 W after reopening. Three altered models were rejected. No M2 import rules changed.
+
+YouTube Studio showed 10 public Shorts and no standard videos on 20 December. Keep the standalone trailer out of all faculty playlists. Check for an existing upload again before staging.
+
 ## Verified campus release #208 · 20 December 2026
 
 Pages run 50671785443 succeeded for gh-pages 55b4b92bd0e89858aa6abcfd399516a18d702ba9. Both / and /hbu/ served b0654de, cbe98e2, 9381e98 and c09208b. The four checks below passed on the published routes. The five /hbu menu choices each selected exactly one matching gold link.
