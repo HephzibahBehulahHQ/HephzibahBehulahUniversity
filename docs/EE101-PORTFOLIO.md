@@ -2,7 +2,13 @@
 
 This standalone classroom asset covers the divider and measurement investigation in the [evidence guide](EE101-COURSE-EVIDENCE.md). It gives a learner or a person at the same device a way to inspect a calculated circuit, an editable project and a measurement report. The guided case checks are teaching prompts. They establish no institutional submission rules, grades or eligibility.
 
-## Coordinator integration
+## Verified guest workflow
+
+On 20 December 2026 two signed-out Edge runs of #176 verified the public EE101 portfolio → guest Studio → device file → fresh campus lab journey. Changing R₂ from 4,000 Ω to 3,000 Ω with a 5 V source and 1,000 Ω upper resistor changed the lower drop from 4 V to 3.75 V. Studio reported zero errors and warnings. Both tools returned 1.25 mA and 6.25 mW after the edit. The learner had to predict again before recording the new reading. Account sign-in, cloud storage and assessment are outside this check.
+
+For an explicit external integration check, run `await require('./scripts/check-ee101-studio-return.cjs')(page)` from the repository root with a Playwright page at the built campus. This opens a fresh context and tests the device download fallback.
+
+## Integration checklist
 
 1. Allowlist `ee101-portfolio.js` in the assets in `scripts/build-campus.cjs`. Load the script from `proposal/campus.html` before `campus.js`, using the release's cache version.
 2. In `proposal/campus.js` add the route below beside the EE101 assignment branch. After the page HTML is rendered, call the mount function alongside the assignment mount. Leave `#/assignment/EE101` and Member files unchanged.
