@@ -21,6 +21,7 @@ async function verifyPublicClaims(t) {
     for await (const chunk of stream) chunks.push(chunk);
     const body = Buffer.concat(chunks).toString('utf8');
     check(expected.every(s=>body.includes(s)),'record contents '+kind);
+    return body;
   }
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
@@ -30,7 +31,34 @@ async function verifyPublicClaims(t) {
     check(await t.locator('article a[href*="osr.statisticsauthority.gov.uk"]').first().getAttribute('href')==='https://osr.statisticsauthority.gov.uk/wp-content/uploads/sites/3/2022/02/regulatory_guidance_intelligent_transparency_updated_Sept_2023.pdf','primary source');
     await t.locator('#pclaim-scope summary').press('Enter');
     check(await t.locator('#pclaim-scope p').isVisible(),'source reveal');
+    const notebook = t.locator('#pclaim-notebook');
+    const download = notebook.getByRole('button',{name:'Download notebook (.txt)'});
+    const status = notebook.getByRole('status');
+    const field = key=>notebook.locator('#pclaim-note-'+key);
+    check(await notebook.locator('textarea').count()===5&&await download.isDisabled(),'empty notebook');
+    await field('headline').fill('   ');
+    check(await download.isDisabled(),'whitespace notebook');
+    await field('headline').fill('Preliminary draft');
+    await record('#pclaim-notebook','L1-notebook',['PO105-M4-L1','Preliminary draft','[Not entered]']);
+    check((await status.innerText()).includes('Download requested'),'download status');
+    const entries = {
+      headline:'More timely replies, smaller share <draft> & review',
+      quantities:'36/60 = 60%\n45/90 = 50% · down 10 percentage points',
+      dates:'May 2026 baseline → June 2026',
+      source:'Ledger B v1 · Bulletin A · two working days',
+      cause:'The rota’s effect is unknown. Compare similar offices.'
+    };
+    for(const [key,value] of Object.entries(entries)){
+      check(await field(key).evaluate(el=>el.labels.length===1&&!!document.getElementById(el.getAttribute('aria-describedby'))),'label '+key);
+      await field(key).fill(value);
+    }
+    check((await status.innerText()).includes('5 of 5'),'updated notebook');
+    const body = await record('#pclaim-notebook','L1-notebook',['PO105-M4-L1','Causal caveat','Ledger B, version 1','osr.statisticsauthority.gov.uk',...Object.values(entries)]);
+    check(!body.includes('Preliminary draft')&&!body.includes('[Not entered]'),'stale notebook');
+    check(await field('headline').inputValue()===entries.headline,'keep notes after download');
+    await fit();
     await go('Recalculate the bulletin',2);
+    check(await notebook.count()===0,'notebook lesson scope');
     await t.locator('#pclaim-count summary').press('Enter');
     check(await t.locator('#pclaim-count p').isVisible(),'keyboard reveal');
     await go('Test six public statements',3);
@@ -69,8 +97,9 @@ async function verifyPublicClaims(t) {
     await t.fill('#pclaim-quiz textarea','Revised');
     check(!await t.innerText('#pclaim-feedback'),'stale brief');
     await go('Review the headline',1);
+    check(await download.isDisabled()&&await field('headline').inputValue()==='','no retained notebook');
   }
-  return 'PO105-M4 · four lessons, two widths, keyboard, evidence, validation, feedback, retry and text records passed';
+  return 'PO105-M4 · four lessons, two widths, notebook drafts, keyboard, evidence, validation, feedback, retry and text records passed';
 }
 module.exports={verifyPublicClaims};
 if(require.main===module){
