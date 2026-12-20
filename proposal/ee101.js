@@ -63,7 +63,7 @@
 
   function intro() {
     return `<div class="ee-intro">
-      <video id="ee-film" controls playsinline preload="metadata" poster="films/divider.jpg"
+      <video id="ee-film" controls playsinline preload="metadata" poster="assets/divider.png"
              aria-label="Why not 2.5 volts? Silent animated explanation">
         <source src="films/divider.mp4" type="video/mp4">
         <track kind="captions" label="English" srclang="en" src="films/divider.vtt">
@@ -76,7 +76,7 @@
         <p>Read the output from the junction to ground, across the lower resistor R₂. With no load attached, its share is R₂ divided by the total resistance.</p>
         <div class="ee-formula">Vout = Vin × R₂ / (R₁ + R₂)</div>
         <p>Here, 2 kΩ out of 3 kΩ gives two thirds of 5 V, or <strong>3.33 V</strong>. Equal resistors would split it evenly.</p>
-        <a class="ee-link" href="${channel}" target="_blank" rel="noopener noreferrer">Visit Hephzibah Behulah on YouTube ↗</a>
+        <a class="ee-link" href="https://www.youtube.com/watch?v=BcO4qiDTLN4" target="_blank" rel="noopener noreferrer">Watch this lesson on YouTube ↗</a><br><a class="ee-link" href="${channel}" target="_blank" rel="noopener noreferrer">Visit Hephzibah Behulah on YouTube ↗</a>
       </div>
     </div>
     <details class="ee-details"><summary>Read the timed transcript</summary>

@@ -1,0 +1,34 @@
+# One channel, five faculty playlists
+
+Use one public YouTube playlist per faculty. Publish each video once, in its faculty playlist. Put department, course, module and lesson in the description and link back to its campus lesson. Do not create public playlists for lower levels. The campus owns that hierarchy.
+
+## Channel Home
+
+Keep one multiple-playlist section first, titled **Hephzibah Behulah University • Five Faculties**. Include only these lists, in this order.
+
+1. [⚡ Elektroniker | Faculty of Electrical, Automation & Design | HBU](https://www.youtube.com/playlist?list=PLUc1XOGylmBg)
+2. [📈 Trading | Faculty of Enterprise, Decisions & Interactive Systems | HBU](https://www.youtube.com/playlist?list=PLelWBDGmJmRI)
+3. [🤖 AI | Faculty of Computing, Data & Cybersecurity | HBU](https://www.youtube.com/playlist?list=PLVMbjellWDTI)
+4. [✝️ Evangelist | Faculty of Biblical Studies & Community | HBU](https://www.youtube.com/playlist?list=PLPEMHlqVFLRg)
+5. [🏛️ Politics | Faculty of Civic Leadership & Policy | HBU](https://www.youtube.com/playlist?list=PLJXofMz1ncQI)
+
+Treat personal playlists as out of scope. Never publish private saved videos to fill a faculty. Verify the order in a signed-out browser. YouTube may hide empty playlists. Keep each faculty in catalogue order by department, course, module and lesson. Use manual ordering for out-of-sequence releases.
+
+## Metadata template
+
+- Title — a specific question or outcome followed by the course code and lesson number.
+- Description — one accurate learning outcome, the direct campus lesson URL, Hephzibah Behulah University, the full faculty / department / course / module / lesson path, sources and timed chapters.
+- Artwork — original lesson-specific headline and focal image. Avoid misleading claims. Use the finished portrait cover in assets for vertical releases and a landscape composition for wide placements.
+- Media — animated, educational, at least two minutes, burnt-in official logo and University watermark throughout, timed captions and a transcript. Follow the subject and rights checks in AGENTS.md.
+- Release — verify intended audience, language, captions and the exact faculty playlist before publishing. Test the public watch page and its playlist. Add the verified ID to videoIds in campus.js. Keep the campus player and transcript accessible when YouTube is unavailable.
+
+## Current teaching map
+
+| Faculty | Department | Lesson | Campus |
+| --- | --- | --- | --- |
+| Elektroniker | Electrical Foundations | EE101-M2-L1 | [Why not 2.5 volts?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M2-L1) |
+| Trading | Finance & Responsible Trading | TR102-M3-L1 | [The fee you forgot](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR102/TR102-M3-L1) |
+| AI | Machine Learning | AI103-M4-L1 | [The model saw the answer](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/AI103/AI103-M4-L1) |
+| Evangelist | Biblical Studies | EV101-M3-L1 | [Who acted as a neighbour?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV101/EV101-M3-L1) |
+| Politics | Civic Education & Institutions | PO101-M2-L1 | [Who decides on a federal bill?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/PO101/PO101-M2-L1) |
+| Evangelist | Ministry & Community Care | EV104-M1-L1 | [The eight-minute family meeting](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV104/EV104-M1-L1) |
