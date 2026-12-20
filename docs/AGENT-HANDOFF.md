@@ -1,4 +1,9 @@
 # University handoff
+## Listening practice · codex/hbu-listening-and-lab-journey
+
+Pages 50664590693 published #167. On the regular public course URL, EE101 passed keyboard preview, invalid input recovery, portfolio download and reopen at 320 and 1440 px. #168 follows two live labs from the portfolio. Run verifyPortfolioJourney in scripts/check-ee101-portfolio-journey.cjs with an isolated Playwright page at the built campus. Two divider trials, two meter trials, five downloads, return to the campus lab and changing R₂ in the copy passed at 320 px. This check covers the University lab. Verify the separate product independently.
+
+#169 updates proposal/listening.js. EV104-M1-L3 presents Sam’s correction before choices and records the learner’s optional response. The four lessons, keyboard, validation, feedback, retries and text evidence passed in an integrated browser preview at 320 and 1440 px with scripts/check-listening.cjs. Repeat on production. No film or grading change.
 ## EE101 portfolio · codex/hbu-portfolio-route
 
 [Build a portfolio on this device](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/portfolio/EE101) brings together divider trials, a matching editable circuit, meter readings and a written report. Save a draft before leaving. The reviewer preview recalculates results. No account submission, grading or certificate issuance. See [the file contract](EE101-PORTFOLIO.md).
