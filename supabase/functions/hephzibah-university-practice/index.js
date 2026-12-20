@@ -21,6 +21,16 @@ async function parse(request) {
     length += value.length;
   }
   const input = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,length)));
+  if (input?.action === 'progress') {
+    const course_code = 'EE101';
+    if (input.course !== course_code) throw Error();
+    if (!Object.hasOwn(input,'reviewed') && !Object.hasOwn(input,'revision')) return {course_code};
+    const payload = input.reviewed;
+    if (!Array.isArray(payload) || payload.length > 16 || new Set(payload).size !== payload.length ||
+        !payload.every(id => typeof id === 'string' && /^EE101-M[1-4]-L[1-4]$/.test(id)) ||
+        !Number.isSafeInteger(input.revision) || input.revision < 0) throw Error();
+    return {course_code,expected_revision:input.revision,payload};
+  }
   if (typeof input?.module !== 'string' || !/^EE101-M[1-4]$/.test(input.module)) throw Error();
   if (input.action === 'read') return {module_code:input.module};
   if (input.action !== 'save' || !Number.isSafeInteger(input.revision) || input.revision < 0) throw Error();
@@ -46,7 +56,8 @@ Deno.serve(async request => {
     if (!auth.ok) return reply(auth.status >= 500 ? 503 : 401);
     const user = await auth.json();
     if (!user.id || user.is_anonymous !== false || !user.email_confirmed_at) return reply(403);
-    const result = await fetch(base+'/rest/v1/rpc/practice_file',{
+    const rpc = input.course_code ? 'study_checklist' : 'practice_file';
+    const result = await fetch(base+'/rest/v1/rpc/'+rpc,{
       method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),
       headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',
         'Content-Profile':'hephzibah_university','Accept-Profile':'hephzibah_university'},
@@ -54,6 +65,9 @@ Deno.serve(async request => {
     });
     if (!result.ok) return reply(503);
     const data = await result.json();
+    if (data.status === 'ok' && input.course_code) {
+      return reply(200,{status:'ok',reviewed:data.reviewed,revision:data.revision,savedAt:data.savedAt});
+    }
     if (data.status === 'ok') return reply(200,{...data,document:clean(input.module_code,data.document)});
     if (data.status === 'empty') return reply(200,{status:'empty'});
     if (data.status === 'inactive') return reply(403,{status:'inactive'});

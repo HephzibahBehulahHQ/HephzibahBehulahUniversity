@@ -130,3 +130,11 @@
 #assessment input{display:block;width:min(100%,14rem);box-sizing:border-box;font:inherit;color:var(--text);background:var(--bg);border:1px solid currentColor;border-radius:8px;padding:.7rem;margin:1rem 0}
 #assessment button:disabled{opacity:.55}
 #score{font-weight:bold;font-size:1.1rem}
+
+#member #modules details{border-top:1px solid var(--line);padding:.45rem 0}
+#member #modules summary{cursor:pointer;padding:.35rem 0;font-weight:600}
+#member #modules label{display:flex;align-items:center;gap:.7rem;font-size:.95rem;font-weight:400;cursor:pointer}
+#member #modules input[type=checkbox]{width:1.25rem;height:1.25rem;flex:none;accent-color:#07877c}
+#member progress{display:block;width:100%;margin:.5rem 0 .75rem;accent-color:#07877c}
+#member a[hidden]{display:none}
+#member h3{margin:.4rem 0}
