@@ -99,7 +99,7 @@ else if(type==='department'){const x=all.find(x=>x.d.id===id);if(!x)return missi
 else if(type==='catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','A path for every curiosity.','Browse 50 course outlines across 25 departments. Look for courses with video lessons.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Try circuits, scripture, policy…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><p class="muted" id="results-count"></p><div id="results" class="grid"></div>`;}
 else if(type==='course'){const x=find(id);if(!x)return missing();html=treeView(x.f,x.d,x.c);}
 else if(type==='module'){const x=find(id),m=x?.c.modules.find(v=>v.id===sub);if(!m)return missing();html=crumbs([[x.f.brand,route('faculty/'+x.f.id)],[x.c.id,route('course/'+id)],[m.id]])+heading(m.id,m.title,m.outcome)+`<div class="split"><div class="box"><h2>Lessons and activities</h2>${m.lessons.map((l,i)=>`<a class="module" href="${route('lesson/'+id+'/'+l.id)}"><b>0${i+1}</b><span style="flex:1;color:var(--text)">${esc(l.title)}<br><small class="muted">${studyKind(l.id)}</small></span><span>Open →</span></a>`).join('')}</div><aside class="box"><h2>Study activity</h2><p class="muted">${m.hours} learner hours</p><p class="muted">${esc(m.activity)}</p>${id==='EE101'?ModuleStudy.notes(m,x.c.modules.indexOf(m))+'<a class="cta" href="'+ModuleStudy.route(m)+'">Module assessment →</a>':''}</aside></div>`;}
-else if(type==='lesson'){const x=find(id),m=x?.c.modules.find(v=>v.lessons.some(l=>l.id===sub)),l=m?.lessons.find(v=>v.id===sub);if(!l)return missing();const story=window.stories.find(e=>e.id===sub);html=`<button id="skip-outline" class="skip-outline">Skip to lesson</button><section class="study"><aside class="outline"><a href="${route('course/'+id)}">← ${esc(x.c.title)}</a><div class="eyebrow">COURSE OUTLINE</div>${x.c.modules.map(mod=>`<strong>${esc(mod.title)}</strong>${mod.lessons.map(lesson=>`<a href="${route('lesson/'+id+'/'+lesson.id)}">${esc(lesson.title)}</a>`).join('')}`).join('')}</aside><article class="lesson"><div><div class="path"><a href="#/faculty/${x.f.id}">${esc(x.f.brand)}</a> / <a href="#/department/${x.d.id}">${esc(x.d.name)}</a> / <a href="#/course/${id}">${id}</a> / <a href="#/module/${id}/${m.id}">${m.id}</a></div>${id==='EE101'&&m.id==='EE101-M2'?EE101.layout(m.lessons.indexOf(l)):id==='EE101'?ElectricalFoundations.layout(x.c.modules.indexOf(m)+1,m.lessons.indexOf(l)+1):story?filmLesson(story):`<h1>${esc(l.title)}</h1><div class="read"><h2>Study outline</h2><p>${esc(m.outcome)}</p><h3>Independent activity</h3><p>${esc(m.activity)}</p><h3>In your notebook</h3><p>${['Define the main terms in your own words. Cite the source you used and give an example.','Choose an example. Show each step and explain how you checked the result.','Change one assumption in your example. Predict what will change, then compare your prediction with the result.','Collect your work and sources. Identify one limitation and describe how you would address it.'][m.lessons.indexOf(l)]}</p><a class="ee-link" href="#/research">Organise your project evidence →</a></div>`}<a class="cta" href="${route('module/'+id+'/'+m.id)}">Back to module →</a></div></article></section>`;}
+else if(type==='lesson'){const x=find(id),m=x?.c.modules.find(v=>v.lessons.some(l=>l.id===sub)),l=m?.lessons.find(v=>v.id===sub);if(!l)return missing();const story=window.stories.find(e=>e.id===sub);html=`<button id="skip-outline" class="skip-outline">Skip to lesson</button><section class="study"><aside class="outline"><a href="${route('course/'+id)}">← ${esc(x.c.title)}</a><div class="eyebrow">COURSE OUTLINE</div>${x.c.modules.map(mod=>`<strong>${esc(mod.title)}</strong>${mod.lessons.map(lesson=>`<a href="${route('lesson/'+id+'/'+lesson.id)}">${esc(lesson.title)}</a>`).join('')}`).join('')}</aside><article class="lesson"><div><div class="path"><a href="#/faculty/${x.f.id}">${esc(x.f.brand)}</a> / <a href="#/department/${x.d.id}">${esc(x.d.name)}</a> / <a href="#/course/${id}">${id}</a> / <a href="#/module/${id}/${m.id}">${m.id}</a></div>${id==='EE101'&&m.id==='EE101-M2'?EE101.layout(m.lessons.indexOf(l)):id==='EE101'?ElectricalFoundations.layout(x.c.modules.indexOf(m)+1,m.lessons.indexOf(l)+1):story?filmLesson(story):`<h1>${esc(l.title)}</h1><div class="read"><h2>Study outline</h2><p>${esc(m.outcome)}</p><h3>Independent activity</h3><p>${esc(m.activity)}</p><h3>In your notebook</h3><p>${['Define the main terms in your own words. Cite the source you used and give an example.','Choose an example. Show each step and explain how you checked the result.','Change one assumption in your example. Predict what will change, then compare your prediction with the result.','Collect your work and sources. Identify one limitation and describe how you would address it.'][m.lessons.indexOf(l)]}</p><a class="ee-link" href="#/research">Organise your project evidence →</a></div>`}${facultyPractice(sub)}<a class="cta" href="${route('module/'+id+'/'+m.id)}">Back to module →</a></div></article></section>`;}
 else if(type==='workshop'&&id==='EE101')html=ModuleStudy.workshop();
 else if(type==='assessment'&&id==='EE101'){
  const c=find(id).c,i=c.modules.findIndex(m=>m.id===sub);
@@ -160,3 +160,41 @@ function account(){
   modal.showModal();
 }
 document.querySelector('#account').onclick=account;document.querySelector('#close').onclick=()=>modal.close();document.querySelector('#theme').onclick=()=>document.body.classList.toggle('light');document.querySelector('#motion').onclick=e=>{const paused=document.body.classList.toggle('paused');e.currentTarget.textContent=paused?'▷':'II';e.currentTarget.setAttribute('aria-label',paused?'Resume background animation':'Pause background animation')};document.querySelector('#search').onclick=()=>{location.hash='/catalogue';setTimeout(()=>document.querySelector('#query')?.focus(),0)};document.addEventListener('click',e=>{if(e.target.id==='dashboard-account')account()});window.addEventListener('hashchange',render);render();
+
+function facultyPractice(id){
+  const cards={
+  "EE101-M4-L1": [
+    "Can two displays agree?",
+    "The fictional meter in the film allows ±(0.5% of the reading + two counts). With 0.01 V per count, 4.00 V gives 0.020 V + 0.020 V = 0.040 V. The interval spans 3.960 V to 4.040 V.",
+    "A second reading is 4.10 V under the same conditions. Could both readings come from the same constant voltage within these limits?",
+    "No. The second limit is 0.0205 V + 0.020 V = 0.0405 V. Its lower edge is 4.0595 V, above 4.040 V. The intervals do not overlap. Recheck the assumptions before drawing conclusions about the instrument."
+  ],
+  "PO101-M2-L1": [
+    "Can the editor print that headline?",
+    "A fictional German federal bill would change a reporting deadline from ten days to seven. A Bundestag committee recommends eight days. An editor writes “Eight-day deadline now in force.”",
+    "What can the editor accurately report at this point?",
+    "“Committee recommends eight-day deadline.” The Bundestag still has to consider the proposal in plenary. The Bundesrat’s role depends on the type of bill. Countersignature, presidential signature, publication and entry into force also remain."
+  ],
+  "TR102-M3-L1": [
+    "When does splitting a payment cost more?",
+    "A bakery has €184. Blue charges €2 per payment. Green charges 2% each time. For one €180 order Blue charges €2 and Green charges €3.60. Split that order into two €90 payments and Blue charges €4 in total. Green still charges €3.60.",
+    "Try a €150 order in three equal payments. Which plan leaves more of the €184? What changes if you pay once?",
+    "Three €50 payments cost €156 with Blue and €153 with Green. That leaves €28 or €31. Green wins by €3. For one payment Blue costs €152 and Green costs €153. Paying the flat fee just once can change the choice. These offers are fictional."
+  ],
+  "AI103-M4-L1": [
+    "Can the bakery see noon at eight?",
+    "At 08:00, predict a sellout by noon if at least 12 of 20 rolls are preordered. With 12 preorders and 19 sales by noon, that rule gives a false alarm. With 10 preorders and 20 sales, it misses a sellout. The noon total is for checking predictions later.",
+    "Friday starts with 11 preorders. The last roll sells at 11:47. Could the model use that timestamp at 08:00? If it previously got two of four days right, what is its new score?",
+    "The timestamp arrives after the decision. Even knowing that it exists gives away the outcome. Eleven is below 12, so the rule predicts rolls left and misses the sellout. Two correct out of five gives 40%."
+  ],
+  "EV101-M3-L1": [
+    "Who acted as a neighbour?",
+    "Read Luke 10:29–37. The opening question asks who counts as the lawyer’s neighbour. In verse 36 Jesus asks which traveller acted as a neighbour to the injured man. Look for actions that explain the shift.",
+    "Find one act of mercy on the road and another that continued after the journey. How do they support the answer in verse 37?",
+    "The Samaritan bandaged the man’s wounds on the road. At the inn he paid for continued care and offered to cover further costs. Both actions show why the lawyer identifies the one who showed mercy."
+  ]
+};
+  if(!Object.hasOwn(cards,id))return "";
+  const [title,example,question,answer]=cards[id].map(esc);
+  return `<section class="read faculty-practice"><h2>${title}</h2><p>${example}</p><h3>Try it yourself</h3><p>${question}</p><details><summary>Check your reasoning</summary><p>${answer}</p></details></section>`;
+}
