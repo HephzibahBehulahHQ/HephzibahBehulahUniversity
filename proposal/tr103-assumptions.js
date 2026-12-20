@@ -100,6 +100,29 @@ window.TRAssumptions = (() => {
   const evidence = 'Write a delivery plan for the fictional shop. Cite version A and B counts and the rule, name one change, assign a role and review date, and state what would stop the next step. Identify a separate business assumption still untested.';
   const extension = "Version B has eight correct decisions, one unnecessary wait and one abandonment. Suppose one of the eight correct records cannot be verified. Keep all ten started tasks in scope. Bound the correct rate and decide whether to advance.";
   const solution = "Seven verified successes give a lower bound of 70%. If the disputed task was correct, the upper bound is 80%. It might also hide a premature trip. Hold the decision, document the gap and recover or repeat the task under the agreed protocol. Dropping the disputed record would change the denominator.";
+  const editor = 'https://adigunfreedoceditor.hephzibahbehulah.com/#studio';
+  const workshop = `<details class="ai-day" id="tra-brief">
+    <summary>Optional workshop · Write a decision brief</summary>
+    <p>The repair shop manager has a minute to decide whether to test another message. Lead with your recommendation. Use fictional information only. This workshop is ungraded.</p>
+    <ol>
+      <li><strong>Draft.</strong> Use the delivery plan above. Include both test results, the disputed record, the weekly cost scenario and the condition for proceeding. Choose a responsible role and review date.</li>
+      <li><strong>Save.</strong> Download the brief before leaving. It includes your current plan and selected costs. Open the text file in a text editor. Keep the original and save a revised copy, or follow the DOCX steps below.</li>
+    </ol>
+    <button type="button" id="tra-draft">Download brief as text</button>
+    <p id="tra-draft-status" role="status"></p>
+    <h3>Make an editable DOCX</h3>
+    <p><a class="ee-link" href="${editor}" target="_blank" rel="noopener noreferrer">Open AdigunFreeDocEditor ↗</a> in a new tab. Guest time is limited. The link carries no answers. Use the text route if the editor is unavailable.</p>
+    <ol>
+      <li>Choose <strong>New → Blank Docs</strong>. Copy the fictional brief from your text file. Put the decision in bold and give the cost calculation its own paragraph.</li>
+      <li>Choose <strong>File → Export DOCX</strong>. Give the downloaded file a distinct name. In a fresh Studio tab choose <strong>Open</strong> and select that file. Check the decision, formatting, euro amounts and denominator against your original.</li>
+      <li>Revise one sentence so the manager can distinguish comprehension from willingness to pay. Export the revision under a new name.</li>
+    </ol>
+    <p>Return here with either version. Record the change below, then check your evidence and download your record. The record includes your explanation, without attaching either document.</p>
+    <label>What did you verify after reopening, what changed and why?
+      <textarea id="tra-revision" maxlength="800" rows="4"></textarea>
+    </label>
+    <details><summary>Compare a revision</summary><p>“Riders understood it, so shops will buy it” becomes “The rider test measures interpretation. Before budgeting for sales, check how many shops order a bundle at the proposed price.” The revision names the missing evidence.</p></details>
+  </details>`;
   function layout(i) {
     if (i === 1) return opening();
     if (i === 2) return worked();
@@ -117,7 +140,7 @@ window.TRAssumptions = (() => {
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="tra-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
         '</fieldset>').join('') +
-      (test ? model + '<label>' + evidence + '<textarea name="tra-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
+      (test ? model + '<label>' + evidence + '<textarea name="tra-note" required rows="6" maxlength="1800"></textarea></label>' + workshop : '') +
       '<button type="submit">' + (test ? 'Check my evidence' : 'Check my answers') + '</button></form>' +
       '<section class="ai-form" id="tra-feedback" aria-live="polite"></section></div>';
   }
@@ -149,6 +172,20 @@ window.TRAssumptions = (() => {
     const items = note ? assessment : practice;
     const estimate = document.getElementById('tra-model');
     if (estimate) {
+      const status=document.getElementById('tra-draft-status');
+      form.addEventListener('input',()=>{status.textContent=''});
+      document.getElementById('tra-draft').onclick=()=>{
+        if(!note.value.trim()){
+          status.textContent='Write a delivery plan above before saving your brief.';
+          note.focus();
+          return;
+        }
+        const revision=document.getElementById('tra-revision').value.trim();
+        save('brief', ['TR103 · Repair shop decision brief · Fictional case',note.value.trim(),
+          'Weekly cost scenario',estimate.textContent,
+          ...(revision?['Revision note',revision]:[])]);
+        status.textContent='Download requested. Check your downloads before leaving this page.';
+      };
       const shops=document.getElementById('tra-shops'),unit=document.getElementById('tra-unit');
       shops.onchange=unit.onchange=()=>{
         clear();
@@ -199,7 +236,7 @@ window.TRAssumptions = (() => {
       output.querySelector('#tra-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
         ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
-        ...(note ? [evidence, extension, 'Worked answer', solution, modelPrompt, challenge, 'Selected scenario', estimate.textContent, modelAnswer, 'Unscored delivery plan', note.value.trim()] : [])
+        ...(note ? [evidence, extension, 'Worked answer', solution, modelPrompt, challenge, 'Selected scenario', estimate.textContent, modelAnswer, 'Unscored delivery plan', note.value.trim(), 'Brief revision · Optional, ungraded', document.getElementById('tra-revision').value.trim() || 'No revision recorded.'] : [])
       ]);
       output.querySelector('#tra-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });
