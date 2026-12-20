@@ -105,6 +105,57 @@
     </div>`;
   }
 
+  function project([v,r1,r2]){
+    const now=new Date().toISOString();
+    const part=(instanceId,libraryId,reference,value,x,y)=>({
+      instanceId,libraryId,reference,value,
+      position:{breadboard:[x,y],schematic:[x,y],pcb:[x,y]}
+    });
+    return {
+      schemaVersion:1,id:'hbu-ee101-'+crypto.randomUUID(),
+      metadata:{name:'EE101 • Divider',locale:'en',createdAt:now,updatedAt:now},
+      components:[
+        part('source-1','power.dc-source','V1',v+' V',85,145),
+        part('resistor-top-1','passive.resistor','R1',r1+' Ω',235,100),
+        part('resistor-bottom-1','passive.resistor','R2',r2+' Ω',405,175),
+        part('ground-1','ground.signal','GND','0 V',555,220)
+      ],
+      nets:[
+        {id:'VCC',endpoints:['source-1:+','resistor-top-1:1']},
+        {id:'VOUT',endpoints:['resistor-top-1:2','resistor-bottom-1:1']},
+        {id:'GND',endpoints:['resistor-bottom-1:2','source-1:-','ground-1:0']}
+      ],history:[],
+      breadboard:{model:'busboard-bb400',pinHoles:{
+        'source-1:+':'TP2','source-1:-':'BM2','resistor-top-1:1':'B6',
+        'resistor-top-1:2':'B11','resistor-bottom-1:1':'D11',
+        'resistor-bottom-1:2':'D16','ground-1:0':'BM10'
+      },jumpers:[{from:'TP3',to:'A6'},{from:'C16',to:'BM16'}]}
+    };
+  }
+
+  function readProject(data){
+    const sample=project(defaults);
+    const list=arr=>JSON.stringify([...arr].sort());
+    const nets=p=>list(p.nets.map(n=>list(n.endpoints)));
+    const wiring=b=>JSON.stringify([b.model,list(Object.entries(b.pinHoles).map(x=>JSON.stringify(x))),
+      list(b.jumpers.map(j=>list([j.from,j.to])))]);
+    if(data?.schemaVersion!==1 || data.components.length!==4 ||
+       nets(data)!==nets(sample) || wiring(data.breadboard)!==wiring(sample.breadboard))throw Error();
+    const parts=sample.components.map(p=>{
+      const part=data.components.find(c=>c.instanceId===p.instanceId);
+      if(part?.libraryId!==p.libraryId || typeof part.value!=='string')throw Error();
+      return part.value.trim();
+    });
+    function parse(value,volt){
+      const match=/^(\d+(?:\.\d+)?|\.\d+)\s*(V|[kM]?(?:Ω|ohms?))$/i.exec(value);
+      if(!match || volt!==(match[2].toUpperCase()==='V') || match[2][0]==='m')throw Error();
+      return Number(match[1])*(match[2][0]==='M'?1e6:match[2][0].toLowerCase()==='k'?1000:1);
+    }
+    const values=[parse(parts[0],true),parse(parts[1],false),parse(parts[2],false)];
+    if(!valid(values)||parse(parts[3],true)!==0)throw Error();
+    return values;
+  }
+
   function bench(guided) {
     return `<section class="ee-panel ee-bench">
       <div class="eyebrow">UNLOADED DIVIDER / IDEAL DC MODEL</div>
@@ -124,6 +175,13 @@
         <div class="ee-legend"><span></span><span></span></div>
       </div>
       ${guided ? '<button id="capture" disabled>Add reading to evidence</button><p id="capture-status" role="status"></p>' : ''}
+      <h3>Take your circuit into AdigunSimulator</h3>
+      <ol><li>Calculate, then download your editable divider. The file contains circuit values and wiring only.</li>
+      <li>In <a class="ee-link" href="${simulator}" target="_blank" rel="noopener noreferrer">AdigunSimulator ↗</a>, choose Open, select the project and run the calculation. Compare the lower resistor drop with Vout.</li>
+      <li>Change R₂ in Properties. Run again, then choose File → Save as file. Return here and load the saved project to compare values.</li></ol>
+      <div class="ee-actions"><button id="native-save" disabled>Download simulator project</button>
+      <label class="ee-import">Load simulator values<input id="native-file" type="file" accept=".json,.adigun"></label></div>
+      <p id="native-status" role="status">Use this divider’s original wiring. Loading replaces the bench inputs and clears your prediction. Recorded trials stay in place.</p>
     </section>`;
   }
 
@@ -140,7 +198,6 @@
   function log() {
     return `<div class="ee-panel"><h2>Practice readings</h2>
       <div id="readings"></div>
-      <p>Try the same circuit in <a class="ee-link" href="${simulator}" target="_blank" rel="noopener noreferrer">AdigunSimulator ↗</a>. Compare the readings and keep your editable project separately. No account or files are exchanged.</p>
     </div>`;
   }
 
@@ -287,7 +344,32 @@
     const output=byId('calculated');
     const share=byId('ee-share');
     const prediction=byId('prediction');
+    const native=byId('native-save');
+    const status=byId('native-status');
+    native.onclick=()=>{
+      const file=project(inputs);
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
+      link.download='EE101-divider.adigun.json';link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      status.textContent='Download requested. Open EE101-divider.adigun.json in AdigunSimulator.';
+    };
+    byId('native-file').onchange=async e=>{
+      const file=e.target.files[0];e.target.value='';if(!file)return;
+      try{
+        if(file.size>1048576)throw Error();
+        const values=readProject(JSON.parse(await file.text()));
+        if(!form.isConnected)return;
+        inputs=values;
+        fields.forEach((f,i)=>{f.value=values[i]});
+        if(guided)prediction.value='';
+        invalidate();
+        status.textContent='Loaded '+values[0]+' V, '+values[1]+' Ω and '+values[2]+' Ω. '+(guided?'Enter a new prediction and calculate.':'Calculate to compare the new output.');
+      }catch{status.textContent='Choose an EE101 divider with original wiring and valid values, up to 1 MB. Inputs unchanged.'}
+    };
     function invalidate() {
+      native.disabled=true;
+      status.textContent='';
       pending=null;
       output.textContent='';
       share.hidden=true;
@@ -308,6 +390,8 @@
         return;
       }
       inputs=values;
+      native.disabled=values.some(x=>/e/i.test(String(x)));
+      if(native.disabled)status.textContent='Use ordinary decimal values for simulator export.';
       const [v,a,b]=values;
       const result=solve(values);
       output.textContent=`Vout = ${result.volts.toFixed(4)} V · I = ${result.mA.toFixed(4)} mA · Total power = ${result.mW.toFixed(4)} mW`;
