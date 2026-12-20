@@ -1,5 +1,12 @@
 # University handoff
 
+## codex/hbu-design-paths · Design and source evaluation
+
+Check Pages run 50688160550 for #271 before publishing this group. This branch integrates TR205 (#270), EV205 (#272), EE205 (#273) and AI204. Use node scripts/check-design-paths.cjs with Node 26, Playwright Core, PRODUCT_TEST_CHROMIUM and CAMPUS_BASE_URL. Verify all 64 routes and 122 museum scenarios and recount public paths.
+
+The museum traces are fixed fictional data. Keep model version boundaries explicit. EE205 uses editable classroom illustrations. The separate native cabin design portfolio, language review, subject review and assistive technology checks remain open. No formal grades, credentials, channel uploads or account changes.
+
+
 ## codex/hbu-evaluation-paths · Assessing evidence in four settings
 
 #265 passed live on Pages run 50687155105 at 320 and 1440 pixels. Both entrances served that version. The live catalogue had 39 four-module paths. This increment connects TR204 (#266), EE204 (#267), EV204 (#268) and AI203. #269 restores paragraph breaks in EE203 comparison exports.

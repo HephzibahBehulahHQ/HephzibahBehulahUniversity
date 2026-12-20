@@ -1,4 +1,20 @@
 const units={
+  'AI204-M1':window.AI204M1,
+  'AI204-M2':window.AI204M2,
+  'AI204-M3':window.AI204M3,
+  'AI204-M4':window.AI204M4,
+  'EE205-M1':window.EE205M1,
+  'EE205-M2':window.EE205M2,
+  'EE205-M3':window.EE205M3,
+  'EE205-M4':window.EE205M4,
+  'TR205-M1':window.TR205M1,
+  'TR205-M2':window.TR205M2,
+  'TR205-M3':window.TR205M3,
+  'TR205-M4':window.TR205M4,
+  'EV205-M1':window.EV205M1,
+  'EV205-M2':window.EV205M2,
+  'EV205-M3':window.EV205M3,
+  'EV205-M4':window.EV205M4,
   'AI203-M1':window.AI203M1,
   'AI203-M2':window.AI203M2,
   'AI203-M3':window.AI203M3,
@@ -186,6 +202,10 @@ function unitAfter(course,m,l){
       return out;
     }
     const briefs={
+      AI204:'Present your museum assistant evaluation with source IDs, cost and timing, critical errors, queue trace and rollback responsibility. Distinguish the versions evaluated.',
+      EE205:'Provide the editable fictional scene, frame comparisons and design rationale. Keep illustration findings separate from engineering claims about real aircraft.',
+      EV205:'Pair a source-aware word study with a media plan. Identify the edition, position, permitted use, uncertainties and limits of the sample.',
+      TR205:'Attach the editable systems diagram, boundary choices and option comparison. Trace how delays and missing evidence affect your recommendation.',
       AI203:'Attach the frozen prediction experiment, held-out report and model card. Compare loss assumptions, layout differences and sensitivity to the monitoring trigger. Identify the limits of the sample.',
       EE204:'Combine your hourly balances, storage assumptions and demand changes in a virtual planning report. Account for unmet demand and compare the two scenarios.',
       EV204:'Document the community need, staffing constraint, supervision and review process. Explain what missing outcomes might change. Use fictional roles only.',
