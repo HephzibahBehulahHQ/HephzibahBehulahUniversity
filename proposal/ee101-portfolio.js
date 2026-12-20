@@ -188,6 +188,29 @@
         <label for="pf-report">Compare your predictions and results. Label any simulator observations separately. Explain how the resistor ratio changes the output and current. Show both meter intervals and compare them with 10/3 V. Explain one limitation and identify your sources.</label>
         <textarea id="pf-report" rows="8" maxlength="3200"></textarea>
         <p>Simulation only. If Studio is unavailable, show your calculation and state which simulator results you could not check.</p>
+        <h3>Practise revising your report</h3>
+        <p id="pf-revise-help">Once the guided preview is ready, keep a temporary copy of your wording here. Compare it with your edits. This exercise is unscored. Only your current report goes into the download. Changing files or leaving clears the comparison.</p>
+        <div class="ee-actions"><button id="pf-revise" aria-describedby="pf-revise-help">Compare with this version</button></div>
+        <section id="pf-reflection" hidden aria-labelledby="pf-original-title">
+          <h4 id="pf-original-title" tabindex="-1">Earlier wording</h4>
+          <p id="pf-original" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+          <p>Find one claim that needs stronger evidence. Try explaining it before opening a hint.</p>
+          <details class="ee-details"><summary>Subject accuracy · Why can voltage rise as current falls?</summary>
+            <p>Keep 5 V and R₁ = 1 kΩ fixed. As R₂ rises from 2 to 4 kΩ, total resistance rises from 3 to 5 kΩ. Current falls from about 1.667 to 1.000 mA. The share R₂/(R₁ + R₂) rises from 2/3 to 4/5, so the drop across R₂ rises from 10/3 V to 4 V. Identify the two nodes for that voltage.</p>
+          </details>
+          <details class="ee-details"><summary>Method and evidence · Which prediction can I check?</summary>
+            <p id="pf-trial"></p>
+            <p>Compare the two values in volts. If you ran the simulation, label the observation separately. Otherwise state what remains unverified.</p>
+          </details>
+          <details class="ee-details"><summary>Reasoning and limitations · Does agreement rule out bias?</summary>
+            <p>For R₂ = 2 kΩ only, compare the exact 10/3 V reference with both virtual meter intervals. At 3.32 V the bound is ±0.0366 V, giving [3.2834, 3.3566] V. At 3.20 V it is ±0.036 V, giving [3.164, 3.236] V. Only the 3.32 V interval contains the reference. Explain how a consistent offset could still fit inside that limit.</p>
+          </details>
+          <details class="ee-details"><summary>Communication and attribution · Could another learner reproduce my claim?</summary>
+            <p>Replace “the voltage was right” with a sentence naming the trial, quantity, unit and method. Cite your Module 2 record and the Module 4 meter rule. Credit any other sources you used.</p>
+          </details>
+          <p>Revise the report above. Which change makes your conclusion easier to check?</p>
+          <div class="ee-actions"><button id="pf-edit">Edit current report</button><button id="pf-end">Discard comparison</button></div>
+        </section>
       </section>
       <section class="ee-panel">
         <h2>3. Check and download</h2>
@@ -219,6 +242,31 @@
     const status=el('status'),action=el('action'),report=el('report');
     let draft=empty(),ticket=0,busy=false;
     const hasWork=()=>!!(draft.divider||draft.project||draft.meter||draft.report);
+    function endComparison(){
+      el('reflection').hidden=true;
+      el('original').textContent='';
+      el('trial').textContent='';
+      for(const hint of el('reflection').querySelectorAll('details'))hint.open=false;
+      el('revise').hidden=false;
+    }
+    el('revise').onclick=()=>{
+      if(busy||missing(draft).length)return;
+      const values=valuesOf(draft.project).slice(0,3);
+      const index=draft.divider.readings.findIndex(r=>same(r.values,values));
+      const [v,upper,lower]=values;
+      el('trial').textContent='Trial '+(index+1)+' matches your project with R₂ = '+lower+
+        ' Ω. You predicted '+draft.divider.readings[index].prediction+
+        ' V. The ideal calculation gives '+show(v*lower/(upper+lower))+' V across R₂.';
+      el('original').textContent=draft.report;
+      el('revise').hidden=true;
+      el('reflection').hidden=false;
+      el('original-title').focus();
+    };
+    el('edit').onclick=()=>report.focus();
+    el('end').onclick=()=>{
+      endComparison();
+      (el('revise').disabled?report:el('revise')).focus();
+    };
     function hidePreview(){
       el('preview').hidden=true;
       el('output').replaceChildren();
@@ -228,6 +276,7 @@
       const needed=missing(draft);
       el('needed').textContent=needed.length?'For the guided preview, add '+needed.join(' · ')+'.':'Ready for a personal review.';
       el('show').disabled=busy||needed.length>0;
+      el('revise').disabled=el('show').disabled;
       el('save').disabled=busy||!hasWork();
       el('copy').disabled=busy||!draft.project;
       el('clear').disabled=!busy&&!hasWork();
@@ -247,6 +296,7 @@
     function set(next,message){
       ticket++;
       busy=false;
+      endComparison();
       draft=next;
       report.value=draft.report;
       status.textContent=message;
