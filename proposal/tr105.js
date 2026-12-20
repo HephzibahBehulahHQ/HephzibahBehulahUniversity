@@ -9,7 +9,7 @@
     ['W3C WAI · Complex images','https://www.w3.org/WAI/tutorials/images/complex/'],
     ['W3C WAI · Use of color','https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html']
   ];
-  const editor='https://adigunfreedoceditor.hephzibahbehulah.com/';
+  const editor='https://adigunfreedoceditor.hephzibahbehulah.com/#studio';
   const record=[
     'North Quay Dispatch · fictional evidence pack · 2026. One record per eligible parcel. Timely means handed to the carrier by 17:00 local time on the scheduled dispatch date. Delivery is not measured.',
     'A · Operations desk, March register, final, 2 April. Short route 72 timely of 80. Long route 12 of 20.',
@@ -184,9 +184,9 @@
     <li>For the diagram, put one decision on each line. Label each destination in words. Follow the route for a provisional record and both sides of the 75% boundary. Explain the process in complete sentences for readers who skip the diagram.</li>
     <li>Read without colour or layout. Compare figures with A and C, correct one ambiguity and save a revised copy. Close and reopen it. Record the change and reason under Revision below or in the file itself.</li></ol>
     <h3>Optional guest DOCX route</h3>
-    <p>Open <a class="ee-link" href="${editor}" target="_blank" rel="noopener noreferrer">AdigunFreeDocEditor in a new tab ↗</a>. On the product home page choose <strong>Try the real document editor</strong>. This short exercise uses the guest document editor. Keep the campus tab open.</p>
-    <ol><li>In Document text, type a title and two sentences from your brief. Select the decision word and try Bold. Keep its meaning clear without formatting.</li>
-    <li>Choose Download DOCX. Open a fresh product tab, choose Try the real document editor again, then Reopen DOCX. Select the downloaded copy. Check names, figures and the emphasised word.</li>
+    <p>Open <a class="ee-link" href="${editor}" target="_blank" rel="noopener noreferrer">AdigunFreeDocEditor in a new tab ↗</a>. In Studio choose <strong>New → Blank Docs</strong>. Guest time is limited. Prepare the text first. Keep the campus tab open.</p>
+    <ol><li>In the blank document, type a title and two sentences from your brief. Select the decision word and try Bold. Keep its meaning clear without formatting.</li>
+    <li>Choose File → Export DOCX. In a fresh Studio tab choose Open. Select the downloaded copy. Check names, figures and the emphasised word.</li>
     <li>Revise an unclear sentence, download a second copy and return here. Describe the revision in your own words. Keep the full plain-text record and diagram separately. File support is limited. If a control or format is unavailable, complete the same review in plain text.</li></ol></section>`;
   const flow='A. Is the register final?\nNo → reconcile missing records and repeat A.\nYes → calculate the actual share, then go to B.\nB. Is it below 75%?\nYes → [actor, action and deadline]\nNo → [record the outcome]\nText alternative → [describe both paths]';
   const hints=['Explain the method','Work through the case','Try the practice','Check your evidence'];

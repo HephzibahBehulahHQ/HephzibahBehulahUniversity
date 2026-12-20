@@ -1,5 +1,11 @@
 # University handoff
 
+## codex/hbu-four-course-paths · Four self-study paths
+
+#241 AI102 passed live at both widths, including all five SQL results against SQLite on run 50680320271. #242 EV201, #243 EE105 and #244 TR105 add modules and faculty notes. The integration connects all 12 new module IDs, static assets and course paths through proposal/campus.js, proposal/campus.html and scripts/build-campus.cjs. TR105 uses the same direct guest Studio workflow as TR103. A desktop guest round trip preserved fictional dispatch text and bold formatting, then allowed a revision. The plain-text alternative is complete. Native mobile DOCX editing remains unverified.
+
+Run scripts/check-four-courses.cjs with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM. In the branch all 64 pages passed route, width, assessment control, next module and final portfolio checks at 320 and 1440 pixels. Repeat on Pages. See docs/faculties/ee105-lighting.md, tr105-communication.md and ev201-passage-study.md for individual practice and retry checks. The teaching is independent study. Full academic and accessibility review, native lighting portfolio verification, approved films and any credit remain separate and pending. No new YouTube uploads.
+
 ## codex/hbu-ai102-repair-data · Data Literacy and SQL
 
 [AI102](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/AI102) · proposal/ai102.js, campus.js, campus.html and scripts/build-campus.cjs. All four modules use the same fictional repair desk export. Reconcile the retry and missing time before comparing joins. The five read-only query downloads contain their own six cleaned tickets and two directory rows. The browser uses fixed calculations. It does not execute user SQL. Save private investigation notes and assessment results before leaving.
