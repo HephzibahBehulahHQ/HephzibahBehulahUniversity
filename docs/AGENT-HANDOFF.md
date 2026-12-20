@@ -1,5 +1,7 @@
 # University handoff
 
+Start with the active [master goal](MASTER-GOAL.md). The campus is live through gh-pages. The entrance includes six posters, with 18 scene shortcuts under Videos. The existing channel links back to campus. The new EE101 playlist awaits reviewed uploads.
+
 Start with [the owner rules](../AGENTS.md). Follow [PR #2](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/pull/2) from `codex/ee101-classroom-pilot` based on `4e69d5cc497903b6e21d506b4629f30d3d2c4cf8`. Verify main and the deployment independently. The owner has requested incremental releases.
 
 ## What works
@@ -32,6 +34,6 @@ The browser checks used in-memory routes with the branch assets. The campus brow
 
 ## Deployment and next work
 
-The configured host is [University](https://hephzibahbehulahuniversity.hephzibahbehulah.com/). It returned a GitHub Pages 404 before release. The owner made this repository public. Use the dedicated `gh-pages` branch and preserve the root CNAME and .nojekyll files. Use `node scripts/build-campus.cjs` in a clean checkout and publish only the contents of `public-campus` alongside those two files. The output is an allowlist of 27 public files. Validate the public entrance, lesson deep link and media before recording a successful launch.
+The configured host is [University](https://hephzibahbehulahuniversity.hephzibahbehulah.com/). It returned a GitHub Pages 404 before release. The owner made this repository public. Use the dedicated `gh-pages` branch and preserve the root CNAME and .nojekyll files. Use `node scripts/build-campus.cjs` in a clean checkout and publish only the contents of `public-campus` alongside those two files. The output is an allowlist of 28 public files. Validate the public entrance, lesson deep link and media before recording a successful launch.
 
 The next infrastructure milestone needs private student accounts and server-side record isolation. Follow the [learning record contract](ACCOUNT-AND-LEARNING-RECORDS.md). Test with two isolated users before accepting real data. Then connect verified YouTube playlists, complete Electrical Foundations, add product labs and establish reviewed assessment, progress and certificates before faculty expansion. Never substitute practice feedback for a grade.
