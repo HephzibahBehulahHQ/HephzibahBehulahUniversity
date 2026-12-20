@@ -417,3 +417,9 @@ body.first-gate{height:100dvh;overflow:hidden;background:#06131b}
 .faculty-home .ee-link{white-space:normal;max-width:100%}
 .faculty-access button{margin:8px}
 @media(max-width:740px){.study-choices{grid-template-columns:1fr}.faculty-path,.faculty-access{padding:14px}.faculty-access button{margin:12px 0 0}}
+
+.course-modes{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:12px}
+.course-modes label{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;font-size:15px}
+.course-modes input[type=checkbox]{width:19px;height:19px;margin:0;padding:0;accent-color:var(--cyan)}
+.course-modes button{min-height:42px;padding:8px 16px}
+#results-count{margin:18px 0}
