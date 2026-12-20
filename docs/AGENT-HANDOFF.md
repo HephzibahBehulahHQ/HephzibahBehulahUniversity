@@ -1,5 +1,11 @@
 # University handoff
 
+## codex/hbu-resume-sensor · EE101 sensor practice
+
+[Why did the voltage drop?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/practice/EE101) · proposal/sensor.js, proposal/campus.html and scripts/check-sensor-draft.cjs. A learner can save unfinished answers and an optional explanation to EE101-sensor-draft.json. Select the file, check the answer count and confirm replacement. Recheck to regenerate feedback. The text report remains separate. No automatic server save, credit, import into an account or assignment.
+
+In a Playwright Chromium page on the sensor exercise, call require('./scripts/check-sensor-draft.cjs')(page) and await it. Use a fresh guest context with downloads enabled. Branch checks passed at 320 and 1440 pixels including draft download, reload, invalid files, cancel, keyboard focus, edits, reset, score invalidation and recheck. Existing report and navigation checks passed. Repeat with the deployed 9c97b6c script. #237 already passed the live Trading workshop checks at both widths after Pages run 50678105110.
+
 ## codex/hbu-tr103-document-workshop · TR103-M4-L4
 
 [Trading decision brief](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR103/TR103-M4-L4) · proposal/tr103-assumptions.js and proposal/campus.html. Write a fictional delivery plan, select nine shops and €5 per shop, download the text draft and confirm a €3 loss. Either revise a copy in a text editor or use AdigunFreeDocEditor in a new tab. Direct guest Studio → New → Blank Docs → File → Export DOCX → Open in a fresh tab retained fictional text and bold formatting and allowed edits. Save before the guest timer expires. The campus link sends no answers. No document upload or automatic account connection.
