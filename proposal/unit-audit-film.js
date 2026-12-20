@@ -47,11 +47,11 @@
     }
     function brand(){
       const w=logo.naturalWidth||logo.width,h=logo.naturalHeight||logo.height;
-      const s=Math.min(146/w,126/h);
-      box(50,34,162,140,21,white);
-      c.drawImage(logo,131-w*s/2,104-h*s/2,w*s,h*s);
-      label('Hephzibah Behulah University',cover?641:597,74,42,white,cover?810:725);
-      label('EE101-M1-L2     /     ELEKTRONIKER',cover?641:597,134,31,teal,720);
+      const s=Math.min(264/w,116/h);
+      box(37,48,282,112,16,ink,blue,3);
+      c.drawImage(logo,178-w*s/2,104-h*s/2,w*s,h*s);
+      label('Hephzibah Behulah University',cover?740:667,74,42,white,cover?778:642);
+      label('EE101-M1-L2     /     ELEKTRONIKER',cover?740:667,134,31,teal,624);
     }
     function backdrop(){
       const sky=c.createLinearGradient(0,0,0,H);
@@ -119,7 +119,7 @@
           else path([[-18,48],[4,64],[32,46]],ink,7,happy?copper:undefined);
         });
         glove(reach,handY,-.25);
-        if(shock||unsure)label(shock?'!':'?',-128,-218+bob,78,gold,78);
+        if(!cover&&(shock||unsure))label(shock?'!':'?',-128,-218+bob,78,gold,78);
         if(happy)for(const d of [-1,1])group(d*141,-164+bob,.25,()=>{
           path([[0,-25],[6,-5],[21,0],[5,6],[0,25],[-6,5],[-21,0],[-5,-6]],null,0,gold);
         });
@@ -165,7 +165,12 @@
           path([[x-12*side,y-13],[x+10*side,y],[x-12*side,y+13]],ink,3,paper);
         }
       }
-      const value=current===null?'?':Number(current.toFixed(2));
+      if(t<70){
+        box(131,669,780,92,25,ink,blue,3);
+        label('CURRENT    /    UNIT UNKNOWN',520,715,39,paper,714);
+        return;
+      }
+      const value=current===null?'?':t>=112&&t<114?'↓':Number(current.toFixed(2));
       label('I = '+value+' mA',756,720,47,gold,350);
       box(130,684,411,24,12,ink);
       if(current!==null)box(130,684,411*current/4.5,24,12,teal);
@@ -181,12 +186,19 @@
       function line(txt,y,color=white){label(txt,X,y,49,color,492)}
       function deliver(y=1226){
         const press=bump(y===1226?95:116,y===1226?98:119);
-        stamp(X,y-100+press*55,'mA',teal,-.04,.78);
+        path([[466,1104+press*56],[680,1104+press*56]],gold,14);
+        stamp(X,1104+press*56,'mA',teal,-.04,.78);
       }
       box(401,890,574,535,42,'#27537a',ink,8);
       box(417,908,542,495,31,midnight,'#447096',4);
       belt(419,1335,542);
       for(let y of [931,1380])for(let x of [439,937])dot(x,y,7,gold,ink,3);
+      function lever(x,y){
+        path([[445,1199],[x,y]],ink,26);
+        path([[445,1199],[x,y]],blue,16);
+        dot(445,1199,19,ink);dot(445,1199,10,gold);
+        dot(x,y,18,gold,ink,5);
+      }
       if(t<11){
         const dive=bump(1,5),torn=phase(1,2.4);
         sign('INCOMING REPORT');
@@ -212,7 +224,9 @@
         sign(t<42?'HYPOTHESIS':'PREDICTED');
         const strike=bump(29,32),reject=phase(51.5,54.2);
         if(t<42){
-          stamp(667,1076+35*strike,'A',copper,-.13+.13*strike,.83);
+          lever(467,1099+74*strike);
+          path([[468,1099+74*strike],[549,1099+74*strike],[643,1063+74*strike]],gold,12);
+          stamp(667,1063+74*strike,'A',copper,-.13+.13*strike,.83);
           ticket(690,1250,440,121,t<36?'3 A × 2 kΩ':t<39?'kilo = × 1,000':'2 kΩ = 2,000 Ω');
           reach=224;hand=-106+77*strike;
           foot='Check the claim with V = I × R';
@@ -222,8 +236,8 @@
           box(458,1114,461,99,15,ink);
           if(t<46)line('How many volts?',1165,gold);
           else{
-            ticket(690,1164-38*(1-slide)+43*reject,440,113,'6,000 V','',copper,.09*reject);
-            path([[500,1120],[500+374*reject,1212]],ink,8);
+            ticket(690,1164-38*(1-slide)+24*reject,440,113,'6,000 V','',copper,.09*reject);
+            if(reject)path([[500,1130],[500+374*reject,1130+91*reject]],ink,8);
           }
           if(t>=49)line('REJECT   ≠   6 V',1292,copper);
           emotion=t>=46?'shock':'think';lean=-.11*bump(46,50);reach=225;hand=-20+85*reject;
@@ -254,11 +268,12 @@
         sign(t<112?'RECORD B':t<123?'FIXED VOLTAGE':'SAME CURRENT');
         if(t<112){
           const hover=13*Math.sin(t*3);
+          path([[463,1093+hover],[615,1093+hover]],gold,14);
           stamp(669,1093+hover,'3 mA',gold,-.05,.95);
           ticket(690,1260,447,120,'Use it again?');
           hand=-108+hover;reach=223;
         }else if(t<120){
-          line('6 V ÷ 4 kΩ',1017);
+          line(t<116?'6 V ÷ 4 kΩ':'6 V ÷ 4 kΩ = 1.5 mA',1004);
           if(t<116)ticket(690,1194,438,143,'R × 2     I ÷ 2');
           else{deliver(1205);ticket(690,1270,441,106,'B     1.5 mA','',teal)}
           emotion=t<116?'shock':'joy';hand=-107+80*bump(116,119);reach=222;
@@ -274,7 +289,7 @@
         const reveal=phase(127,131);
         if(t<142){
           ticket(690,1080,415,121,'A     3 mA');
-          if(t<131)stamp(690,1221-26*reveal,'mA',gold,.07,.84);
+          if(t<131)stamp(690,1247-18*reveal,'mA',gold,.07,.84);
           else ticket(690,1253,415,121,'C     3 mA','',gold,.055*Math.sin(t*2));
           hand=-122+161*reveal;reach=222;lean=.07*Math.sin(t*2);
         }else{
@@ -313,7 +328,7 @@
         }else{
           const k=phase(193,196);
           path([[469,1172],[916,1172],[916,1315],[469,1315]],ink,6,blue);
-          ticket(690,1084+93*k,380,157,'Fixed 6 V','Ideal source',gold,.09*(1-k));
+          ticket(690,1075+69*k,380,157,'Fixed 6 V','Ideal source',gold,.09*(1-k));
           path([[468,1194],[692,1248],[919,1194],[919,1319],[468,1319]],ink,6,teal);
           label('MODEL ONLY',692,1280,33,ink);
           hand=-125+129*k;reach=225;emotion='joy';
@@ -328,7 +343,7 @@
     c.lineCap='round';c.lineJoin='round';
     backdrop();
     if(cover){
-      kit(265,439,1.14,'shock',200,-68,-.08);
+      kit(265,439,1.14,'shock',175,9,-.08);
       label('3 A or 3 mA?',825,298,108,gold,768);
       stamp(661,519,'A',copper,-.13,1.32);
       stamp(1008,519,'mA',teal,.13,1.32);
@@ -341,7 +356,7 @@
         group(510,556,.04*Math.sin(t),()=>{
           path([[-283,-142],[54,-142],[29,-85],[62,-40],[34,0],[64,39],[26,100],[52,142],[-283,142]],ink,8,paper);
           label('3',-114,7,213,ink);
-          group(163+103*tear,92*tear,.32*tear,()=>{
+          group(163+103*tear,54*tear,.32*tear,()=>{
             path([[-108,-142],[123,-142],[123,142],[-110,142],[-136,100],[-98,39],[-128,0],[-100,-40],[-133,-85]],ink,8,gold);
             label('?',0,4,162,ink);
           });
