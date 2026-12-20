@@ -8,10 +8,15 @@ window.NeighbourStudy = (() => {
   const start = '<section class="read"><h2>Close reading · The road to Jericho</h2>' +
     '<p>Three travellers saw the same man. What makes one of them a neighbour? Follow the verbs in Luke 10, test a claim and write a short reading of the story.</p>' +
     link(1,'Start module 3') + link(4,'Close reading assessment') + '</section>';
+  const frameTask = 'Compare “Do this” in verse 28 with “Go and do likewise” in verse 37. Who speaks and who is addressed? Trace what each instruction points back to. Does the story replace the earlier command or show one way to carry it out? Defend your reading and name one limit.';
+  const frameReading = 'Jesus addresses the lawyer both times. In verses 27–28, the instruction follows the lawyer’s answer about loving God and neighbour. In verses 36–37, it follows his identification of mercy. One reading is that the parable makes the neighbour command concrete. The bandaging in verse 34 and the provision in verse 35 show how care can continue. The change in emphasis alone cannot establish that the earlier command has been withdrawn.';
   const lessonOne = '<h2>Whose question is it?</h2><p>' + read + '</p>' +
     '<p>Read verses 25–28 first. A lawyer asks Jesus about eternal life. Their conversation turns to loving God and neighbour. In verse 29 the lawyer asks whom he should regard as his neighbour.</p>' +
     '<p>Read verses 36–37 again with the injured man at the centre. Who asks the question now? Underline the words in your own notes that show what the Samaritan did.</p>' +
-    '<p>The film retells the parable. The route is an illustration. Use the passage to check each claim. You can complete this study with the reading alone.</p>';
+    '<p>The film retells the parable. The route is an illustration. Use the passage to check each claim. You can complete this study with the reading alone.</p>' +
+    '<section id="ev-frame"><h2>Read the edges of the story</h2><p>The retelling begins at verse 29. Read the exchange immediately before it, then return to the ending. The quoted phrases below use the World English Bible Classic.</p>' +
+    '<p>' + frameTask + '</p><p>Make two columns in your private notes. Put the words and their verse numbers on one side and your interpretation on the other.</p>' +
+    '<details class="ai-day"><summary>Compare one reading with yours</summary><p>' + frameReading + '</p><p>Revisit your claim. Which words could support another reading? Explain where the text leaves a question open.</p></details></section>';
   const cases = [
     ['30–32 · What did they see?', 'Robbers leave a traveller badly injured on the road from Jerusalem to Jericho. A priest and then a Levite see him and pass by on the other side.', 'The passage supplies the actions. It gives no reason for either decision. Leave their motives open.'],
     ['33–34 · Where does the path turn?', 'The Samaritan also sees the man. He feels compassion, approaches him, bandages his wounds and takes him to an inn on his own animal.', 'Seeing alone cannot distinguish the three. Compare the verbs after each encounter. Approaching the man makes the next act of care possible.'],
@@ -40,16 +45,18 @@ window.NeighbourStudy = (() => {
     ['Which detail is shared by the priest, the Levite and the Samaritan?', ['Each saw the injured man', 'Each stopped to help', 'Each spoke to the innkeeper'], 0, 'Verses 31–33 describe each seeing him. Their next actions differ.'],
     ['Which pair shows care on the road and provision for later?', ['Seeing and passing by', 'Bandaging and pouring oil on the wounds', 'Bandaging and paying the innkeeper'], 2, 'Bandaging belongs to verse 34. The payment in verse 35 provides for continuing care. Oil and bandages belong to the same roadside episode.'],
     ['Which statement stays within the evidence?', ['The Levite was afraid', 'The priest passed on the other side', 'The innkeeper refused extra payment'], 1, 'Verse 31 describes the priest’s route. The account gives neither the Levite’s motive nor a refusal by the innkeeper.'],
-    ['How does the exchange change by verse 36?', ['The lawyer asks for a price', 'Jesus asks which road is shorter', 'Jesus asks who proved a neighbour to the man'], 2, 'Verse 29 asks who counts as the lawyer’s neighbour. The final question invites the lawyer to identify mercy in action.']
+    ['How does the exchange change by verse 36?', ['The lawyer asks for a price', 'Jesus asks which road is shorter', 'Jesus asks who proved a neighbour to the man'], 2, 'Verse 29 asks who counts as the lawyer’s neighbour. The final question invites the lawyer to identify mercy in action.'],
+    ['A reader argues that the final instruction cancels the command discussed before the story. Which comparison best tests that claim?', ['The priest and Levite both passed by, so the earlier command had expired', 'Verse 28 endorses the answer about love, and verse 37 directs the same listener to practise mercy', 'The payment in verse 35 sets a fixed price for every act of mercy'], 1, 'Compare what the lawyer has just said each time Jesus directs him to act. A shift from a command to an example need not imply cancellation. Neither the passersby nor the amount paid settles that question.']
   ];
   const evidence = 'Write two or three sentences. Compare the questions in verses 29 and 36. Cite one roadside action and one later action by verse number. Explain how they support the answer in verse 37.';
+  const revision = 'Return to your Lesson 1 comparison. Add a sentence weighing an alternative interpretation of the two instructions against the words in verses 27–28 and 36–37.';
   function layout(i) {
     if (i === 2) return worked();
     if (i !== 3 && i !== 4) return '';
     const test = i === 4;
     const items = test ? assessment : practice;
     const title = test ? 'Module assessment · Close reading' : 'How far does the evidence go?';
-    const prompt = test ? 'Use the passage as you answer. Only the five choices are scored. Your reading note is for personal review.' :
+    const prompt = test ? 'Use the passage as you answer. Only the six choices are scored. Your reading note is for personal review.' :
       'Sort each claim. A passage detail retells what the account says. A supported interpretation connects details to explain their significance. An unsupported claim adds something the passage cannot establish.';
     return '<h1>' + title + '</h1><div class="read"><p>' + read + '</p><p>' + prompt + '</p>' +
       '<p>Use the assigned story only. Leave out personal experiences and identifying details. This self-check carries no credit. Your answers stay on this page until you leave. Download your text file before leaving to reopen it in a text editor.</p>' +
@@ -57,7 +64,7 @@ window.NeighbourStudy = (() => {
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="ev-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
         '</fieldset>').join('') +
-      (test ? '<label>' + evidence + '<textarea name="ev-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
+      (test ? '<label>' + evidence + ' ' + revision + '<textarea name="ev-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
       '<button type="submit">' + (test ? 'Check my reading' : 'Check my classifications') + '</button></form>' +
       '<section class="ai-form" id="ev-feedback" aria-live="polite"></section></div>';
   }
@@ -99,7 +106,7 @@ window.NeighbourStudy = (() => {
           (correct ? 'Correct. ' : 'Review. Best answer — ' + options[key] + '. ') + why;
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
-      const rubric = note ? 'Your note is unscored. Check that you identified both speakers, cited two distinct actions and explained mercy in your own words.' :
+      const rubric = note ? 'Your note is unscored. Check that you identified both speakers, cited two distinct actions and explained mercy in your own words. Distinguish the words of both instructions from the conclusion you draw about them.' :
         'Choose one unsupported claim. Rewrite it using only an action that you can locate by verse number.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="ev-save">Download my record</button> <button type="button" id="ev-retry">Try again</button>';
       output.querySelector('h2').textContent = heading;
@@ -110,10 +117,17 @@ window.NeighbourStudy = (() => {
         list.append(li);
       }
       output.querySelector('p').textContent = rubric;
+      if (note) {
+        const panel = document.createElement('details');
+        panel.className = 'ai-day';
+        panel.id = 'ev-revise';
+        panel.innerHTML = '<summary>Reconsider the two instructions</summary><p>' + frameTask + '</p><p>' + frameReading + '</p>';
+        output.querySelector('p').after(panel);
+      }
       output.querySelector('#ev-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
         citation, source, heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored reading note', note.value.trim()] : [])
+        ...(note ? [evidence, revision, frameTask, 'Unscored reading note', note.value.trim(), 'One possible reading', frameReading] : [])
       ]);
       output.querySelector('#ev-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });

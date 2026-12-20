@@ -22,7 +22,9 @@ async function verifyNeighbour(t) {
     stream.setEncoding('utf8');
     for await (const chunk of stream) content += chunk;
     check(content.includes('World English Bible Classic') && content.includes('No credit') &&
-      content.includes('EV101-M3-L'+(name==='assessment'?4:3)) && content.includes('5/5'), 'Record metadata');
+      content.includes('EV101-M3-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'6/6':'5/5'), 'Record metadata');
+    if(name==='practice') check(!content.includes('One possible reading'),'Keep assessment separate');
+    if(name==='assessment') check(['https://ebible.org/eng-web/LUK10.htm','“Do this”','“Go and do likewise”','alternative interpretation','One possible reading','verses 27–28'].every(term=>content.includes(term)),'Frame evidence');
     if(name==='assessment') check(content.includes('Bandages in 34, payment in 35.') && content.includes('Unscored reading note'), 'Record evidence');
   };
   for (const width of [320,1440]) {
@@ -31,6 +33,12 @@ async function verifyNeighbour(t) {
     await go('Start module 3',1);
     await t.locator('article video').first().waitFor({state:'attached'});
     check((await t.innerText('article')).includes('Whose question is it?'), 'Film companion');
+    const frame=t.locator('#ev-frame');
+    check((await frame.innerText()).includes('“Do this” in verse 28')&&(await frame.innerText()).includes('“Go and do likewise” in verse 37'),'WEB Classic wording');
+    check(!await frame.locator('details[open]').count(),'Question before model');
+    await frame.locator('summary').press('Enter');
+    check((await frame.innerText()).includes('Jesus addresses the lawyer both times')&&(await frame.innerText()).includes('verses 36–37'),'Reading with evidence');
+    await fit();
     await go('Trace the four scenes',2);
     const summary=t.locator('#ev-case summary').nth(2);
     await summary.press('Enter');
@@ -50,20 +58,28 @@ async function verifyNeighbour(t) {
     await save('practice');
     await go('Test your close reading',4);
     await fill([1,0,1,1,2]);
+    await t.fill('#ev-study textarea','Draft');
+    await submit();
+    check(!await feedback(),'Require the comparison');
+    await pick(5,2);
     await t.fill('#ev-study textarea','   ');
     await submit();
     check(!await feedback(),'Whitespace note');
-    const note='Bandages in 34, payment in 35. The question changes from identity to action.';
+    const note='Bandages in 34, payment in 35. The question changes from identity to action. Verse 37 illustrates the love in 27–28. A change of focus need not cancel that instruction.';
     await t.fill('#ev-study textarea',note);
     await submit();
-    check((await feedback()).includes('4/5') && (await feedback()).includes('Oil and bandages'),'Road versus later care');
+    check((await feedback()).includes('4/6') && (await feedback()).includes('Oil and bandages'),'Road versus later care');
+    await fit();
+    check((await feedback()).includes('need not imply cancellation'),'Assess competing readings');
+    await t.locator('#ev-revise summary').press('Enter');
+    check((await t.innerText('#ev-revise')).includes('The bandaging in verse 34'),'Worked comparison');
     await fit();
     await t.click('#ev-retry');
     check(!await feedback() && await t.locator('#ev-study input:checked').count()===0,'Clear choices');
     check(await t.inputValue('#ev-study textarea')===note,'Keep reading note');
-    await fill([1,0,2,1,2]);
+    await fill([1,0,2,1,2,1]);
     await submit();
-    check((await feedback()).includes('5/5') && (await feedback()).includes('unscored'),'Assessment retry');
+    check((await feedback()).includes('6/6') && (await feedback()).includes('unscored') && !await t.locator('#ev-revise[open]').count(),'Assessment retry');
     await save('assessment');
     await t.fill('#ev-study textarea',note+' Revised.');
     check(!await feedback(),'Stale download after edit');
