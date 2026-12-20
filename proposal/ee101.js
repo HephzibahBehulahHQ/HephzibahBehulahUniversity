@@ -27,6 +27,8 @@
       Number.isFinite(v) && v >= ranges[i][0] && v <= ranges[i][1]);
   }
 
+  const display = value => value !== 0 && Math.abs(value)<0.001 ? Number(value.toPrecision(5)).toString() : value.toFixed(4);
+
   function solve([vin, r1, r2]) {
     const current = vin / (r1 + r2);
     return { volts: current * r2, mA: current * 1000, mW: vin * current * 1000 };
@@ -35,7 +37,7 @@
   // Reject malformed drafts before replacing anything. Recompute all derived results.
   function readFile(text) {
     const obj = JSON.parse(text);
-    if (obj?.format !== fileVersion || !Array.isArray(obj.readings) || obj.readings.length > 12 ||
+    if (obj?.format !== fileVersion || obj.module !== moduleId || !Array.isArray(obj.readings) || obj.readings.length > 12 ||
         !Array.isArray(obj.notes) || obj.notes.length !== 3 ||
         !obj.notes.every(s => typeof s === 'string' && s.length <= 1200)) throw Error('Invalid draft');
     const readings = obj.readings.map(row => {
@@ -79,7 +81,7 @@
         <a class="ee-link" href="https://www.youtube.com/watch?v=BcO4qiDTLN4" target="_blank" rel="noopener noreferrer">Watch this lesson on YouTube ↗</a><br><a class="ee-link" href="${channel}" target="_blank" rel="noopener noreferrer">Visit Hephzibah Behulah on YouTube ↗</a>
       </div>
     </div>
-    <details class="ee-details"><summary>Read the timed transcript</summary>
+    <a class="ee-link" href="https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel" target="_blank" rel="noopener noreferrer">OpenStax · Series resistance and voltage drops ↗</a><details class="ee-details"><summary>Read the timed transcript</summary>
       ${transcript.map(([time,text])=>`<p><b>${clockLabel(time)}</b> ${text}</p>`).join('')}
     </details>`;
   }
@@ -258,7 +260,7 @@
       const item = document.createElement('div');
       item.className = 'ee-reading';
       const text = document.createElement('span');
-      text.textContent = `Trial ${i+1} · ${v} V · R₁ ${a} Ω · R₂ ${b} Ω\nPredicted ${row.prediction} V · Calculated ${result.volts.toFixed(4)} V · ${result.mA.toFixed(4)} mA · ${result.mW.toFixed(4)} mW total`;
+      text.textContent = `Trial ${i+1} · ${v} V · R₁ ${a} Ω · R₂ ${b} Ω\nPredicted ${row.prediction} V · Calculated ${display(result.volts)} V · ${display(result.mA)} mA · ${display(result.mW)} mW total`;
       const remove = document.createElement('button');
       remove.textContent = 'Remove';
       remove.setAttribute('aria-label','Remove trial ' + (i+1));
@@ -394,13 +396,13 @@
       if(native.disabled)status.textContent='Use ordinary decimal values for simulator export.';
       const [v,a,b]=values;
       const result=solve(values);
-      output.textContent=`Vout = ${result.volts.toFixed(4)} V · I = ${result.mA.toFixed(4)} mA · Total power = ${result.mW.toFixed(4)} mW`;
+      output.textContent=`Vout = ${display(result.volts)} V · I = ${display(result.mA)} mA · Total power = ${display(result.mW)} mW`;
       if (v>0) {
         share.hidden=false;
         share.querySelector('.ee-scale span').style.width=(100*a/(a+b))+'%';
         const labels=share.querySelectorAll('.ee-legend span');
-        labels[0].textContent='R₁ drop · '+(v-result.volts).toFixed(4)+' V';
-        labels[1].textContent='R₂ drop · '+result.volts.toFixed(4)+' V';
+        labels[0].textContent='R₁ drop · '+display((v-result.volts))+' V';
+        labels[1].textContent='R₂ drop · '+display(result.volts)+' V';
       }
       if (guided) {
         pending={values,prediction:prediction.valueAsNumber};

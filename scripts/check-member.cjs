@@ -1,5 +1,7 @@
 async function verifyMember(t){
  const calls=[];
+ let releaseRead;
+ const gate=new Promise(resolve=>releaseRead=resolve);
  let progress=null,record=null,mode='ok';
  await t.route('https://*.supabase.co/**',async route=>{
   const req=route.request(),path=new URL(req.url()).pathname;
@@ -18,6 +20,7 @@ async function verifyMember(t){
    }
    return send(progress||{status:'empty'});
   }
+  if(body.action==='read')await gate;
   if(body.action==='save'){
    if(body.revision!==0||mode==='conflict')return send({status:'conflict'},409);
    record={status:'ok',document:body.document,revision:1,savedAt:new Date().toISOString()};
@@ -38,11 +41,17 @@ async function verifyMember(t){
  await loc('#otp').fill('123456');
  if(!await loc('#send').isDisabled())throw Error('resend');
  await loc('form button').last().click();
+ await loc('#module').waitFor();
+ if(!await loc('#module').isDisabled())throw Error('module selectable during initial read');
+ releaseRead();
  await wait('No cloud copy');
  await loc('#progress').click();await wait('No progress saved');
  if(await loc('#modules input').count()!==16)throw Error('lesson count');
  await loc('#modules input').first().check();
  await wait('Unsaved changes');
+ await wait('This window closes at');
+ const backup=t.waitForEvent('download');await loc('#backup').click();
+ if((await backup).suggestedFilename()!=='EE101-study-checklist.txt')throw Error('backup');
  t.once('dialog',d=>d.dismiss());await t.keyboard.press('Escape');
  if(!await loc('#modules input').first().isChecked())throw Error('dismiss');
  await t.context().setOffline(true);await loc('#save-progress').click();await wait('Offline.');await t.context().setOffline(false);
