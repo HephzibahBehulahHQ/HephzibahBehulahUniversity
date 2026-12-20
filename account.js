@@ -36,8 +36,9 @@
       el('send').onclick=sendCode;
       panel.querySelector('form').onsubmit=e=>{e.preventDefault();verify(el('otp').value)};
     }else{
-      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><button id="receipts">EE101 submission receipts</button><button id="find-review">Review and appeals</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
+      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><button id="receipts">EE101 submission receipts</button><button id="find-review">Review and appeals</button><button id="award">My EE101 certificate</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
       panel.querySelector('strong').textContent=address;
+      el('award').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected file on this device?'))run(CertificateCheck.mine)};
       el('find-review').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected file on this device?'))findReview()};
       el('receipts').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected practice file without uploading it?'))run(send=>receipts(send))};
       el('progress').onclick=()=>{if(!el('local')?.files.length || confirm('Leave the selected file on this device without uploading it?'))run(send=>checklist(send))};
@@ -185,6 +186,87 @@
     dialog.scrollTop=0;
   }
 
+const CertificateCheck=(()=>{
+  const path='/functions/v1/hephzibah-university-certificate';
+  const format=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+  const messages={
+    valid:'Valid · The register confirms this EE101 course completion code.',
+    held:'On hold · Completion cannot currently be confirmed. Check again after review.',
+    revoked:'Revoked · This code no longer confirms completion.',
+    unknown:'No matching certificate. Check the code with the person who shared it.'
+  };
+  function layout(){
+    return `<div class="pagehead"><div class="eyebrow">HEPHZIBAH BEHULAH UNIVERSITY</div>
+      <h1>Verify a certificate</h1></div>
+      <form class="ee-panel" id="certificate-check" autocomplete="off">
+      <h2>EE101 · Electrical Foundations</h2>
+      <p>Use the verification code shared by the certificate holder. A submission receipt or email sign-in code will not work here.</p>
+      <label for="verification-code">Certificate code</label>
+      <input id="verification-code" required maxlength="40" autocapitalize="off" spellcheck="false" aria-describedby="code-format">
+      <small id="code-format">Enter 36 characters including the four hyphens.</small>
+      <div class="ee-actions"><button type="submit" class="ee-primary">Check status</button><button type="reset">Clear</button></div>
+      <output role="status" aria-live="polite"></output></form>
+      <section class="ee-panel"><h2>What this check confirms</h2>
+      <p>This checks the status of an EE101 course completion code. The result cannot identify the person presenting it. The register keeps names, grades and submitted work private.</p>
+      <p>Self-study, a completed checklist and practice scores do not earn a certificate. Course enrolment is closed.</p>
+      <button data-member>Member files</button></section>`;
+  }
+  function mount(){
+    const form=document.querySelector('#certificate-check');
+    const input=form.querySelector('input'),output=form.querySelector('output'),button=form.querySelector('[type=submit]');
+    let active;
+    const clear=()=>{active?.abort();active=null;button.disabled=false;output.textContent=''};
+    form.onreset=()=>{clear();input.focus()};
+    input.oninput=clear;
+    form.onsubmit=async e=>{
+      e.preventDefault();clear();const code=input.value.trim();
+      if(!format.test(code)){output.textContent='Check the format. Enter the complete certificate code with hyphens.';input.focus();return}
+      const controller=active=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),12000);
+      output.textContent='Checking the register…';button.disabled=true;
+      try{
+        const r=await fetch(base+path,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+          signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'check',code})});
+        const data=await r.json();
+        if(!r.ok||!Object.hasOwn(messages,data.status))throw Error();
+        if(active===controller&&form.isConnected)output.textContent=messages[data.status];
+      }catch{
+        if(active===controller&&form.isConnected)output.textContent='Status unavailable. Check your connection and try again. No result has been confirmed.';
+      }finally{clearTimeout(timer);if(active===controller){button.disabled=false;active=null}}
+    };
+  }
+  async function mine(send){
+    const res=await send(path,{action:'mine'});
+    if(!res)return;
+    if(res.code===401){end();show();note('Sign in again to check your record.');return}
+    if(!res.ok||!Object.hasOwn(messages,res.data.status)){note('Certificate status unavailable. Try again later.');return}
+    const {status:state,code,issuedAt}=res.data;
+    const empty=state==='unknown';
+    if(!empty&&(!format.test(code)||!Number.isFinite(Date.parse(issuedAt))))throw Error();
+    stage='certificate';
+    panel.innerHTML='<h3 tabindex="-1">EE101 · Course completion</h3><p id="award-state"></p><div id="award-record"></div><button id="award-back">Back to files</button>';
+    el('award-state').textContent=empty?'No EE101 certificate is on record for this account.':messages[state];
+    if(!empty){
+      const date=new Date(issuedAt).toISOString().slice(0,10);
+      const box=el('award-record');
+      const detail=document.createElement('p');detail.textContent='Issued '+date+' · Verification code '+code;box.append(detail);
+      if(state==='valid'){
+        const help=document.createElement('p');help.textContent='Share this code only if you want someone to check its status. The file stays on this device after sign-out.';box.append(help);
+        const download=document.createElement('button');download.textContent='Download verification record';
+        download.onclick=()=>{
+          const text=['Hephzibah Behulah University','EE101 · Electrical Foundations','Course completion verification record','Issued '+date,'Code '+code,'Check current status at https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/verify','This record does not verify the identity of the presenter.'].join('\n');
+          const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download='EE101-verification.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+          note('Download requested. Check your device.');
+        };
+        box.append(download);
+      }
+    }
+    el('award-back').onclick=()=>{stage='files';show();cloud()};
+    note('');panel.querySelector('h3').focus();dialog.scrollTop=0;
+  }
+  return {layout,mount,mine};
+})();
+window.CertificateCheck=CertificateCheck;
   function findReview(){
     stage='review';
     panel.innerHTML='<h3>EE101 · Review and appeals</h3><p>Enter a receipt from your own submission or an assignment you have been authorised to review.</p><form><label>Receipt ID<input id="receipt-id" autocomplete="off" maxlength="36" required></label><button>Open review</button></form><button id="review-back">Back to files</button>';

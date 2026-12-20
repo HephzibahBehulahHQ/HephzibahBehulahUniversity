@@ -125,11 +125,12 @@ else if(type==='research'){html=crumbs([['Research & projects']])+heading('RESEA
 ['05 · Reflection','Where could your method fall short? Describe what you would change next time.'],
 ['06 · Sharing','Remove personal details and obtain permission before sharing anyone else’s work.']
 ].map(([t,p])=>`<div class="card"><h2>${t}</h2><p>${p}</p></div>`).join('')}</div>`;}
+else if(type==='verify')html=CertificateCheck.layout();
 else if(type==='support'){html=crumbs([['Study help']])+heading('STUDY HELP','Using the campus','Choose a topic for instructions.')+`<div class="grid">
 <a class="card" href="#/films"><h2>Videos and transcripts</h2><p>Choose Play to watch. Select Open lesson and expand the timed transcript to read at your own pace.</p></a>
 <a class="card" href="#/lesson/EE101/EE101-M2-L4"><h2>Restore your readings</h2><p>Choose Open file and select the JSON file you downloaded from the lab. If a file fails to open, your current notes stay in place.</p></a>
 <a class="card" href="#/"><h2>Motion and contrast</h2><p>Use the pause button in the header to stop background movement. Use the circle beside it to switch between light and dark themes.</p></a></div>
-<div class="box"><h2>Study access</h2><p>You can study without an account. Formal enrolment is closed. Independent study does not earn academic credit or a certificate.</p></div>`;}
+<div class="box"><h2>Study access</h2><p>You can study without an account. Formal enrolment is closed. Independent study does not earn academic credit or a certificate.</p><a class="ee-link" href="#/verify">Verify a certificate →</a></div>`;}
 else return missing();
 app.innerHTML=(type==='lesson'||!type)?html:`<section class="container">${html}</section>`;
 document.title=(app.querySelector('h1')?.innerText.replace(/\s+/g,' ').trim()||'Campus')+' · Hephzibah Behulah University';
@@ -142,6 +143,7 @@ if(type==='lesson'&&id==='EE101'){
 }
 if(type==='practice'&&id==='EE101')SensorPractice.mount();
 if(type==='assignment'&&id==='EE101')EELoadCase.mount();
+if(type==='verify')CertificateCheck.mount();
 if(type==='lesson'&&id==='EE101'&&/^EE101-M2-L[1-4]$/.test(sub)) EE101.mount(Number(sub.slice(-1))-1);
 if(type==='lesson'&&id==='EE101'&&/^EE101-M[134]-L[1-4]$/.test(sub)) ElectricalFoundations.mount(Number(sub.split('-')[1].slice(1)),Number(sub.slice(-1)));
 if(type==='dashboard'||(id==='EE101' && (type==='course'||type==='lesson'))) EEStudyPlan.mount();
