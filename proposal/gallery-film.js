@@ -66,7 +66,7 @@
     }
     // Tess carries the loupe and follows each paper tag with her eyes.
     function tess(x,y,scale,mood,lift,tilt){
-      const surprised=mood==='!',happy=mood==='yes',thinking=mood==='?',blink=Math.cos(t*2.08)>.983;
+      const surprised=mood==='!',happy=mood==='yes',thinking=mood==='?',blink=!wide&&Math.cos(t*2.08)>.983;
       const bob=6*Math.sin(t*2.75);
       layer(x,y,tilt,()=>{
         c.beginPath();c.moveTo(-44,112);c.quadraticCurveTo(-153,192,-173,39+19*Math.sin(2*t));
@@ -80,9 +80,9 @@
         pathArm(-68,34,-128,82,-93,113);paw(-93,113);
         box(-36,46,99,69,12,pale,ink,5);text('TESS',14,80,30,ink,84);
         pathArm(82,28,149,67+lift*.36,202,lift);
-        line([[202,lift],[249,lift-86]],ink,30);line([[202,lift],[249,lift-86]],amber,16);
-        circle(265,lift-112,64,'#94f8ea44',ink,18);circle(265,lift-112,64,null,jade,9);
-        line([[229,lift-119],[239,lift-140],[254,lift-147]],white,7);paw(202,lift);
+        line([[202,lift],[220,lift-86]],ink,30);line([[202,lift],[220,lift-86]],amber,16);
+        circle(225,lift-112,64,'#94f8ea44',ink,18);circle(225,lift-112,64,null,jade,9);
+        line([[189,lift-119],[199,lift-140],[214,lift-147]],white,7);paw(202,lift);
         layer(0,-100+bob,.045*Math.sin(t*2)+(thinking?.07:surprised?-.07:0),()=>{
           for(let a of [-1,1]){
             line([[a*54,-71],[a*113,-153],[a*128,-6]],ink,8,amber);
@@ -115,7 +115,7 @@
       line([[x,y],[a,b],[u,v]],ink,47);line([[x,y],[a,b],[u,v]],amber,32);
     }
     function plan(){
-      const third=t<40&&t>=10?'B1':t<8?'?':t<105?'B1':t<115?(t<110?'B1':'B2'):t<125?'B1':t<130?'B2':'B3';
+      const third=t<8?'?':t<105?'B1':t<115?(t<110?'B1':'B2'):t<125?'B1':t<130?'B2':'B3';
       const second=t>=105&&t<110?'B2':'B1';
       box(62,302,928,522,38,ink);
       box(62,292,928,520,38,pale,ink,7);
@@ -131,7 +131,7 @@
         text(['LOBBY','WEST','EAST'][i],x,435,28,dark,165);
         if(t>=125&&t<130&&i>0)text('✓',x+74,436,30,sea);
         const jolt=wave(105,106)+wave(110,111)+wave(115,116)+wave(125,126)+wave(130,131);
-        mark(tags[i],x,514-(i===0?0:15*jolt),.92,here&&i>0&&t>49&&t<55);
+        mark(tags[i],x,520-(i===0?0:10*jolt),.89,false);
         mark(['A1','B1','B2'][i],x,696,.88,t>=65&&t<80&&here);
       }
       line([[96,609],[957,609]],'#92aaa6',3);
@@ -169,8 +169,8 @@
         }
       }else if(t<40){
         pad('LOCAL LEGEND',956,40,jade);
-        mark('A1',563,1077,.8);text('Display',772,1078,51,pale,251);
-        mark('B1',563,1237,.8);text('Sensor',772,1238,51,pale,251);
+        mark('A1',586,1077,.8);text('Display',772,1078,51,pale,251);
+        mark('B1',586,1237,.8);text('Sensor',772,1238,51,pale,251);
       }else if(t<60){
         pad('FOLLOW THE TAG',954,38,jade);
         pad(t<50?'West     East':'B1     B1',1075,59);
@@ -207,7 +207,7 @@
     }
     c.save();c.lineJoin='round';c.lineCap='round';room();
     if(wide){
-      tess(252,467,1,'!',-9,-.04);
+      tess(210,467,.93,'!',13,-.04);
       text('Three marks.',825,280,89,pale,733);
       text('One missing?',825,401,89,amber,733);
       ['A1','B1','B1'].forEach((a,i)=>mark(a,602+228*i,563,1.14));
