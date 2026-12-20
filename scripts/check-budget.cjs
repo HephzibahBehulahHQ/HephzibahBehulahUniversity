@@ -30,18 +30,23 @@ async function verifyBudget(t){
     await calc();check(!await result(),'missing prediction');
     await t.check('#budget-lab [value=no]');await calc();
     check((await result()).includes('Short by €1.40')&&(await result()).includes('Credits €48.60'),'original');await fit();
+    const first=await result();check(['€315.15','Both schedules transfer €150.00','adds €16.55 in credits','Only the earlier schedule reaches'].every(x=>first.includes(x)),'timing');
     await set(2,499);check(!await result(),'stale ledger');await calc();
     check((await result()).includes('Extra €1.91')&&(await result()).includes('Review the opening amount and credit in each row.'),'change');
-    await save('#budget-result button','practice',['Year 3','€301.91','Costs €499.00','prediction']);
+    await save('#budget-result button','practice',['Year 3','€301.91','Costs €499.00','prediction','early transfer €51.00','€318.79','adds €16.88 in credits']);
     await set(2,551);await calc();check((await result()).includes('Budget shortfall'),'deficit');
     await set(2,500);
     for(const value of ['','-1','1.5','11']){
       await set(3,value);await calc();check(!await result(),'invalid rate '+value);
     }
     await set(3,0);await calc();check((await result()).includes('Closing €250.00'),'zero rate');
+    check((await result()).includes('The closing balances match.'),'timing at zero rate');
     await set(0,150);await calc();check((await result()).includes('Extra €0.00'),'exact target');
     await set(0,1);await set(1,500);await set(3,5);await calc();
     check((await result()).includes('Closing €1.16'),'half cent upward');
+    check((await result()).includes('adds €0.00 in credits'),'zero transfer');
+    await set(0,0);await set(1,510);await set(4,2);await calc();
+    check((await result()).includes('Base €20.50 + credit €1.03 = €21.53'),'early credit rounding');
     await t.click('#budget-lab [type=reset]');
     check(!await result()&&await t.inputValue('#budget-lab [name=b0]')==='100','reset');
     await go('Take the budget assessment',4);
