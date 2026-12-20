@@ -28,10 +28,12 @@ window.PythonValues = (() => {
     ["Which pair satisfies both checks?",["4 packs and 10 loose","6 packs and 2 loose","5 packs and 4 loose"],2,"Only 5 × 6 + 4 totals 34 with a remainder below six."],
     ["Why exclude a zero pack size?",["The result would become text","Integer division by zero raises an error","Zero means a single large pack"],1,"No quotient is defined for division by zero. Python raises ZeroDivisionError."]
   ];
+  const transfer="A second program reports four packs and ten loose badges from 34 badges at size six. Reconstruct the total. Give a second check that rejects this output and justify why both checks together identify a unique answer.";
+  const explanation="Both 4 × 6 + 10 and 5 × 6 + 4 give 34. Ten loose badges violate the remainder bound. With whole counts and a positive size, changing the pack count by even one forces the remainder to move by at least one full pack. Two remainders between zero and size minus one cannot differ by that much.";
   const assessment='<h1>Count the art club packs</h1><div class="read"><p>'+scenario+'</p>' + 
     '<p>Use fictional numbers only. This self-check awards no credit. Download your answers for private review before leaving. Editing clears the result.</p>'+
     '<form class="ai-form" id="py-values-test">'+questions.map(([q,options],i)=>'<fieldset><legend>'+q+'</legend>'+options.map((a,j)=>'<label><input required type="radio" name="valuesq'+i+'" value="'+j+'"> '+a+'</label>').join('')+'</fieldset>').join('')+
-    '<label>Write the two count expressions, verify the total, state one input assumption and cite the example or reading.<textarea required rows="5" maxlength="1600"></textarea></label><button>Check my answers</button></form><section class="ai-form" id="py-values-feedback"></section></div>';
+    '<h2>Apply the rule to a new case</h2><p>'+transfer+'</p><label>Include your reasoning for the new case in this unscored note. Write the two count expressions, verify the total, state one input assumption and cite the example or reading.<textarea required rows="5" maxlength="1600"></textarea></label><button>Check my answers</button></form><section class="ai-form" id="py-values-feedback"></section></div>';
   function layout(i){return [intro,worked,practice,assessment][i-1]}
 
 
@@ -97,6 +99,7 @@ window.PythonValues = (() => {
           if(ok)score++;
           return q+' You chose '+opts[choice]+'. '+(ok?'Correct. ':'Review. Answer — '+opts[key]+'. ')+why;
         });
+        lines.push(transfer,'Compare your reasoning. '+explanation);
         lines.push('Only the five choices are scored. Check your note for five packs, four loose, a total of 34, a positive pack size and a source. Edit any answer and check again to retry.');
         show(feedback,score+'/5 · Self-check',[scenario,...lines],'answers','Unscored working\n'+note.value);
       };
