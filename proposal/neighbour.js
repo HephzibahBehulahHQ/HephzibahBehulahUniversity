@@ -10,13 +10,34 @@ window.NeighbourStudy = (() => {
     link(1,'Start module 3') + link(4,'Close reading assessment') + '</section>';
   const frameTask = 'Compare “Do this” in verse 28 with “Go and do likewise” in verse 37. Who speaks and who is addressed? Trace what each instruction points back to. Does the story replace the earlier command or show one way to carry it out? Defend your reading and name one limit.';
   const frameReading = 'Jesus addresses the lawyer both times. In verses 27–28, the instruction follows the lawyer’s answer about loving God and neighbour. In verses 36–37, it follows his identification of mercy. One reading is that the parable makes the neighbour command concrete. The bandaging in verse 34 and the provision in verse 35 show how care can continue. The change in emphasis alone cannot establish that the earlier command has been withdrawn.';
+  const studio = 'https://adigunbible.hephzibahbehulah.com/';
+  const paraphrase = 'The lawyer identifies the one who showed mercy. Jesus tells him to act in the same way.';
+  const observation = 'Luke 10:37 in the World English Bible Classic gives the instruction “Go and do likewise.” The lesson retells it in the third person. The change from direct speech to reported speech is observable. Its effect on the reader is an interpretation.';
+  const comparison = `<section id="ev-editions"><h2>Whose words are these?</h2>
+    <p><strong>Open route · No sign-in needed.</strong> Read <a class="ee-link" href="${source}" target="_blank" rel="noopener noreferrer">Luke 10:36–37 in the World English Bible Classic ↗</a>. Compare the final instruction with the campus retelling below. You can finish here using only these two texts.</p>
+    <p><strong>Lesson paraphrase.</strong> ${paraphrase}</p>
+    <details class="ai-day"><summary>Optional comparison with a named edition in AdigunBible</summary>
+      <p><a class="ee-link" href="${studio}" target="_blank" rel="noopener noreferrer">Open the AdigunBible overview ↗</a>. The full reading Studio is separate from the University. It requires sign-in or an available four-minute trial. Neither is required for this exercise.</p>
+      <p>If you have access, locate Luke 10:37. Compare the instruction in a named edition with the open text. Record the exact edition label and any review status you see. AdigunBible is the reader here. Its original mixed text, the separate Adigun Edition and a named translation such as American Standard Version 1901 are distinct. A language setting alone cannot identify a translation.</p>
+      <p>If the verse falls back to another text, the edition is unclear or access ends, use the open route. Attribute only wording you can verify for this verse. Never infer the edition from a similar phrase.</p>
+    </details>
+    <p>Both links open a new tab. Return to this University tab, record your comparison and choose <strong>Trace the four scenes</strong> below for Lesson 2. Nothing transfers automatically.</p>
+    <form class="ai-form" id="ev-compare" autocomplete="off">
+      <fieldset><legend>What kind of evidence does the lesson retelling provide?</legend>
+      <label><input type="radio" name="attribution" value="edition" required> A verbatim quotation from a second Bible edition</label>
+      <label><input type="radio" name="attribution" value="retelling" required> A paraphrase to check against the named passage</label></fieldset>
+      <label>Observation. Name each text and cite verse 37. Compare who speaks and how the instruction is reported. Use your own words.<textarea name="detail" rows="3" maxlength="700" required></textarea></label>
+      <label>Interpretation. Does the wording affect how you understand the instruction? Give a reason and one limit.<textarea name="reading" rows="3" maxlength="700" required></textarea></label>
+      <p>No credit. Use passage details only. Leave out personal and account information. Leaving clears your answers. Download your private record first and reopen it in a text editor.</p>
+      <button>Check attribution</button>
+    </form><div id="ev-compare-feedback" role="status"></div></section>`;
   const lessonOne = '<h2>Whose question is it?</h2><p>' + read + '</p>' +
     '<p>Read verses 25–28 first. A lawyer asks Jesus about eternal life. Their conversation turns to loving God and neighbour. In verse 29 the lawyer asks whom he should regard as his neighbour.</p>' +
     '<p>Read verses 36–37 again with the injured man at the centre. Who asks the question now? Underline the words in your own notes that show what the Samaritan did.</p>' +
     '<p>The film retells the parable. The route is an illustration. Use the passage to check each claim. You can complete this study with the reading alone.</p>' +
     '<section id="ev-frame"><h2>Read the edges of the story</h2><p>The retelling begins at verse 29. Read the exchange immediately before it, then return to the ending. The quoted phrases below use the World English Bible Classic.</p>' +
     '<p>' + frameTask + '</p><p>Make two columns in your private notes. Put the words and their verse numbers on one side and your interpretation on the other.</p>' +
-    '<details class="ai-day"><summary>Compare one reading with yours</summary><p>' + frameReading + '</p><p>Revisit your claim. Which words could support another reading? Explain where the text leaves a question open.</p></details></section>';
+    '<details class="ai-day"><summary>Compare one reading with yours</summary><p>' + frameReading + '</p><p>Revisit your claim. Which words could support another reading? Explain where the text leaves a question open.</p></details></section>' + comparison;
   const cases = [
     ['30–32 · What did they see?', 'Robbers leave a traveller badly injured on the road from Jerusalem to Jericho. A priest and then a Levite see him and pass by on the other side.', 'The passage supplies the actions. It gives no reason for either decision. Leave their motives open.'],
     ['33–34 · Where does the path turn?', 'The Samaritan also sees the man. He feels compassion, approaches him, bandages his wounds and takes him to an inn on his own animal.', 'Seeing alone cannot distinguish the three. Compare the verbs after each encounter. Approaching the man makes the next act of care possible.'],
@@ -81,7 +102,34 @@ window.NeighbourStudy = (() => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
+  function mountComparison(form) {
+    const result = document.getElementById('ev-compare-feedback');
+    const notes = [...form.querySelectorAll('textarea')];
+    form.oninput = () => {
+      notes.forEach(field => field.setCustomValidity(''));
+      result.replaceChildren();
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      notes.forEach(field => field.setCustomValidity(field.value.trim() ? '' : 'Add a short passage note.'));
+      if (!form.reportValidity()) return;
+      const correct = form.elements.attribution.value === 'retelling';
+      const response = correct ? 'Correct. Cite the lesson as a paraphrase.' : 'Review. Retelling a passage does not establish a second translation.';
+      const feedback = response + ' ' + observation + ' Your notes and any edition labels are unverified. Check each attribution against the source, then edit and try again.';
+      result.innerHTML = '<p tabindex="-1"></p><button type="button">Download comparison</button>';
+      const text = result.querySelector('p');
+      text.textContent = feedback;
+      result.querySelector('button').onclick = () => save('comparison', [
+        'Hephzibah Behulah University · EV101-M3-L1 · No credit', citation, source,
+        'Lesson paraphrase · ' + paraphrase, feedback,
+        'Observation · ' + notes[0].value.trim(), 'Interpretation · ' + notes[1].value.trim()
+      ]);
+      text.focus();
+    };
+  }
   function mount() {
+    const compare = document.getElementById('ev-compare');
+    if (compare) mountComparison(compare);
     const form = document.getElementById('ev-study');
     if (!form) return;
     const output = document.getElementById('ev-feedback');
