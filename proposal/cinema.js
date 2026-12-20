@@ -91,6 +91,8 @@ function gallery(full=false) {
     ${[0,65,120].map(time=>window.stories.filter(e=>['divider','fees','leakage','neighbour','square','family'].includes(e.key)).map(e=>`<button data-play="${e.key}" data-start="${time}" aria-label="${e.title} at ${clockLabel(time)}"><span>▶ ${clockLabel(time)}</span></button>`).join('')).join('')}</div>
     <p>New · Where did half the current go?</p>
     <div class="ee-actions">${[0,72,112].map((time,i)=>`<button data-play="loop" data-start="${time}">${clockLabel(time)} · ${['The mystery','Predict','Reverse the puzzle'][i]}</button>`).join('')}</div>
+    <p>Series and parallel · Compare two circuits</p>
+    <div class="ee-actions">${[0,48,104].map((time,i)=>`<button data-play="paths" data-start="${time}">${clockLabel(time)} · ${['Series','Parallel','Open a branch'][i]}</button>`).join('')}</div>
     <p>Open any lesson above for the timed transcript and practice activity.</p>
     <a class="ee-link" href="https://www.youtube.com/@hephzibahbehulah">Hephzibah Behulah on YouTube ↗</a></section>`:''}
   </section>`;

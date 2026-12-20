@@ -4,6 +4,8 @@ Deliver and operate the entire University, from first visit through verified lea
 
 ## Release ledger
 
+- [EE101-M3-L1](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M3-L1) adds the eighth campus film. The [public classroom](https://www.youtube.com/watch?v=rGiY4_yXwAE) carries the same lesson in position three under Elektroniker. Studio accepted the English timed captions. [Production record](EE101-PATHS.md).
+
 - The [EE101 course](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/EE101) provides four sets of notes, a direct start, four formative module assessments and a [guided AdigunSimulator workshop](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/workshop/EE101). Both EE101 films are in catalogue order in Elektroniker. Follow [faculty product assignments](FACULTY-PRODUCTS.md) and paired publishing rules in AGENTS.md.
 
 - [EE101 Module 1](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M1-L1) adds the seventh original campus film, synchronized captions, a text alternative and a current prediction exercise. [Production evidence](EE101-LOOP.md).

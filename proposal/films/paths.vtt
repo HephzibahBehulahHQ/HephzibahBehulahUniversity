@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Both boxes contain a 1 kΩ resistor and a 2 kΩ resistor. Both use 6 V. Box A draws 2 mA. Box B draws 9 mA. How?
+
+00:00:08.000 --> 00:00:16.000
+Trace the gold markers from the positive terminal. They show conventional current. There is only one path back to the source.
+
+00:00:16.000 --> 00:00:24.000
+Both resistors carry the full loop current. The first resistor transfers energy to heat. It does not take a bite out of the charge.
+
+00:00:24.000 --> 00:00:32.000
+The resistors are in series. Their resistances add to 3 kΩ. Divide the source voltage by the total resistance.
+
+00:00:32.000 --> 00:00:40.000
+Six volts divided by 3 kΩ gives 2 mA. Now use that current to find the voltage across each resistor.
+
+00:00:40.000 --> 00:00:48.000
+The first drop is 2 mA times 1 kΩ, or 2 V. The second is 4 V. Together they account for the full 6 V.
+
+00:00:48.000 --> 00:00:56.000
+Each resistor now connects between the same two nodes. Look for two paths from the top rail to the return.
+
+00:00:56.000 --> 00:01:04.000
+Both branches have the full 6 V across them. Different resistances can draw different currents at the same voltage.
+
+00:01:04.000 --> 00:01:12.000
+Divide 6 V by 1 kΩ. The first branch carries 6 mA. Predict the current through the second branch.
+
+00:01:12.000 --> 00:01:20.000
+The second branch has 2 kΩ. It carries 3 mA, half the current in the first branch. The two paths meet again.
+
+00:01:20.000 --> 00:01:28.000
+Add the branch currents. The source supplies 6 mA plus 3 mA, or 9 mA. Both mystery meters were right.
+
+00:01:28.000 --> 00:01:36.000
+Divide the source voltage by the total current. Six volts divided by 9 mA gives about 0.667 kΩ. That is less than either branch.
+
+00:01:36.000 --> 00:01:44.000
+Putting a second path in parallel lowers the equivalent resistance. Here the source current rises from 2 mA to 9 mA when we rewire the pair.
+
+00:01:44.000 --> 00:01:52.000
+Imagine the 2 kΩ branch opens. The source stays at 6 V. Does all current stop? Predict what the source meter will read.
+
+00:01:52.000 --> 00:02:00.000
+The open branch carries no current. The 1 kΩ branch still has 6 V across it, so the source now supplies 6 mA.
+
+00:02:00.000 --> 00:02:08.000
+Reconnect the second branch and the total returns to 9 mA. Try the same parts in series and parallel in the lab. Explain both readings.
