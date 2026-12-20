@@ -32,3 +32,12 @@ Treat personal playlists as out of scope. Never publish private saved videos to 
 | Evangelist | Biblical Studies | EV101-M3-L1 | [Who acted as a neighbour?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV101/EV101-M3-L1) |
 | Politics | Civic Education & Institutions | PO101-M2-L1 | [Who decides on a federal bill?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/PO101/PO101-M2-L1) |
 | Evangelist | Ministry & Community Care | EV104-M1-L1 | [The eight-minute family meeting](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV104/EV104-M1-L1) |
+
+## Verified public videos
+
+- [EE101-M2-L1](https://www.youtube.com/watch?v=BcO4qiDTLN4)
+- [TR102-M3-L1](https://www.youtube.com/watch?v=FLeCxrv9_OQ)
+- [AI103-M4-L1](https://www.youtube.com/watch?v=XpkxsOne2Ao)
+- [EV101-M3-L1](https://www.youtube.com/watch?v=w-_U9UTQN1I)
+- [PO101-M2-L1](https://www.youtube.com/watch?v=GLaj3LH9v_E)
+- [EV104-M1-L1](https://www.youtube.com/watch?v=9rvDuTLEXh0)

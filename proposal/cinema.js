@@ -13,7 +13,7 @@ function filmLesson(e) {
     <a class="ee-link" href="#/films">← Animation library</a>
     <h1>${e.title}</h1>
     <div class="ee-intro">
-      <video controls playsinline preload="metadata" poster="assets/${e.key}.png" aria-label="${e.title}">
+      <video controls playsinline preload="metadata" poster="assets/${e.key}.png?v=6" aria-label="${e.title}">
         <source src="films/${e.key}.mp4" type="video/mp4">
         <track kind="captions" label="English" srclang="en" src="films/${e.key}.vtt">
         <a href="films/${e.key}.mp4">Open film</a>
@@ -23,7 +23,7 @@ function filmLesson(e) {
         <h2>${e.goal}</h2>
         <p>${e.source}</p>
         ${e.url?'<a class="ee-link" target="_blank" rel="noopener noreferrer" href="'+e.url+'">Read the primary source ↗</a>':''}
-        <a class="ee-link" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@hephzibahbehulah">YouTube classroom ↗</a>
+        ${youtubeLesson(e)}
       </div>
     </div>
     <details class="ee-details"><summary>Read the timed transcript</summary>
@@ -73,12 +73,12 @@ function entrance() {
 function gallery(full=false) {
   const tiles=window.stories.map(e=>`<article class="film-tile">
     <button class="watch-film" data-play="${e.key}" aria-label="Play ${e.title}">
-      <img src="assets/${e.key}.png" alt="" width="540" height="960">
+      <img src="assets/${e.key}.png?v=6" alt="" width="540" height="960">
       <span>▶ Play · 2:08</span>
     </button>
     <div class="film-copy"><small>${e.brand} · ${e.id.split('-')[0]}</small>
     <h3>${e.title}</h3>
-    <a class="ee-link" href="${lessonLink(e)}">Open lesson →</a></div>
+    <a class="ee-link" href="${lessonLink(e)}">Open lesson →</a><br>${youtubeLesson(e)}</div>
   </article>`).join('');
   return `<section class="film-home" aria-label="Watch six animated lessons">
     <div class="film-heading"><h2>Watch the lessons</h2>
@@ -121,3 +121,8 @@ document.addEventListener('click',event=>{
   if(start)video.currentTime=start;
   video.play().catch(()=>{ /* Native controls remain available. */ });
 });
+
+function youtubeLesson(e){
+  const id=videoIds[e.id];
+  return id ? `<a class="ee-link" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>` : "";
+}

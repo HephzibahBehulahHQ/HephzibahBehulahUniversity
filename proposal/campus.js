@@ -6,7 +6,14 @@ const facultyPlaylists = {
   "evangelist": "PLPEMHlqVFLRg",
   "politics": "PLJXofMz1ncQI"
 };
-const videoIds = {'EE101-M2-L1':'BcO4qiDTLN4'};
+const videoIds = {
+  "EE101-M2-L1": "BcO4qiDTLN4",
+  "TR102-M3-L1": "FLeCxrv9_OQ",
+  "AI103-M4-L1": "XpkxsOne2Ao",
+  "EV101-M3-L1": "w-_U9UTQN1I",
+  "PO101-M2-L1": "GLaj3LH9v_E",
+  "EV104-M1-L1": "9rvDuTLEXh0"
+};
 function folderRow(items,routeName,selected,deepest) {
   return `<div class="folder-row folders-${routeName}">${items.map(item=>{
     const title=item.brand||item.name||item.id;
@@ -20,7 +27,7 @@ function courseMedia(c){
   return c.modules.flatMap((m,mi)=>m.lessons.map((l,li)=>{
     const e=window.stories.find(s=>s.id===l.id);
     if(!e)return '';
-    const image=e.key==='divider'?'assets/EE101.png':'assets/'+e.key+'.png';
+    const image=e.key==='divider'?'assets/EE101.png':'assets/'+e.key+'.png?v=6';
     return `<article class="lesson-feature">
       <button data-play="${e.key}" aria-label="Play ${esc(e.title)}"><img alt="" src="${image}"></button>
       <div><b>MODULE 0${mi+1} / LESSON 0${li+1} · 2 MIN 08 SEC</b>
@@ -76,7 +83,7 @@ else if(type==='department'){const x=all.find(x=>x.d.id===id);if(!x)return missi
 else if(type==='catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','A path for every curiosity.','Browse 50 course outlines across 25 departments. Look for courses with video lessons.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Try circuits, scripture, policy…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><p class="muted" id="results-count"></p><div id="results" class="grid"></div>`;}
 else if(type==='course'){const x=find(id);if(!x)return missing();html=treeView(x.f,x.d,x.c);}
 else if(type==='module'){const x=find(id),m=x?.c.modules.find(v=>v.id===sub);if(!m)return missing();html=crumbs([[x.f.brand,route('faculty/'+x.f.id)],[x.c.id,route('course/'+id)],[m.id]])+heading(m.id,m.title,m.outcome)+`<div class="split"><div class="box"><h2>Lessons and activities</h2>${m.lessons.map((l,i)=>`<a class="module" href="${route('lesson/'+id+'/'+l.id)}"><b>0${i+1}</b><span style="flex:1;color:var(--text)">${esc(l.title)}<br><small class="muted">${studyKind(l.id)}</small></span><span>Open →</span></a>`).join('')}</div><aside class="box"><h2>Study activity</h2><p class="muted">${m.hours} learner hours</p><p class="muted">${esc(m.activity)}</p></aside></div>`;}
-else if(type==='lesson'){const x=find(id),m=x?.c.modules.find(v=>v.lessons.some(l=>l.id===sub)),l=m?.lessons.find(v=>v.id===sub);if(!l)return missing();const story=window.stories.find(e=>e.id===sub);html=`<section class="study"><aside class="outline"><a href="${route('course/'+id)}">← ${esc(x.c.title)}</a><div class="eyebrow">COURSE OUTLINE</div>${x.c.modules.map(mod=>`<strong>${esc(mod.title)}</strong>${mod.lessons.map(lesson=>`<a href="${route('lesson/'+id+'/'+lesson.id)}">${esc(lesson.title)}</a>`).join('')}`).join('')}</aside><article class="lesson"><div><div class="path">${esc(x.f.brand)} / ${id} / ${m.id}</div>${id==='EE101'&&m.id==='EE101-M2'?EE101.layout(m.lessons.indexOf(l)):story?filmLesson(story):`<h1>${esc(l.title)}</h1><div class="read"><h2>Study outline</h2><p>${esc(m.outcome)}</p><h3>Independent activity</h3><p>${esc(m.activity)}</p><h3>In your notebook</h3><p>${['Define the main terms in your own words. Cite the source you used and give an example.','Choose an example. Show each step and explain how you checked the result.','Change one assumption in your example. Predict what will change, then compare your prediction with the result.','Collect your work and sources. Identify one limitation and describe how you would address it.'][m.lessons.indexOf(l)]}</p><a class="ee-link" href="#/research">Organise your project evidence →</a></div>`}<a class="cta" href="${route('module/'+id+'/'+m.id)}">Back to module →</a></div></article></section>`;}
+else if(type==='lesson'){const x=find(id),m=x?.c.modules.find(v=>v.lessons.some(l=>l.id===sub)),l=m?.lessons.find(v=>v.id===sub);if(!l)return missing();const story=window.stories.find(e=>e.id===sub);html=`<section class="study"><aside class="outline"><a href="${route('course/'+id)}">← ${esc(x.c.title)}</a><div class="eyebrow">COURSE OUTLINE</div>${x.c.modules.map(mod=>`<strong>${esc(mod.title)}</strong>${mod.lessons.map(lesson=>`<a href="${route('lesson/'+id+'/'+lesson.id)}">${esc(lesson.title)}</a>`).join('')}`).join('')}</aside><article class="lesson"><div><div class="path"><a href="#/faculty/${x.f.id}">${esc(x.f.brand)}</a> / <a href="#/department/${x.d.id}">${esc(x.d.name)}</a> / <a href="#/course/${id}">${id}</a> / <a href="#/module/${id}/${m.id}">${m.id}</a></div>${id==='EE101'&&m.id==='EE101-M2'?EE101.layout(m.lessons.indexOf(l)):story?filmLesson(story):`<h1>${esc(l.title)}</h1><div class="read"><h2>Study outline</h2><p>${esc(m.outcome)}</p><h3>Independent activity</h3><p>${esc(m.activity)}</p><h3>In your notebook</h3><p>${['Define the main terms in your own words. Cite the source you used and give an example.','Choose an example. Show each step and explain how you checked the result.','Change one assumption in your example. Predict what will change, then compare your prediction with the result.','Collect your work and sources. Identify one limitation and describe how you would address it.'][m.lessons.indexOf(l)]}</p><a class="ee-link" href="#/research">Organise your project evidence →</a></div>`}<a class="cta" href="${route('module/'+id+'/'+m.id)}">Back to module →</a></div></article></section>`;}
 else if(type==='dashboard'){html=crumbs([['My study space']])+heading('MY STUDY SPACE','Continue learning','Open a lesson, run a calculation or pick up your saved work.')+`<div class="grid">
 <a class="card" href="#/films"><h2>Watch a lesson</h2><p>Choose an animation or jump to a specific scene.</p></a>
 <a class="card" href="#/lesson/EE101/EE101-M2-L3"><h2>Electrical lab</h2><p>Predict a voltage, compare readings and record evidence.</p></a>
