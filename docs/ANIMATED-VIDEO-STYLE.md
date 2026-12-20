@@ -1,5 +1,7 @@
 # Animated teaching style · reference-led direction
 
+> **Owner rule · 20 December 2026** · Every University video must teach through engaging animation, run at least 120 seconds and show both the official logo and a separate watermark throughout. This applies to every brand and format. Reference clip lengths do not set production targets. See [AGENTS.md](../AGENTS.md).
+
 ## Owner's selected direction
 
 The owner supplied two clips as examples and confirmed this type of animated explanation should extend across all five brands and their subjects. The clips are style references; ownership/licensing for reproduction has not been established. Do not copy their recordings, characters, soundtrack or artwork without permission. Create original diagrams, movement, scripts and graphics.
@@ -27,7 +29,7 @@ Friendly original mascots can guide attention but are optional. A character movi
 ## Export and accessibility contract
 
 - Start with a1080×1920vertical master for the brief animated series, not an enlarged360pxsource. Retain vector diagrams/source animation for clean rendering. Usually30fps; use higher frame rate only where motion benefits.
-- Core formats:30–60second concept and60–90second brief explainer. These are editorial targets, not claims about current platform length rules. Longer4–8minute native-lab lessons are optional companions, outside the daily ten-brief-video baseline.
+- Concepts and animated explainers each run at least two minutes. Use longer lessons for complete demonstrations. Check every export, including cutdowns, for duration, logo and watermark.
 - Keep essential material away from platform UI overlays; verify actual YouTube/X/Facebook/Instagram crops, captions and limits at publishing time. Do not reuse one crop without checking it.
 - Clear narration when chosen, accurate captions, separate transcript and reviewed numerals/units. Leave enough time to read each label. The source audio has not been reviewed, so its sound style is not prescribed.
 - Maintain contrast, avoid distracting flashes, make meaning understandable without colour alone and provide a non-motion explanatory alternative on the University lesson.
@@ -35,7 +37,7 @@ Friendly original mascots can guide attention but are optional. A character movi
 
 ## Ten-video daily baseline
 
-Default: **two animated briefs per brand daily = ten videos total**, with broader rotations through departments rather than repeatedly covering the same topic. Suggested mix: five30–60second concepts and five60–90second explanations. A seven-day calendar produces70useful releases. More can follow demonstrated production/review capacity; the plan does not assume ten videos per brand per day.
+Default: **two animated briefs per brand daily = ten videos total**, with broader rotations through departments rather than repeatedly covering the same topic. Suggested mix of five concepts and five explainers, each at least two minutes. A seven-day calendar produces70useful releases. More can follow demonstrated production/review capacity; the plan does not assume ten videos per brand per day.
 
 | Brand | Meaningful animated formats | First examples |
 |---|---|---|

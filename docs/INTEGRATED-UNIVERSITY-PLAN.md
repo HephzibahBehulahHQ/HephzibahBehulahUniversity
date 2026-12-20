@@ -1,5 +1,7 @@
 # One integrated University plan
 
+> **Owner rule · 20 December 2026** · Every University video must teach through engaging animation, run at least 120 seconds and show both the official logo and a separate watermark throughout. This applies to every brand and format. Reference clip lengths do not set production targets. See [AGENTS.md](../AGENTS.md).
+
 ## Purpose and current status
 
 This document combines the existing proposal in PR1 with the owner's later requirements: five brand faculties; at least five departments per faculty; beginner-to-advanced learning; real video teaching and practical assessment; clean cinematic interfaces; consistent compact accounts and private project storage; and publication through University, YouTube, LinkedIn and the corporate website.
@@ -92,7 +94,7 @@ Every asset records faculty/department/course/module/lesson identifiers; title; 
 
 See the separate [YouTube Channel Ideas README](YOUTUBE-CHANNEL-IDEAS-README.md) for a 10 video/day editorial and production plan across all brands.
 
-The owner’s subsequent animated examples refine the social format to five short concepts plus five 60–90 second animated explainers daily. See [animated teaching direction](ANIMATED-VIDEO-STYLE.md). Longer course lectures remain separate reviewed teaching assets.
+The owner’s subsequent animated examples refine the social format to five animated concepts plus five animated explainers daily, each at least 120 seconds. See [animated teaching direction](ANIMATED-VIDEO-STYLE.md). Longer course lectures remain separate reviewed teaching assets.
 
 ### Primary YouTube classroom organisation
 
