@@ -1,37 +1,20 @@
-async function verifyEntrance(t){
-const assert=(v,msg)=>{if(!v)throw Error(msg)};
-await t.evaluate(()=>location.hash='/');
-await t.waitForSelector('.hbu-motto');
-await t.locator('.identity img').evaluate(i=>i.decode());
-assert(await t.locator('.identity img').evaluate(i=>i.naturalWidth===800),'avatar');
-assert((await t.textContent('.hbu-motto'))==='⚡ Elektroniker | 📈 Trading | 🤖 AI | ✝️ Evangelist | 🏛️ Politics','motto');
-assert(await t.locator('.doors a[href="https://www.youtube.com/@HephzibahBehulahUniversity"]').count()===1,'channel');
-const total=await t.evaluate(()=>window.stories.length);
-assert(await t.locator('.doors a[href="#/films"]').innerText()==='▶ Watch all '+total+' videos','count');
-const fit=async()=>assert(await t.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'layout');
-for(const width of [320,390,768,1440]){
-await t.setViewportSize({width,height:800});await fit();await t.click('#theme');await fit();
+async function verifyFacultyGates(p,base){
+p.setDefaultTimeout(5000);
+for(let width of [1440,390]){
+await p.setViewportSize({width,height:850});await p.goto(base,{waitUntil:'domcontentloaded'});
+let brands=p.locator('.hb-top .hb-brand');await brands.first().waitFor();
+if(await brands.count()!==5||await p.locator('.hb-brand:is(a,button,[tabindex]),.hb-brand :is(a,button,[tabindex])').count())throw Error('Interactive brand on first gate');
+for(let i=0;i<5;i++){await brands.nth(i).click();if(p.url()!==base||await p.locator('dialog[open]').count())throw Error('Unexpected first gate action')}
+await p.locator('.hb-arrow:visible').last().click();await p.waitForURL(base+'hbu');let links=p.locator('.cinema-motto a');await links.first().waitFor();if(await links.count()!==5)throw Error('Missing faculty link');
+let ids=await p.evaluate(()=>window.HB_CURRICULUM.faculties.map(f=>f.id));
+for(let i=0;i<5;i++){let l=links.nth(i);await l.click();await p.waitForURL(base+'hbu#/faculty/'+ids[i]);await p.waitForFunction(()=>!document.querySelector('.cinema-motto')&&document.querySelector('#app h1')&&!document.body.innerText.includes('That page was not found'));if(await p.locator('[data-faculty="'+ids[i]+'"] .faculty-path').count()!==5)throw Error('Missing department');await p.goBack();await links.first().waitFor()}
+console.log(width,ids,await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,innerHeight,document.documentElement.scrollHeight]))}}
+module.exports={verifyFacultyGates};
+if(require.main===module){
+ const {chromium}=require('playwright-core');
+ (async()=>{
+ const b=await chromium.launch({executablePath:process.env.PRODUCT_TEST_CHROMIUM||'/usr/bin/chromium'});
+ try{await verifyFacultyGates(await b.newPage(),new URL('/',process.env.CAMPUS_BASE_URL||'http://127.0.0.1:4511/').href)}
+ finally{await b.close()}
+ })().catch(e=>{console.error(e);process.exitCode=1})
 }
-await t.click('.doors a[href="#/films"]');await t.waitForSelector('.hbu-index');
-const chapters=await t.evaluate(()=>window.stories.map(e=>{
-const details=document.querySelector('[data-film="'+e.key+'"]');details.open=true;
-return [...details.querySelectorAll('button')].map((b,i)=>b.dataset.play===e.key&&Number(b.dataset.start)===i*8&&b.textContent.includes(e.scenes[i][0]));
-}));
-assert(chapters.length===total&&chapters.every(a=>a.length===16&&a.every(Boolean)),'chapters');
-for(const width of [320,1440]){
-await t.setViewportSize({width,height:800});await fit();
-await t.locator('[data-film="ribbons"] button').last().press('Enter');
-await t.waitForFunction(()=>{const v=document.querySelector('.screen-dialog video');return v?.currentTime>=119.9&&v.currentSrc.endsWith('/ribbons.mp4')});
-await t.keyboard.press('Escape');await t.waitForSelector('.screen-dialog video',{state:'detached'});
-}
-return total+' films, '+chapters.flat().length+' chapter links, logo, motto, theme toggle, keyboard seek and close passed';
-}
-const {chromium}=require('playwright-core');
-(async()=>{
-  const browser=await chromium.launch({executablePath:process.env.PRODUCT_TEST_CHROMIUM||'/usr/bin/chromium',headless:true});
-  try {
-    const page=await browser.newPage();
-    await page.goto(process.env.CAMPUS_BASE_URL||'http://127.0.0.1:4511/proposal/campus.html');
-    console.log(await verifyEntrance(page));
-  } finally {await browser.close()}
-})().catch(err=>{console.error(err);process.exitCode=1});

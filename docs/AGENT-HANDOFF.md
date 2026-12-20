@@ -1,5 +1,9 @@
 # University handoff
 
+## Academic entrance · codex/hbu-academic-entrance
+
+The fixed / entrance keeps faculty icons as text, both arrows lead to /hbu, and the five links there lead to dedicated faculty pages. Build with node scripts/build-campus.cjs and serve public-campus at the origin root. Check scripts/check-entrance.cjs, scripts/check-routes.cjs and scripts/check-faculty-homes.cjs. Keep #/welcome and #/campus-life separate. Includes the standalone welcome assets from #46 so avoid integrating them twice. The revised 132-second passing film uses Bayesian inference with a Python exercise. The earlier fractions version must not ship. Scope includes two website entrances only. No channel changes. Await final review and verify both paths on the deployed host before declaring them public.
+
 ## Faculty home pages and 12 modules · codex/hbu-faculty-homes
 
 Integrated #49–51 and #53–61. Each faculty has a separate landing page at #/faculty/{id}. The five departments each open a programme with course hours, prerequisites, modules and portfolio. Current registration remains closed. Account access is for existing members only. No account data was changed. The entrance preview remains separate.
