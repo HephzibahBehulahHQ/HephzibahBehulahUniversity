@@ -257,38 +257,102 @@
         line([[148,320],[x,y]],'#d9b784',2);envelope(x,y,56);
       }
       tag(n<20?'People ?':'People  1',147,418,171,ink,paper);
-      tag(n<20?'Enquiries ?':'Enquiries  '+Math.min(3,1+Math.floor(t*1.6)),350,418,183,teal,paper);
+      tag(n<20?'Enquiries ?':'Enquiries  '+senderCount(),350,418,183,teal,paper);
+    }
+    // Each readout waits for its own counter, tray, strip or rail to finish.
+    function readout(){
+      if(n===20&&senderCount()<3)return senderCount()===1?'1 enquiry so far':'2 enquiries so far';
+      if(n===24||n===25)return trayCount(n===24?36:45)+' replies';
+      if(n===37&&stripCount(false)<6)return 'Counting May…';
+      if(n===41&&stripCount(true)<5)return 'Revealing June…';
+      if(n===40)return 'More, fewer or equal?';
+      if((n===46||n===47)&&p<1)return 'Measuring growth…';
+      return cue.display;
+    }
+    function senderCount(){return Math.min(3,1+Math.floor(t*1.6))}
+    function trayCount(total){return Math.round(total*smooth(t/2.5))}
+    function stripCount(june){
+      const reveal=june?41:37,fill=june?5:6;
+      if(n!==reveal)return n<reveal?0:fill;
+      return Math.min(fill,Math.floor(Math.max(0,t-(june?1.1:0))/.28));
+    }
+    // A brass pull tab connects Tola's hand to the moving part on the print bed.
+    function action(){
+      switch(n){
+        case 26:return [244,535-54*smooth((t-1.6)/1.8)];
+        case 27:return [244-24*smooth(t/2),481+40*smooth(t/2)];
+        case 30:return [220+30*p,508-32*p];
+        case 39:case 40:return [241,489];
+        case 41:return [241,489-43*smooth(t/1.1)];
+        case 48:return [239,475+47*smooth(t/2.6)];
+        case 69:if(t>1.3)return [295-56*smooth((t-1.3)/.6),596-112*smooth((t-1.3)/.6)-38*smooth((t-1.9)/1.4)];break;
+        case 71:return [229,481+12*Math.sin(2*Math.PI*t/1.5)];
+      }
+      return null;
+    }
+    function connect(x,y){
+      const hand=action();
+      if(!hand)return;
+      line([[x,y],hand],ink,7);
+      line([[x,y],hand],gold,3);
+      oval(x,y,6,6,ink);oval(x,y,3,3,gold);
     }
     function trays(){
       const count=(x,label,total,first)=>{
-        const num=n<first?0:n===first?Math.round(total*smooth(t/2.5)):total;
+        const num=n<first?0:n===first?trayCount(total):total;
         tag(label,x,216,156,ink,paper);
         for(let j=0;j<num;j++){
           const extra=j>=36&&n===26;
           const cx=x+(j%6-2.5)*25,cy=255+Math.floor(j/6)*20;
-          envelope(cx,cy,21,!extra);
+          const move=extra?smooth((t-1.6)/1.8):0;
+          const tx=244+((j-36)%3-1)*21,ty=397+Math.floor((j-36)/3)*16;
+          envelope(cx+(tx-cx)*move,cy+(ty-cy)*move,21,!extra);
         }
         txt(n<first?'…':num,x,429,31,teal);
       };
       count(151,'MAY',36,24);count(354,'JUNE',45,25);
-      if(n===26)txt('+9',402,397,21,coral);
+      if(n===26){
+        const move=smooth((t-1.6)/1.8);
+        const x=354-110*move,y=375+17*move;
+        const w=78-43*move;
+        line([[x-w,y],[x-w,y+46],[x+w,y+46],[x+w,y]],coral,3);
+        txt('+9',x-100*(1-move),y-15,21,coral);connect(x,y+46);
+      }
     }
     function baseline(){
       tag('CHANGE IN COUNT',254,220,263,ink,gold);
-      txt('45 − 36',162,285,30,ink);
-      line([[93,312],[230,312]],ink,4);
-      txt(n<30?'?':'36',162,343,34,teal);
-      if(n<30){
-        tag('36',351,277,100,teal,paper,26);
-        tag('45',351,349,100,teal,paper,26);
-        center('Which count came first?',414,20);
-      }else{
-        for(let i=0;i<4;i++){
-          const x=309+(i%2)*61,y=266+Math.floor(i/2)*61;
-          rect(x-27,y-27,55,55,i===0?teal:'#efcf94',9);
-          txt('9',x,y,24,i===0?paper:ink);
+      const handoff=n===27?smooth(t/2):1;
+      const x=244-82*handoff,y=413-132*handoff;
+      if(n===27){
+        for(let j=0;j<9;j++){
+          if(handoff<.7)envelope(x+(j%3-1)*21,y+(Math.floor(j/3)-1)*16,21);
         }
-        tag(n===30?'9 ÷ 36 = ¼':n===31?'COUNT   +25%':'SHARE   ?',254,414,240,n===32?coral:ink,paper,23);
+        if(handoff<1)connect(x,y+25);
+      }
+      if(handoff>=.7)tag('9',x,y,87,teal,paper,30);
+      if(handoff===1){
+        line([[93,312],[230,312]],ink,4);
+        txt(n<30?'?':'36',162,343,34,teal);
+      }
+      if(n<30){
+        // Identical options throughout the silent prediction.
+        tag('36',351,277,100,ink,paper,26);
+        tag('45',351,349,100,ink,paper,26);
+        if(n!==27||handoff===1)center('Which count came first?',414,20);
+      }else{
+        const phase=n===30?smooth(t/2):1;
+        for(let i=0;i<4;i++){
+          const a=Math.PI*(i*.5+phase*.5);
+          const cx=340+44*Math.cos(a),cy=296+44*Math.sin(a);
+          rect(cx-21,cy-21,42,42,i===0?teal:'#efcf94',9);
+          txt('9',cx,cy,22,i===0?paper:ink);
+        }
+        tag(n===30?'9 ÷ 36 = ¼':n===31?'COUNT   +25%':'SHARE   ?',254,382,240,n===32?coral:ink,paper,23);
+        if(n===30)connect(250,429);
+        if(n===31||n===32){
+          rect(165,469,124,11,paper,3);
+          line([[179,474],[269,474]],coral,2);
+        }
       }
     }
     function fractions(){
@@ -310,14 +374,22 @@
           conveyor(x-79,303+42*(1-a),x-50,316,seconds*.37);
         }
         if(n>=37){
-          const reveal=j?41:37,fill=j?5:6;
+          const fill=j?5:6,shown=stripCount(Boolean(j));
           for(let k=0;k<10;k++){
             const cx=x-81+k*18;
-            const on=n>reveal||(n===reveal&&t>.24*k);
+            const on=k<shown;
             rect(cx-8,367,16,30,on&&k<fill?teal:'#dac89d',3);
             if(on&&k<fill)tick(cx,382,4,paper);
           }
-          if(n>=reveal){
+          if(j&&n>=39&&n<=41){
+            const lift=n===41?smooth(t/1.1):0;
+            const bottom=402-43*lift;
+            if(bottom>359)rect(267,359,182,bottom-359,ink,5);
+            if(lift<.45)txt('JUNE   ?',358,380,17,gold);
+            line([[267,bottom],[449,bottom]],gold,4);
+            connect(267,bottom);
+          }
+          if(shown===fill){
             txt(fill*10+'%',x,430,29,teal);
           }else txt('?',x,430,29,coral);
         }
@@ -330,6 +402,30 @@
       }
     }
     function growth(){
+      if(n===48){
+        // Feed the two changes into one equal-scale share strip. The moving sixth cell
+        // belongs to the May comparison until the June position locks into place.
+        const m=smooth(t/2.6);
+        for(let i=0;i<2;i++){
+          const x=i?354:151;
+          tag(i?'All enquiries':'Timely replies',x,226,179,ink,paper,18);
+          const cx=x+(254-x)*m,cy=273+49*m;
+          line([[x,272],[254,322]],'#b0996e',5);
+          txt(i?'60 → 90':'36 → 45',x,260,18,ink);
+          if(m<.81)tag(i?'+50%':'+25%',cx,cy+18,75,i?ink:teal,paper,17);
+        }
+        if(m>=.81)tag('TIMELY ÷ ALL',254,319,197,teal,paper);
+        for(let k=0;k<10;k++){
+          const cx=101+k*34;
+          rect(cx-14,354,28,37,'#dac89d');
+          const h=k<5?37:k===5?37*(1-smooth((t-2.6)/1.2)):0;
+          if(h>0)rect(cx-14,391-h,28,h,teal,4);
+          if(h>25)tick(cx,373,7,paper);
+        }
+        center(t<2.6?'May   60%':t<3.8?'Comparing June…':'June   50%',421,20);
+        connect(239,446);
+        return;
+      }
       tag('RELATIVE TO MAY',254,222,257,ink,paper);
       for(let i=0;i<2;i++){
         const y=268+i*87,num=i?25:50;
@@ -339,7 +435,7 @@
         if(a>0)rect(76,y+20,5*num*a,26,i?teal:ink);
         txt(a===1?'+'+num+'%':'?',392,y+33,23,i?teal:ink);
       }
-      center(n===48?'Share   60% → 50%':'Growth from each baseline',439,20);
+      center('Growth from each baseline',439,20);
     }
     function cause(){
       tag('1 JUNE   /   NEW ROTA',254,225,287,ink,gold);
@@ -348,29 +444,87 @@
         txt('?',254,304+wave*3,40,coral);
         tag('Share falls 10 points',254,361,301,teal,paper,21);
         center(n===52?'June without change unknown':'Does timing prove cause?',424,20);
+      }else if(n===53){
+        for(let i=0;i<4;i++)envelope(141+i*7,337-i*9*smooth(t/2),76);
+        rect(279,272,132,100,ink,8);
+        txt('STAFF HOURS',345,295,15,gold,119);
+        for(let i=0;i<3;i++)line([[294,315+18*i],[394,315+18*i]],paper,3);
+        center('Possible explanations only',419,20);
       }else{
-        const items=n<=54?['Case complexity','Staff hours','Enquiries per month']:['Earlier trends','Similar office','Unchanged rota'];
-        items.forEach((v,i)=>{
-          const y=276+i*51;
-          txt(v,211,y,21,ink,247);
-          for(let k=0;k<3;k++)tag('?',350+k*31,y,26,ink,mint,16);
-        });
-        center(n===57?'Effect remains unknown':'Evidence to seek',437,19,coral);
+        const align=n>=57?1:n===56?smooth(t/1.6):0;
+        const second=n===55?smooth(t/2):1;
+        const xs=[229,302,392];
+        for(let k=0;k<3;k++)txt(['APR','MAY','JUN'][k],xs[k],277,16,ink);
+        for(let i=0;i<(n===54?1:2);i++){
+          const y=i?375+31*(1-second):320, offset=i?20*(1-align):0;
+          txt(i?'Other office':'Rowan Hall',124,y,17,ink,116);
+          const slide=i?12*(1-second):0;
+          line([[207+offset+slide,y],[417+offset,y]],'#bc9c69',3);
+          for(let k=0;k<3;k++){
+            const cx=xs[k]+offset+slide;
+            if(cx<=430)tag(k===2?(i?'Same':'New'):'?',cx,y,k===2?65:46,ink,paper,16);
+          }
+        }
+        if(n>=56){
+          const x=198+139*align;
+          line([[198,294],[198,288],[x,288],[x,294]],coral,3);
+          line([[198,400],[198,406],[x,406],[x,400]],coral,3);
+        }
+        center(['Seek workload and staffing records','Compare rota policies in June','Check both pre-June trends','Effect remains unknown'][n-54],435,18,n===57?coral:ink);
       }
     }
     function correction(){
-      const offset=n===69?(1-p)*37:0;
-      tag(n<62?'WRITE YOUR HEADLINE':'CORRECTED PROOF',254,221,301,n<62?ink:teal,paper,18);
-      center('MAY      →      JUNE',266+offset,18);
+      if(n>=70){
+        const lift=n===70?(1-smooth(t/1.5))*17:0;
+        rect(74,203+lift,355,231,'#e6cc98',12);
+        rect(83,196+lift,352,231,paper,12);
+        for(let k=0;k<6;k++)rect(69,217+lift+34*k,27,9,ink,4);
+        tag('EDITOR’S NOTEBOOK',259,226+lift,265,ink,paper,18);
+        if(n===70){
+          txt('PO105-M4-L1',261,280+lift,21,teal);
+          txt('Keep your headline',261,329+lift,24);
+          txt('in your own notes.',261,362+lift,24);
+        }else{
+          const notes=[['Quantity','36/60 → 45/90'],['Dates','May → June'],['Cause?','Unknown']];
+          notes.forEach(([label,value],i)=>{
+            const y=277+i*53;
+            line([[112,y+23],[419,y+23]],'#ccb98e',2);
+            if(n===72||t>=.37+i*1.5){
+              tag(label,173,y,120,teal,paper,17);
+              txt(value,329,y,19,ink,167);
+            }
+          });
+          if(n===71)connect(229,428);
+          else txt('Next · PO105-M4-L2',255,448,18,teal);
+        }
+        return;
+      }
+      const lift=n===69?smooth((t-1.9)/1.4):1;
+      const offset=38*(1-lift);
+      if(n===69){
+        rect(64,196+offset,376,229,paper,3);
+        line([[64,196+offset],[64,425+offset],[440,425+offset]],'#b78a5d',3);
+        if(t>=1.9)connect(239,425+offset);
+        oval(421,222,21,21,ink);
+        line([[421,205],[421,222],[421+13*Math.sin(t*1.5),222-13*Math.cos(t*1.5)]],gold,3);
+      }
+      tag(n<62?'WRITE YOUR HEADLINE':'CORRECTED PROOF',254,221+offset,286,n<62?ink:teal,paper,18);
+      center('MAY      →      JUNE',264+offset,18);
       if(n<62){
         center('36 / 60             45 / 90',311,26);
         center(n===61?'Unit · enquiries':'Count ___    Share ___',362,23);
         center('What remains unknown?',423,19,coral);
       }else{
-        center('Timely replies     36 → 45',306+offset,23);
-        if(n>=63)center('Share         60% → 50%',344+offset,23);
-        if(n>=64)center('Rota effect unknown',381+offset,20,coral);
-        if(n>=65)center(n===67?'OSR • method only':'Ledger B v1 · 36/60 and 45/90',438,18);
+        center('Timely replies     36 → 45',302+offset,23);
+        if(n>=63)center('Share         60% → 50%',339+offset,23);
+        if(n>=64)center('Rota effect unknown',374+offset,20,coral);
+        if(n===67||n===68){
+          const slide=n===67?17*(1-p):0;
+          tag('Ledger B · v1',153,417,178,teal,paper,18);
+          tag('OSR · Sep 2023',351,417+slide,180,ink,paper,18);
+          txt('Fictional figures',153,450,16,teal);
+          if(slide<4)txt('Method guidance',351,450,16,ink);
+        }else if(n>=65)center('Ledger B v1 · 36/60 and 45/90',405+offset,18);
       }
     }
     function desk(){
@@ -379,7 +533,7 @@
       rect(221,506,248,157,'#142d40',14);
       rect(228,512,234,143,'#25465a',11);
       rect(236,521,218,58,deep,8);
-      txt(cue.display,345,551,21,gold,203);
+      txt(readout(),345,551,21,gold,203);
       const mode=n<8?'PRESS':n<23?'HOLD':n<=33?'COUNT':n<=48?'SHARE':n<58?'CHECK':n<69?'EDIT':'PRINT';
       tag(mode,377,619,131,n>=69?mint:ink,n>=69?ink:paper,18);
       const [x,y]=lever();
@@ -392,11 +546,12 @@
       return [257+38*state,596-6*Math.sin(state*Math.PI)];
     }
     function editor(){
-      const pull=[8,23,34,69].includes(n);
-      const pointing=[9,10,11,14,20,25,26,30,36,37,38,41,43,48,52,55,62,63,64,71,72].includes(n);
+      const handle=action();
+      const pull=!handle&&[8,23,34,69].includes(n);
+      const pointing=!handle&&[9,10,11,14,20,25,36,37,38,43,52,55,62,63,64,70,72].includes(n);
       const stamp=n===31||n===32, writing=n>=58&&n<=61;
       const startled=[2,26,32,41,44,50].includes(n), smile=[20,30,31,42,62,63,69,70,72].includes(n);
-      const lean=pull?12*Math.sin(Math.PI*clamp(t/2)):pointing?7:0;
+      const lean=handle||stamp?13:pull?12*Math.sin(Math.PI*clamp(t/2)):pointing?7:0;
       const x=126+lean+2*wave, y=551+2*Math.sin(seconds*2.7)-(startled?7*Math.sin(Math.PI*p):0);
       // Copper blazer, lapels, collar, notebook and bent left elbow.
       line([[x-36,y+54],[x-57,643],[x-7,655]],'#88371f',32);
@@ -416,7 +571,7 @@
       line([[x-49,y-29],[x-25,y-48],[x+6,y-54],[x+32,y-46]],gold,5);
       // Eye direction follows the machine and then turns to the viewer during predictions.
       const blink=(seconds%3.73)<.105&&!hold;
-      const gaze=hold?0:pointing?2:4;
+      const gaze=hold?0:n===32?4-8*p:n===44?5*Math.sin(t*4):pointing?2:4;
       for(let eye=0;eye<2;eye++){
         const u=x-14+eye*39,v=y;
         rect(u-19,v-15,37,31,ink,9);rect(u-15,v-11,29,23,paper,6);
@@ -431,19 +586,20 @@
       line([[x+2,y],[x+8,y]],ink,4);
       if(startled)oval(x+11,y+29,6,9,ink);
       else line([[x-1,y+27],[x+10,y+(smile?34:27)],[x+22,y+(hold?24:27)]],ink,3);
-      if(startled||hold)txt(hold?'?':'!',x+66,y-31+wave*3,31,gold,27);
+      if((startled||hold)&&!handle)txt(hold||n===44?'?':'!',x-70,y-38+wave*3,31,gold,27);
       if(smile)for(let k=0;k<2;k++){
         const a=x-55-12*k,b=y+25+k*9+wave*2;
         line([[a-4,b],[a+4,b]],mint,2);line([[a,b-4],[a,b+4]],mint,2);
       }
       // The wrist follows the actual knob during lever changes. A hinged arm follows the wrist.
       let hx=205+5*wave,hy=590+4*wave;
-      if(pull)[hx,hy]=lever();
+      if(handle)[hx,hy]=handle;
+      else if(pull)[hx,hy]=lever();
       else if(pointing){hx=207+8*p;hy=514-10*p}
-      else if(stamp){hx=202;hy=n===31?597-75*p:522+40*p}
+      else if(stamp){hx=221;hy=n===31?547-123*smooth(t/2.5):424+14*smooth(t/.65)-12*smooth((t-1.6)/1.8)}
       else if(writing){hx=207+8*wave;hy=570+wave*5}
       else if(hold){hx=188;hy=578}
-      const sx=x+37,sy=y+59,dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy);
+      const sx=x+37,sy=y+(handle||stamp?42:59),dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy);
       const bend=Math.min(43,Math.sqrt(Math.max(0,69*69-d*d/4)));
       const elbow=[(sx+hx)/2-dy*bend/d,(sy+hy)/2+dx*bend/d];
       line([[sx,sy],elbow],'#a94224',28);line([elbow,[hx,hy]],copper,23);
@@ -451,7 +607,7 @@
       if(stamp){rect(hx-7,hy-20,14,34,gold,4);rect(hx-22,hy+11,44,12,coral,3)}
       if(writing){line([[hx-9,hy-19],[hx+14,hy+27]],gold,6);line([[hx+14,hy+27],[hx+16,hy+32]],paper,3)}
       oval(hx,hy,12,12,bright);oval(hx+5,hy-7,7,6,bright);
-      if(pull)oval(hx,hy,6,6,gold);
+      if(pull||handle)oval(hx,hy,6,6,gold);
     }
   }
 
