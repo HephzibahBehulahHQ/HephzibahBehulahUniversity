@@ -175,6 +175,8 @@
       </section>
       <h2>1. Collect your files</h2>
       <p>Use 5 V and R₁ = 1,000 Ω. Record R₂ = 2,000 Ω and 4,000 Ω in Module 2. Keep the original editable file. This draft makes a project copy with a fresh identifier and no prior project name or history. It keeps the component values, positions and wiring.</p>
+      <p id="pf-file-guide">Use the unloaded Module 2 divider project here. For Module 4, import EE101-M4.json and compare both readings with the 2 kΩ trial’s 10/3 V reference, even if your saved project uses 4 kΩ.</p>
+      <p id="pf-parallel-guide">Choose Download draft before leaving this page. Reopen EE101-M3-parallel.json in the <a class="ee-link" href="#/lesson/EE101/EE101-M3-L3" target="_blank" rel="noopener noreferrer">optional Module 3 lab ↗</a>. Keep that draft, its loaded Studio project and the regular EE101-M3.json record separate from this portfolio.</p>
       <details class="ee-details"><summary>Continue a lab from this portfolio</summary>
         <p>Download the Module 2 or Module 4 record below. Follow its lab link and choose Open file to restore the trials, predictions and notes. The lab recalculates results. Save any work already in that lab before replacing it.</p>
         <p>For a changed Studio circuit, open the Module 2 record first, then choose Load simulator values. Predict, calculate and add the new reading to evidence. Keep the two original trials and the matching guided project.</p>
