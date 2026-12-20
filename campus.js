@@ -1,4 +1,8 @@
 const units={
+  'TR202-M1':window.TR202M1,
+  'TR202-M2':window.TR202M2,
+  'TR202-M3':window.TR202M3,
+  'TR202-M4':window.TR202M4,
   'AI204-M1':window.AI204M1,
   'AI204-M2':window.AI204M2,
   'AI204-M3':window.AI204M3,
@@ -202,6 +206,7 @@ function unitAfter(course,m,l){
       return out;
     }
     const briefs={
+      TR202:'Keep the original fictional records and your filtering decisions. Compare the two cost assumptions, trace drawdown and explain which conclusions change under stress.',
       AI204:'Present your museum assistant evaluation with source IDs, cost and timing, critical errors, queue trace and rollback responsibility. Distinguish the versions evaluated.',
       EE205:'Provide the editable fictional scene, frame comparisons and design rationale. Keep illustration findings separate from engineering claims about real aircraft.',
       EV205:'Pair a source-aware word study with a media plan. Identify the edition, position, permitted use, uncertainties and limits of the sample.',
