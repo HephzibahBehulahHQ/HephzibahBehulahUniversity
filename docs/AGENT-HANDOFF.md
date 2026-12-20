@@ -1,4 +1,11 @@
 # University handoff
+## Newsroom production review · codex/hbu-newsroom-review
+
+On a separate secure production origin serve proposal/newsroom.html with its sibling sources and artwork. Inspect each scene with the selector, then generate the synthetic teacher voice (Kokoro af_heart). Check all spoken numbers and names, especially Tola and Rowan Hall. If a cue runs long the generator tries 1.04 and 1.08 speed. If still long, revise the script and retime it. No samples are cut. Take peaks above 0.85 are attenuated before mixing. Pause and resume within the current page. Rendering is enabled only after validation. The output is for review. Keep it outside the student build. Use the existing [film release gates](ANIMATED-VIDEO-STYLE.md).
+
+#171 passed source checks, 72 actual canvas samples, 66 timed cues, six silent pauses, branding and a 10,800-frame visual render. Follow-up visual changes, final voice timing, decoded listening, mobile review, rights and subject review remain open. To repeat the UI checks use the exported function in scripts/check-newsroom.cjs with an isolated Playwright page and the newsroom URL. The speech fixture checks stop, resume, peak handling and long-line retry. It cannot certify audio quality. #172 is the EV104-M2-L1 script and draft timed text only.
+
+Pages 50665064129 served EV104 listening and the five-download EE101 portfolio journey at the regular campus URL. An independent signed-out product check opened the reconstructed divider copy in Studio and found 1 mA, 4 V on R₂ and 5 mW. Saving from Studio remains a separate check.
 ## Listening practice · codex/hbu-listening-and-lab-journey
 
 Pages 50664590693 published #167. On the regular public course URL, EE101 passed keyboard preview, invalid input recovery, portfolio download and reopen at 320 and 1440 px. #168 follows two live labs from the portfolio. Run verifyPortfolioJourney in scripts/check-ee101-portfolio-journey.cjs with an isolated Playwright page at the built campus. Two divider trials, two meter trials, five downloads, return to the campus lab and changing R₂ in the copy passed at 320 px. This check covers the University lab. Verify the separate product independently.
