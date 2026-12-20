@@ -56,6 +56,19 @@ async function verifyTradingFourth(t){
     await pick('consumer0',0);check(!await score(),'stale score');await grade();
     check((await score()).includes('5/5'),'retry');await fit();
     await save('#consumer-feedback button','answers',['5/5','$72','backpack','online-shopping','refund-and-recovery-scams']);
+    const update=()=>t.locator('#consumer-update button').press('Enter');
+    const review=()=>t.innerText('#consumer-review');
+    await update();check(!await review(),'missing ledger choices');
+    for(let i=0;i<3;i++)await pick('update'+i,[0,1,1][i]);
+    await update();
+    check((await review()).includes('0/3')&&(await review()).includes('Counting R7 twice'),'duplicate feedback');
+    for(let i=0;i<3;i++)await pick('update'+i,[1,2,0][i]);
+    check(!await review(),'old ledger result');
+    await update();await fit();
+    check((await review()).includes('3/3 · Ledger review · Attempt 2'),'ledger retry');
+    await save('#consumer-review button','ledger',['Attempt 2','5/5','3/3','July 11','R7','$12 gap','$60','refund-and-recovery-scams']);
+    await pick('consumer0',1);
+    check(!await score()&&!await review()&&!await t.locator('#consumer-update').count(),'stale ledger after original change');
     await go('Revisit the missing parcel',1);
   }
   return 'TR102-M4 · four lessons at 320 and 1440, sources, revision, validation, retries and text evidence passed';
