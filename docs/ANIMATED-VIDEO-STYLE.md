@@ -2,6 +2,16 @@
 
 > **Owner rule · 20 December 2026** · Every University video must teach through engaging animation, run at least 120 seconds and show both the official logo and a separate watermark throughout. This applies to every brand and format. Reference clip lengths do not set production targets. See [AGENTS.md](../AGENTS.md).
 
+## Narration gate
+
+Apply this check alongside the two visual references for all work in progress and future releases. The nine films already published through EE101-M4-L1 stay unchanged.
+
+1. Write conversational English for one warm teacher. Speak to the learner. Give the characters actions to perform while the teacher explains cause and effect. Pause for predictions and allow time for the answer.
+2. Use an original or appropriately licensed voice. Record the source, rights, model and preset when relevant. Never imitate a real instructor. Disclose synthetic narration accurately.
+3. Listen to the entire final mix. Compare every number, name, unit and instruction with the on-screen action. Correct unclear speech and timing. Adjust the scene length if the explanation needs more time.
+4. Verify a non-silent audio track in the exported video and check playback with sound on both campus and YouTube. Keep audio user-initiated. Include synchronized captions reflecting the spoken words, plus a readable transcript. File metadata or captions alone cannot establish that the narration is clear.
+5. Record reviewer, exact export and corrections in the release evidence. Block publication if narration is missing, unreviewed, clipped or out of sync.
+
 ## Character review
 
 This release rule covers every unfinished and future video across all five faculties. Leave existing published videos in place.
@@ -52,7 +62,7 @@ Friendly original mascots can guide attention but are optional. A character movi
 - Start with a1080×1920vertical master for the brief animated series, not an enlarged360pxsource. Retain vector diagrams/source animation for clean rendering. Usually30fps; use higher frame rate only where motion benefits.
 - Concepts and animated explainers each run at least two minutes. Use longer lessons for complete demonstrations. Check every export, including cutdowns, for duration, logo and watermark.
 - Keep essential material away from platform UI overlays; verify actual YouTube/X/Facebook/Instagram crops, captions and limits at publishing time. Do not reuse one crop without checking it.
-- Clear narration when chosen, accurate captions, separate transcript and reviewed numerals/units. Leave enough time to read each label. The source audio has not been reviewed, so its sound style is not prescribed.
+- Friendly English teacher narration, accurate captions, separate transcript and reviewed numerals/units. Leave enough time to read each label. The source audio has not been reviewed, so its sound style is not prescribed.
 - Maintain contrast, avoid distracting flashes, make meaning understandable without colour alone and provide a non-motion explanatory alternative on the University lesson.
 - Own and licence every image, font, voice, music and recording. No fake lecturer or unconsented likeness. Actual publishing/disclosure settings must be checked with the platform.
 

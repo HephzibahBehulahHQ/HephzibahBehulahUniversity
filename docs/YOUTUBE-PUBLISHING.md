@@ -14,6 +14,10 @@ Keep one multiple-playlist section first, titled **Hephzibah Behulah University 
 
 Treat personal playlists as out of scope. Never publish private saved videos to fill a faculty. Verify the order in a signed-out browser. YouTube may hide empty playlists. Keep each faculty in catalogue order by department, course, module and lesson. Use manual ordering for out-of-sequence releases.
 
+## Narrated releases
+
+Before uploading a new film, complete the [narration gate](ANIMATED-VIDEO-STYLE.md#narration-gate). Verify the friendly English teacher voice and captions after processing. Preserve earlier publications.
+
 ## Metadata template
 
 - Title — a specific question or outcome followed by the course code and lesson number.
