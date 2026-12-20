@@ -33,12 +33,37 @@ async function verifyAI(t){
  await t.selectOption('#noon select',String(k));const result=await t.innerText('#explore');
  check(result.includes(score)&&(k!==13||result.endsWith('— 1.')),'cutoff '+k);
  }
+ // Independent sets of preorder counts by observed outcome in the six-day case.
+ const leftovers=[8,15,9],sellouts=[12,11,16];
+ const feedback=t.locator('#ai-loss-feedback');
+ const weights=t.locator('input[name="ai-loss"]');
+ await weights.first().focus();
+ for(const weight of [1,2,3]){
+  if(weight!==1)await t.keyboard.press('ArrowRight');
+  check(await weights.nth(weight-1).isChecked(),'keyboard weight '+weight);
+  const fixed='Fixed rule · 1 × '+weight+' + 1 × 1 = '+(weight+1);
+  const baseline='Baseline · 0 × '+weight+' + 3 × 1 = 3';
+  const verdict=['fixed rule costs less','rules tie on cost','baseline costs less despite lower accuracy'][weight-1];
+  for(let k=0;k<=20;k++){
+   await t.selectOption('#noon select',String(k));
+   const alarms=leftovers.filter(n=>n>=k).length,misses=sellouts.filter(n=>n<k).length;
+   const explored='Explored cutoff '+k+' · '+alarms+' × '+weight+' + '+misses+' × 1 = '+(alarms*weight+misses);
+   const comparison=await feedback.innerText();
+   check([fixed,baseline,verdict,explored].every(term=>comparison.includes(term)),'cost comparison '+weight+'/'+k);
+  }
+  await weights.nth(weight-1).focus();
+ }
+ await t.selectOption('#noon select','13');
+ await t.locator('#noon details summary').press('Enter');
+ check((await t.innerText('#noon details')).includes('later untouched period'),'selection bias explanation');
+ await fit();
  const first='First calls on this page · 08:00';
  check(body.includes(first)&&!body.includes('Practice after reveal'),'first reveal only');
- await save('#noon button','practice',[first,'4/6 (66.7%)','Day 3 · Sold out','Day 4 · Rolls left']);
+ await save('#noon button','practice',[first,'4/6 (66.7%)','Day 3 · Sold out','Day 4 · Rolls left','False alarm weight 3','baseline costs less despite lower accuracy','Explored cutoff 13 · 1 × 3 + 2 × 1 = 5','validation data']);
  await pick('d2',0);check(!await t.innerText('#noon'),'stale lab');
  await pick('d3',1);await t.locator('#calls button').press('Enter');
  const retry=await t.innerText('#noon');
+ check(retry.includes('False alarm weight 1')&&retry.includes('Explored cutoff 12'),'new comparison defaults');
  const terms=[first,'Day 3 · Sold out','Day 4 · Rolls left','4/6 (66.7%)','Practice after reveal · Attempt 2','6/6 (100%)','Days changed since the first calls — 3, 4.','perfect retry'];
  check(terms.every(x=>retry.includes(x)),'known outcomes');await fit();
  await save('#noon button','practice',terms);
@@ -56,7 +81,7 @@ async function verifyAI(t){
  await t.evaluate(()=>location.hash='/library');
  await t.locator('a[href="https://www.youtube.com/@HephzibahBehulahUniversityHQ"]').first().waitFor({state:'attached'});
  }
- return 'AI103 · two widths, four lessons, keyboard, validation, scores, cutoffs, retries, downloads and HBU link passed';
+ return 'AI103 · two widths, four lessons, keyboard, validation, scores, 63 cost comparisons per width, retries, downloads and HBU link passed';
 }
 const {chromium}=require('playwright-core');
 (async()=>{
