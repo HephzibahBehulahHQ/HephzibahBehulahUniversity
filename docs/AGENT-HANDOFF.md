@@ -1,17 +1,37 @@
-# Campus handoff
+# University handoff
 
-Read [AGENTS.md](../AGENTS.md) first. Work in the University repository. The active milestone branch is `codex/ee101-classroom-pilot`, based on `4e69d5cc497903b6e21d506b4629f30d3d2c4cf8` on main.
+Start with [the owner rules](../AGENTS.md). Follow [PR #2](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/pull/2) from `codex/ee101-classroom-pilot` based on `4e69d5cc497903b6e21d506b4629f30d3d2c4cf8`. Verify main and the deployment independently. The owner has requested incremental releases.
 
-## Current milestone
+## What works
 
-Build an EE101 module 2 practice journey, a public YouTube channel bridge, original teaching animation and portable practice evidence. This is a draft PR for owner review. No deployment, enrolment, YouTube upload, academic approval or external publication is part of this milestone.
+- The [animated entrance](../proposal/assets/pilot-landing.jpg) leads into the catalogue, EE101 and the film library. A pause control and reduced motion preference stop the background animation.
+- [EE101 module 2](../proposal/assets/pilot-lesson.jpg) offers four distinct lessons with a silent animated explanation, a worked power and load example, an interactive divider, feedback, two predicted trials and portable JSON practice files. Reload clears the draft. Learners can reopen their downloaded file. No accounts or submissions exist.
+- The [six pilot films](../proposal/assets/pilot-frames.jpg) cover all five faculties, including a separate family story. Each has 16 timed scenes, a caption file and a transcript. They link to the public channel. None has a confirmed YouTube video ID. The simulator link launches a separate site without exchanging data.
+- The original catalogue is intact with five faculties, 25 departments, 50 course designs, 200 modules and 800 lesson briefs. The briefs still require development and review.
 
-## Starting evidence
+## Production record
 
-The catalogue contains five faculties, 25 departments, 50 course designs, 200 modules and 800 lesson briefs. The initial prototype routes four EE101 module 2 lessons to the same sample. Consult [validation](VALIDATION.md) for historical results.
+Each episode targets introductory learners in its mapped module. See [stories.js](../proposal/stories.js) for the outcome, script, source, check and answer. These are original silent canvas animations with the repository logo and a separate watermark. No reference footage or audio was reused. Initial pilot edition, subject and distribution review pending for all six. Record corrections here before re-exporting.
 
-The owner supplied two educational electronics references and set a new minimum of two minutes for every video, with animation, the official logo and a separate watermark. Earlier shorter runtime targets no longer apply. The 56-second exploratory render has been superseded and is ineligible for publication.
+| Lesson | Pilot | Duration |
+| --- | --- | --- |
+| EE101-M2-L1 | [Why not 2.5 volts?](../proposal/films/divider.mp4) | 02:08 |
+| TR102-M3-L1 | [The fee you forgot](../proposal/films/fees.mp4) | 02:08 |
+| AI103-M4-L1 | [The model saw the answer](../proposal/films/leakage.mp4) | 02:08 |
+| EV101-M3-L1 | [Who acted as a neighbour?](../proposal/films/neighbour.mp4) | 02:08 |
+| PO101-M2-L1 | [Who decides on a federal bill?](../proposal/films/square.mp4) | 02:08 |
+| EV104-M1-L1 | [The eight-minute family meeting](../proposal/films/family.mp4) | 02:08 |
 
-## Next action
+Use [the renderer](../proposal/render.html) on localhost with WebCodecs and AVC support to regenerate the MP4 and VTT after editing stories.js or renderer.js. Refresh posters from the revised video. Review all frames for branding and phone crops before approval. The first, middle and last decoded frames were sampled in Chromium for each export. The source draws both marks after the artwork on every frame. All six measured 128 seconds at 1080 × 1920 with 16 cues ending at 128 seconds. Check actual controls and caption placement again on target platforms.
 
-Review the EE101 pilot implementation and run the campus and video checks before recording any release status here.
+## Reproduce the checks
+
+Serve the repository root over local HTTP on port 4511. With playwright-core and Chromium available run `node scripts/check-campus.cjs` and `node scripts/check-pilot.cjs`. Set PRODUCT_TEST_CHROMIUM for a different executable. The campus script regenerates historical screenshots and a validation report. Review changes before committing.
+
+The browser checks used in-memory routes with the branch assets. The campus browser assertions passed 366 checks without writing the legacy screenshots. The pilot checks covered all six players, transcripts, timed captions, feedback, keyboard calculation, bad inputs, record export, reload, valid restore, malformed import and widths of 320, 390 and 1440 pixels. These tests are separate from academic sign-off.
+
+## Deployment and next work
+
+The configured host is [University](https://hephzibahbehulahuniversity.hephzibahbehulah.com/). It returned a GitHub Pages 404 before release. The owner made this repository public. Use the dedicated `gh-pages` branch and preserve the root CNAME and .nojekyll files. Use `node scripts/build-campus.cjs` in a clean checkout and publish only the contents of `public-campus` alongside those two files. The output is an allowlist of 27 public files. Validate the public entrance, lesson deep link and media before recording a successful launch.
+
+The next infrastructure milestone needs private student accounts and server-side record isolation. Follow the [learning record contract](ACCOUNT-AND-LEARNING-RECORDS.md). Test with two isolated users before accepting real data. Then connect verified YouTube playlists, complete Electrical Foundations, add product labs and establish reviewed assessment, progress and certificates before faculty expansion. Never substitute practice feedback for a grade.

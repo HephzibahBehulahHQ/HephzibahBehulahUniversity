@@ -4,7 +4,13 @@
 
 **An evidence-led campus connecting engineering, enterprise, computing, faith and civic leadership.**
 
-> **OWNER REVIEW PROPOSAL — NOT A PRODUCTION UNIVERSITY.** This repository contains the researched concept, academic design and interactive visual prototype. No enrolment, recognised degrees, accreditation or appointed faculty is claimed. Implementation and deployment await your approval.
+> **Campus pilot** · No enrolment, accreditation, recognised degrees or appointed faculty. Subject review is pending.
+
+[University entrance](https://hephzibahbehulahuniversity.hephzibahbehulah.com/) · [EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M2-L1) · [Animation library](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/films) · [Agent handoff](docs/AGENT-HANDOFF.md)
+
+EE101 module 2 offers a worked case, an interactive lab and a downloadable practice record. Six original silent films each run 2 minutes 8 seconds with captions and transcripts. The [YouTube classroom](https://www.youtube.com/@hephzibahbehulah) is linked separately.
+
+![Six campus films](proposal/assets/pilot-frames.jpg)
 
 ## Updated integrated plan · faculties to lessons
 
@@ -12,7 +18,7 @@ The original proposal below is retained and extended by the [one integrated Univ
 
 **Five faculties ·25 departments ·50 initial course designs ·200 module plans ·800 lesson briefs.** These are explicit curriculum designs, not50 finished courses, recorded videos or an operating university. Each department has a foundation and an applied course. Qualified teaching, real recordings, assessment services and institutional approvals remain required.
 
-![New clean campus entrance](proposal/assets/campus-landing.png)
+![New clean campus entrance](proposal/assets/pilot-landing.jpg)
 
 ### See the complete experience
 
@@ -76,7 +82,7 @@ Corporate navy and gold, the approved HB mark, five exact brand identities, clea
 
 ### Open the interactive prototype locally
 
-Download this review branch, run `python3 -m http.server 4511` in the repository and visit `http://localhost:4511/proposal/campus.html` for the integrated campus or `http://localhost:4511/proposal/` for the original multilingual Studio. No installation or external assets are required. The prototypes do not collect accounts, award grades or store student data. Read [visual/brand notes](docs/BRAND-AND-UX.md).
+Download this review branch, run `python3 -m http.server 4511` in the repository and visit `http://localhost:4511/proposal/campus.html` for the integrated campus or `http://localhost:4511/proposal/` for the original multilingual Studio. No installation or external assets are required. The prototypes do not collect accounts, award grades or store student data on a server. Read [visual/brand notes](docs/BRAND-AND-UX.md).
 
 ## The real foundation beneath the design
 
@@ -108,4 +114,4 @@ Start honestly with a bounded non-credit pilot; pursue recognised degrees only t
 
 Review the concept and mockups. Confirm legal home, pilot audience, three founding pathways, academic reviewers and budget envelope. After approval, implement **one complete enrolment → lesson → lab → submission → moderated assessment journey** before expanding.
 
-**This delivery stops at the proposal. No production merge, deployment, domain change, student registration or academic award.**
+**The original proposal below is historical. See the handoff for current scope.**

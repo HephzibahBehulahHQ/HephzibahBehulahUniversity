@@ -4,6 +4,18 @@ These instructions apply throughout `HephzibahBehulahHQ/HephzibahBehulahUniversi
 Read them at the start of every task. Preserve the owner's current instructions.
 When an older proposal or timing example conflicts with the owner's video requirements below, follow these requirements and update the outdated reference.
 
+## Flagship delivery order
+
+Work through these milestones in order. A downstream prototype is evidence for its own features only. Keep earlier gaps visible. Merge verified increments and check the actual public URL under the owner's release instruction. Preserve the owner's repository visibility setting. Publish only student-facing assets. Do not treat website deployment as permission to upload to YouTube, start enrolment or award qualifications.
+
+1. Cinematic University entrance and navigable campus.
+2. University infrastructure and private student accounts.
+3. YouTube classroom integration with verified lesson and playlist links.
+4. One complete Electrical Foundations course, including reviewed content and solutions.
+5. Practical laboratories connected to the owner's products.
+6. Assessment, saved progress, human review and verifiable certificates.
+7. Expansion across all five faculties.
+
 ## Start here
 
 1. Confirm this repository, current branch, base commit and outstanding PRs. Work only in the authorised workspace or GitHub branch. Do not copy the repository into another project.
