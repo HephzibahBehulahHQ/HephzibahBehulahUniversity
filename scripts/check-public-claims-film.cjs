@@ -15,9 +15,9 @@ function mustFail(fn,pattern){
   throw Error('Expected failure '+pattern);
 }
 function profile(){
-  const marks={frames:0,logos:0,watermarks:0,depth:0,text:[],draws:0};
+  const marks={frames:0,logos:0,watermarks:0,depth:0,text:[],geometry:[],draws:0};
   const ctx={
-    save(){marks.depth++;marks.frames++;marks.text=[]},
+    save(){marks.depth++;marks.frames++;marks.text=[];marks.geometry=[]},
     restore(){marks.depth--;check(marks.depth===0,'unbalanced context')},
     drawImage(image,x,y,w,h){
       check(image===logo&&Math.abs(w/h-logo.naturalWidth/logo.naturalHeight)<1e-8,'logo ratio');
@@ -35,6 +35,7 @@ function profile(){
     ctx[name]=(...args)=>{
       check(args.every(Number.isFinite),'nonfinite drawing instruction '+name);
       if(name==='ellipse'||name==='roundRect')check(args[2]>0&&args[3]>0,'invalid geometry');
+      if(name==='ellipse'||name==='roundRect')marks.geometry.push([name,ctx.fillStyle,...args]);
       marks.draws++;
     };
   }
@@ -89,6 +90,40 @@ async function verifyPublicClaimsFilm(){
     check(marks.text.includes('THINK'),'hold '+number);
     if(number===40)check(!marks.text.includes('50%'),'June answer shown early');
   }
+
+  // Geometry checks catch cues that are correct in the caption but wrong on the print bed.
+  function sample(number,elapsed){
+    f.drawFrame(ctx,(number-1)*5+elapsed,logo);
+    return {has:s=>marks.text.includes(s),shapes:marks.geometry};
+  }
+  for(const time of [0,.5,2.5,4.96]){
+    const boxes=sample(29,time).shapes.filter(([kind,,x,,w])=>kind==='roundRect'&&x===301&&w===100);
+    check(boxes.length===2&&boxes[0][1]===boxes[1][1],'unequal baseline hints');
+    const june=sample(40,time);
+    check(june.has('More, fewer or equal?')&&june.has('JUNE   ?')&&!june.has('50%'),'silent June choices');
+  }
+  for(const [number,answer] of [[20,'3 enquiries · 1 person'],[24,'36 replies'],[25,'45 replies'],
+    [37,'60%'],[41,'50%'],[46,'30 ÷ 60 = 50%'],[47,'9 ÷ 36 = 25%']]){
+    check(!sample(number,.1).has(answer)&&sample(number,3).has(answer),'reveal timing '+number);
+  }
+  const grip=(n,t)=>{
+    const hand=sample(n,t).shapes.findLast(([kind,color,,,rx])=>kind==='ellipse'&&color==='#ffc75e'&&rx===6);
+    check(hand,'missing hand contact '+n);
+    return hand.slice(2,4);
+  };
+  check(grip(26,4)[1]<grip(26,1)[1]&&grip(27,3)[0]<grip(27,0)[0],'nine handoff');
+  check(grip(41,1.3)[1]<grip(40,4)[1],'cover lift');
+  check(grip(69,4)[1]<grip(69,2)[1],'proof catch');
+  const stamp=t=>sample(32,t).shapes.find(([kind,,,y,w,h])=>kind==='roundRect'&&w===44&&h===12)[3];
+  check(stamp(.7)>stamp(0)&&stamp(.7)+12<469&&stamp(4)<stamp(.7),'stamp hesitation');
+  check(sample(48,1).has('May   60%')&&sample(48,4).has('June   50%'),'rail comparison');
+  for(const label of ['Rowan Hall','Other office','APR','MAY','JUN','Check both pre-June trends']){
+    check(sample(56,3).has(label),'comparison '+label);
+  }
+  const cards=sample(68,3);
+  check(cards.has('Fictional figures')&&cards.has('Method guidance')&&cards.has('OSR · Sep 2023'),'source roles');
+  check(!sample(71,1).has('Cause?')&&sample(71,4).has('Cause?'),'notebook stamps');
+  check(sample(72,4.95).has('EDITOR’S NOTEBOOK'),'hold notebook');
 
   // Exercise every frame and its caption using a simulated codec. This does not inspect decoded pixels.
   let frames=0,closed=0,progress=0,packed=false;
