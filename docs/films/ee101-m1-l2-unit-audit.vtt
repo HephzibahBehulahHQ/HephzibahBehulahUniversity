@@ -1,0 +1,186 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Someone tore the unit off this report.
+
+00:00:04.000 --> 00:00:08.000
+All that survived was the number
+three.
+
+00:00:08.000 --> 00:00:11.000
+Can Kit recover the missing label?
+
+00:00:11.000 --> 00:00:14.000
+Here’s the original virtual circuit.
+
+00:00:14.000 --> 00:00:17.000
+Six volts across two kilohms.
+
+00:00:17.000 --> 00:00:21.000
+Kit has two stamps. Amps or milliamps?
+
+00:00:21.000 --> 00:00:25.000
+Which stamp would you trust, and why?
+
+00:00:29.000 --> 00:00:33.000
+Let’s put the amps stamp on trial.
+
+00:00:33.000 --> 00:00:36.000
+Keep those two kilohms in view.
+
+00:00:36.000 --> 00:00:39.000
+Kilo means a thousand.
+
+00:00:39.000 --> 00:00:42.000
+So that’s two thousand ohms.
+
+00:00:42.000 --> 00:00:46.000
+Multiply three amps by two
+thousand ohms.
+
+00:00:46.000 --> 00:00:49.000
+That predicts six thousand volts!
+
+00:00:49.000 --> 00:00:52.000
+Our source says six. Something’s
+wrong.
+
+00:00:52.000 --> 00:00:56.000
+Kit, save the report. Lose the stamp.
+
+00:00:56.000 --> 00:00:59.000
+Let’s calculate with the units
+attached.
+
+00:00:59.000 --> 00:01:03.000
+Six volts divided by two thousand ohms
+
+00:01:03.000 --> 00:01:07.000
+gives zero point zero zero three amps.
+
+00:01:07.000 --> 00:01:10.000
+Each amp contains a thousand
+milliamps.
+
+00:01:10.000 --> 00:01:14.000
+So the same current is three
+milliamps.
+
+00:01:14.000 --> 00:01:18.000
+Watch the decimal move as the
+unit changes.
+
+00:01:18.000 --> 00:01:21.000
+The circuit hasn’t changed at all.
+
+00:01:21.000 --> 00:01:25.000
+Now multiply back using amps and ohms.
+
+00:01:25.000 --> 00:01:28.000
+Do you recover the original voltage?
+
+00:01:32.000 --> 00:01:35.000
+Yes. We’re back at six volts.
+
+00:01:35.000 --> 00:01:39.000
+Kit can stamp this report in
+milliamps.
+
+00:01:39.000 --> 00:01:42.000
+Now a second report rolls in.
+
+00:01:42.000 --> 00:01:45.000
+Still six volts, but four kilohms.
+
+00:01:45.000 --> 00:01:48.000
+Does the old number still fit?
+
+00:01:52.000 --> 00:01:56.000
+No. Twice the resistance at
+fixed voltage
+
+00:01:56.000 --> 00:02:00.000
+means half the current. One
+point five milliamps.
+
+00:02:00.000 --> 00:02:03.000
+This time the modelled current
+changed.
+
+00:02:03.000 --> 00:02:07.000
+Changing the unit only changed
+the writing.
+
+00:02:07.000 --> 00:02:11.000
+Now look what’s stuck under
+Kit’s stamp.
+
+00:02:11.000 --> 00:02:14.000
+Another report. Three milliamps again.
+
+00:02:14.000 --> 00:02:18.000
+Does that prove it’s our first
+circuit?
+
+00:02:22.000 --> 00:02:25.000
+Try nine volts across three kilohms.
+
+00:02:25.000 --> 00:02:28.000
+Nine divided by three thousand
+
+00:02:28.000 --> 00:02:32.000
+also gives zero point zero zero
+three amps.
+
+00:02:32.000 --> 00:02:35.000
+Two different circuits. One
+matching current.
+
+00:02:35.000 --> 00:02:39.000
+Multiply volts by milliamps to
+compare power.
+
+00:02:39.000 --> 00:02:42.000
+Six times three gives eighteen
+milliwatts.
+
+00:02:42.000 --> 00:02:45.000
+Nine volts gives twenty-seven
+milliwatts
+
+00:02:45.000 --> 00:02:48.000
+at that same current.
+
+00:02:48.000 --> 00:02:51.000
+Current alone can’t identify
+both unknowns.
+
+00:02:51.000 --> 00:02:55.000
+Keep the source voltage with
+each reading.
+
+00:02:55.000 --> 00:02:59.000
+Then voltage divided by current
+recovers resistance
+
+00:02:59.000 --> 00:03:02.000
+for these nonzero readings.
+
+00:03:02.000 --> 00:03:06.000
+Try the two six-volt cases on campus.
+
+00:03:06.000 --> 00:03:10.000
+Predict first. Keep both
+readings and their units.
+
+00:03:10.000 --> 00:03:13.000
+Name one assumption behind your
+result.
+
+00:03:13.000 --> 00:03:17.000
+Kit’s ideal source keeps its
+voltage fixed.
+
+00:03:17.000 --> 00:03:21.000
+This virtual model can’t
+establish equipment safety.
