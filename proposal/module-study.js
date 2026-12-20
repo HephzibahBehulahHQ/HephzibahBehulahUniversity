@@ -3,6 +3,10 @@
   const units=[
     {
       notes:['Current measures the charge passing a point each second. In a single steady loop the current is the same at every point.','Voltage is energy transferred per unit charge. An ideal 6 V source maintains 6 V across a single resistor.','Use I = V / R. With volts and kilohms you get milliamperes. At 6 V and 2 kΩ the current is 3 mA. Doubling R halves the current.','This exercise is a virtual calculation. The model omits real power ratings, heating effects on resistance and supply limits.'],
+      reflection:{
+        prompt:'An ideal 6 V source and a 2 kΩ resistor give 3 mA in a simulation. Does this result establish that physical equipment is safe? Name one factor the model leaves out and explain why it matters.',
+        model:'No. The calculation predicts current under ideal assumptions. The model holds temperature fixed, so it cannot tell us how hot the resistor would get or whether its temperature would exceed its rating.'
+      },
       questions:[
         ['A simulation uses 8 V and 4 kΩ. Which current should the meter show?',['2 A','2 mA','32 mA'],1,'4 kΩ is 4,000 Ω. Divide 8 by 4,000 to get 0.002 A, or 2 mA.'],
         ['At a fixed 8 V, the resistor changes from 4 kΩ to 8 kΩ. What stays the same?',['The voltage across the single resistor','The current','The power'],0,'The ideal source holds the voltage at 8 V. Current drops from 2 mA to 1 mA, so power also halves.'],
@@ -61,6 +65,13 @@
         <fieldset class="ee-panel quiz"><legend>${j+1}. ${prompt}</legend>
         ${options.map((option,k)=>`<label><input type="radio" name="q${j}" value="${k}" ${state.picks[j]===k?'checked':''} required> ${option}</label>`).join('')}
         <p data-result="${j}"></p></fieldset>`).join('')}
+        ${unit.reflection?`<section class="ee-panel pilot">
+          <h2>Simulation limits · Optional, ungraded</h2>
+          <label for="simulation-limits">${unit.reflection.prompt}</label>
+          <textarea id="simulation-limits" rows="4" maxlength="800" aria-describedby="reflection-help"></textarea>
+          <small id="reflection-help">Leave personal details out. Your explanation stays in this tab until you refresh or close it. Download feedback includes your latest text. Only the three questions above count toward your practice score.</small>
+          <details class="ee-details"><summary>Compare with one model response</summary><p>${unit.reflection.model}</p></details>
+        </section>`:''}
         <div class="ee-actions"><button class="ee-primary">Check answers</button><button type="button" id="report-module" disabled>Download feedback</button></div>
         <p id="module-score" role="status" tabindex="-1"></p>
       </form>
@@ -70,6 +81,12 @@
   function mount(i){
     const state=answers[i],questions=units[i].questions;
     const form=document.querySelector('#module-check'),score=form.querySelector('#module-score'),report=form.querySelector('#report-module');
+    const reflection=units[i].reflection;
+    if(reflection){
+      const field=form.querySelector('#simulation-limits');
+      field.value=state.reflection??'';
+      field.oninput=()=>{state.reflection=field.value};
+    }
     function show(){
       let total=0;
       questions.forEach(([,options,correct,reason],j)=>{
@@ -81,14 +98,21 @@
       score.textContent=state.checked?total+' of 3 correct. '+(total===3?'Continue when ready.':'Read the explanations and try again.'):'';
       report.disabled=!state.checked;
     }
-    form.onchange=e=>{state.picks[Number(e.target.name.slice(1))]=Number(e.target.value);state.checked=false;show()};
+    form.onchange=e=>{
+      if(!/^q[0-2]$/.test(e.target.name))return;
+      state.picks[Number(e.target.name.slice(1))]=Number(e.target.value);
+      state.checked=false;show();
+    };
     form.onsubmit=e=>{
       e.preventDefault();
       state.picks=questions.map((_,j)=>Number(form.elements.namedItem('q'+j).value));
       state.checked=true;show();score.focus();
     };
     report.onclick=()=>save('EE101-M'+(i+1)+'-feedback',['EE101 · Module '+(i+1)+' · Independent practice',score.textContent,
-      ...questions.map(([q,options,correct,why],j)=>[q,'Your answer · '+options[state.picks[j]],'Correct answer · '+options[correct],why].join('\n'))]);
+      ...questions.map(([q,options,correct,why],j)=>[q,'Your answer · '+options[state.picks[j]],'Correct answer · '+options[correct],why].join('\n')),
+      ...(reflection?['Simulation limits · Optional, ungraded',reflection.prompt,
+        'Your explanation · '+(state.reflection?.trim()||'No response provided.'),
+        'Model response · '+reflection.model]:[])]);
     show();
   }
   function workshop(){

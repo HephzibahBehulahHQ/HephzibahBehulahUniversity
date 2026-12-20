@@ -26,14 +26,32 @@ async function verifyCourse(t){
   check(await step('#report-module').isDisabled(),'stale');
   await step('#module-check .ee-primary').click();
   check((await step('#module-score').innerText()).startsWith('3 of 3'),'right');
-  let file=t.waitForEvent('download');await step('#report-module').click();
-  check((await file).suggestedFilename()===m+'-feedback.txt','feedback');
+  const reflection=step('#simulation-limits');
+  const explanation='An ideal current calculation does not predict component temperature.';
+  check(await reflection.count()===(i===0?1:0),'M1 reflection only');
+  if(i===0){
+   await reflection.fill(explanation);
+   await reflection.press('Tab');
+   check((await step('#module-score').innerText()).startsWith('3 of 3'),'reflection changed score');
+   check(!await step('#report-module').isDisabled(),'reflection disabled download');
+   await step('#module-check details summary').click();
+   check((await step('#module-check details p').innerText()).includes('temperature'),'model response');
+  }
+  const file=t.waitForEvent('download');await step('#report-module').click();
+  const report=await file;
+  check(report.suggestedFilename()===m+'-feedback.txt','feedback');
+  if(i===0){
+   const chunks=[];
+   for await(const chunk of await report.createReadStream())chunks.push(chunk);
+   const body=Buffer.concat(chunks).toString('utf8');
+   check(body.includes('Your explanation · '+explanation)&&body.includes('Model response · No.'),'reflection export');
+  }
   await step('#module-check + .ee-actions .cta').click();
   await t.waitForURL(u=>u.hash===(i===3?'#/practice/EE101':'#/lesson/EE101/EE101-M'+(i+2)+'-L1'));
  }
  await go('workshop/EE101');
  await step('#drop').fill('4');await step('#current').fill('1');await step('#studio-check button').click();
  check((await step('#studio-check output').innerText()).startsWith('Correct.'),'studio');
- return '4 assessments, 24 answers, 8 downloads and workshop passed';
+ return '4 assessments, M1 reflection, 24 answers, 8 downloads and workshop passed';
 }
 module.exports = verifyCourse;
