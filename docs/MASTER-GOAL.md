@@ -45,6 +45,10 @@ Keep student records within hephzibah_university in the existing HQ project. Pri
 6. **Assessment and certification.** Test versioned submissions, marking rubrics, moderation, revision, appeals, progress, completion requirements and audit logs. Require authorised approval, minimal public disclosure, independent verification and revocation for any permitted certificate. No unsupported degree, accreditation or professional claims.
 7. **Full operation.** Expand sequentially across Elektroniker, Trading, AI, Evangelist and Politics. Track each of 25 departments, 50 initial course designs, 200 modules and 800 lesson briefs individually. Review instructor capacity, policies, library rights, research ethics, accessibility, learner support, incident response and formal approvals. Open only reviewed offerings. Measure outcomes with consent and resolve pilot defects before scaling.
 
+## Continuous delivery across all five faculties
+
+Follow the [faculty rotation](FACULTY-TEAM.md). Each active contributor moves from one verified handoff straight to the next independent task. One coordinator reviews, integrates, publishes and checks live results. Track website materials and corresponding film readiness separately until both are verified.
+
 ## How to continue
 
 Read [AGENTS.md](../AGENTS.md) and [the handoff](AGENT-HANDOFF.md). Choose the earliest unmet gate. Record exact dependencies and make independent progress where possible. Work in a scoped branch. Test, merge, publish the allowlisted build to gh-pages, verify live results and record release evidence in the PR. Keep a last known good release for rollback. Update this ledger and the handoff on material changes. Completion requires evidence for the full sequence. Only the owner can change scope.

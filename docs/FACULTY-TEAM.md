@@ -1,14 +1,24 @@
 # Faculty register
 
-| Faculty | Responsible contributor | First lesson | Owned file |
-|---|---|---|---|
-| Elektroniker | Coordinator | EE101-M4-L1 | elektroniker.md |
-| Trading | Trading agent | TR102-M3-L1 | trading.md |
-| AI | AI agent | AI103-M4-L1 | ai.md |
-| Evangelist | Bible agent after Bible closeout | EV101-M3-L1 | evangelist.md |
-| Politics | Coordinator while at capacity | PO101-M2-L1 | politics.md |
+## Active rotation
 
-Use docs/faculties/ for the files above. No contributor edits another faculty's file. The coordinator covers Politics in sequence with Elektroniker until a separate slot is available.
+| Faculty | Contributor | Next sequence |
+|---|---|---|
+| Elektroniker | Electrical contributor | EE201 M1 → M2 → M3 → M4 |
+| Trading | Coordinator, in rotation | TR102 worked examples and film coverage, then next catalogue course |
+| AI | Coordinator, in rotation | AI103 worked examples and film coverage, then next catalogue course |
+| Evangelist | Biblical studies contributor | EV101 M4 → EV104 M2 → M3 → M4 |
+| Politics | Civic studies contributor | PO101 M1 → M2 → M3 → M4 |
+
+This is a work queue. Check main and open PRs for actual completion. The coordinator alternates AI and Trading one faculty at a time and assigns the next available contributor to the least recently covered faculty. Keep shared routing, integration and publishing with that one coordinator.
+
+## Pick the next task
+
+1. Check the faculty, department, course and module in the catalogue. Claim a specific lesson range, deliverable and owned files with the coordinator before editing. Check open branches and PRs for duplicates.
+2. Follow the sequence above, skipping existing work. For each module cover notes, worked examples, practice, feedback, assessment, accessibility, applicable product labs and tests. Match website and YouTube by lesson ID.
+3. Post the branch, draft PR, exact checks, pending reviews and next step. Hand off a ready item immediately. Start independent work from current main on a separate scoped branch. Never build on an unmerged assumption.
+4. If blocked, record the dependency and who can clear it. Pick the next independent lesson or prepare a sourced script, storyboard, narration plan, captions, thumbnail brief, playlist mapping or link check. Never fill gaps with dummy content. Resolve returned corrections promptly.
+5. After a course, check gaps across its departments and the next catalogue course. When a faculty has no ready work, request reassignment and report remaining dependencies. Stop on owner instruction or when no authorized independent work remains. Record the last completed item and next claim for the next session.
 
 ## Release sequence
 

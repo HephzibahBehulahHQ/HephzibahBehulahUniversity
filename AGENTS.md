@@ -37,6 +37,10 @@ Use Hephzibah Behulah University (HBU) and the official motto “⚡ Elektronike
 
 Use one [faculty register](docs/FACULTY-TEAM.md) and one release coordinator. Assign exactly one faculty per active contributor. Claim a lesson ID before editing. Work from current main in an isolated branch and edit only your assigned files. Only the coordinator integrates shared code, merges approved work, deploys or publishes to YouTube. Keep each release tied to the same lesson ID on both destinations. Apply the mandatory reference gate to every unfinished and new video. Never duplicate, replace or reorder previously published films as part of this assignment.
 
+### Continuous faculty work
+
+While assigned and the goal is active, finish a task, post evidence and immediately claim the next ready item in the [faculty register](docs/FACULTY-TEAM.md). Do not wait for review, merge, rendering or another worker when independent work is ready. Keep one active claim per person. Report blockers with a specific next action and switch tasks. Only the release coordinator publishes. Owner holds and all review gates remain in force.
+
 ## Owner rules for every University video · 20 December 2026
 
 - **Every video must be animated, educational and fun to watch.** Apply this across all five brands, every faculty, department, programme, course, module, lesson, demonstration, trailer and public video format. This includes short-form concepts, explainers and excerpts. A static slide deck, generic stock loop or footage with only a title animation does not satisfy this rule.

@@ -1,5 +1,9 @@
 # University handoff
 
+## Continuous assignments · codex/hbu-faculty-rotation
+
+AGENTS.md, MASTER-GOAL.md and FACULTY-TEAM.md now govern continuous assignments. Check open PRs before claiming work. Begin integration with EV101 M4 and EE201 M1, then PO101. Check final portfolio text and navigation for courses without a film. Keep both entrance pages out of course releases pending preview approval. This change only updates documentation.
+
 ## Faculty study paths · codex/faculty-study-paths
 
 Integrated modules from #37–45 and #47 in campus.js, campus.html, pilot.css and scripts/build-campus.cjs. Updated trading.js and ai-evaluation.js with timing, unit and portfolio requirements. Scripts/check-faculty-paths.cjs checks 48 lessons, links and portfolios. Run against CAMPUS_BASE_URL alongside each module suite. AI103 and TR102 have four authored self-study modules each. EV101 has M1 to M3 and EV104 has M1. Independent course checks led to more precise examples and revised answer ordering. Test suites passed in browser at 320 and 1440 before deployment. Check PR for public results. Remaining academic review, film production and member acceptance are separate. The two-gate redesign is still awaiting owner review and is excluded from this release.
