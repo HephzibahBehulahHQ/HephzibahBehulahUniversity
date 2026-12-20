@@ -160,3 +160,8 @@
 .study-plan .study-actions{display:flex;gap:.6rem;flex-wrap:wrap}
 .study-plan .study-actions button{max-width:100%;white-space:normal;min-height:44px}
 .study-plan output{display:block;margin-top:.7rem}
+
+#load-case{display:grid;gap:.8rem;margin-block:1.2rem}
+#load-case input:not([hidden]),#load-case textarea{box-sizing:border-box;width:100%;min-width:0;max-width:42rem;font:inherit;padding:.75rem;border-radius:.5rem;color:inherit;background:var(--panel);border:1px solid currentColor}
+#load-case [hidden]{display:none}
+#receipt-state,#case-review,#receipt-owner{overflow-wrap:anywhere;white-space:pre-wrap}
