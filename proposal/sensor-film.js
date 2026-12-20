@@ -187,7 +187,7 @@
     function resistor(x,y,label,vertical,col){
       c.save();c.translate(x,y);if(vertical)c.rotate(pi/2);
       rect(-40,-15,80,30,5,night,col,3);c.restore();
-      text(label,x+(vertical?-57:0),y+(vertical?0:-38),21,col,75);
+      text(label,x+(vertical?-44:0),y+(vertical?0:-38),19,col,75);
     }
     function circuit(){
       const z=i===2?1-ease(p):i===11?ease(p):i<2||i>11?1:0;
@@ -207,13 +207,13 @@
       resistor(176,top,'3 kΩ',false,mint);
       resistor(J,429,'6 kΩ',true,mint);resistor(S,429,'6 kΩ',true,lcol===gold?gold:ice);
       text('+9 V',76,219,21,white,65);text('0 V',76,566,21,white,64);
-      text('Output',J,219,19,mint,86);text('Sensor',S,491,18,on?gold:ice,92);
+      text('Output',J,219,19,mint,86);text('Sensor',S-51,491,18,on?gold:ice,92);
       text('Return',J,566,18,ice,104);
       if(i===12||i===13)for(const y of [top,bot]){line([[J,y],[S,y]],'#ffd65c44',17);ring(J,y,13+7*sin(t*6),gold,0,2*pi,2)}
       if(i===6||i===7||i===16){
         line([[J,top],[182,309],[182,346]],peach,2);
         line([[J,bot],[182,502],[182,480]],ice,2);
-        rect(146,346,70,134,14,slate,ice);
+        rect(144,346,68,134,14,slate,ice);
         text('+',181,365,22,peach);text('−',181,458,22,ice);
         text(i===6?'V':i===7?'6 V':'4.5 V',181,411,21,white,60);
       }
@@ -224,9 +224,9 @@
         }
       }
       const bx=[127,121,334,116,163,120,89,86,315,335,335,335,121,148,157,127,82,117,129,130,128,135];
-      const by=[380,395,335,336,329,369,390,409,333,333,333,333,374,371,376,379,424,368,369,380,404,445];
+      const by=[380,395,335,336,329,369,390,409,333,333,333,333,374,371,376,379,424,368,369,380,404,425];
       const q=ease(Math.min(1,u*2)),x=lerp(bx[Math.max(0,i-1)],bx[i],q),y=lerp(by[Math.max(0,i-1)],by[i],q);
-      const arm=i===11?40*sin(pi*p):0;
+      const arm=i===11?22*sin(pi*p):0;
       if(i===3)line([[x,y-39],[78+182*p,top+9]],'#ffffff66',2);
       if(i===8||i===11)line([[x+29,y],[S-62*sin(angle),365-62*cos(angle)]],white,4);
       bee(x+arm,y,i===6||i===7||i===16?.77:.95,[0,16,20].includes(i)?'wow':[1,9,10,17,18].includes(i)?'hmm':[7,11,21].includes(i)?'joy':'calm',1);
@@ -237,7 +237,7 @@
     function meter(){
       const changed=i>=33,inside=i===31||i===32,outside=i>=36;
       const reading=changed?4.40:4.48,limit=changed?.042:.0424;
-      const X=v=>70+400*(v-4.38)/.16;
+      const X=v=>70+400*(v-4.34)/.20;
       const y=476;
       const aim=X(4.5),display=X(reading);
       const accent=outside?peach:mint;
@@ -272,15 +272,17 @@
         const reveal=i===28?ease(p):i===36?ease(p):1;
         const lo=X(reading-limit*reveal),hi=X(reading+limit*reveal);
         line([[70,y],[470,y]],wire,4);
-        for(let j=0;j<=16;j++)line([[70+j*25,y-6],[70+j*25,y+6]],ice,2);
-        for(const [x,v] of [[70,'4.38'],[470,'4.54 V']])text(v,x,y+32,16,ice,72);
+        for(let j=0;j<=20;j++)line([[70+j*20,y-6],[70+j*20,y+6]],ice,2);
+        for(const [x,v] of [[70,'4.34'],[470,'4.54 V']])text(v,x,y+32,16,ice,72);
         const shown=!changed||outside;
         if(shown){
           rect(lo,y-10,Math.max(1,hi-lo),20,6,'#38cdba88');
           for(const x of [lo,hi])line([[x,y-14],[x,y+14]],mint,4);
           if(reveal>=.99){
-            text((reading+limit).toFixed(changed?3:4)+' V',hi,438,21,mint,113);
-            text((reading-limit).toFixed(changed?3:4)+' V',lo+(changed?15:0),545,21,mint,117);
+            const labelX=changed?hi:hi-112;
+            line([[labelX,448],[hi,457]],mint,1.8);
+            text((reading+limit).toFixed(changed?3:4)+' V',labelX,431,20,mint,110);
+            text((reading-limit).toFixed(changed?3:4)+' V',lo+(changed?25:0),549,20,mint,117);
           }
         }
         oval(display,y,7,7,white);
@@ -289,8 +291,8 @@
           if(inside||outside)line([[aim,yy],[aim,530]],gold,3);
           oval(aim,yy,9,9,gold);text('4.50 V',aim,551,21,gold,106);
         }
-        if(i===32)line([[display,y-32],[display,y-21],[aim,y-21],[aim,y-32]],peach,3);
-        const pos=i===28?110:i<33?106:224;
+        if(i===32)line([[display,y+32],[display,y+21],[aim,y+21],[aim,y+32]],peach,3);
+        const pos=i===28?110:i<33?106:145;
         bee(pos+16*sin(t*2),412,.79,inside?'joy':outside?'wow':'hmm',1);
       }
     }
