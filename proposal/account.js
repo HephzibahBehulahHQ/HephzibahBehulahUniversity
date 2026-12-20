@@ -9,7 +9,10 @@
   let address='', stage='email', token='', revision=null, record=null, module='EE101-M1';
   let request=null, next=0, timer, expiry, expiresAt, generation=0;
 
-  function note(message){ status.textContent=message; }
+  function note(message){
+    const target=stage==='summary'?el('summary-status'):status;
+    target.textContent=message;
+  }
   function cooldown(){
     clearInterval(timer);
     const send = el('send');
@@ -60,24 +63,34 @@
     if(request||stage!=='files')return;
     if(el('local')?.files.length&&!confirm('Leave the selected file on this device without uploading it?'))return;
     record=revision=null;
+    note('');
     stage='summary';
     panel.innerHTML='<h3 tabindex="-1">EE101 · My progress summary</h3>'+
+      '<p id="summary-status" role="status" aria-atomic="true"></p>'+
+      '<button id="summary-refresh" aria-describedby="summary-status">Refresh summary</button> <button id="summary-back">Back to files</button>'+
       '<p>These are separate private records. Study, practice and submissions do not establish eligibility for a certificate. Enrolment is closed.</p>'+
       '<h4>Study checklist</h4><p id="summary-study"></p>'+
       '<h4>Loaded divider assignment</h4><p id="summary-attempt"></p>'+
       '<h4>Feedback on that attempt</h4><p id="summary-feedback"></p>'+
-      '<h4>Course certificate</h4><p id="summary-award"></p>'+
-      '<button id="summary-refresh">Refresh summary</button> <button id="summary-back">Back to files</button>';
+      '<h4>Course certificate</h4><p id="summary-award"></p>';
     el('summary-back').onclick=()=>{stage='files';show();cloud()};
     el('summary-refresh').onclick=loadSummary;
     panel.querySelector('h3').focus();dialog.scrollTop=0;
     loadSummary();
   }
-  function loadSummary(){
+  async function loadSummary(){
     if(request||stage!=='summary'||!dialog.open)return;
-    for(const id of ['study','attempt','feedback','award'])el('summary-'+id).textContent='Unavailable. Refresh to check again.';
-    if(!navigator.onLine){note('Offline. Reconnect and refresh the summary.');return}
-    run(readSummary);
+    const refresh=el('summary-refresh');
+    const fields=['study','attempt','feedback','award'].map(id=>el('summary-'+id));
+    const unavailable='Unavailable. Refresh to check again.';
+    const online=navigator.onLine;
+    for(const field of fields)field.textContent=online?'Checking…':unavailable;
+    if(!online)note('Offline. Reconnect and refresh the summary.');
+    else await run(readSummary);
+    // A close or account switch can replace this dialog while reads are pending.
+    if(!refresh.isConnected||!dialog.open||stage!=='summary')return;
+    for(const field of fields)if(field.textContent==='Checking…')field.textContent=unavailable;
+    if(document.activeElement===refresh)refresh.scrollIntoView({block:'nearest'});
   }
   async function readSummary(post,current){
     const active=()=>current()&&stage==='summary'&&dialog.open&&Date.now()<expiresAt;
@@ -233,7 +246,7 @@
     const focus=document.activeElement;
     const timeout=setTimeout(()=>active.abort(),18000);
     panel.querySelectorAll('input,button,select').forEach(x=>x.disabled=true);
-    note('Working…');
+    note(stage==='summary'?'Checking your EE101 records…':'Working…');
     try{
       await work(async(path,body)=>{
         const response=await fetch(base+path,{method:'POST',signal:active.signal,cache:'no-store',redirect:'error',
@@ -251,7 +264,7 @@
         return {code:response.status,ok:response.ok,data};
       },()=>id===generation && !active.signal.aborted);
     }catch{
-      if(id===generation)note(stage==='progress'?'Progress unconfirmed. Review before retrying.':stage==='files'?'Request unconfirmed. Keep your file and check the cloud copy before retrying.':'Request unconfirmed. Check your connection and your email.');
+      if(id===generation)note(stage==='summary'?'Summary unavailable. Refresh to try again.':stage==='progress'?'Progress unconfirmed. Review before retrying.':stage==='files'?'Request unconfirmed. Keep your file and check the cloud copy before retrying.':'Request unconfirmed. Check your connection and your email.');
     }finally{
       clearTimeout(timeout);
       if(id===generation){
