@@ -26,6 +26,7 @@ async function verifyAIIntro(t) {
     await t.setViewportSize({width,height:900});
     await t.evaluate(()=>location.hash='/course/AI103');
     await go('Start module 1',1);
+    check((await t.innerText('article.lesson')).includes('empty at any time from 08:00 through 09:00'),'decision example');
     check((await t.innerText('article.lesson')).includes('forecast horizon'),'explanation');
     await go('Follow one morning',2);
     await t.locator('#frame-early summary').press('Enter');
