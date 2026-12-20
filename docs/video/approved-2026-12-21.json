@@ -1,0 +1,115 @@
+{
+  "channelId": "UCmeYrGHoxEQHF2WBtL4x88w",
+  "handle": "@HephzibahBehulahUniversityHQ",
+  "ownerApproved": true,
+  "archives": [
+    {
+      "file": "HBU-Welcome-YouTube-v2.zip",
+      "sha256": "ff82d7a29d0d88c9c442d9a15e3705a30a08743e1aeede97443b735bd6d00000"
+    },
+    {
+      "file": "HBU-two-film-review.zip",
+      "sha256": "13ea1cf1c543a85925981406413ee8c96cb465cde8fbfe1791780f0eecf07a73"
+    },
+    {
+      "file": "HBU-EE101-sensor-v2-review.zip",
+      "sha256": "bb8f6d1772c45a9ccb25a474ba828b5dbc9b7f97354028a10cbc9f9b38457c01"
+    },
+    {
+      "file": "HBU-TR103-M4-L1-v2-review.zip",
+      "sha256": "9d088babe0fe0b2a904a7c240662d114d3f6e41be5f63092f2579fe66b30ec00"
+    },
+    {
+      "file": "HBU-AI103-M3-L1-review.zip",
+      "sha256": "750dd837bdfb4a58623ae90e26a808cd4811935e384bcf0bf4c1f5337b67f109"
+    },
+    {
+      "file": "HBU-AI104-M3-L1-v2-review.zip",
+      "sha256": "8f18a149d491df9e0a3a6f678a540bafac266bc214338618bb611abd91a34440"
+    },
+    {
+      "file": "HBU-EV201-M1-L1-v2-review.zip",
+      "sha256": "7bd0247ed4c7b81ea6861be32d5e2198f220651b8a3dd79b320117c0d098d06c"
+    },
+    {
+      "file": "HBU-TR104-M2-L1-review.zip",
+      "sha256": "89a3fdcc98a5afc8074cb50538ee0b1fe871763d8bf5ab1d1ffa0f34cf2a5fef"
+    },
+    {
+      "file": "HBU-EE101-M1-L2-v2-review.zip",
+      "sha256": "e21250fc9c486af52f05f2a416ff1bc2e7183228aaa297187025a7830cbaddca"
+    },
+    {
+      "file": "HBU-PO205-M2-L1-review.zip",
+      "sha256": "79f94f3e745f3afedf654cc812800c1d2d0be7d97481f77417713eed26ab4ef8"
+    }
+  ],
+  "queue": [
+    {
+      "id": "welcome-v2",
+      "playlist": null,
+      "archive": "HBU-Welcome-YouTube-v2.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/hbu"
+    },
+    {
+      "id": "EV104-M2-L1",
+      "playlist": "Evangelist",
+      "archive": "HBU-two-film-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV104/EV104-M2-L1"
+    },
+    {
+      "id": "PO105-M4-L1",
+      "playlist": "Politics",
+      "archive": "HBU-two-film-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/PO105/PO105-M4-L1"
+    },
+    {
+      "id": "EE101-sensor",
+      "playlist": "Elektroniker",
+      "archive": "HBU-EE101-sensor-v2-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/practice/EE101"
+    },
+    {
+      "id": "TR103-M4-L1",
+      "playlist": "Trading",
+      "archive": "HBU-TR103-M4-L1-v2-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR103/TR103-M4-L1"
+    },
+    {
+      "id": "AI103-M3-L1",
+      "playlist": "AI",
+      "archive": "HBU-AI103-M3-L1-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/AI103/AI103-M3-L1"
+    },
+    {
+      "id": "AI104-M3-L1",
+      "playlist": "AI",
+      "archive": "HBU-AI104-M3-L1-v2-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/AI104/AI104-M3-L1"
+    },
+    {
+      "id": "EV201-M1-L1",
+      "playlist": "Evangelist",
+      "archive": "HBU-EV201-M1-L1-v2-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV201/EV201-M1-L1"
+    },
+    {
+      "id": "TR104-M2-L1",
+      "playlist": "Trading",
+      "archive": "HBU-TR104-M2-L1-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR104/TR104-M2-L1"
+    },
+    {
+      "id": "EE101-M1-L2",
+      "playlist": "Elektroniker",
+      "archive": "HBU-EE101-M1-L2-v2-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M1-L2"
+    },
+    {
+      "id": "PO205-M2-L1",
+      "playlist": "Politics",
+      "archive": "HBU-PO205-M2-L1-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/PO205/PO205-M2-L1"
+    }
+  ]
+}

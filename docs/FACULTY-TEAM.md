@@ -1,5 +1,11 @@
 # Faculty register
 
+## Video production
+
+Keep one contributor dedicated to producing original animated lessons during active production. Start with EE102-M1-L2. Rotate through the least covered faculties after each batch, including Evangelist and Politics. Check existing claims and published films before starting. The coordinator handles release work separately so an upload limit never blocks production.
+
+[Approved batch of 21 December 2026](video/approved-2026-12-21.json) lists eleven films in ten archives. EV104 and PO105 share an archive. Only the welcome film is outside the playlists. Use the specified versions and match archive hashes before extraction. Check Studio drafts and public uploads before uploading. Owner approval covers these versions only. Continue to verify technical quality, rights, captions and the public watch and campus links individually. Keep the GitHub classroom release unpublished.
+
 ## Active rotation
 
 | Faculty | Contributor | Next sequence |
