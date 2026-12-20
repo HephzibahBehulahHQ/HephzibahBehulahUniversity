@@ -1,0 +1,25 @@
+# TR103-M4 · Testing assumptions
+
+Branch codex/tr103-assumptions from c0805e5179e3bf64ddd88a6e8bf97b9c008b46dc. The catalogue allocates six study hours including independent reading, practice and revision. Four text lessons. No film claimed or changed.
+
+## Case and reviewer checks
+
+The thresholds are fictional precommitted criteria. Version A has nine correct and one false-ready, so revise. Version B has eight correct, one unnecessary wait and one abandonment, so advance only to another supervised exercise. Neither result proves causation or demand. At integration the coordinator should give TR103 a business case and auditable delivery plan covering the rider problem, comparison, costed offer, test record, owner role, dates, risks and revision conditions.
+
+L3 key A B C A B C. L4 key B A C B A. Rechecked all 4 states of the interactive case in memory. All examples are hypothetical. Use the paper calculations or built-in controls. No unverified external product connection, trading recommendation or real financial information.
+
+## Future film concept · TR103-M4-L1
+
+A cartoon clerk counts nine green cards, then notices the last rider about to set off too early. The clerk pauses the celebration and points to the second rule. An editor revises the queue message. Ask why eight correct with no premature trip can advance to another test while nine with one premature trip cannot. Concept only. Both owner reference checks, character review, friendly English narration, measured 120-second minimum, official logo, separate watermark throughout, captions, transcript, accessible alternative, rights, subject review and paired campus and YouTube checks remain pending.
+
+## Method references
+
+- [GOV.UK · Plan user research](https://www.gov.uk/service-manual/user-research/plan-round-of-user-research)
+- [GOV.UK · Moderated usability tests](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
+- [GOV.UK · Usability benchmarking](https://www.gov.uk/service-manual/measuring-success/usability-benchmarking-a-website-or-whole-service)
+
+## Coordinator handoff
+
+Load [the study](../../proposal/tr103-assumptions.js) before campus.js. Allowlist the file in the build. Register `TR103-M4` with `window.TRAssumptions`. Reuse the standard start, layout, after and mount calls. Extend path coverage and update AGENT-HANDOFF.md at integration.
+
+In-memory tests passed for navigation, disclosures, partial and full scores, whitespace validation, stale results, retry and text evidence. Run `node scripts/check-tr103-assumptions.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM or call `verifyTRAssumptions(t)`. Browser tests, mobile and keyboard review, accessibility and independent subject review remain pending. Exports are private text records for a text editor. No import, server submission, live service or credit.
