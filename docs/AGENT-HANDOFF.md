@@ -1,5 +1,9 @@
 # University handoff
 
+## PO105 · public claims · 20 December 2026
+
+#223 brings the count and share decision to the first notebook. May 36/60 and June 45/90 imply 25% growth in the count and a decline of ten percentage points in the share. The rota's effect is not established by those two observations. Preview passed the four lessons, retries and unchanged notebook export at 320 and 1440 px. Use scripts/check-public-claims.cjs. The six-minute companion film remains private until its reviews are complete.
+
 ## Assignment revision and trailer · 20 December 2026
 
 #222 fixes the latest receipt's View feedback and appeals action. A preview element previously hid the function opening the review. The learner can download answers and reasoning from that exact attempt as a private editable draft. The review and appeal history stay separate. Use scripts/check-ee101-editable-attempt.cjs with synthetic replies for the older attempt, staff exclusion, appeal guard, reopening and unchanged original. The preview and 33 member checks passed. No backend or academic policy changes.
