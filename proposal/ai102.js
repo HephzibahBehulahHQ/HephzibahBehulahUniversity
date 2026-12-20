@@ -114,7 +114,7 @@
     }
     if(n===3){
       const selected=rows.filter(([,key,m])=>[true,!!desks[key],!desks[key],m===null,m!==null&&m>=10][i]);
-      return selected.length+' rows · ID | Desk | Minutes | Label\n'+selected.map(([id,key,m])=>[id,key,m??'NULL',desks[key]??'NULL'].join(' | ')).join('\n');
+      return selected.length+(selected.length===1?' row':' rows')+' · ID | Desk | Minutes | Label\n'+selected.map(([id,key,m])=>[id,key,m??'NULL',desks[key]??'NULL'].join(' | ')).join('\n');
     }
     const values=rows.filter(r=>i!==1||desks[r[1]]).map(r=>r[2]).filter(x=>x!==null);
     if(i>1)values.push(i===2?30:0);
@@ -143,7 +143,7 @@
       if(i===1)return intro+m.notes.map(([a,b])=>'<h2>'+a+'</h2><p>'+b+'</p>').join('')+data+source+'</div>';
       if(i===2)return intro+data+'<h2>Work from the records</h2><p>'+m.worked+'</p><h2>Challenge the conclusion</h2><p>'+m.pitfall+'</p>'+source+'</div>';
       if(i===3)return intro+data+'<p>'+m.task+'</p>'+note+'<form class="ai-form" id="ai102-lab">'+
-        '<label>Analysis<select style="width:100%;max-width:100%" id="ai102-choice">'+m.options.map((x,j)=>'<option value="'+j+'">'+x+'</option>').join('')+'</select></label>'+
+        '<label>Analysis<select style="width:100%;max-width:100%" id="ai102-choice">'+m.options.map((x,j)=>'<option value="'+j+'">'+x+'</option>').join('')+'</select></label><p id="ai102-selected" role="status"></p>'+
         '<label>My prediction<input id="ai102-prediction" required maxlength="200"></label><button>Run comparison</button>'+
         '<div id="ai102-work" hidden><p role="status" style="white-space:pre-line"></p>'+
         (n===3?'<pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><button type="button" id="ai102-sql">Download SQL</button>':'')+
@@ -162,13 +162,16 @@
       if(lab){
         const choice=el('choice'),prediction=el('prediction'),work=el('work');
         function reset(){work.hidden=true;prediction.setCustomValidity('')}
-        choice.onchange=()=>{reset();prediction.value='';prediction.focus()};
+        const describe=()=>{el('selected').textContent=m.options[Number(choice.value)]};
+        describe();
+        choice.onchange=()=>{reset();describe();prediction.value='';prediction.focus()};
         prediction.oninput=reset;
         lab.onsubmit=e=>{
           e.preventDefault();
           if(!prediction.value.trim()){prediction.setCustomValidity('Add your prediction.');prediction.reportValidity();return}
           const i=Number(choice.value),result=calculate(n,i);
           work.hidden=false;work.querySelector('p').textContent=result;
+          work.querySelector('p').tabIndex=-1;work.querySelector('p').focus();
           if(n===3){
             work.querySelector('pre').textContent=query(i);
             el('sql').onclick=()=>save(id+'-query-'+(i+1)+'.sql',query(i));
