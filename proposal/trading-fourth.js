@@ -19,7 +19,7 @@ window.TradingFourth = (() => {
     '<p>The FTC’s online shopping guide explains why it helps to keep the order confirmation, the seller’s promise, correspondence and payment record. Keep the unexpected offer separate so the timeline does not imply the seller made it.</p>'+
     '<details class="ai-day"><summary>Did Sam spend $56?</summary><p>Only $48 went out. The $8 was requested and refused. Counting it as paid would overstate the outflow. A promised refund also gives no evidence that money came back.</p></details>'+
     '<h2>Separate verification from reporting</h2><p>Looking up an agency’s public number independently can help check a contact. The FTC also lists ReportFraud.ftc.gov for reporting suspected recovery scams in the U.S. A report shares information with authorities. It does not establish a refund or settle the original order.</p></div>';
-  const practiceCase='A $36 poster order promises shipment by June 10. On June 12 the poster has not arrived. An unexpected caller claiming government authority demands $6 in advance to recover the price. The shopper declines.';
+  const practiceCase='The receipt lists $36 for the poster and promises shipment by June 10. On June 12 the poster has not arrived. An unexpected caller claiming government authority demands $6 in advance to recover the price. The shopper declines.';
   const update='New evidence. A carrier record for this order shows acceptance on June 9. There is no delivery confirmation.';
   const cards=[
     ['The receipt lists $36 for the poster.',0,'The order record gives the price.'],
@@ -31,11 +31,11 @@ window.TradingFourth = (() => {
   const categories=['Documented fact','Unproven conclusion','Recovery scam warning'];
   const quizCase='A U.S. shopper paid $72 for a backpack. The receipt promised shipment by July 8. On July 10 the bag is missing. There is no dispatch record. An unexpected caller claiming to be a government agent guarantees a refund for $12 paid first. The shopper refuses. No refund is recorded.';
   const questions=[
-    ['Which statement fits the timeline?',['The seller committed fraud.','The shipping date remains unverified.','The seller promised arrival by July 8.'],1,'July 8 concerns shipment. The record leaves actual dispatch and the reason for the delay open.'],
-    ['Which detail matches the FTC recovery scam warning?',['An advance fee for the promised refund','The price of the bag','A missing parcel alone'],0,'The unsolicited demand to pay first for recovery is the warning. It says nothing about who sold the bag.'],
-    ['Which source could independently verify the claimed agency contact?',['The caller’s own number','The price quoted by the caller','An agency number found independently in its official directory'],2,'Independent contact information separates the check from the caller’s claim.'],
-    ['What outflow does the case document?',['$84','$72','$60'],1,'Only $72 was paid. No $12 fee was paid and no refund was received in the record.'],
-    ['Which note would help a reviewer?',['Keep the receipt and dated messages. Mark dispatch unknown and record the caller separately.','Record a refund as soon as the call is reported.','Treat the seller and the caller as the same party.'],0,'The purchase records and the recovery demand support separate conclusions. Reporting cannot prove repayment.']
+    ['Which statement fits the timeline?',['The shipping date remains unverified.','The seller committed fraud.','The seller promised arrival by July 8.'],0,'July 8 concerns shipment. The record leaves actual dispatch and the reason for the delay open.'],
+    ['Which detail matches the FTC recovery scam warning?',['A missing parcel alone','The price of the bag','An advance fee for the promised refund'],2,'The unsolicited demand to pay first for recovery is the warning. It says nothing about who sold the bag.'],
+    ['Which source could independently verify the claimed agency contact?',['The caller’s own number','An agency number found independently in its official directory','The price quoted by the caller'],1,'Independent contact information separates the check from the caller’s claim.'],
+    ['What outflow does the case document?',['$84','$60','$72'],2,'Only $72 was paid. No $12 fee was paid and no refund was received in the record.'],
+    ['Which note would help a reviewer?',['Record a refund as soon as the call is reported.','Keep the receipt and dated messages. Mark dispatch unknown and record the caller separately.','Treat the seller and the caller as the same party.'],1,'The purchase records and the recovery demand support separate conclusions. Reporting cannot prove repayment.']
   ];
   function options(name,q,answers){
     return '<fieldset><legend>'+q+'</legend>'+answers.map((answer,j)=>'<label><input type="radio" name="'+name+'" value="'+j+'" required> '+answer+'</label>').join('')+'</fieldset>';
