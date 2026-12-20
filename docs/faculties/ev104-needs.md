@@ -23,3 +23,20 @@ A cartoon volunteer wheels in a chair, looks puzzled as the drum rehearsal conti
 Load [the study](../../proposal/needs-study.js) before campus.js. Allowlist the file in the build. Register `EV104-M2` with `window.NeedsStudy`. Reuse the standard start, layout, after and mount calls. Extend path coverage and update AGENT-HANDOFF.md at integration.
 
 In-memory tests passed for navigation, disclosures, partial and full scores, whitespace validation, stale results, retry and text evidence. Run `node scripts/check-needs-study.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM or call `verifyNeedsStudy(t)`. Browser tests, mobile and keyboard review, accessibility and independent subject review remain pending. Exports are private text records for a text editor. No import, server submission, live service or credit.
+
+## L1 · One rush or two waves?
+
+Branch `codex/ev104-arrival-waves`. The [standalone activity](../../proposal/needs-study.js) follows the fictional attendance sheet. Eight replies identify a preference. They cannot establish a queue. Ask learners to hold eight requests fixed and change the timing. Count those waiting just after the final group arrives. Subtract currently free seats from new requests, with a minimum of zero.
+
+| Case | New requests | Usable seats | Still occupied | Waiting |
+|---|---:|---:|---:|---:|
+| One rush | 8 | 4 | 0 | 4 |
+| Two separate waves | 4 | 4 | 0 | 0 |
+| Two overlapping waves | 4 | 4 | 2 | 2 |
+| Six approved places in the scenario | 8 | 6 | 0 | 2 |
+
+The last two results are equal for different reasons. Ask which observation could distinguish them. In a separate hypothetical trial five requests for six places leave a spare seat while two people lose rehearsal access. Restore the original layout and compare other times under supervision. Keep both activities in view. No fieldwork or personal data is needed.
+
+The private comparison file includes each prediction, the reason and the trial decision. It carries no credit. Edits clear stale feedback and leaving resets the attempt count. The lesson has no media dependency.
+
+Isolated browser checks passed 36 prediction options, three actions, all four lesson routes, keyboard, validation, retry and export contents in memory at the tested layouts. Coordinator to refresh the module script version, record shared handoff and run `node scripts/check-needs-study.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM against the integrated campus for actual downloads at 320 and 1440. Subject review and release are pending.
