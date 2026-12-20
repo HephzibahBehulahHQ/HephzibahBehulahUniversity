@@ -1,5 +1,9 @@
 # University handoff
 
+## Public classroom checks · codex/hbu-public-faculties
+
+Pages 50658617478 published #153. Desktop and phone checks restored two readings and a note across the EE101 workshop tabs. The TR102-M1 ledger and both downloads passed. The University Home now displays five faculty playlists in catalogue order. Signed-out checks matched all ten public lesson IDs. Use scripts/check-public-faculties.cjs alongside scripts/check-classroom-links.cjs as described in docs/YOUTUBE-PUBLISHING.md. Missing, reversed, duplicated and substituted records failed comparison as expected. Keep owner-only access and never use a personal channel for releases. Check later films and uncoded items separately.
+
 ## Workshop and ledger · codex/hbu-workshop-ledger
 
 [Pages 50657997752](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50657997752) deployed #149. Confirmed 23 self-study courses out of 50. Live PO204 module tests and all 352 lesson routes outside EE101 passed at 320 and 1440 pixels. The divider return and refund timing checks also passed.

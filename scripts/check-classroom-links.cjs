@@ -1,6 +1,4 @@
-async function verifyClassroom(page,base) {
-  const root=new URL('/',base).href;
-  const lessons=[
+const lessons=[
   [
     "loop",
     "EE101-M1-L1",
@@ -62,14 +60,17 @@ async function verifyClassroom(page,base) {
     "yHa4u9hYN3k"
   ]
 ];
-  const lists={
+const lists={
   "elektroniker": "PLD_6dskYLKwI",
   "trading": "PLQI_nXKGgF40",
   "ai": "PLTZsxPtNpuyw",
   "evangelist": "PLJ9hLccyuX10",
   "politics": "PLQ4bnZDw_U6w"
 };
-  const channel='https://www.youtube.com/@HephzibahBehulahUniversityHQ';
+const channel='https://www.youtube.com/@HephzibahBehulahUniversityHQ';
+
+async function verifyClassroom(page,base) {
+  const root=new URL('/',base).href;
   const open=async(route,href)=>{
     await page.goto(root+route,{waitUntil:'domcontentloaded'});
     await page.locator('a[href="'+href+'"]').first().waitFor({state:'visible',timeout:7000});
@@ -87,7 +88,7 @@ async function verifyClassroom(page,base) {
   return lessons.length+' lesson links, media durations and caption references, '+Object.keys(lists).length+' playlists and HBU channel passed';
 }
 
-module.exports={verifyClassroom};
+module.exports={verifyClassroom,lessons,lists,channel};
 if(require.main===module){
  const {chromium}=require('playwright-core');
  (async()=>{

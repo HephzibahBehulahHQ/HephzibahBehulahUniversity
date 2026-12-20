@@ -16,6 +16,12 @@ Keep one multiple-playlist section first, titled **Hephzibah Behulah University 
 
 Treat personal playlists as out of scope. Never publish private saved videos to fill a faculty. Verify the order in a signed-out browser. YouTube may hide empty playlists. Keep each faculty in catalogue order by department, course, module and lesson. Use manual ordering for out-of-sequence releases.
 
+## Public release check
+
+Run `node scripts/check-public-faculties.cjs` with the same Playwright and PRODUCT_TEST_CHROMIUM setup as the campus check. This opens a fresh signed-out English browser, verifies the Home shelf title and order, then compares lesson codes and video IDs in each playlist to the shared classroom map. Keep each faculty’s map rows in intended playback order. Add each new lesson to that map once.
+
+Use this as a manual release check. If YouTube shows a challenge, a different layout or a stale result, review the public pages before changing content. The header total can differ from the actual list. Compare individual IDs. Check uncoded videos, caption accuracy, thumbnails, playback and return links separately. The script only inspects visible coded titles and does not play videos.
+
 ## Narrated releases
 
 Before uploading a new film, complete the [narration gate](ANIMATED-VIDEO-STYLE.md#narration-gate). Verify the friendly English teacher voice and captions after processing. Preserve earlier publications.
