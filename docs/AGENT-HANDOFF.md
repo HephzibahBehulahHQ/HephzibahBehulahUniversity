@@ -1,5 +1,12 @@
 # University handoff
 
+## codex/hbu-language-menu · Campus navigation
+
+The owner places the native four-language selector beside theme from /hbu onward. Keep the public first gate clear. HBU reuses hbu.gate.language, with the en, de, yo and pcm allowlist used by AdigunSimulator and AdigunSPs. Never change quoted editions, identifiers, answers, lesson content or media by automated replacement.
+
+Run node scripts/check-campus-languages.cjs with Playwright Core, PRODUCT_TEST_CHROMIUM and CAMPUS_BASE_URL. The integrated browser preview passed 1,080 curriculum routes, eight utility routes, four locales at five sizes, keyboard, reload, filter and unsaved note preservation. Reviewed desktop and phone headers and the light catalogue. Confirm on the public deployment. The checks cover selector presence and common navigation, not full translation. Specialist teaching, narration and some service and activity text remain English. Native language review is pending.
+
+
 ## codex/hbu-design-paths · Design and source evaluation
 
 Check Pages run 50688160550 for #271 before publishing this group. This branch integrates TR205 (#270), EV205 (#272), EE205 (#273) and AI204. Use node scripts/check-design-paths.cjs with Node 26, Playwright Core, PRODUCT_TEST_CHROMIUM and CAMPUS_BASE_URL. Verify all 64 routes and 122 museum scenarios and recount public paths.
