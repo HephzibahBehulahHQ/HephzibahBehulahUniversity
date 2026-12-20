@@ -4,6 +4,7 @@
   const activity='EE101-portfolio-v1';
   const empty=()=>({activity,divider:null,project:null,meter:null,report:''});
   const names={divider:'Divider trials',project:'Editable divider',meter:'Meter trials'};
+  const records={divider:'EE101-M2-restored.json',meter:'EE101-M4-restored.json'};
   const limits={divider:65536,project:1048576,meter:65536,draft:1310720};
   const text=(x,max)=>typeof x==='string'&&x.length<=max&&!x.includes('\0');
   const range=(x,min,max)=>Number.isFinite(x)&&x>=min&&x<=max;
@@ -155,7 +156,12 @@
       <h3>${names[k]}</h3>
       <p><a class="ee-link" href="#/lesson/EE101/${lesson}" target="_blank" rel="noopener">${label} ↗</a></p>
       <label>Choose ${filename}<input id="pf-${k}" type="file" style="display:block;width:100%;min-width:0;box-sizing:border-box" accept="${k==='project'?'.json,.adigun':'.json'}"></label>
-      <p id="pf-${k}-info"></p><p id="pf-${k}-error"></p><button id="pf-remove-${k}">Remove ${names[k].toLowerCase()}</button>
+      <p id="pf-${k}-info"></p><p id="pf-${k}-error"></p>
+      <div class="ee-actions">
+        ${records[k]?`<button id="pf-restore-${k}">Download Module ${k==='divider'?2:4} record</button>`:''}
+        <button id="pf-remove-${k}">Remove ${names[k].toLowerCase()}</button>
+      </div>
+      ${records[k]?`<p id="pf-restore-${k}-status" role="status"></p>`:''}
     </section>`;
     return `<div class="pilot" id="ee101-portfolio">
       <a class="ee-link" href="#/course/EE101">← Electrical Foundations</a>
@@ -169,6 +175,11 @@
       </section>
       <h2>1. Collect your files</h2>
       <p>Use 5 V and R₁ = 1,000 Ω. Record R₂ = 2,000 Ω and 4,000 Ω in Module 2. Keep the original editable file. This draft makes a project copy with a fresh identifier and no prior project name or history. It keeps the component values, positions and wiring.</p>
+      <details class="ee-details"><summary>Continue a lab from this portfolio</summary>
+        <p>Download the Module 2 or Module 4 record below. Follow its lab link and choose Open file to restore the trials, predictions and notes. The lab recalculates results. Save any work already in that lab before replacing it.</p>
+        <p>For a changed Studio circuit, open the Module 2 record first, then choose Load simulator values. Predict, calculate and add the new reading to evidence. Keep the two original trials and the matching guided project.</p>
+        <p>Choose Download file in the lab. Return here and select that updated record to replace the earlier one. Check your report and download a new draft.</p>
+      </details>
       ${slot('divider','EE101-M2-practice.json','EE101-M2-L3','Record both divider trials')}
       ${slot('project','a matching divider project','EE101-M2-L3','Calculate either trial and choose Download simulator project')}
       ${slot('meter','EE101-M4.json','EE101-M4-L3','Record the 3.32 V and 3.20 V trials')}
@@ -220,6 +231,10 @@
       el('save').disabled=busy||!hasWork();
       el('copy').disabled=busy||!draft.project;
       el('clear').disabled=!busy&&!hasWork();
+      for(const k of Object.keys(records)){
+        el('restore-'+k).disabled=busy||!draft[k];
+        el('restore-'+k+'-status').textContent='';
+      }
       for(const k of Object.keys(names))el('remove-'+k).disabled=!draft[k];
       const {divider,project,meter}=draft;
       el('divider-info').textContent=divider?divider.readings.length+' divider trials loaded.':'No divider trials loaded.';
@@ -292,6 +307,13 @@
         el('draft').focus();
       }
     };
+    for(const [k,name] of Object.entries(records)){
+      el('restore-'+k).onclick=()=>{
+        if(busy||!draft[k])return;
+        download(name,draft[k]);
+        el('restore-'+k+'-status').textContent='Download requested. Choose Open file in the lab and select '+name+'.';
+      };
+    }
     el('save').onclick=()=>{
       download(activity+'.json',draft);
       action.textContent='Download requested. Check your device for '+activity+'.json.';

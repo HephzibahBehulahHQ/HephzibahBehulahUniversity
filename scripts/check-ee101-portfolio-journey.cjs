@@ -102,12 +102,25 @@ async function verifyPortfolioJourney(page){
   await q('show').click();
   check(await q('report').inputValue()===report&&await q('output').innerText()===preview,'review changed after reopening');
 
+  const recovered=await download(page,'pf-restore-divider','EE101-M2-restored.json');
+  const recoveredMeter=await download(page,'pf-restore-meter','EE101-M4-restored.json');
+  await lab(page,4,async tab=>{
+    await tab.locator('#exp-file').setInputFiles(recoveredMeter.file);
+    await tab.waitForFunction(()=>document.querySelector('#exp-status')?.textContent.includes('Record opened'));
+    check(await tab.locator('#exp-note').inputValue()===meterNote,'restored meter note');
+    const trials=await tab.locator('#exp-trials').innerText();
+    check(trials.includes('3.2834 V')&&trials.includes('3.164 V')&&trials.includes('Predicted 3.28 V'),'meter trial recovery');
+  });
+
   const copy=await download(page,'pf-copy','EE101-divider-copy.adigun.json');
   check(copy.data.id!==project.data.id&&copy.data.history.length===0,'project identity and history');
   check(JSON.stringify(copy.data.nets)===JSON.stringify(project.data.nets)&&
     JSON.stringify(copy.data.breadboard)===JSON.stringify(project.data.breadboard),'project wiring');
-  await lab(page,2,async tab=>{
+  const updated=await lab(page,2,async tab=>{
     const f=id=>tab.locator('#'+id);
+    await f('ee-file').setInputFiles(recovered.file);
+    await tab.waitForFunction(()=>document.querySelector('#file-status')?.textContent.includes('Practice file opened'));
+    check(await tab.locator('#readings .ee-reading').count()===2,'restored divider trials');
     await f('native-file').setInputFiles(copy.file);
     await tab.waitForFunction(()=>document.querySelector('#native-status')?.textContent.includes('Loaded 5 V'));
     check(await f('vin').inputValue()==='5'&&await f('r1').inputValue()==='1000'&&
@@ -121,8 +134,28 @@ async function verifyPortfolioJourney(page){
     await f('prediction').fill('3.33');
     await f('calculate').click();
     check((await f('calculated').innerText()).includes('3.3333 V'),'copy is not editable');
+    await f('r2').fill('3000');
+    await f('prediction').fill('3.75');
+    await f('calculate').click();
+    await f('capture').click();
+    return download(tab,'ee-download','EE101-M2-practice.json');
   });
-  return 'EE101 · two divider and two meter trials, five downloads, evidence reopen, native lab return and edit passed';
+  check(updated.data.readings.length===3&&updated.data.readings[0].prediction===3.3&&
+    updated.data.readings[2].result.volts===3.75&&updated.data.notes[0]===interpretation,'appended divider trial');
+  page.once('dialog',dialog=>dialog.type()==='confirm'&&dialog.message().includes('divider trials')
+    ?dialog.accept():dialog.dismiss());
+  await q('divider').setInputFiles(updated.file);
+  await page.waitForFunction(()=>document.querySelector('#pf-divider-info')?.textContent.startsWith('3 divider trials'));
+  await q('show').click();
+  const revised=await q('output').innerText();
+  check(revised.includes('Trial 2 · matches project')&&revised.includes('3.75 V, 1.25 mA')&&
+    revised.includes(meterNote)&&revised.includes(interpretation)&&await q('report').inputValue()===report,'revised preview');
+  const revisedDraft=await download(page,'pf-save','EE101-portfolio-v1.json');
+  await page.reload();
+  await q('draft').setInputFiles(revisedDraft.file);
+  await q('show').click();
+  check(await q('output').innerText()===revised,'third trial lost after reopening the revised draft');
+  return 'EE101 · nine downloads, both lab records restored, native return and third trial reopened in revised draft passed';
 }
 
 module.exports=verifyPortfolioJourney;
