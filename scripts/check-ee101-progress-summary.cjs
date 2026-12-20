@@ -1,0 +1,115 @@
+'use strict';
+// Run on a fresh isolated campus page with service workers blocked.
+// All account and learning requests are intercepted. Use no real identities.
+module.exports=async function verifyEE101Summary(page){
+  const assert=(ok,what)=>{if(!ok)throw Error('EE101 summary · '+what)};
+  const at='2026-03-04T12:00:00Z';
+  const marker='PRIVATE-SYNTHETIC';
+  const receipt='00000000-0000-4000-8000-000000000022';
+  const code='00000000-0000-4000-8000-000000000023';
+  const ids=Array.from({length:16},(_,i)=>'EE101-M'+(1+Math.floor(i/4))+'-L'+(1+i%4));
+  let mode='empty',release,waiting;
+  const gate=new Promise(resolve=>release=resolve);
+  const started=new Promise(resolve=>waiting=resolve);
+  const calls=[],unexpected=[];
+  const intercept=async route=>{
+    const req=route.request(),path=new URL(req.url()).pathname;
+    const send=(json,status=200)=>route.fulfill({status,json,headers:{
+      'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}});
+    if(req.method()==='OPTIONS')return send({});
+    const body=req.postDataJSON()||{};
+    if(path.endsWith('/otp')&&body.create_user===false)return send({});
+    if(path.endsWith('/verify'))return send({access_token:'synthetic',expires_in:900});
+    if(path.endsWith('/logout'))return send({});
+    const service=path.split('university-').pop();
+    const expected={
+      practice:body.action==='read'?{action:'read',module:'EE101-M1'}:{action:'progress',course:'EE101'},
+      receipt:{action:'latest'},review:{operation:'read',receipt},certificate:{action:'mine'}
+    };
+    const exact=expected[service];
+    if(!exact||Object.keys(body).length!==Object.keys(exact).length||
+      Object.keys(exact).some(key=>body[key]!==exact[key])){
+      unexpected.push(service);return send({},400);
+    }
+    if(body.action==='read')return send({status:'empty'});
+    calls.push(service);
+    if(service==='practice'){
+      if(mode==='inactive')return send({status:'inactive'},403);
+      if(mode==='empty')return send({status:'empty'});
+      return send({status:'ok',reviewed:mode==='partial'?ids.slice(0,5):ids,revision:7,savedAt:at});
+    }
+    if(service==='receipt'){
+      if(mode==='restricted')return send({status:'inactive'},403);
+      if(mode==='empty'||mode==='partial')return send({status:'empty'});
+      return send({status:'ok',receipt,attempt:2,submittedAt:at,evidence:{reason:marker}});
+    }
+    if(service==='review'){
+      if(mode==='delay'){waiting();await gate;return send({status:'ok',role:'learner',attempt:2,history:[{event:'approve',recordedAt:at}] }).catch(()=>{})}
+      const event=mode==='held'?'appeal':mode==='resolved'?'resolve':'approve';
+      return send({status:'ok',role:mode==='staff'?'marker':'learner',attempt:2,
+        history:mode==='pending'?[]:[{event,feedback:marker,recordedAt:at}],evidence:{reason:marker}});
+    }
+    if(mode==='failure')return send({},503);
+    if(['valid','held','revoked'].includes(mode))return send({status:mode,code,issuedAt:at});
+    return send({status:'unknown'});
+  };
+  await page.route('https://*.supabase.co/**',intercept);
+  const loc=id=>page.locator('#member #'+id);
+  const panel=page.locator('#member section');
+  const login=async email=>{
+    await page.locator('#app [data-member]').first().click();
+    await loc('address').fill(email);
+    await loc('send').click();
+    await loc('otp').fill('123456');
+    await loc('otp').press('Enter');
+    await loc('local').waitFor();
+    await loc('progress-summary').click();
+  };
+  const verify=async(...phrases)=>{
+    await page.locator('#summary-refresh:enabled').waitFor();
+    const text=await panel.innerText();
+    for(const phrase of phrases)assert(text.includes(phrase),mode+' missing '+phrase);
+    for(const secret of [receipt,code,marker,'@example.invalid'])assert(!(await panel.innerHTML()).includes(secret),'private data');
+    assert(!unexpected.length,'unexpected action');
+  };
+  const refresh=async(next,...phrases)=>{
+    mode=next;calls.length=0;
+    await loc('summary-refresh').click();
+    await verify(...phrases);
+  };
+  await page.evaluate(()=>location.hash='/dashboard');
+  await login('learner@example.invalid');
+  await verify('No saved checklist','No submitted attempts','No EE101 certificate on record');
+  assert(!calls.includes('review'),'read without receipt');
+  await refresh('partial','5 of 16','Open My study progress');
+  await refresh('restricted','16 of 16','enrolment are required','Unavailable without access');
+  assert(!calls.includes('review'),'read without enrolment');
+  await refresh('pending','Attempt 2 received','No feedback has been released','No EE101 certificate on record');
+  assert(calls.length===4&&new Set(calls).size===4,'expected four reads');
+  await refresh('valid','Feedback released','Valid · Issued');
+  await refresh('held','Appeal recorded','On hold · Issued');
+  await refresh('resolved','Appeal resolved','No EE101 certificate on record');
+  await refresh('revoked','Revoked · Issued');
+  await refresh('staff','Unavailable. Refresh to check again.');
+  assert(!(await panel.innerText()).includes('Feedback released'),'staff history');
+  await refresh('failure','Feedback released','Unavailable. Refresh to check again.');
+  assert(!(await panel.innerText()).includes('No EE101 certificate on record'),'failure reported as missing');
+  mode='delay';
+  await loc('summary-refresh').click();
+  await started;
+  await page.keyboard.press('Escape');
+  await panel.locator('h3').waitFor({state:'detached'});
+  mode='empty';
+  await login('second@example.invalid');
+  release();
+  await verify('No saved checklist','No submitted attempts');
+  assert(!(await panel.innerText()).includes('Feedback released'),'late response');
+  await loc('summary-back').click();
+  await loc('local').waitFor();
+  mode='inactive';
+  await loc('progress-summary').click();
+  await loc('address').waitFor();
+  assert(!await loc('summary-study').count()&&!unexpected.length,'inactive membership');
+  await page.keyboard.press('Escape');
+  return 'EE101 progress summary · separate records, restricted access, status changes, no record writes and sign-out isolation passed';
+};
