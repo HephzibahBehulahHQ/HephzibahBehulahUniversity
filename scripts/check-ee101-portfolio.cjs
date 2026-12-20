@@ -89,12 +89,12 @@ async function verify(){
   const snapshot=()=>save('pf-save').data;
   const start=()=>visit(window.EE101Portfolio);
   start();
-  check(el('show').disabled&&el('save').disabled,'empty');
+  check(el('show').disabled&&el('save').disabled&&el('restore-divider').disabled&&el('restore-meter').disabled,'empty');
   await load('divider',divider);
   const partial=snapshot();
   check(partial.activity==='EE101-portfolio-v1'&&partial.meter===null&&el('show').disabled,'partial draft');
   start();await load('draft',partial);
-  check(snapshot().divider.readings.length===2,'partial reopen');
+  check(snapshot().divider.readings.length===2&&!el('restore-divider').disabled&&el('restore-meter').disabled,'partial reopen');
 
   const altered=JSON.parse(JSON.stringify(project));
   altered.components[2].value='3000 Ω';
@@ -142,10 +142,21 @@ async function verify(){
   await load('draft',draft);el('show').click();
   check(view().includes('3.3333333 V')&&!view().includes('999')&&view().includes('Test explanation'),'reopen and recompute');
   const copy=save('pf-copy').data;
+  const recovered=save('pf-restore-divider').data;
+  const readings=save('pf-restore-meter').data;
+  check(!recovered.report&&!readings.report&&!recovered.project&&!readings.project,'module-only records');
+  check(!recovered.readings[0].result&&!readings.trials[0].result,'omit derived calculations');
+  visit(window.ElectricalFoundations,4,3);
+  await get('exp-file').onchange({target:{files:[file(readings)]}});
+  const meterAgain=save('exp-save').data;
+  check(meterAgain.trials.length===2&&meterAgain.trials[1].result.value===3.164,'recalculate meter');
   visit(window.EE101,2);
+  await get('ee-file').onchange({target:{files:[file(recovered)]}});
+  const dividerAgain=save('ee-download').data;
+  check(dividerAgain.readings.length===2&&Math.abs(dividerAgain.readings[0].result.volts-10/3)<1e-12,'recalculate divider');
   await get('native-file').onchange({target:{files:[file(copy)]}});
   check(Number(get('r2').value)===4000&&get('native-status').textContent.includes('Loaded 5 V'),'native lab reopen');
-  return 'EE101 portfolio · real classroom export handlers, partial and complete reopen, mismatch, invalid inputs, stale read, reviewer calculations and native lab return passed';
+  return 'EE101 portfolio · real classroom export handlers, partial and complete reopen, mismatch, invalid inputs, stale read, reviewer calculations, restored M2 and M4 records and native lab return passed';
 }
 
 // Call on an isolated integrated campus page. All inputs are generated above.
