@@ -80,12 +80,22 @@ async function verifyClassroom(page,base) {
   for(const [key,id,faculty,video] of lessons){
     if(!lists[faculty])throw Error(id);
     await open('#/lesson/'+id.split('-')[0]+'/'+id,'https://www.youtube.com/watch?v='+video);
+    const playlist=page.locator('.lesson a[href^="https://www.youtube.com/playlist?list="]');
+    if(await playlist.count()!==1 || !await playlist.isVisible())throw Error(id+' needs one visible playlist');
+    const correct=await playlist.evaluate((link,{list,video})=>{
+      const rect=link.getBoundingClientRect();
+      return link.href==='https://www.youtube.com/playlist?list='+list &&
+        link.previousElementSibling?.href==='https://www.youtube.com/watch?v='+video &&
+        link.target==='_blank' && link.relList.contains('noopener') &&
+        /playlist/i.test(link.textContent) && rect.left>=0 && rect.right<=innerWidth+1;
+    },{list:lists[faculty],video});
+    if(!correct)throw Error(id+' faculty playlist destination, position or label');
     const film=page.locator('video[src*="/'+key+'.mp4"],video:has(source[src*="/'+key+'.mp4"])');
     await film.waitFor({state:'attached',timeout:5000});
     await film.evaluate(v=>{v.preload='metadata';if(!v.readyState)v.load()});
     await page.waitForFunction(k=>[...document.querySelectorAll('video')].some(v=>v.currentSrc.includes('/'+k+'.mp4')&&v.duration>=120&&v.querySelector('track[src*="/'+k+'.vtt"]')),key,{timeout:15000});
   }
-  return lessons.length+' lesson links, media durations and caption references, '+Object.keys(lists).length+' playlists and HBU channel passed';
+  return lessons.length+' lesson watch and playlist pairs, media durations and caption references, '+Object.keys(lists).length+' playlists and HBU channel passed';
 }
 
 module.exports={verifyClassroom,lessons,lists,channel};

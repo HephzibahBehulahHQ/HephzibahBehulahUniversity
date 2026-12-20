@@ -157,6 +157,21 @@ const videoIds = {
   "PO101-M2-L1": "_1TEUf4z5tY",
   "EV104-M1-L1": "yHa4u9hYN3k"
 };
+// The divider lesson has its own player. Both layouts keep their original watch link.
+function addLessonPlaylist(lessonId,faculty) {
+  const video=videoIds[lessonId], list=facultyPlaylists[faculty.id];
+  if(!video||!list)return;
+  const watch=app.querySelector('.lesson a[href="https://www.youtube.com/watch?v='+video+'"]');
+  const href='https://www.youtube.com/playlist?list='+list;
+  if(!watch||app.querySelector('.lesson a[href="'+href+'"]'))return;
+  const link=document.createElement('a');
+  link.className='ee-link';
+  link.href=href;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.textContent=faculty.brand+' playlist on YouTube ↗';
+  watch.after(' ',link);
+}
 function folderRow(items,routeName,selected,deepest) {
   return `<div class="folder-row folders-${routeName}">${items.map(item=>{
     const title=item.brand||item.name||item.id;
@@ -385,6 +400,7 @@ if(document.querySelector('#review')) attachReview(window.stories.find(e=>e.id==
 const target=app.querySelector('.tree .branch:last-of-type .lesson-feature')||[...app.querySelectorAll('.tree .branch')].pop();
 if(target && innerWidth<=840)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 if(type==='lesson'){
+  addLessonPlaylist(sub,find(id).f);
   const title=app.querySelector('.lesson h1');
   title.tabIndex=-1;
   title.focus({preventScroll:true});
