@@ -1,4 +1,20 @@
 const units={
+  'EV102-M1':window.EVQuestions,
+  'EV102-M2':window.EVTraditions,
+  'EV102-M3':window.EVEthics,
+  'EV102-M4':window.EVDisagreement,
+  'EE102-M1':window.EE102M1,
+  'EE102-M2':window.EE102M2,
+  'EE102-M3':window.EE102M3,
+  'EE102-M4':window.EE102M4,
+  'EV103-M1':window.EVCommunities,
+  'EV103-M2':window.EVCouncils,
+  'EV103-M3':window.EVReform,
+  'EV103-M4':window.EVHistories,
+  'PO103-M1':window.PolicyProblemStudy,
+  'PO103-M2':window.StakeholderStudy,
+  'PO103-M3':window.PolicyOptionsStudy,
+  'PO103-M4':window.ImplementationStudy,
   'PO202-M1':window.PluralismStudy,
   'PO202-M2':window.RepresentationStudy,
   'PO202-M3':window.LeadershipStudy,
@@ -65,6 +81,10 @@ function unitAfter(course,m,l){
       return out;
     }
     const briefs={
+      EE102:'Prepare an editable drawing for a fictional installation, a component schedule and an inspection rationale. Match each symbol to a unique reference. Reconcile load assumptions with the schedule, distinguish simulated protection results from field evidence and record any unresolved inspection exception. Include your revision history. Keep this exercise on screen.',
+      EV103:'Produce a critical timeline of Christian communities, councils and reform movements. Date the evidence separately from the events and assess conflicting catalogue dates and limits of interpretation in a contextual source commentary.',
+      EV102:'State a theological position and cite its sources. Compare two traditions without treating either as a single voice. Apply two ethical frameworks to the same fictional case, address a strong counterargument and explain how your reasoning changed.',
+      PO103:'Frame a policy problem and present an options appraisal. Compare stakeholder priorities, likely outcomes, costs and uncertainty against the current approach. Identify the data that would change your recommendation and provide an implementation plan with responsibilities and review dates.',
       PO202:'Draw a balanced argument map for one public decision. Cite primary evidence, compare two voting orders and identify who may be underrepresented. Explain how you would handle a conflict of interest. Record the strongest objection, your answer and an unresolved point of dissent.',
       AI101:"Build a runnable Python application that reads invented records, validates them and computes a result. Document your assumptions and run instructions. Include a normal case, a boundary case and a malformed input. Record expected and actual output, then explain one revision.",
       TR101:"Prepare a market brief on a defined good and period. Cite dated sources for two indicators. Distinguish shifts in demand from movement along a curve, compare real and nominal changes, and name an alternative explanation and a limitation of your evidence.",
@@ -222,7 +242,44 @@ const all=F.flatMap(f=>f.departments.flatMap(d=>d.courses.map(c=>({f,d,c}))));
 const find=id=>all.find(x=>x.c.id===id);
 function crumbs(items){return '<div class="crumbs"><a href="#/">Campus</a>'+items.map(([t,h])=>' / '+(h?`<a href="${h}">${esc(t)}</a>`:esc(t))).join('')+'</div>'}
 function heading(k,t,p,status=''){return `<div class="pagehead"><div><div class="eyebrow">${esc(k)}</div><h1>${esc(t)}</h1><p>${esc(p)}</p></div>${status?'<span class="status">'+esc(status)+'</span>':''}</div>`}
-function courseCard({f,d,c}){return `<a class="card" href="${route('course/'+c.id)}"><small>${f.icon} ${f.brand} / ${c.id}</small><span class="arrow">→</span><h2>${esc(c.title)}</h2><p>${esc(d.name)}</p><div class="meta"><span>${c.level}</span><span>${c.hours} hours</span><span>4 modules</span></div><p class="path">${c.id==='EE101'?'Start self-paced course':c.modules.some(m=>units[m.id])?'Start self-paced study':window.stories.some(e=>e.id.startsWith(c.id+'-'))?'Includes video lesson':'Course outline'} →</p></a>`}
+function readyModules(c){
+  return c.modules.filter(m=>c.id==='EE101'||units[m.id]).length;
+}
+function hasFilm(c){
+  return window.stories.some(e=>e.id.startsWith(c.id+'-'));
+}
+function courseCard({f,d,c}){
+  const count=readyModules(c);
+  const study=count===c.modules.length?'Start self-paced course':count?'Start self-paced study':'';
+  const media=hasFilm(c);
+  return `<a class="card" href="${route('course/'+c.id)}"><small>${f.icon} ${f.brand} / ${c.id}</small><span class="arrow">→</span><h2>${esc(c.title)}</h2><p>${esc(d.name)}</p><div class="meta"><span>${esc(c.level)}</span><span>${c.hours} hours</span><span>${count?count+' of '+c.modules.length+' modules ready':c.modules.length+' modules'}</span>${media?'<span>▶ Video</span>':''}</div><p class="path">${study||(media?'Watch a lesson':'Course outline')} →</p></a>`;
+}
+const courseView={q:'',faculty:'',level:'',study:false,video:false};
+function bindCatalogue(){
+  const el=id=>document.getElementById(id);
+  const fields={q:'query',faculty:'faculty-filter',level:'level-filter',study:'self-study',video:'with-film'};
+  function filter(){
+    const terms=courseView.q.trim().toLowerCase().split(/\s+/);
+    const matches=all.filter(({f,d,c})=>{
+      if(courseView.faculty&&courseView.faculty!==f.id||courseView.level&&courseView.level!==c.level)return false;
+      if(courseView.study&&!readyModules(c)||courseView.video&&!hasFilm(c))return false;
+      const words=[f.brand,f.title,d.name,c.title,c.id,...c.modules.flatMap(m=>[m.title,...m.lessons.map(l=>l.title)])].join(' ').toLowerCase();
+      return terms.every(q=>words.includes(q));
+    });
+    el('results').innerHTML=matches.length?matches.map(courseCard).join(''):'<p class="empty">No courses match these filters. Clear a filter or try a different search.</p>';
+    el('results-count').textContent=matches.length+(matches.length===1?' course':' courses')+' · '+matches.filter(x=>readyModules(x.c)).length+' available for self-study';
+  }
+  function bind(){
+    for(const [key,id] of Object.entries(fields)){
+      const node=el(id),prop=node.type==='checkbox'?'checked':'value';
+      node[prop]=courseView[key];
+      node[key==='q'?'oninput':'onchange']=()=>{courseView[key]=node[prop];filter()};
+    }
+    filter();
+  }
+  el('reset-courses').onclick=()=>{Object.assign(courseView,{q:'',faculty:'',level:'',study:false,video:false});bind();el('query').focus()};
+  bind();
+}
 function render(){const [type,id,sub]=location.hash.replace(/^#\/?/,'').split('/');let html='';
 Gate.leave();
 const second=location.pathname==='/hbu';
@@ -235,7 +292,7 @@ else if(type==='welcome')html=heading('HBU','One Spark. Five Questions.',Gate.tx
 else if(type==='faculties'){html=treeView();}
 else if(type==='faculty'){const f=F.find(x=>x.id===id);if(!f)return missing();html=facultyHome(f);}
 else if(type==='department'){const x=all.find(x=>x.d.id===id);if(!x)return missing();html=treeView(x.f,x.d);}
-else if(type==='catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','A path for every curiosity.','Browse 50 course outlines across 25 departments. Look for courses with video lessons.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Try circuits, scripture, policy…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><p class="muted" id="results-count"></p><div id="results" class="grid"></div>`;}
+else if(type==='catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','Find a course','Choose a course with self-study lessons to begin now, or explore the full catalogue.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Search by course, module or lesson…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><div class="course-modes"><label><input id="self-study" type="checkbox">Available for self-study</label><label><input id="with-film" type="checkbox">Includes video</label><button id="reset-courses" type="button">Clear filters</button></div><p class="muted" id="results-count" role="status"></p><div id="results" class="grid"></div>`;}
 else if(type==='course'){const x=find(id);if(!x)return missing();html=treeView(x.f,x.d,x.c);}
 else if(type==='module'){const x=find(id),m=x?.c.modules.find(v=>v.id===sub);if(!m)return missing();html=crumbs([[x.f.brand,route('faculty/'+x.f.id)],[x.c.id,route('course/'+id)],[m.id]])+heading(m.id,m.title,m.outcome)+`<div class="split"><div class="box"><h2>Lessons and activities</h2>${m.lessons.map((l,i)=>`<a class="module" href="${route('lesson/'+id+'/'+l.id)}"><b>0${i+1}</b><span style="flex:1;color:var(--text)">${esc(l.title)}<br><small class="muted">${studyKind(l.id)}</small></span><span>Open →</span></a>`).join('')}</div><aside class="box"><h2>Study activity</h2>${units[m.id]?units[m.id].start:''}<p class="muted">Estimated study time · ${m.hours} hours</p><p class="muted">${esc(m.activity)}</p>${id==='EE101'?ModuleStudy.notes(m,x.c.modules.indexOf(m))+'<a class="cta" href="'+ModuleStudy.route(m)+'">Module assessment →</a>':''}</aside></div>`;}
 else if(type==='lesson'){const x=find(id),m=x?.c.modules.find(v=>v.lessons.some(l=>l.id===sub)),l=m?.lessons.find(v=>v.id===sub);if(!l)return missing();const story=window.stories.find(e=>e.id===sub);html=`<button id="skip-outline" class="skip-outline">Skip to lesson</button><section class="study"><aside class="outline"><a href="${route('course/'+id)}">← ${esc(x.c.title)}</a><div class="eyebrow">COURSE OUTLINE</div>${x.c.modules.map(mod=>`<strong>${esc(mod.title)}</strong>${mod.lessons.map(lesson=>`<a href="${route('lesson/'+id+'/'+lesson.id)}">${esc(lesson.title)}</a>`).join('')}`).join('')}</aside><article class="lesson"><div><div class="path"><a href="#/faculty/${x.f.id}">${esc(x.f.brand)}</a> / <a href="#/department/${x.d.id}">${esc(x.d.name)}</a> / <a href="#/course/${id}">${id}</a> / <a href="#/module/${id}/${m.id}">${m.id}</a></div>${id==='EE101'&&m.id==='EE101-M2'?EE101.layout(m.lessons.indexOf(l)):id==='EE101'?ElectricalFoundations.layout(x.c.modules.indexOf(m)+1,m.lessons.indexOf(l)+1):units[m.id]&&!story?units[m.id].layout(m.lessons.indexOf(l)+1):story?filmLesson(story):`<h1>${esc(l.title)}</h1><div class="read"><h2>Study outline</h2><p>${esc(m.outcome)}</p><h3>Independent activity</h3><p>${esc(m.activity)}</p><h3>In your notebook</h3><p>${['Define the main terms in your own words. Cite the source you used and give an example.','Choose an example. Show each step and explain how you checked the result.','Change one assumption in your example. Predict what will change, then compare your prediction with the result.','Collect your work and sources. Identify one limitation and describe how you would address it.'][m.lessons.indexOf(l)]}</p><a class="ee-link" href="#/research">Organise your project evidence →</a></div>`}${facultyPractice(sub)}${unitAfter(x.c,m,l)}<a class="cta" href="${route('module/'+id+'/'+m.id)}">Back to module →</a></div></article></section>`;}
@@ -272,7 +329,7 @@ else return missing();
 app.innerHTML=(type==='lesson'||!type)?html:`<section class="container">${html}</section>`;
 if(!type){Gate.mount(second);if(second)HBUEntrance.mount()}
 document.title=!type?(second?'Campus cinema · Hephzibah Behulah University':'Hephzibah Behulah University'):(app.querySelector('h1')?.innerText.replace(/\s+/g,' ').trim()||'Campus')+' · Hephzibah Behulah University';
-if(type==='catalogue'){const filter=()=>{const q=document.querySelector('#query').value.toLowerCase(),f=document.querySelector('#faculty-filter').value,l=document.querySelector('#level-filter').value;const filtered=all.filter(x=>(!f||x.f.id===f)&&(!l||x.c.level===l)&&[x.c.title,x.d.name,x.c.id,...x.c.modules.map(m=>m.title)].join(' ').toLowerCase().includes(q));document.querySelector('#results').innerHTML=filtered.length?filtered.map(courseCard).join(''):'<p class="empty">No matching course outlines. Try another subject.</p>';document.querySelector('#results-count').textContent=filtered.length+' course outlines';};document.querySelector('#query').oninput=filter;document.querySelector('#faculty-filter').onchange=filter;document.querySelector('#level-filter').onchange=filter;filter();}
+if(type==='catalogue')bindCatalogue();
 if(type==='assessment'&&id==='EE101')ModuleStudy.mount(find(id).c.modules.findIndex(m=>m.id===sub));
 if(type==='workshop'&&id==='EE101')ModuleStudy.wireWorkshop();
 if(type==='lesson'&&id==='EE101'){

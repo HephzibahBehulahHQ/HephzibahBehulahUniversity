@@ -1,5 +1,13 @@
 # University handoff
 
+## Four study paths and searchable courses · codex/hbu-study-catalogue
+
+Menu #115 was verified on both live entrances, Pages run 50646011265. Preserve gate.js?v=111 and its aria-current styles. Check scripts/check-campus-menu.cjs.
+
+EE102, EV102, EV103 and PO103 add 16 modules, each with four lessons including a formative assessment. The catalogue now separates available self-study from outlines and identifies courses with linked films. Search includes lesson and module names. Return from a course restores filters in the current page session. Run scripts/check-catalogue.cjs and scripts/check-faculty-paths.cjs against the built site. Check both index documents, individual module tests and all 1,098 routes. See the integration PR for deployment evidence.
+
+Expected totals at this revision are 17 self-study courses including EE101, 256 non-EE101 lessons and six courses with mapped lesson films. These counts describe available material. They do not establish moderated assessment, verified study hours or qualifications. Review each module’s faculty notes for outstanding checks including product evidence. Enrolment and credential issuance stay closed. Next isolated queues include EE103, EV105 and PO203.
+
 ## Active campus menu · codex/hbu-active-menu
 
 The header follows the route on each render. Use aria-current for the selected section. Run `node scripts/check-campus-menu.cjs` against CAMPUS_BASE_URL to check computed gold, history, nested routes and unselected views. Preview passed at 1440 and 390 pixels.
