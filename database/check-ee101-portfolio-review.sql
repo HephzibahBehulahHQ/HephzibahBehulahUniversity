@@ -159,5 +159,5 @@ begin
     then raise exception 'inactive membership'; end if;
   reset role;
 end
-$;
+$$;
 rollback;
