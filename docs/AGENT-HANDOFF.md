@@ -1,5 +1,12 @@
 # University handoff
 
+## EE101 receipt tests and EV104 assessment
+
+- #194 and #198 merged as an inactive design only. Read [device export checks](EE101-PORTFOLIO-REVIEW-TESTS.md) for the disposable PostgreSQL results. No Supabase migration, new submission route or change in admissions or certificate availability.
+- #196 and #197 passed the live EV104-M2 paired-access exercise at two widths with actual text downloads. #199 adds a second handover after visitor and provider feedback to EV104-M4-L4. Run scripts/check-referral-study.cjs against the public campus after deployment.
+- #200 replaces the Politics audio review file. Use the [new master and captions](faculties/po105-public-claims-film.md) for review. The previous full listen predates three new takes. Neither this film nor the study hall film is published.
+
+
 ## Five-faculty campus release · 20 December 2026
 
 Latest student deployment c50b4ef53ad11ce23c97b9922f09a693f4540f74. Pages build and deployment jobs succeeded. Test with scripts/check-ee101-portfolio-journey.cjs, check-ai-evaluation.cjs, check-tr103-assumptions.cjs, check-needs-study.cjs, check-public-claims.cjs, check-study-plan.cjs and check-member.cjs. Use an isolated browser and synthetic member responses only.
@@ -7,7 +14,7 @@ Latest student deployment c50b4ef53ad11ce23c97b9922f09a693f4540f74. Pages build 
 - #178–179 restored both lab records from a device portfolio. Nine downloads and the third divider trial survived reopening at 320 and 1440 px.
 - #181–185 and #188 delivered AI103 cost comparison and assessment and TR103 support cost sensitivity. Verified 63 AI comparisons per width, both lesson sequences, keyboard controls, retries and downloads on the public site.
 - #186–187 and #190 delivered EV104 arrival timing and PO105 notebook exercises. Both four-lesson flows and actual private downloads passed on the live site.
-- #189 and #191 connect the completed checklist to a separate device portfolio. The public scripts passed the guest suite and 33 intercepted calls with synthetic membership. No real student sign-in was tested. #194 remains a draft for isolated SQL review. Do not apply it to the shared service without validation.
+- #189 and #191 connect the completed checklist to a separate device portfolio. The public scripts passed the guest suite and 33 intercepted calls with synthetic membership. No real student sign-in was tested. The #194 design has since passed disposable SQL checks. Do not apply it to the shared service without validation.
 - [EV104](faculties/ev104-study-hall-film.md) and [PO105](faculties/po105-public-claims-film.md) have private narrated review files, captions, transcripts and covers. Complete the recorded checks before any paired publication. The 10 existing public lessons remain unchanged.
 
 ## Newsroom production review · codex/hbu-newsroom-review
