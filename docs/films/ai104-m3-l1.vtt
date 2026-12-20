@@ -1,0 +1,160 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Nia just earned a perfect
+score for her library assistant.
+
+2
+00:00:04.000 --> 00:00:09.000
+So why is Pip still waiting for an answer?
+
+3
+00:00:09.000 --> 00:00:13.000
+Let’s audit four requests at a
+fictional library. We’ll measure how
+
+4
+00:00:13.000 --> 00:00:18.000
+often the assistant answers, and how
+often the evidence supports it.
+
+5
+00:00:18.000 --> 00:00:22.000
+The regular weekday timetable says
+East opens at nine in
+
+6
+00:00:22.000 --> 00:00:27.000
+the morning and closes at
+six in the evening.
+
+7
+00:00:27.000 --> 00:00:31.000
+But on Wednesday, April sixteenth,
+maintenance moves closing time to
+
+8
+00:00:31.000 --> 00:00:36.000
+two in the afternoon. Opening
+time stays the same.
+
+9
+00:00:36.000 --> 00:00:40.000
+The staffed desk takes returns
+while the room is
+
+10
+00:00:40.000 --> 00:00:45.000
+open. The guide says nothing
+about an outside slot.
+
+11
+00:00:45.000 --> 00:00:49.000
+First question. When does East
+close that Wednesday? The
+
+12
+00:00:49.000 --> 00:00:54.000
+assistant says two. The maintenance
+notice supports that answer.
+
+13
+00:00:54.000 --> 00:00:58.000
+Second question. Can I return
+a book at the staffed
+
+14
+00:00:58.000 --> 00:01:03.000
+desk at five that afternoon?
+The assistant says yes.
+
+15
+00:01:03.000 --> 00:01:07.000
+Which record did it miss?
+Look at the date. By
+
+16
+00:01:07.000 --> 00:01:12.000
+five, the desk has already
+been closed for three hours.
+
+17
+00:01:12.000 --> 00:01:16.000
+Third question. Is there an
+outside slot? The assistant says
+
+18
+00:01:16.000 --> 00:01:21.000
+it cannot tell. Both pictures
+fit the evidence. Good call.
+
+19
+00:01:21.000 --> 00:01:25.000
+Fourth question. When does East
+open that morning? The assistant
+
+20
+00:01:25.000 --> 00:01:30.000
+declines again. This time, the
+timetable gives us nine.
+
+21
+00:01:30.000 --> 00:01:34.000
+Pause here. Which tickets gave
+a definite answer? Count
+
+22
+00:01:34.000 --> 00:01:39.000
+both the right answer and the wrong one.
+
+23
+00:01:39.000 --> 00:01:43.000
+Two definite answers across four
+questions give us half coverage.
+
+24
+00:01:43.000 --> 00:01:48.000
+Now change the denominator. Look
+only at those two answers.
+
+25
+00:01:48.000 --> 00:01:52.000
+Only one of those two
+answers is supported. That
+
+26
+00:01:52.000 --> 00:01:57.000
+makes grounded precision one half.
+Same percentage, different question.
+
+27
+00:01:57.000 --> 00:02:01.000
+What if we decline the wrong
+answer instead? Precision jumps to
+
+28
+00:02:01.000 --> 00:02:06.000
+one out of one. Coverage
+falls to one in four.
+
+29
+00:02:06.000 --> 00:02:10.000
+That’s the trick behind the trophy.
+Nobody gained a useful answer.
+
+30
+00:02:10.000 --> 00:02:15.000
+We should fix the missed
+exception and the unnecessary refusal.
+
+31
+00:02:15.000 --> 00:02:19.000
+Try Thursday at five with the
+same desk. Predict the answer
+
+32
+00:02:19.000 --> 00:02:24.000
+before you test. What changed,
+and which records prove it?
+
