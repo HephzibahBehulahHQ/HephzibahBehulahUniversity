@@ -178,12 +178,18 @@
       </div>
       ${guided ? '<button id="capture" disabled>Add reading to evidence</button><p id="capture-status" role="status"></p>' : ''}
       <h3>Take your circuit into AdigunSimulator</h3><a class="ee-link" href="#/workshop/EE101">First time? Follow the AdigunSimulator workshop →</a>
-      <ol><li>Calculate, then download your editable divider. The file contains circuit values and wiring only.</li>
+      <ol><li>Calculate${guided?', choose Add reading to evidence':''}, then download your editable divider. The file contains circuit values and wiring only.</li>
       <li>In <a class="ee-link" href="${simulator}" target="_blank" rel="noopener noreferrer">AdigunSimulator ↗</a>, choose Open, select the project and run the calculation. Compare the lower resistor drop with Vout.</li>
       <li>Change R₂ in Properties. Run again, then choose File → Save as file. Return here and load the saved project to compare values.</li></ol>
       <div class="ee-actions"><button id="native-save" disabled>Download simulator project</button>
       <label class="ee-import">Load simulator values<input id="native-file" type="file" accept=".json,.adigun"></label></div>
       <p id="native-status" role="status">Use this divider’s original wiring. Loading replaces the bench inputs and clears your prediction. Recorded trials stay in place.</p>
+      ${guided ? `<div id="import-choice" hidden>
+        <div class="ee-actions" role="group" aria-labelledby="native-status">
+          <button type="button" id="keep-and-load">Add reading and load</button>
+          <button type="button" id="skip-and-load">Load without adding</button>
+          <button type="button" id="cancel-load">Cancel</button>
+        </div></div>` : ''}
     </section>`;
   }
 
@@ -356,20 +362,64 @@
       setTimeout(()=>URL.revokeObjectURL(link.href),30000);
       status.textContent='Download requested. Open EE101-divider.adigun.json in AdigunSimulator.';
     };
+    const choice=byId('import-choice');
+    let staged=null,request=0;
+    function closeChoice(){
+      request++;
+      staged=null;
+      if(choice)choice.hidden=true;
+    }
+    function loadValues(values){
+      inputs=values;
+      fields.forEach((f,i)=>{f.value=values[i]});
+      if(guided)prediction.value='';
+      invalidate();
+      status.textContent='Loaded '+values[0]+' V, '+values[1]+' Ω and '+values[2]+' Ω. '+(guided?'Enter a new prediction and calculate.':'Calculate to compare the new output.');
+    }
+    if(guided){
+      byId('keep-and-load').onclick=()=>{
+        if(!staged||!pending)return;
+        if(!capture()){
+          status.textContent='The record has 12 readings. Remove one before adding this reading, or cancel the import.';
+          return;
+        }
+        loadValues(staged);
+        status.textContent='Trial '+draft.readings.length+' added to your tab record. '+status.textContent;
+        prediction.focus();
+      };
+      byId('skip-and-load').onclick=()=>{
+        if(!staged)return;
+        loadValues(staged);
+        prediction.focus();
+      };
+      byId('cancel-load').onclick=()=>{
+        closeChoice();
+        status.textContent='Import cancelled. Inputs and evidence are unchanged.';
+        byId('native-file').focus();
+      };
+    }
     byId('native-file').onchange=async e=>{
       const file=e.target.files[0];e.target.value='';if(!file)return;
+      closeChoice();
+      const id=request;
       try{
         if(file.size>1048576)throw Error();
         const values=readProject(JSON.parse(await file.text()));
-        if(!form.isConnected)return;
-        inputs=values;
-        fields.forEach((f,i)=>{f.value=values[i]});
-        if(guided)prediction.value='';
-        invalidate();
-        status.textContent='Loaded '+values[0]+' V, '+values[1]+' Ω and '+values[2]+' Ω. '+(guided?'Enter a new prediction and calculate.':'Calculate to compare the new output.');
-      }catch{status.textContent='Choose an EE101 divider with original wiring and valid values, up to 1 MB. Inputs unchanged.'}
+        if(!form.isConnected||id!==request)return;
+        if(guided&&pending){
+          staged=values;
+          status.textContent='Your calculated reading has not been added to evidence. Keep it before loading '+values[0]+' V, '+values[1]+' Ω and '+values[2]+' Ω?';
+          choice.hidden=false;
+          byId('keep-and-load').focus();
+          return;
+        }
+        loadValues(values);
+      }catch{
+        if(form.isConnected&&id===request)status.textContent='Choose an EE101 divider with original wiring and valid values, up to 1 MB. Inputs unchanged.';
+      }
     };
     function invalidate() {
+      closeChoice();
       native.disabled=true;
       status.textContent='';
       pending=null;
@@ -423,17 +473,24 @@
     };
     if (!guided) calculate();
     else byId('capture').onclick=()=>{
-      if (!pending) return;
+      if(capture()&&staged){
+        closeChoice();
+        status.textContent='Reading added. Choose the simulator file again to load its values.';
+      }
+    };
+    function capture(){
+      if (!pending) return false;
       if (draft.readings.length>=12) {
         byId('capture-status').textContent='12 readings reached. Download a copy before removing a trial.';
-        return;
+        return false;
       }
       draft.readings.push(pending);
       pending=null;
       byId('capture').disabled=true;
       refreshLog();
       byId('capture-status').textContent='Trial '+draft.readings.length+' added to your tab record.';
-    };
+      return true;
+    }
   }
 
   function mount(i) {
