@@ -7,7 +7,7 @@
   const titles = ['Why isn’t the output 2.5 V?', 'Where does the power go?',
     'Can you predict the next reading?', 'Make your reasoning visible'];
   const url = i => '#/lesson/EE101/' + moduleId + '-L' + (i + 1);
-  const channel = 'https://www.youtube.com/@HephzibahBehulahUniversity';
+  const channel = 'https://www.youtube.com/@HephzibahBehulahUniversityHQ';
   const simulator = 'https://adigunsimulator.hephzibahbehulah.com/#studio';
   const defaults = [5,1000,2000];
   const ranges = [[0,24],[1,1e6],[1,1e6]];
@@ -78,7 +78,7 @@
         <p>Read the output from the junction to ground, across the lower resistor R₂. With no load attached, its share is R₂ divided by the total resistance.</p>
         <div class="ee-formula">Vout = Vin × R₂ / (R₁ + R₂)</div>
         <p>Here, 2 kΩ out of 3 kΩ gives two thirds of 5 V, or <strong>3.33 V</strong>. Equal resistors would split it evenly.</p>
-        <a class="ee-link" href="https://www.youtube.com/watch?v=BcO4qiDTLN4" target="_blank" rel="noopener noreferrer">Watch this lesson on YouTube ↗</a><br><a class="ee-link" href="${channel}" target="_blank" rel="noopener noreferrer">Visit Hephzibah Behulah University on YouTube ↗</a>
+        <a class="ee-link" href="https://www.youtube.com/watch?v=-bDupEVb2YE" target="_blank" rel="noopener noreferrer">Watch this lesson on YouTube ↗</a><br><a class="ee-link" href="${channel}" target="_blank" rel="noopener noreferrer">Visit Hephzibah Behulah University on YouTube ↗</a>
       </div>
     </div>
     <a class="ee-link" href="https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel" target="_blank" rel="noopener noreferrer">OpenStax · Series resistance and voltage drops ↗</a><details class="ee-details"><summary>Read the timed transcript</summary>

@@ -79,7 +79,7 @@ window.Gate=(()=>{
   }else if(key==='info'){
    h=tx(7);s='<p>'+future()+' · '+tx(47)+' · HBU</p><p lang="en">An imagined future campus for an online university. Generated architectural and classroom scenery with original animated characters, synthetic English narration and original music. Pip and the classroom films use separate illustrations.</p>'+localLink('#/campus-life',tx(30))+'<p>'+tx(45)+' · Chicago · Life with Neil. '+tx(46)+'</p>'+external(['Wikimedia Commons ↗','Wikimedia Commons','https://commons.wikimedia.org/wiki/File:EVERY_ANGLE_OF_DOWNTOWN_CHICAGO_CAPTURED_BY_DRONE!.webm'])+external(['CC BY 3.0 ↗','CC BY 3.0','https://creativecommons.org/licenses/by/3.0/'])+'<p>'+tx(19)+' · '+tx(47)+' · Hephzibah Behulah</p><p>One Spark. Five Questions. · '+tx(48)+'</p>'+localLink('assets/fonts/Rajdhani-OFL.txt','Rajdhani · SIL OFL');
   }else if(key==='contact'){
-   h=tx(10);s='<p>'+tx(53)+'</p>'+external(['YouTube ↗','YouTube','https://www.youtube.com/@HephzibahBehulahUniversity'])+external(['LinkedIn ↗','LinkedIn',links[5][2]]);
+   h=tx(10);s='<p>'+tx(53)+'</p>'+external(['YouTube ↗','YouTube','https://www.youtube.com/@HephzibahBehulahUniversityHQ'])+external(['LinkedIn ↗','LinkedIn',links[5][2]]);
   }else{s='<p>'+tx(21)+'</p>'+localLink('/hbu',tx(0))+localLink('#/support',tx(10))}
   heading.textContent=h;content.innerHTML=s;panel.showModal();sync();
   if(key==='film')content.querySelector('video').play().catch(()=>{});

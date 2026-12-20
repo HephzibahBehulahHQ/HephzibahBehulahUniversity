@@ -1,6 +1,6 @@
 # Hephzibah Behulah University
 
-[![Hephzibah Behulah University · HBU](docs/brand/HBU-banner.jpg)](https://www.youtube.com/@HephzibahBehulahUniversity)
+[![Hephzibah Behulah University · HBU](docs/brand/HBU-banner.jpg)](https://www.youtube.com/@HephzibahBehulahUniversityHQ)
 
 **⚡ Elektroniker | 📈 Trading | 🤖 AI | ✝️ Evangelist | 🏛️ Politics**
 
@@ -10,7 +10,7 @@
 
 [University entrance](https://hephzibahbehulahuniversity.hephzibahbehulah.com/) · [EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M2-L1) · [Animation library](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/films) · [Agent handoff](docs/AGENT-HANDOFF.md)
 
-EE101 module 2 offers a worked case, an interactive lab and a downloadable practice record. Six original silent films each run 2 minutes 8 seconds with captions and transcripts. The [YouTube classroom](https://www.youtube.com/@HephzibahBehulahUniversity) is linked separately.
+EE101 module 2 offers a worked case, an interactive lab and a downloadable practice record. The classroom includes ten animated lessons across five faculties, with English captions and campus transcripts. The [YouTube classroom](https://www.youtube.com/@HephzibahBehulahUniversityHQ) is linked separately.
 
 ![Six campus films](proposal/assets/pilot-frames.jpg)
 

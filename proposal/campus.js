@@ -129,23 +129,23 @@ function unitAfter(course,m,l){
 }
 // The catalogue defines every parent and the order of every lesson.
 const facultyPlaylists = {
-  "elektroniker": "PLUc1XOGylmBg",
-  "trading": "PLelWBDGmJmRI",
-  "ai": "PLVMbjellWDTI",
-  "evangelist": "PLPEMHlqVFLRg",
-  "politics": "PLJXofMz1ncQI"
+  "elektroniker": "PLD_6dskYLKwI",
+  "trading": "PLQI_nXKGgF40",
+  "ai": "PLTZsxPtNpuyw",
+  "evangelist": "PLJ9hLccyuX10",
+  "politics": "PLQ4bnZDw_U6w"
 };
 const videoIds = {
-  "EE101-M1-L1": "ht_SuM5eBMA",
-  "EE101-M2-L1": "BcO4qiDTLN4",
-  "EE101-M3-L1": "rGiY4_yXwAE",
-  "EE101-M4-L2": "wDhk50Or8pk",
-  "EE101-M4-L1": "nk1jOtYW2y8",
-  "TR102-M3-L1": "FLeCxrv9_OQ",
-  "AI103-M4-L1": "XpkxsOne2Ao",
-  "EV101-M3-L1": "w-_U9UTQN1I",
-  "PO101-M2-L1": "GLaj3LH9v_E",
-  "EV104-M1-L1": "9rvDuTLEXh0"
+  "EE101-M1-L1": "iqPi6QzjJNc",
+  "EE101-M2-L1": "-bDupEVb2YE",
+  "EE101-M3-L1": "pyHzyXwxcwY",
+  "EE101-M4-L2": "Ykqe205TCK0",
+  "EE101-M4-L1": "qKt9MPqC8zc",
+  "TR102-M3-L1": "YPXaEjYZw4Q",
+  "AI103-M4-L1": "k1e8-N1s51k",
+  "EV101-M3-L1": "3koYXuQ5_f4",
+  "PO101-M2-L1": "_1TEUf4z5tY",
+  "EV104-M1-L1": "yHa4u9hYN3k"
 };
 function folderRow(items,routeName,selected,deepest) {
   return `<div class="folder-row folders-${routeName}">${items.map(item=>{
@@ -335,7 +335,7 @@ else if(type==='dashboard'){html=crumbs([['My study space']])+heading('MY STUDY 
 <a class="card" href="#/lesson/EE101/EE101-M2-L4"><h2>Open module 2 work</h2><p>Open your saved voltage divider file. For another module, use Open file in its lab or evidence tab.</p></a></div>
 <div id="study-home"></div><div class="box"><h2>Keep your work</h2><p>Download your lab record before closing or refreshing this tab. Active members can track all 16 Electrical Foundations lessons in Member files. Your notes and measurements stay on your device unless you choose to upload a file.</p><button id="dashboard-account">How saving works</button> <button data-member>Member files</button></div>`;}
 else if(type==='films'){html=crumbs([['Animated lessons']])+heading('THE SCREENING ROOM',window.stories.length+' stories across '+F.length+' faculties','Choose a film with English narration or follow a silent story with on-screen explanations. Each lesson includes a transcript and a practice question.')+gallery(true);}
-else if(type==='library'){html='<a class="ee-link" href="#/films">Watch animated lessons →</a>'+crumbs([['Library']])+heading('KNOWLEDGE COMMONS','Read. Watch. Investigate.','The University library connects subjects and sources to its primary YouTube video classroom.')+`<div class="grid"><a class="card" href="#/catalogue"><h2>Subject collections</h2><p>Browse the course catalogue by faculty or subject.</p></a><a class="card" href="https://www.youtube.com/@HephzibahBehulahUniversity" target="_blank" rel="noopener"><h2>YouTube learning channel →</h2><p>Explore all five Hephzibah Behulah University faculty playlists.</p></a><a class="card" href="#/lesson/EE101/EE101-M2-L1"><h2>Electrical Foundations</h2><p>Watch the lesson and follow the calculations in the lab.</p></a></div>`;}
+else if(type==='library'){html='<a class="ee-link" href="#/films">Watch animated lessons →</a>'+crumbs([['Library']])+heading('KNOWLEDGE COMMONS','Read. Watch. Investigate.','The University library connects subjects and sources to its primary YouTube video classroom.')+`<div class="grid"><a class="card" href="#/catalogue"><h2>Subject collections</h2><p>Browse the course catalogue by faculty or subject.</p></a><a class="card" href="https://www.youtube.com/@HephzibahBehulahUniversityHQ" target="_blank" rel="noopener"><h2>YouTube learning channel →</h2><p>Explore all five Hephzibah Behulah University faculty playlists.</p></a><a class="card" href="#/lesson/EE101/EE101-M2-L1"><h2>Electrical Foundations</h2><p>Watch the lesson and follow the calculations in the lab.</p></a></div>`;}
 else if(type==='research'){html=crumbs([['Research & projects']])+heading('RESEARCH & PROJECTS','Build your portfolio','Use these questions to organise your research and document your work.')+`<div class="grid">${[
 ['01 · Question','What can you investigate with the time and materials available? Set a clear boundary for the project.'],
 ['02 · Sources','Record each author, title, date and link. Explain which claims each source supports.'],

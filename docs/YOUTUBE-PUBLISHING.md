@@ -2,15 +2,17 @@
 
 Use one public YouTube playlist per faculty. Publish each video once, in its faculty playlist. Put department, course, module and lesson in the description and link back to its campus lesson. Do not create public playlists for lower levels. The campus owns that hierarchy.
 
+The official classroom is [Hephzibah Behulah University](https://www.youtube.com/@HephzibahBehulahUniversityHQ), channel ID `UCmeYrGHoxEQHF2WBtL4x88w`. Verify this ID before any uploads or edits. Run `scripts/check-classroom-links.cjs` against the built site.
+
 ## Channel Home
 
 Keep one multiple-playlist section first, titled **Hephzibah Behulah University • Five Faculties**. Include only these lists, in this order.
 
-1. [⚡ Elektroniker | Faculty of Electrical, Automation & Design | HBU](https://www.youtube.com/playlist?list=PLUc1XOGylmBg)
-2. [📈 Trading | Faculty of Enterprise, Decisions & Interactive Systems | HBU](https://www.youtube.com/playlist?list=PLelWBDGmJmRI)
-3. [🤖 AI | Faculty of Computing, Data & Cybersecurity | HBU](https://www.youtube.com/playlist?list=PLVMbjellWDTI)
-4. [✝️ Evangelist | Faculty of Biblical Studies & Community | HBU](https://www.youtube.com/playlist?list=PLPEMHlqVFLRg)
-5. [🏛️ Politics | Faculty of Civic Leadership & Policy | HBU](https://www.youtube.com/playlist?list=PLJXofMz1ncQI)
+1. [⚡ Elektroniker | Faculty of Electrical, Automation & Design | HBU](https://www.youtube.com/playlist?list=PLD_6dskYLKwI)
+2. [📈 Trading | Faculty of Enterprise, Decisions & Interactive Systems | HBU](https://www.youtube.com/playlist?list=PLQI_nXKGgF40)
+3. [🤖 AI | Faculty of Computing, Data & Cybersecurity | HBU](https://www.youtube.com/playlist?list=PLTZsxPtNpuyw)
+4. [✝️ Evangelist | Faculty of Biblical Studies & Community | HBU](https://www.youtube.com/playlist?list=PLJ9hLccyuX10)
+5. [🏛️ Politics | Faculty of Civic Leadership & Policy | HBU](https://www.youtube.com/playlist?list=PLQ4bnZDw_U6w)
 
 Treat personal playlists as out of scope. Never publish private saved videos to fill a faculty. Verify the order in a signed-out browser. YouTube may hide empty playlists. Keep each faculty in catalogue order by department, course, module and lesson. Use manual ordering for out-of-sequence releases.
 
@@ -43,14 +45,14 @@ Before uploading a new film, complete the [narration gate](ANIMATED-VIDEO-STYLE.
 
 ## Verified public videos
 
-- [EE101-M1-L1](https://www.youtube.com/watch?v=ht_SuM5eBMA)
+- [EE101-M1-L1](https://www.youtube.com/watch?v=iqPi6QzjJNc)
 
-- [EE101-M2-L1](https://www.youtube.com/watch?v=BcO4qiDTLN4)
-- [EE101-M3-L1](https://www.youtube.com/watch?v=rGiY4_yXwAE)
-- [EE101-M4-L1](https://www.youtube.com/watch?v=nk1jOtYW2y8)
-- [EE101-M4-L2](https://www.youtube.com/watch?v=wDhk50Or8pk)
-- [TR102-M3-L1](https://www.youtube.com/watch?v=FLeCxrv9_OQ)
-- [AI103-M4-L1](https://www.youtube.com/watch?v=XpkxsOne2Ao)
-- [EV101-M3-L1](https://www.youtube.com/watch?v=w-_U9UTQN1I)
-- [PO101-M2-L1](https://www.youtube.com/watch?v=GLaj3LH9v_E)
-- [EV104-M1-L1](https://www.youtube.com/watch?v=9rvDuTLEXh0)
+- [EE101-M2-L1](https://www.youtube.com/watch?v=-bDupEVb2YE)
+- [EE101-M3-L1](https://www.youtube.com/watch?v=pyHzyXwxcwY)
+- [EE101-M4-L1](https://www.youtube.com/watch?v=qKt9MPqC8zc)
+- [EE101-M4-L2](https://www.youtube.com/watch?v=Ykqe205TCK0)
+- [TR102-M3-L1](https://www.youtube.com/watch?v=YPXaEjYZw4Q)
+- [AI103-M4-L1](https://www.youtube.com/watch?v=k1e8-N1s51k)
+- [EV101-M3-L1](https://www.youtube.com/watch?v=3koYXuQ5_f4)
+- [PO101-M2-L1](https://www.youtube.com/watch?v=_1TEUf4z5tY)
+- [EV104-M1-L1](https://www.youtube.com/watch?v=yHa4u9hYN3k)

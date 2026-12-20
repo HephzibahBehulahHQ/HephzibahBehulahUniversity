@@ -7,7 +7,7 @@ window.HBUEntrance=(()=>{
  }
  return [featured,...first,...remaining]
  };
- const channel='https://www.youtube.com/@HephzibahBehulahUniversity';
+ const channel='https://www.youtube.com/@HephzibahBehulahUniversityHQ';
  function layout(){return `<section class="cinema" aria-label="${tx(25)}">
  ${Gate.background}${Gate.dialog}<div class="sky-specks" aria-hidden="true">${Array.from({length:42},(_,i)=>'<i style="left:'+((i*71)%99)+'%;top:'+((i*33.6)%92)+'%;animation-delay:-'+i*.8+'s"></i>').join('')}</div>
  <div class="cinema-stage"><div class="invitation">
