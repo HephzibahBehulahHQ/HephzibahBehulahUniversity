@@ -149,7 +149,7 @@
         node(166,y,t>=70?'A 1':'A',move);node(166,lower,t>=70?'B 0':'B',false);
         if(t<65||t>=70&&t<80||t>=85&&t<90)text('?',874,590,96,amber);
         else moon(874,590,69,show);
-        text(t<65?'Which request sees pause?':t<70?'A bypasses the test':t<80?'P = 1     /     NOT P = 0':t<85?'Required result = 0':t<90?'Host branch = 0':'Alternative result = 1',526,757,42,show?amber:jade);
+        text(t<65?'Which path checks pause?':t<70?'A bypasses the test':t<80?'P = 1     /     NOT P = 0':t<85?'Required result = 0':t<90?'Host branch = 0':'Alternative result = 1',526,757,42,show?amber:jade);
       }else if(t<135){
         const paused=t>=110;
         text(paused?'PAUSE   1':'PAUSE   0',526,359,48,amber);
@@ -187,7 +187,7 @@
         ['ONE SCAN','Record inputs','Evaluate once'],['REQUESTS','A · timetable','B · host'],['PAUSE FLAG','P = 1','Pause active'],
         ['BRIEF','A or B','Either or both'],['BRIEF','Pause applies','to both requests'],['STEP ONE','A OR B','Combine first'],
         ['STEP TWO','AND NOT P','Test pause'],['OTHER EDIT','B AND NOT P','Branch only'],['TRACE A','Follow the','upper track'],
-        ['PREDICT','Does A pass','the pause test?'],['OTHER EDIT','A skips','the test'],['SNAPSHOT','A 1    B 0','P 1'],
+        ['PREDICT','Does pause','apply to A?'],['OTHER EDIT','A skips','the test'],['SNAPSHOT','A 1    B 0','P 1'],
         ['REQUIRED','1 OR 0','gives 1'],['REQUIRED','1 AND 0','gives 0'],['OTHER EDIT','0 AND 0','gives 0'],
         ['OTHER EDIT','1 OR 0','gives 1'],['COUNTEREXAMPLE','Required   0','Other   1'],['EIGHT ROWS','2 × 2 × 2','Split by P'],
         ['P = 0','Both reduce','to A OR B'],['P = 1','Required','always 0'],['P = 1','Other rule','sometimes 1?'],
@@ -209,6 +209,17 @@
         const mid=555+321*span(beat*5,beat*5+4.5);
         line([[555,1292],[876,1292]],sea,8);circle(mid,1292,12,jade);
       }
+      if(t>=35&&t<100){
+        // A stage string links the owl's wand to the bracket carriage.
+        const left=201+462*(span(48,50)-span(73,75)+span(83,85));
+        const y=846;
+        const angle=-.55+.47*span(beat*5+1,beat*5+4)+.045*Math.sin(t*2);
+        const x0=188+9*Math.sin(t*1.6)+.76*(113+269*Math.cos(angle));
+        const y0=1170+7*Math.sin(t*2.7)+.76*(28+269*Math.sin(angle));
+        line([[x0,y0],[387,y0-72],[387,y],[left,y]],jade,6);
+        box(left-107,y-24,214,48,15,amber,ink,3);
+        text(left>455?'B AND NOT P':'A OR B',left,y,29,ink,198);
+      }
       const mood=[0,1,13,18,19,26].includes(beat)?'!':[6,9,16,25,29,31].includes(beat)?'+':'?';
       pip(188+9*Math.sin(t*1.6),1170,-.55+.47*span(beat*5+1,beat*5+4),mood,.76);
       const tag=t<15?'Can the two rules disagree?':t<30?'Snapshot → rule → result':t<40?'Either request, unless paused':t<50?'Group the requests first.':t<65?'Where is the pause condition?':t<70?'Only the host branch checks pause.':t<95?'Same inputs    /    A 1    B 0    P 1':t<100?'One mismatch disproves equivalence.':t<110?'Pause off    /    4 combinations':t<125?'Pause on    /    4 combinations':t<135?'A and P are both true.':t<145?'Write down a scan number.':t<150?'Scan 2    /    the counterexample':t<155?'A snapshot can miss a short event.':'Next    /    EE103-M2-L3';
@@ -217,7 +228,7 @@
     }
     c.save();c.lineJoin='round';c.lineCap='round';sky();
     if(wide){
-      pip(220,474,-.57,'!',1.02);
+      pip(207,474,.13,'!',1.02);
       text('Pause is on.',820,270,86,pale,749);
       text('Why the moon?',820,380,78,amber,711);
       moon(822,568,112,true);
