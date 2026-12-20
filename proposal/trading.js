@@ -34,10 +34,63 @@ window.TradingFees=(()=>{
    if(i===3)return '<h1>Run the bakery till</h1><div class="read"><p>Predict what happens if the receipt comes late. Then move it back and find the smallest opening balance that makes Blue once possible. Keep the order, bill and receipt fixed for this challenge.</p>'+rules+'<form id="till"><p>Enter whole euros from 0 to 10,000. The order must be at least €1. Compare one payment today with two equal payments on days 1 and 3.</p>'+['Opening cash','Flour order','Day 2 bill','Day 3 receipt'].map((label,j)=>'<label>'+label+' (€) <input required type="number" step="1" min="'+(j===1?1:0)+'" max="10000" value="'+[184,180,50,60][j]+'"></label>').join('')+'<label><input type="checkbox"> Receipt arrives after the second payment</label><button type="reset">Restore original case</button></form><div id="balances" aria-live="polite"></div><details><summary>Check your prediction</summary><p>With the late receipt even Green split needs another €49.60 at the deadline. With the original timing, Blue once needs €180 + €2 + €50 = €232 at opening. Exactly zero on day 2 still meets the bill.</p></details></div>';
    return '<h1>Module assessment · Fees and liquidity</h1><div class="read"><p>Use the original case for questions 1–4. This self-check awards no credit. Use fictional details only. Attempts last on this page. Download each attempt before editing or leaving and reopen the text file on your device.</p>'+story+rules+'<form id="fee-test">'+quiz.map(([q,options],j)=>'<fieldset><legend>'+(j+1)+'. '+q+'</legend>'+options.map((v,k)=>'<label><input required type="radio" name="q'+j+'" value="'+k+'"> '+v+'</label>').join('')+'</fieldset>').join('')+'<h2>Test the rule at a second bakery</h2>'+transfer+'<label>Show both payment sequences and opening thresholds. Name the lesson or source you used.<textarea required maxlength="2000" rows="5"></textarea></label><button>Check answers</button></form><section id="score" role="status"></section></div>';
  }
+ const challenge=`<section class="read" aria-labelledby="fee-threshold-title">
+   <h2 id="fee-threshold-title">Can unequal invoices change the break-even point?</h2>
+   <p>Optional, ungraded practice after the film. A supplier sets three payments of €60, €90 and €150. The amounts exclude fees. Assume sufficient cash and compare fees alone. The film’s fictional Blue charges €2 per payment. Green charges 2% of each amount. Ignore minimum fees and rounding adjustments.</p>
+   <p>First the bakery must choose one plan for the whole order. Let n be the number of payments and T their total in euros. Blue charges 2 × n euros. Green charges 0.02 × T because the same rate applies to every payment. Set the two fees equal. Does the size of each payment matter if n and T stay fixed?</p>
+   <form class="ai-form" id="fee-threshold" novalidate>
+     <label>1. With three payments, what order total makes the two plans tie? (€)
+       <input name="tie" type="text" inputmode="decimal" maxlength="12" autocomplete="off"></label>
+     <fieldset><legend>2. Suppose the supplier instead requires four payments of €75. Which single plan costs less?</legend>
+       <label><input type="radio" name="plan" value="blue"> Blue</label>
+       <label><input type="radio" name="plan" value="green"> Green</label>
+       <label><input type="radio" name="plan" value="tie"> They tie</label>
+     </fieldset>
+     <p>Return to €60, €90 and €150. Now the bakery may choose a different plan for each invoice. Write both fees beside each invoice and take the smaller one on each line.</p>
+     <label>3. What is the lowest total fee before any extra charge? (€)
+       <input name="mixed" type="text" inputmode="decimal" maxlength="12" autocomplete="off"></label>
+     <label>4. A single extra charge applies only when both plans are used. How large must it be to erase the saving exactly? (€)
+       <input name="premium" type="text" inputmode="decimal" maxlength="12" autocomplete="off"></label>
+     <button>Check the invoice comparison</button>
+     <p role="status" id="fee-explanation"></p>
+   </form>
+ </section>`;
+ function mountThreshold(form){
+   const {tie,plan,mixed,premium}=form.elements;
+   const feedback=form.querySelector('#fee-explanation');
+   function cents(input){
+     const raw=input.value.trim().replace(',','.');
+     if(!/^\d{1,7}(?:\.\d{1,2})?$/.test(raw))return null;
+     const [euros,fraction='']=raw.split('.');
+     return Number(euros)*100+Number(fraction.padEnd(2,'0'));
+   }
+   function retry(input,why){
+     feedback.textContent=why+' Change your answer and try again.';
+     input.focus();
+   }
+   form.oninput=()=>{feedback.textContent=''};
+   form.onsubmit=event=>{
+     event.preventDefault();
+     const amounts=[6000,9000,15000]; // cents, all divisible by 50
+     const blue=200*amounts.length;
+     const minimum=amounts.reduce((sum,c)=>sum+Math.min(200,c/50),0);
+     const format='Enter euros as a number with up to two decimal places.';
+     if(cents(tie)===null)return retry(tie,format);
+     if(cents(tie)!==blue*50)return retry(tie,'€100 is the tie for one payment. Count all three €2 charges, then divide that fee by 0.02 to find the order total.');
+     if(plan.value!=='green')return retry(form.querySelector('[name="plan"]'),'The purchase still totals €300. Compare four €2 charges with 2% of €300.');
+     if(cents(mixed)===null)return retry(mixed,format);
+     if(cents(mixed)!==minimum)return retry(mixed,'Apply the €100 threshold to each invoice separately. Which two amounts fall below it?');
+     if(cents(premium)===null)return retry(premium,format);
+     if(cents(premium)!==blue-minimum)return retry(premium,'Subtract the mixed fee from the best single-plan fee. The extra charge applies once to the order.');
+     feedback.textContent='For one plan across n payments, 0.02 × T = 2 × n gives T = €100 × n. Green costs less below that total and Blue above it. Three payments tie at €300 with €6 each. Four payments move the tie to €400, so on €300 Green costs €6 against Blue’s €8. With separate choices, Green on €60 and €90 and Blue on €150 cost €1.20 + €1.80 + €2 = €5. A €1 charge brings that to €6. Redistribution can change the mixed fee even with the same total and count. Three €100 payments would leave no saving. Next check whether the bakery can meet each deadline.';
+   };
+ }
  function after(i){
-   return '<div class="read">'+(i===1?'<h2>When is the money available?</h2><p>One €180 payment costs €2 with Blue and €3.60 with Green. Two €90 payments double Blue’s fee while Green still costs €3.60. Ari opens with €184. A €50 bill comes due on day 2. A €60 receipt arrives on day 3 before any second flour payment. Compare paying once today with paying half today and half on day 3. Sketch three days in your notebook. Record receipts and payments in order and circle the lowest balance.</p>':'')+(i>1?link(i-1,'Previous lesson'):'')+(i<4?link(i+1,['','Work through the case','Try the till','Take the assessment'][i]):link(1,'Revisit the film'))+'</div>';
+   return (i===1?challenge:'')+'<div class="read">'+(i===1?'<h2>When is the money available?</h2><p>One €180 payment costs €2 with Blue and €3.60 with Green. Two €90 payments double Blue’s fee while Green still costs €3.60. Ari opens with €184. A €50 bill comes due on day 2. A €60 receipt arrives on day 3 before any second flour payment. Compare paying once today with paying half today and half on day 3. Sketch three days in your notebook. Record receipts and payments in order and circle the lowest balance.</p>':'')+(i>1?link(i-1,'Previous lesson'):'')+(i<4?link(i+1,['','Work through the case','Try the till','Take the assessment'][i]):link(1,'Revisit the film'))+'</div>';
  }
  function mount(){
+   const threshold=document.querySelector('#fee-threshold');
+   if(threshold)mountThreshold(threshold);
    const till=document.querySelector('#till'),test=document.querySelector('#fee-test');
    if(till){
      const paint=()=>document.querySelector('#balances').innerHTML=till.checkValidity()?report([...till.querySelectorAll('[type=number]')].map(e=>e.valueAsNumber),till.querySelector('[type=checkbox]').checked):'Check the whole-euro limits above.';
