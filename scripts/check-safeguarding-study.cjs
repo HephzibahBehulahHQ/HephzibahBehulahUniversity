@@ -27,7 +27,7 @@ async function verifySafeguardingStudy(t) {
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
-    await t.evaluate(()=>location.hash='/course/EV101');
+    await t.evaluate(()=>location.hash='/course/EV104');
     await go('Start the safeguarding study',1);
     await t.locator('#evs-open').waitFor({state:'attached'});
     check(await t.locator('#evs-open a').count()===3 && await t.locator('article video').count()===0,'Three sources without film');
