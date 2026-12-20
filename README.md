@@ -1,14 +1,16 @@
 # Hephzibah Behulah University
 
-### Learn it. Build it. Prove it.
+[![Hephzibah Behulah University · HBU](docs/brand/HBU-banner.jpg)](https://www.youtube.com/@HephzibahBehulahUniversity)
+
+**⚡ Elektroniker | 📈 Trading | 🤖 AI | ✝️ Evangelist | 🏛️ Politics**
 
 **An evidence-led campus connecting engineering, enterprise, computing, faith and civic leadership.**
 
-> **Campus pilot** · No enrolment, accreditation, recognised degrees or appointed faculty. Subject review is pending.
+> **Self-paced study** · Explore lessons and practise independently. Formal enrolment remains closed while subject review continues. No accreditation or degree recognition is claimed.
 
 [University entrance](https://hephzibahbehulahuniversity.hephzibahbehulah.com/) · [EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M2-L1) · [Animation library](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/films) · [Agent handoff](docs/AGENT-HANDOFF.md)
 
-EE101 module 2 offers a worked case, an interactive lab and a downloadable practice record. Six original silent films each run 2 minutes 8 seconds with captions and transcripts. The [YouTube classroom](https://www.youtube.com/@hephzibahbehulah) is linked separately.
+EE101 module 2 offers a worked case, an interactive lab and a downloadable practice record. Six original silent films each run 2 minutes 8 seconds with captions and transcripts. The [YouTube classroom](https://www.youtube.com/@HephzibahBehulahUniversity) is linked separately.
 
 ![Six campus films](proposal/assets/pilot-frames.jpg)
 

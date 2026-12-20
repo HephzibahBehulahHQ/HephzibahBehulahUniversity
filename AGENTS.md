@@ -22,6 +22,10 @@ Work through these milestones in order. A downstream prototype is evidence for i
 
 Use Hephzibah Behulah University consistently on the site and in YouTube metadata. Never label the University a demo, proposal, prototype, preview, mock-up or sample. Keep engineering comments, project stages and internal review notes in contributor documents. Distinguish course outlines, videos, labs and personal work accurately. Show relevant access, data and credit information without implying enrolment, approval, accreditation or certification that has not been verified.
 
+## University identity
+
+Use Hephzibah Behulah University (HBU) and the official motto “⚡ Elektroniker | 📈 Trading | 🤖 AI | ✝️ Evangelist | 🏛️ Politics”. The channel ID is UC3J6RK3_enS5KpaUbfPXrUA. Verify it before editing. The approved banner and avatar are in docs/brand. Keep administration addresses out of published files. The institutional channel and the personal channel are separate.
+
 ## Start here
 
 1. Confirm this repository, current branch, base commit and outstanding PRs. Work only in the authorised workspace or GitHub branch. Do not copy the repository into another project.
@@ -63,7 +67,7 @@ Family, school and everyday education stories belong wherever they illuminate a 
 Use one public YouTube playlist per faculty. Publish each video once, in its faculty playlist. Put department, course, module and lesson in the description and link back to its campus lesson. Do not create public playlists for lower levels. The campus owns that hierarchy. Follow [the publishing template](docs/YOUTUBE-PUBLISHING.md).
 
 - Use the existing hierarchy of faculty, department, programme, course, module, lesson, lab and assessment. Map releases back to the catalogue and retain stable IDs.
-- The [main channel](https://www.youtube.com/@hephzibahbehulah) is the intended public video classroom. Organize real playlists through the catalogue. Until a video is published, show a preview and channel link. Never substitute a guessed video ID or an unrelated upload.
+- The [main channel](https://www.youtube.com/@HephzibahBehulahUniversity) is the intended public video classroom. Organize real playlists through the catalogue. Until a video is published, show a preview and channel link. Never substitute a guessed video ID or an unrelated upload.
 - Keep the plan of one concept and one explainer per brand per day as an editorial target. Ten videos means at least 20 minutes of finished teaching per day and 140 minutes per seven days. Quality, subject review and capacity come first. Do not announce a schedule without approval.
 - Package each episode with title, lesson mapping, intended audience, learning outcome, transcript, caption file, sources, rights status, practice prompt, reviewer status and correction history. Verify the exported duration and branding before publication. Log actual public URLs only after publication.
 - Do not upload, schedule, post, change channel settings, deploy, merge or contact third parties without the owner's authorization for that action. Do not put credentials in the client or repository.

@@ -1,0 +1,82 @@
+window.AIEvaluation=(()=>{
+ const link=(i,label)=>'<a class="ee-link ai-link" href="#/lesson/AI103/AI103-M4-L'+i+'">'+label+' →</a>';
+ const start='<section class="read"><h2>Evaluation and leakage</h2><p>Can a perfect score hide a bad prediction? Investigate the library records, then take the morning shift at a bakery.</p>'+link(1,'Start module 4')+link(4,'Module assessment')+'</section>';
+ const days=[[12,20],[8,16],[15,19],[11,20],[9,17],[16,20]];
+ const outcome=x=>x?'Sold out':'Rolls left';
+ const setting='<p>A baker makes 20 rolls each morning. By 08:00, the till has recorded every paid preorder. These sales count towards the noon total. There are no cancellations or extra batches. Predict a sellout by noon if there are at least 12 preorders. The baseline always predicts rolls left.</p>';
+ function worked(){
+   return '<h1>Can the baker trust the score?</h1><div class="read">'+setting+
+   '<h2>Freeze the rule before opening the records</h2><p>Use the 08:00 count as the input, or feature. The answer, called the label, is whether all 20 sold by noon. These four fictional days were set aside before scoring. Read each prediction, then open the day to see what happened.</p>'+
+   [['Monday',14,20,'Correct sellout. The baseline missed it.'],['Tuesday',9,18,'Correct. Both rules expected leftovers.'],['Wednesday',12,19,'False alarm. Exactly 12 qualifies, yet one roll remains. The baseline was right.'],['Thursday',10,20,'Missed sellout. Both rules missed this busy morning.']].map(([day,n,sold,why])=>'<details class="ai-day"><summary>'+day+' · '+n+' preorders · '+outcome(n>=12)+'</summary><p>At noon, '+sold+' sold. '+why+'</p></details>').join('')+
+   '<h2>Two right answers each</h2><p>The cutoff gets Monday and Tuesday right. The baseline gets Tuesday and Wednesday right. Each scores 2 ÷ 4 = 50%. The cutoff makes one false alarm and misses one sellout. The baseline avoids false alarms but misses both sellouts.</p><p>Checking whether noon sales equal 20 would give 4/4. It just reads the answer. Even a separate test week cannot repair a field that looks into the future.</p><h2>What would you do with a warning?</h2><p>If a warning brings in another worker, a false alarm costs staff time. A missed rush could leave customers waiting. Which mistake matters more depends on the decision. Report both counts with the score.</p></div>';
+ }
+ function choices(name,q,options){
+   return '<fieldset><legend>'+q+'</legend>'+options.map((v,k)=>'<label><input required name="'+name+'" type="radio" value="'+k+'"> '+v+'</label>').join('')+'</fieldset>';
+ }
+ const quiz=[
+ ['At 08:00, which field can the prediction system use?',['A 07:55 order first uploaded at 08:15','Paid orders already visible at 08:00','Whether the last roll sold before noon'],1,'Both the event and the system’s access to it must come in time.'],
+ ['There are 12 preorders and 19 sales by noon. What happened at a cutoff of 12?',['A missed sellout','A correct sellout','A false alarm'],2,'The cutoff includes 12, but a roll was left.'],
+ ['A classmate uses whether the last roll sold by noon to score 100% on a later week. Why is that unreliable?',['The field reveals future information','Testing must use the training days','A perfect score is always wrong'],0,'The noon sellout flag is the very answer being predicted. Separating weeks cannot make future information available at 08:00.'],
+ ['A rule gets 4 of 6 days right. The baseline gets 3 of 6. What can we claim?',['The rule will always win','One extra correct prediction on these days','The rule makes no false alarms'],1,'The result describes these six days. Counting correct answers alone does not identify which mistakes occurred.'],
+ ['After exploring several cutoffs on these six days, how should you estimate the chosen rule’s performance?',['Use its best score on the same days','Remove every day it missed','Freeze the rule and score fresh, unseen days'],2,'Choosing a cutoff uses information from those days. Reserve a later period for the final check.']
+ ];
+ function layout(i){
+   if(i===2)return worked();
+   if(i===3)return '<h1>Make the call at eight</h1><div class="read">'+setting+'<p>Try six new fictional days. Use the fixed cutoff of 12 for each call. Once you reveal noon sales, compare your calls with the fixed rule. Any later changes are practice on known outcomes.</p><form class="ai-form" id="calls">'+days.map(([n],j)=>choices('d'+j,'Day '+(j+1)+' · '+n+' preorders',['Rolls left','Sold out'])).join('')+'<button>Reveal noon sales</button></form><section id="noon" aria-live="polite"></section></div>';
+   return '<h1>Module assessment · Evaluation and leakage</h1><div class="read">'+setting+'<p>This self-check carries no credit. Your answers stay on this page until you leave. Save a text file before leaving to review your work in a text editor.</p><form class="ai-form" id="ai-test">'+quiz.map(([q,options],j)=>choices('q'+j,(j+1)+'. '+q,options)).join('')+'<label>Write a decision note. Name an available input, explain one field you excluded and describe how you would test a revised rule.<textarea maxlength="1800" rows="5" required></textarea></label><button>Check my reasoning</button></form><section id="ai-feedback" role="status"></section></div>';
+ }
+ function after(i){
+   return '<div class="read">'+(i===1?'<h2>Rebuild the library prediction</h2><p>All four loans are due on day 10. Actual return days are 8, 12, 10 and 13. Only the second and fourth are late. Always predicting on time gets 2/4. Using the actual return day gets 4/4, but the librarian at checkout cannot see it.</p><p>Target leakage means the inputs give away information about the answer that the predictor would lack at decision time. Keep return dates for scoring later. At checkout, use only information already available then.</p>':link(i-1,'Previous lesson'))+link(i===4?1:i+1,['','Read the four-day case','Try six new days','Take the assessment','Revisit the film'][i])+'</div>';
+ }
+ function metrics(predictions){
+   let hits=0,correctLeft=0,falseAlarms=0,misses=0;
+   days.forEach(([,sold],i)=>{
+     if(predictions[i]){if(sold===20)hits++;else falseAlarms++}
+     else if(sold===20)misses++;else correctLeft++;
+   });
+   const correct=hits+correctLeft;
+   return correct+'/6 ('+Number((correct*100/6).toFixed(1))+'%) · Correct sellouts '+hits+' · Correct leftovers '+correctLeft+' · False alarms '+falseAlarms+' · Misses '+misses;
+ }
+ function download(name,content){
+   const a=document.createElement('a');a.download='AI103-M4-'+name+'.txt';
+   a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ }
+ function mount(){
+   const calls=document.querySelector('#calls'),test=document.querySelector('#ai-test');
+   if(calls){
+     const result=document.querySelector('#noon');
+     calls.oninput=()=>result.replaceChildren();
+     calls.onsubmit=e=>{
+       e.preventDefault();
+       const mine=days.map((_,j)=>calls.elements['d'+j].value==='1');
+       result.innerHTML='<h2 tabindex="-1">The noon receipts</h2>'+days.map(([n,total],j)=>'<div class="ai-day"><strong>Day '+(j+1)+' · '+n+' preorders · '+total+' sold</strong><p>You predicted '+outcome(mine[j]).toLowerCase()+'. '+(mine[j]===(total===20)?'Correct.':mine[j]?'False alarm.':'Missed sellout.')+(mine[j]!==(n>=12)?' Check the cutoff. The rule predicts '+outcome(n>=12).toLowerCase()+'.':'')+'</p></div>').join('')+
+       '<h3>Your calls</h3><p>'+metrics(mine)+'</p><h3>Fixed rule · 12 or more</h3><p>'+metrics(days.map(([n])=>n>=12))+'</p><h3>Baseline · always rolls left</h3><p>'+metrics(days.map(()=>false))+'</p><h2>Change one assumption</h2><p>Which day changes if the cutoff rises to 13? Try it. Once you use these outcomes to choose a cutoff, reserve new days for the final test.</p><label>Explore a preorder cutoff <select>'+Array.from({length:21},(_,n)=>'<option '+(n===12?'selected':'')+'>'+n+'</option>').join('')+'</select></label><p id="explore" role="status"></p><button>Download practice record</button>';
+       const field=result.querySelector('select');
+       field.onchange=()=>{
+         const k=Number(field.value),changed=days.flatMap(([n],j)=>(n>=k)!==(n>=12)?[j+1]:[]);
+         result.querySelector('#explore').textContent='Cutoff '+k+' · '+metrics(days.map(([n])=>n>=k))+'. Days changed from 12 — '+(changed.join(', ')||'none')+'.';
+       };
+       field.onchange();result.querySelector('h2').focus();
+       result.querySelector('button').onclick=()=>download('practice','AI103 · Six-day practice · Sell 20 rolls by noon\n'+[...result.querySelectorAll('h2,h3,strong,p')].map(el=>el.textContent).join('\n'));
+     };
+   }
+   if(test){
+     const note=test.querySelector('textarea'),feedback=document.querySelector('#ai-feedback');
+     test.oninput=()=>{note.setCustomValidity('');feedback.replaceChildren()};
+     test.onsubmit=e=>{
+       e.preventDefault();
+       if(!note.value.trim()){note.setCustomValidity('Add your decision note.');note.reportValidity();return}
+       let score=0;
+       const record=quiz.map(([q,opts,key,why],j)=>{
+         const k=Number(test.elements['q'+j].value),ok=k===key;
+         score+=Number(ok);
+         return q+' Your answer — '+opts[k]+'. '+(ok?'Correct. ':'Review. Correct answer — '+opts[key]+'. ')+why;
+       });
+       feedback.innerHTML='<h2 tabindex="-1">'+score+'/5 · Self-check</h2><ol>'+record.map(r=>'<li>'+r+'</li>').join('')+'</ol><p>Only the choices are scored. Check your note for a time, an exclusion reason and a fresh evaluation period. Edit any answer to try again.</p><button>Download my answers</button>';
+       feedback.querySelector('h2').focus();
+       feedback.querySelector('button').onclick=()=>download('answers',['Hephzibah Behulah University · AI103 · Module 4 · Self-check '+score+'/5',...record,'Unscored decision note',note.value].join('\n\n'));
+     };
+   }
+ }
+ return {start,layout,after,mount};
+})();
