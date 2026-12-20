@@ -4,11 +4,11 @@
 
 | Faculty | Contributor | Next sequence |
 |---|---|---|
-| Elektroniker | Electrical contributor | EE201 M1 → M2 → M3 → M4 |
+| Elektroniker | Electrical contributor | EE101 portfolio draft, reproduction and reviewer preview |
 | Trading | Coordinator, in rotation | TR102 worked examples and film coverage, then next catalogue course |
 | AI | Coordinator, in rotation | AI103 worked examples and film coverage, then next catalogue course |
-| Evangelist | Biblical studies contributor | EV101 M4 → EV104 M2 → M3 → M4 |
-| Politics | Civic studies contributor | PO101 M1 → M2 → M3 → M4 |
+| Evangelist | Biblical studies contributor | EV101 caption checks and EV104 classroom references |
+| Politics | Civic studies contributor | PO105 source accessibility, independent review and film coverage |
 
 This is a work queue. Check main and open PRs for actual completion. The coordinator alternates AI and Trading one faculty at a time and assigns the next available contributor to the least recently covered faculty. Keep shared routing, integration and publishing with that one coordinator.
 

@@ -1,4 +1,11 @@
 # University handoff
+## Course integration · codex/hbu-evidence-and-public-claims
+
+Pages 50662832032 published #161. The deployed checklist and AI checks passed with simulated account responses. No live sign-in was attempted.
+
+This release registers #147, #152, #156 and #158 in proposal/campus.js, the HTML entry and scripts/build-campus.cjs. PO105 uses legal-sources.js, rights.js, transparency.js and public-claims.js. The first three have supplementary source links. In this environment Parliament, OHCHR and ICO returned browser challenges. The Acts, commencement regulation, [UN Yearbook pp. 20–21](https://legal.un.org/unjuridicalyearbook/pdfs/english/by_volume/1966/chpIV.pdf#page=20) and OSR document opened. Include both UN paths in downloads. Keep legal and academic review pending.
+
+#159 adds EV101-M4-L3 rewrite drafts and #160 an ungraded EE101-M1 reflection. Version ev-fourth.js and module-study.js with both campus entry points. Playwright previews passed the four PO105 scripts at 320 and 1440 px, 368 lesson routes at both widths in check-faculty-paths.cjs, check-ev-fourth.cjs and check-course.cjs including feedback downloads. Catalogue counts 5 faculties, 25 departments, 50 courses, 200 modules and 800 distinct lesson IDs. Repeat on Pages. Next test the standalone EE101 portfolio before any real submission. No enrolment, credit, new films or certificate issuance in this release.
 
 ## EE101 checklist recovery and AI103 evidence · codex/hbu-checklist-and-first-calls
 

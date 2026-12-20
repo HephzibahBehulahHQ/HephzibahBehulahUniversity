@@ -20,12 +20,14 @@ async function verifyRights(t) {
     const chunks = [];
     for await (const chunk of stream) chunks.push(chunk);
     const body = Buffer.concat(chunks).toString('utf8');
+    check(body.includes('https://legal.un.org/unjuridicalyearbook/pdfs/english/by_volume/1966/chpIV.pdf#page=20'),'alternate source in download');
     check(expected.every(s=>body.includes(s)),'record contents '+kind);
   }
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
     await t.evaluate(()=>location.hash='/course/PO105');
     await go('Start module 2',1);
+    check(await t.locator('article a[href="https://legal.un.org/unjuridicalyearbook/pdfs/english/by_volume/1966/chpIV.pdf#page=20"]').count()===1,'alternate source');
     check((await t.innerText('article.lesson')).includes('United Nations, International Covenant on Civil and Political Rights (1966), Article 14, PDF'),'source');
     check(await t.locator('article a[href*="www.ohchr.org"]').first().getAttribute('href')==='https://www.ohchr.org/sites/default/files/ccpr.pdf','primary source');
     await t.locator('#fair-scope summary').press('Enter');

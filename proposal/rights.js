@@ -2,7 +2,7 @@ window.RightsStudy = (() => {
   const link = (i,label) => '<a class="ee-link ai-link" href="#/lesson/PO105/PO105-M2-L'+i+'">'+label+' →</a>';
   const start = '<section class="read"><h2>Due process and rights</h2><p>A notice was delivered. What would show that the accused could understand the charge?</p>'+link(1,'Start module 2')+link(4,'Check your rights brief')+'</section>';
   const source = 'https://www.ohchr.org/sites/default/files/ccpr.pdf';
-  const reference = '<p>Source · <a class="ee-link" href="'+source+'" target="_blank" rel="noopener noreferrer">United Nations, International Covenant on Civil and Political Rights (1966), Article 14, PDF, opens in a new tab</a>. The treaty is real. The state, people and court records are invented. This is a historical classroom simulation with no advice on individual proceedings.</p>';
+  const reference = '<p>Source · <a class="ee-link" href="'+source+'" target="_blank" rel="noopener noreferrer">United Nations, International Covenant on Civil and Political Rights (1966), Article 14, PDF, opens in a new tab</a>. <a class="ee-link" href="https://legal.un.org/unjuridicalyearbook/pdfs/english/by_volume/1966/chpIV.pdf#page=20" target="_blank" rel="noopener noreferrer">Alternative UN copy · Article 14, PDF pages 20–21</a>. The treaty is real. The state, people and court records are invented. This is a historical classroom simulation with no advice on individual proceedings.</p>';
   const notice = '<section class="ai-day"><h2>Fictional State of Alder · June 2005</h2><p>Assume the state is bound by Article 14 without relevant qualifications. An adult faces a criminal charge on 3 June. The person understands language B and cannot understand or speak language A. On 3 June the clerk records giving a detailed account of the nature and basis of the charge in B. On 10 June the hearing proceeds in A. The transcript expressly records a request for an interpreter and the court’s refusal. No interpretation is provided. The file says nothing about preparation facilities or conversations with counsel.</p></section>';
   const reading = `<h1>Separate a fair process from a verdict</h1><div class="read">
     <p>A court observer can ask how someone was informed and whether they could participate without deciding whether the accusation is true. Due process concerns the procedures used when an authority makes a decision. The safeguards depend on the governing source and the kind of proceeding.</p>
@@ -76,7 +76,7 @@ window.RightsStudy = (() => {
     add('p',guidance);
     const record = ['Hephzibah Behulah University · PO105-M2 · Due process and rights · Independent practice only',title,
       'Alder, fictional June 2005 · Accused understands B and cannot speak or understand A. Notice in B on 3 June. Hearing in A on 10 June with interpretation refused and absent. Preparation facilities and counsel contact unknown.',
-      'United Nations, International Covenant on Civil and Political Rights (1966), Article 14, PDF · '+source,...lines,guidance];
+      'United Nations, International Covenant on Civil and Political Rights (1966), Article 14, PDF · '+source,'Alternative UN copy · Article 14, PDF pages 20–21 · https://legal.un.org/unjuridicalyearbook/pdfs/english/by_volume/1966/chpIV.pdf#page=20',...lines,guidance];
     if (note) record.push('Unscored brief',note,'Independent work',task);
     add('button','Download text record').onclick = () => {
       const a = document.createElement('a');
