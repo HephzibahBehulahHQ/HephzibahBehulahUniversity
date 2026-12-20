@@ -6,7 +6,7 @@ Branch codex/ev105-worship from f7680565246ef4aebb87003f5067eb123e566b4d. The ca
 
 A fictional editor labels every Amen as a closing signal. Compare three sources to decide what an audience would miss if the caption omitted the speaker. The classroom case and editorial arguments are original. Distinguish source, interpretation and application. Never grade personal convictions or imply ecclesial approval.
 
-L3 key A B C A B C. L4 key B A C B A. Each valid check advances the page-local counter. Exports include prior score where available. Navigation resets the count.
+L3 key A C B A B C. L4 key B A C B A. Each valid check advances the page-local counter. Exports include prior score where available. Navigation resets the count.
 
 ## Transfer and review
 

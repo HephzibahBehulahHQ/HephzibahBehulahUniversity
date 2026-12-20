@@ -42,11 +42,11 @@ async function verifyEVWorship(t) {
     await go('Sort the evidence',3);
     await submit();
     check(!await feedback(),'Incomplete classification');
-    await fill([0,2,2,0,1,2]);
+    await fill([0,0,1,0,1,2]);
     await submit();
-    check((await feedback()).includes('5/6') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('The Roman instruction'),'Practice explanation');
+    check((await feedback()).includes('5/6') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('The order assigns'),'Practice explanation');
     await fit();
-    await pick(1,1);
+    await pick(1,2);
     check(!await feedback(),'Stale practice');
     await submit();
     check((await feedback()).includes('6/6'),'Practice revision');

@@ -62,11 +62,11 @@ window.EVWorship = (() => {
   }
 
   const practice = [
+    ["The writer discusses singing with understanding.",["1 Corinthians 14","Roman instruction","Church of England order"],0,"Verse 15 includes singing and prayer."],
+    ["The heading The Collect leads to a response labelled All.",["1 Corinthians 14","Roman instruction","Church of England order"],2,"The order assigns the response to the group."],
+    ["Paragraph 54 explains making the prayer one’s own.",["1 Corinthians 14","Roman instruction","Church of England order"],1,"The explanation accompanies the acclamation."],
     ["A question concerns a listener unable to understand thanksgiving.",["1 Corinthians 14","Roman instruction","Church of England order"],0,"Verse 16 connects understanding with a possible response."],
     ["Paragraph 45 distinguishes purposes of silence.",["1 Corinthians 14","Roman instruction","Church of England order"],1,"The Roman instruction addresses silence explicitly."],
-    ["The heading The Collect leads to a response labelled All.",["1 Corinthians 14","Roman instruction","Church of England order"],2,"The order assigns the response to the group."],
-    ["The writer discusses singing with understanding.",["1 Corinthians 14","Roman instruction","Church of England order"],0,"Verse 15 includes singing and prayer."],
-    ["Paragraph 54 explains making the prayer one’s own.",["1 Corinthians 14","Roman instruction","Church of England order"],1,"The explanation accompanies the acclamation."],
     ["The selected order identifies Eucharistic Prayer A in its title.",["1 Corinthians 14","Roman instruction","Church of England order"],2,"The title identifies the selected Church of England resource."]
   ];
   const assessment = [
