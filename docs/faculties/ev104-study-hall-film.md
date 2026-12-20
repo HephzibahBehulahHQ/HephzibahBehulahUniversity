@@ -18,13 +18,13 @@ Read the quoted paragraphs in order for the complete transcript. The action note
 
 Mina, an adult volunteer in a saffron apron, wheels a spare chair beside a reader. The drama group rehearses nearby. With each flourish, the reader loses the line and slides a bookmark back. Mina’s proud grin collapses into a little question mark. She folds the furniture catalogue and kneels beside a floor plan.
 
-> Would you buy another chair for this study hall? Mina has found a spare. Watch the reader. The rehearsal starts. There goes the same line again. A chair gives our reader somewhere to sit. What would help them finish that paragraph? Try describing the need first. Reading without interruptions.
+> Would you buy another chair for this study hall? Mina has found a spare. Watch the reader. The rehearsal starts. There goes the same line again. A chair gives our reader somewhere to sit. What would help them finish that paragraph? Name the need. Read without interruption.
 
 ### 00:24–00:48 · Who answered?
 
 Mina flips the plan to TUESDAY. Twenty numbered door tokens turn over, twelve revealing cards. She groups these under a book, a folder and a clock. She fans eight unmarked tokens separately and catches a stray question mark on her pencil. Keep card backs and unknown tokens visibly distinct.
 
-> On Tuesday, twenty adults visited this fictional centre. Twelve returned a card. Each chose one priority. Eight picked quiet reading. Three wanted help finding materials. One chose longer hours. Whose views are missing? Eight visitors gave no answer. Others may have missed Tuesday. Neither group’s preferences appear on these cards.
+> On Tuesday, twenty adults visited this fictional centre. Twelve returned a card. Each chose one priority. Eight chose quiet. Three needed help finding materials. One chose longer hours. Whose views are missing? Eight didn’t reply. Others may have stayed home. Neither group’s preferences appear on these cards.
 
 ### 00:48–01:12 · A denominator changes the claim
 
@@ -36,7 +36,7 @@ Mina circles the twelve cards. A colleague slides the circle around all twenty t
 
 Mina unfolds a hinged paper model stamped IF. Four quiet seats stay fixed. Eight paper request tickets slide in together. After the question, she seats four and leaves four waiting. She rewinds the model, splits the tickets and clears the first four seats before sending in the next wave. Show this is a simulation throughout.
 
-> Imagine all eight ask together. Four quiet seats are available. How many people would wait? Four. Now let four finish before the next four arrive. Same eight requests. This time nobody waits. We changed the timing. The cards stayed exactly the same. Both results are estimates. Nobody recorded a queue.
+> Eight ask at once. Four quiet seats are free. How many people would wait? Four. Now let four finish before the next four arrive. Same eight requests. This time nobody waits. Only timing changed. The cards stayed the same. Both results are estimates. Nobody recorded a queue.
 
 ### 01:36–02:00 · The folding wall
 
@@ -48,13 +48,13 @@ Mina slides a transparent overlay over the floor plan. Two dotted places unfold,
 
 The model label changes to IMAGINED TRIAL. Five readers fill six chairs. Mina almost stamps “Success”. A stage curtain lifts to reveal two unplaced rehearsal tickets. Her eyes widen. The stamp stops in midair. She replaces it with an open notebook showing both groups at the same clock time.
 
-> Picture a supervised trial. Five readers ask at once. One quiet seat stays empty. Has the change worked? Look next door. Two people lose access to rehearsal. Mina puts down her stamp. Check both groups. Count unmet requests at matching times before and during the trial. One quiet evening cannot tell us what usually happens.
+> In a supervised trial, five ask at once. One quiet seat stays empty. Has the change worked? Look next door. Two people lose access to rehearsal. Mina puts down her stamp. Check both groups. Compare unmet requests at matching times. One quiet evening cannot tell us what usually happens.
 
 ### 02:24–02:48 · A decision worth revising
 
 Mina folds the overlay back and gives both groups a turn on the paper timetable. Seven fresh tickets fan out across six model seats. The seventh waits visibly after the pause. Mina writes a short recommendation and slides the pencil to the learner. End with the two activity rows still visible.
 
-> If people lose access, restore the layout and reconsider. Could a later quiet hour protect both activities? Your turn. Seven requests arrive together for six places. How many wait? What else would you check? One waits. Check access to rehearsal as well. Write a recommendation. Name one assumption you would test.
+> If access drops, restore the layout and rethink. Could a later quiet hour protect both activities? Seven ask at once. Six seats are free. How many wait? What else would you check? One waits. Check access to rehearsal as well. Write a recommendation. Name one assumption you would test.
 
 ## Independent work and answer guide
 
