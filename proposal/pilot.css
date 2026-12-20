@@ -172,3 +172,13 @@
 #member #review-choices fieldset{min-width:0;margin:1rem 0;border:1px solid var(--line);border-radius:12px}
 #review-choices textarea{display:block;color:inherit;background:var(--bg);border:1px solid currentColor;width:100%;margin-block:.5rem;box-sizing:border-box;font:inherit;padding:.6rem}
 #member #review-choices button,#member #get-receipt+button{max-width:100%;white-space:normal;margin-inline-start:0}
+
+#certificate-check,#certificate-check+section{max-width:48rem;margin:1.2rem auto}
+#certificate-check label,#certificate-check small,#certificate-check output{display:block;margin:.7rem 0}
+#certificate-check input{width:100%;min-width:0;box-sizing:border-box;font:inherit;color:inherit;background:var(--bg);border:1px solid currentColor;padding:.85rem;border-radius:.55rem}
+#certificate-check output:not(:empty){border-left:4px solid currentColor;padding:.8rem;line-height:1.5}
+#award-record{overflow-wrap:anywhere}
+#member #award-record button{white-space:normal;max-width:100%}
+
+footer>div{flex-wrap:wrap;justify-content:center;max-width:100%;row-gap:.3rem}
+footer>div a{display:inline-flex;align-items:center;min-height:32px}

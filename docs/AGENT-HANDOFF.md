@@ -1,5 +1,9 @@
 # University handoff
 
+## EE101 verification · codex/ee101-certificate-register
+
+Read [certificate verification](EE101-CERTIFICATES.md) for the authority boundary, source paths and rollback tests. No production policy or credential was created. Member files in proposal/account.js and the public #/verify page in campus.js share a status vocabulary. The footer in campus.html and pilot.css wraps at phone widths. Test the public route, updated scripts/check-routes.cjs and simulated scripts/check-certificates.cjs after deployment. Both 320 and 1440 widths passed before release. Owner-approved standards, real-account acceptance, staff permissions and recovery checks are still required. Do not issue awards from the practice or review screens.
+
 ## EE101 review and appeals · codex/ee101-review-appeals
 
 Read the [private review contract](UNIVERSITY-DATABASE.md#ee101-review-and-appeals) before enabling real coursework. proposal/account.js, pilot.css and campus.html expose the member screens. The database and review service are deployed without panel assignments. Browser tests use intercepted synthetic responses. Run node scripts/check-review.cjs with CAMPUS_BASE_URL set to the campus root and PRODUCT_TEST_CHROMIUM set to the browser. The SQL rollback checks passed and no test data remained. Record Pages results in the PR. Next verify owner-approved test identities and eligibility, and establish review, retention, support and recovery procedures before opening enrolment. No certificate decision follows from a single assignment.
