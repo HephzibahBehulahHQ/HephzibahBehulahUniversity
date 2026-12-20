@@ -46,6 +46,12 @@ async function verifyDevelopment(t) {
     await fit();
     await record('#dev-results','statements',['6/6 statements','Bright Valley','The count is 300 of 500 residents.']);
     await go('Check your reasoning',4);
+    const extension = t.locator('#dev-extension');
+    check((await extension.innerText()).includes('Reverse the calculation'),'independent task');
+    await extension.locator('summary').press('Enter');
+    const reasoning = extension.locator('details p');
+    check(await reasoning.isVisible() && (await reasoning.innerText()).includes('70%'),'independent reasoning');
+    await fit();
     for (const [j,k] of [0,0,1,2,0].entries()) await pick('q'+j,k);
     await t.fill('#dev-quiz textarea','   ');
     await t.click('#dev-quiz button');
@@ -59,7 +65,7 @@ async function verifyDevelopment(t) {
     check(!await t.innerText('#dev-feedback'),'stale feedback');
     await t.click('#dev-quiz button');
     await fit();
-    await record('#dev-feedback','answers',['5/5 choices','Unscored brief',note]);
+    await record('#dev-feedback','answers',['5/5 choices','Unscored brief',note,'Independent work','2031 population shares']);
     await t.fill('#dev-quiz textarea','Revised');
     check(!await t.innerText('#dev-feedback'),'stale brief');
     await go('Review the indicator',1);
