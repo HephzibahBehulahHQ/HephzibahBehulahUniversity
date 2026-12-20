@@ -31,7 +31,7 @@ async function verifyBudget(t){
     await t.check('#budget-lab [value=no]');await calc();
     check((await result()).includes('Short by €1.40')&&(await result()).includes('Credits €48.60'),'original');await fit();
     await set(2,499);check(!await result(),'stale ledger');await calc();
-    check((await result()).includes('Extra €1.91')&&(await result()).includes('Review.'),'change');
+    check((await result()).includes('Extra €1.91')&&(await result()).includes('Review the opening amount and credit in each row.'),'change');
     await save('#budget-result button','practice',['Year 3','€301.91','Costs €499.00','prediction']);
     await set(2,551);await calc();check((await result()).includes('Budget shortfall'),'deficit');
     await set(2,500);
