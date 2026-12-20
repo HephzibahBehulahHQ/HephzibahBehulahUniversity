@@ -78,6 +78,8 @@ window.TRIndicators = (() => {
     ["What would support a claim about why people left the labour force?",["Additional evidence about transitions and reasons","The unemployment rate alone","The town population alone"],0,"A reason requires evidence beyond the aggregate counts."]
   ];
   const evidence = 'Write a market brief for the newsletter. Cite the case and a method source. Label the period, population and adjustment. Calculate both unemployment and participation rates, check employment, revise the headline and state a limit.';
+  const extension = "Use the same 100 people in both snapshots. In one scenario five unemployed people leave the labour force. Construct another route to the May totals in which five unemployed people find jobs. Name the evidence needed to tell the routes apart.";
+  const solution = "Start with 72 employed, 8 unemployed and 20 outside. Five unemployed people take jobs while five previously employed people leave the labour force. The totals are again 72, 3 and 25. Linked observations over time could distinguish these paths. The two snapshots alone cannot.";
   function layout(i) {
     if (i === 1) return opening();
     if (i === 2) return worked();
@@ -89,7 +91,8 @@ window.TRIndicators = (() => {
       'Use April counts of 72 employed, 8 unemployed and 20 outside. May counts are 72, 3 and 25. Each snapshot covers 100 people.';
     return '<h1>' + title + '</h1><div class="read"><p>' + prompt + '</p>' +
       '<details class="ai-day"><summary>Consult the three sources</summary><ul>' + sources.map((_,k)=>'<li>'+source(k)+'</li>').join('') + '</ul></details>' +
-      '<p>Only choices are scored. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
+      (test ? '<h2>Can the same totals hide different movements?</h2><p>' + extension + '</p><p>Include your reasoning in the written response. Compare it with the worked answer after checking.</p>' : '') +
+      '<p>Only choices are scored. Each valid check counts as one attempt on this page. Leaving resets the count. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
       '<form class="ai-form" id="trd-study" data-lesson="' + i + '" autocomplete="off">' +
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="trd-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
@@ -124,6 +127,8 @@ window.TRIndicators = (() => {
     const output = document.getElementById('trd-feedback');
     const note = form.querySelector('textarea');
     const items = note ? assessment : practice;
+    let attempts = 0;
+    let previous = null;
     function clear() {
       if (note) note.setCustomValidity('');
       output.replaceChildren();
@@ -143,21 +148,24 @@ window.TRIndicators = (() => {
           (correct ? 'Correct. ' : 'Review. Best answer — ' + options[key] + '. ') + why;
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
+      attempts += 1;
+      const progress = 'Attempt ' + attempts + (previous === null ? '' : ' · Previous score ' + previous + '/' + items.length);
+      previous = score;
       const rubric = note ? 'Your note is unscored. Check sources, denominators, percentage points, wording and one uncertainty. Keep this brief with your earlier stall, price and basket decisions. Explain how each result limits a market claim.' :
         'Try the headline again with six unemployed people. Check employment and participation before writing.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="trd-save">Download my record</button> <button type="button" id="trd-retry">Try again</button>';
-      output.querySelector('h2').textContent = heading;
+      output.querySelector('h2').textContent = heading + ' · ' + progress;
       const list = output.querySelector('ol');
       for (const record of records) {
         const li = document.createElement('li');
         li.textContent = record;
         list.append(li);
       }
-      output.querySelector('p').textContent = rubric;
+      output.querySelector('p').textContent = rubric + (note ? ' Worked answer. ' + solution : '');
       output.querySelector('#trd-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
-        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored market brief', note.value.trim()] : [])
+        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
+        ...(note ? [evidence, extension, 'Worked answer', solution, 'Unscored market brief', note.value.trim()] : [])
       ]);
       output.querySelector('#trd-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });

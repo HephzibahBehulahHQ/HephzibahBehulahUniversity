@@ -23,3 +23,11 @@ A cartoon editor starts to print a jobs headline. A colleague slides five counte
 Load [the study](../../proposal/tr101-indicators.js) before campus.js. Allowlist the file in the build. Register `TR101-M4` with `window.TRIndicators`. Reuse the standard start, layout, after and mount calls. Extend path coverage and update AGENT-HANDOFF.md at integration.
 
 In-memory tests passed for navigation, disclosures, partial and full scores, whitespace validation, stale results, retry and text evidence. Run `node scripts/check-tr101-indicators.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM or call `verifyTRIndicators(t)`. Browser tests, mobile and keyboard review, accessibility and independent subject review remain pending. Exports are private text records for a text editor. No import, server submission, live service or credit.
+
+## Transfer and review
+
+Use the same 100 people in both snapshots. In one scenario five unemployed people leave the labour force. Construct another route to the May totals in which five unemployed people find jobs. Name the evidence needed to tell the routes apart.
+
+Start with 72 employed, 8 unemployed and 20 outside. Five unemployed people take jobs while five previously employed people leave the labour force. The totals are again 72, 3 and 25. Linked observations over time could distinguish these paths. The two snapshots alone cannot.
+
+Ask for a justified revision and a limitation. Each valid check increments a page-local attempt count. Downloads include the previous score where available and the current feedback. Navigation clears the count. The written response stays ungraded.
