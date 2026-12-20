@@ -286,8 +286,8 @@
       }
       for(const k of Object.keys(names))el('remove-'+k).disabled=!draft[k];
       const {divider,project,meter}=draft;
-      el('divider-info').textContent=divider?divider.readings.length+' divider trials loaded.':'No divider trials loaded.';
-      el('meter-info').textContent=meter?meter.trials.length+' meter trials loaded.':'No meter trials loaded.';
+      el('divider-info').textContent=divider?divider.readings.length+(divider.readings.length===1?' divider trial loaded.':' divider trials loaded.'):'No divider trials loaded.';
+      el('meter-info').textContent=meter?meter.trials.length+(meter.trials.length===1?' meter trial loaded.':' meter trials loaded.'):'No meter trials loaded.';
       if(project){
         const [v,a,b]=valuesOf(project);
         el('project-info').textContent=v+' V · R₁ '+a+' Ω · R₂ '+b+' Ω';
@@ -387,5 +387,8 @@
     };
     refresh();
   }
-  window.EE101Portfolio={layout,mount};
+  function fromRecords(divider,meter){
+    return reopen({...empty(),divider,meter});
+  }
+  window.EE101Portfolio={layout,mount,fromRecords};
 })();

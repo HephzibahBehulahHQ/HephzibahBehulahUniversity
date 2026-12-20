@@ -2,6 +2,14 @@
 
 This standalone classroom asset covers the divider and measurement investigation in the [evidence guide](EE101-COURSE-EVIDENCE.md). It gives a learner or a person at the same device a way to inspect a calculated circuit, an editable project and a measurement report. The guided case checks are teaching prompts. They establish no institutional submission rules, grades or eligibility.
 
+## Resume from saved records
+
+In Member files, choose **Start a portfolio from cloud records** and **Check both cloud records**. This requests two separate reads. Check each displayed revision and trial count. The records can have different save times. If only one exists, the missing slot stays empty. An invalid document or failed request prevents download. Recheck after a change.
+
+On a private device choose **Download portfolio draft**. Notes, readings and predictions are included. Keep personal details out of notes. The file omits member details, revision metadata and calculated results. To reopen it, sign out and choose the downloaded file in the portfolio. Add a matching circuit and your report. A saved draft is separate from academic submission. Opening an existing draft can replace unsaved work, so save that work first.
+
+The optional report comparison keeps one earlier text in memory. Four prompts help you test your explanation against your own circuit and readings. Only the current report goes into the file. The prompts carry no score.
+
 ## Verified guest workflow
 
 On 20 December 2026 two signed-out Edge runs of #176 verified the public EE101 portfolio → guest Studio → device file → fresh campus lab journey. Changing R₂ from 4,000 Ω to 3,000 Ω with a 5 V source and 1,000 Ω upper resistor changed the lower drop from 4 V to 3.75 V. Studio reported zero errors and warnings. Both tools returned 1.25 mA and 6.25 mW after the edit. The learner had to predict again before recording the new reading. Account sign-in, cloud storage and assessment are outside this check.
