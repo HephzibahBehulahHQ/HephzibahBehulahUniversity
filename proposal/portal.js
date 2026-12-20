@@ -65,6 +65,21 @@ window.HBUEntrance=(()=>{
  v.onended=()=>pick(picked+1);btn.onclick=()=>{paused=!paused;Gate.motion(paused);run()};
  const resize=new ResizeObserver(()=>{if(!row.isConnected)resize.disconnect();else tiles()});resize.observe(row);
  const ctl=new AbortController();
+ document.addEventListener('hbu-language',()=>{
+  const q=s=>document.querySelector(s);
+  q('.cinema').setAttribute('aria-label',tx(25));
+  q('.into').firstChild.textContent=tx(23)+' ';
+  q('.billboard').setAttribute('aria-label',tx(29));
+  q('.spotlight').textContent='●  '+tx(29).toUpperCase();
+  q('#watch-feature').textContent='▶  '+tx(24);
+  q('.cinema-shelf').setAttribute('aria-label',tx(32));
+  q('.shelf-name strong').textContent=tx(25);
+  q('.shelf-name a').textContent=tx(26)+' ↗';
+  for(const [sel,i] of [['[data-step="1"]',27],['[data-step="-1"]',28],['[data-hb=prefs]',4],['[data-hb=info]',7],['#hb-panel [data-dismiss]',8]]){
+   const el=q(sel);el.title=tx(i);el.setAttribute('aria-label',tx(i))
+  }
+  tiles();sync();
+ },{signal:ctl.signal});
  document.addEventListener('visibilitychange',run,{signal:ctl.signal});
  const opened=new MutationObserver(run);
  opened.observe(document.querySelector('#hb-panel'),{attributes:true,attributeFilter:['open']});
