@@ -2,6 +2,18 @@
 
 > **Owner rule · 20 December 2026** · Every University video must teach through engaging animation, run at least 120 seconds and show both the official logo and a separate watermark throughout. This applies to every brand and format. Reference clip lengths do not set production targets. See [AGENTS.md](../AGENTS.md).
 
+## Character review
+
+This release rule covers every unfinished and future video across all five faculties. Leave existing published videos in place.
+
+In the converter reference, the little traveller moves from the input past the switch toward the coil at about 0–10 seconds. Around 0:15 the output lights up. The rectifier reference changes the highlighted route as the circuit changes. Use this timing principle with original characters. Let learners see **what changed, why it changed and what happened next**.
+
+1. Give the character a concrete goal. Show an expressive face, gesture or emoji-style reaction when a prediction succeeds or fails. Keep the character involved throughout the explanation.
+2. Animate the mechanism in sync with the action. Pause for a prediction, then show the consequence and explain it. With sound muted, the learner should still see the cause and result. Keep labels and captions readable on a phone.
+3. Match the story to the subject. An Elektroniker guide traces a conducting path as a switch changes state. A Trading shopper reacts to the fee deducted from a payment. An AI detective catches tomorrow’s information entering today's prediction. An Evangelist storyteller shows a traveller choosing to help. A Politics guide follows a bill through a vote. Adapt the tone to the material and distinguish visual analogies from physical or historical facts.
+4. Watch the entire export. Record timestamps for the character's goal, a change in the mechanism, a reaction and the learner's answer reveal. Record what each action teaches. Reject a decorative mascot or a slideshow even when the file passes technical tests.
+5. Before either release, document the review alongside the factual checks, measured duration of at least 120 seconds, continuous official logo and separate watermark, captions, sound review where applicable, original thumbnail, correct faculty placement and matching lesson links. Hold publication whenever evidence is missing. Verify both destinations after release.
+
 ## Owner's selected direction
 
 The owner supplied two clips as examples and confirmed this type of animated explanation should extend across all five brands and their subjects. The clips are style references; ownership/licensing for reproduction has not been established. Do not copy their recordings, characters, soundtrack or artwork without permission. Create original diagrams, movement, scripts and graphics.
