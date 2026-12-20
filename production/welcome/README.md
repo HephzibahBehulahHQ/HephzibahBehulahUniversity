@@ -37,7 +37,7 @@ The coordinator sampled the three revised reveals. An independent Codex review c
 
 ### Updated private export · supersedes the first review cut
 
-#221 moves the score label clear of the sales receipt in the YouTube cut only. Use HBU-Welcome-YouTube-v2.mp4 (38,438,052 bytes, SHA-256 119b8a180fcc371dc380c877393d2038c35a9321bbbd499b49bc1b0b5bd58496). Duration 132.011 s. The coordinator checked the decoded 64 s scene and the three reveals, 3,960 frame timestamps, the same two identity regions, and the unchanged payload digest across 3,095 original AAC packets. The campus master stays in place. Check names with the owner and complete human review before upload. Keep this film separate from the five playlists.
+#221 moves the score label clear of the sales receipt in the YouTube cut only. Use HBU-Welcome-YouTube-v2.mp4 (38,438,052 bytes, SHA-256 119b8a180fcc371dc380c877393d2038c35a9321bbbd499b49bc1b0b5bd58496). Duration 132.011 s. The coordinator checked the decoded 64 s scene and the three reveals, 3,960 frame timestamps, the same two identity regions, and the unchanged payload digest across 3,095 original AAC packets. The campus master stays in place. The owner reviewed and approved this v2 cut on 20 December 2026. Upload deferred by owner instruction. Keep this film separate from the five playlists.
 
 ## Sources and next step
 

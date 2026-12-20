@@ -39,7 +39,7 @@ The owner resumed coordinated faculty work after the EE101 measurement release. 
 
 [Module 4](EE101-METER.md) is fourth in the signed-out Elektroniker playlist. See [the ten public videos and five playlists](YOUTUBE-PUBLISHING.md). Use one playlist per faculty and keep department, course and lesson navigation on campus. The [preceding deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50621261040) is the fallback. Check Pages runs and the measurement PR for deployment evidence.
 
-Keep student records within hephzibah_university in the existing HQ project. Private practice was tested with synthetic records. Owner sign-in with a personal code remains unverified. Keep enrolment closed pending end-to-end testing. Formal grading, faculty review, certificates and wider course approval remain open.
+Keep student records within hephzibah_university in the existing HQ project. Private practice was tested with synthetic records. Two consenting members signed in separately, saved and reloaded distinct checklists on 20 December 2026. Keep enrolment closed pending end-to-end testing. Formal grading, faculty review, certificates and wider course approval remain open.
 
 ## Earlier releases
 
@@ -49,7 +49,7 @@ Keep student records within hephzibah_university in the existing HQ project. Pri
 
 - [EE101 Module 1](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M1-L1) adds the seventh original campus film, synchronized captions, a text alternative and a current prediction exercise. [Production evidence](EE101-LOOP.md).
 
-- The member checklist tracks the 16 EE101 lessons separately from academic assessment. Hosted sign-in and two-account testing remain open. The [native divider deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50616931217) passed a live Studio file round trip and route rendering at 320 and 1440 pixels.
+- The member checklist tracks the 16 EE101 lessons separately from academic assessment. The two-member hosted checklist check passed on 20 December 2026. The [native divider deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50616931217) passed a live Studio file round trip and route rendering at 320 and 1440 pixels.
 
 - [EE101 module 2](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M2-L3) exchanges editable native projects with AdigunSimulator through local files. The 5 V, 1 kΩ and 2 kΩ case passed Studio validation and produced 3.33333 V. Reimport of the Studio download, a modified 4 kΩ value and rejection of altered wiring were checked. No cross-product login or automatic account transfer.
 

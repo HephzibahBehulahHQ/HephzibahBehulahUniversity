@@ -1,5 +1,9 @@
 # University handoff
 
+## codex/hbu-video-desk · 20 December 2026
+
+[Upload queue and checksums](video/2026-12-21.md) · All 16 archived files matched local originals by SHA-256. Only the welcome v2 has owner approval. Leave YouTube unchanged until resumed. See production/welcome/README.md. MASTER-GOAL and UNIVERSITY-DATABASE now reflect the two-member test below. Campus HTML selects the tested #230 sensor explanation and #231 optional reading exercise. Verify both after deployment.
+
 ## Hosted checklist check and interactive transcripts · 20 December 2026
 
 Two consenting active test members completed email sign-in sequentially on the #225 campus in the same tab. A saved only EE101-M1-L1, reloaded and signed out. B initially had no progress and saved only EE101-M1-L2. Reload preserved only that selection. Both summaries showed one studied lesson, no certificate and restricted assignment access. Sign-out restored an empty guest view. A restricted aggregate confirmed two distinct records with the expected selections at revision 1 and zero enrolments. The two test marks remain. This checks ordinary sign-in, save, reload and switching. It does not cover simultaneous sessions, every authorisation policy, enrolled work or award issuance. Keep all personal details and codes out of this repository.
@@ -254,7 +258,7 @@ The owner resumed coordinated faculty work after the EE101 measurement release. 
 
 [Module 4](EE101-METER.md) is fourth in the signed-out Elektroniker playlist. See [the nine public videos and five playlists](YOUTUBE-PUBLISHING.md). Use one playlist per faculty and keep department, course and lesson navigation on campus. The [preceding deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50621261040) is the fallback. Check Pages runs and the measurement PR for deployment evidence.
 
-Keep student records within hephzibah_university in the existing HQ project. Private practice was tested with synthetic records. Owner sign-in with a personal code remains unverified. Keep enrolment closed pending end-to-end testing. Formal grading, faculty review, certificates and wider course approval remain open.
+Keep student records within hephzibah_university in the existing HQ project. Private practice was tested with synthetic records. Two consenting members signed in separately, saved and reloaded distinct checklists on 20 December 2026. Keep enrolment closed pending end-to-end testing. Formal grading, faculty review, certificates and wider course approval remain open.
 
 ## Earlier release notes
 
