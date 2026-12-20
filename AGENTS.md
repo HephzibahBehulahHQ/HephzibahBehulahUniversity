@@ -1,0 +1,50 @@
+# Hephzibah Behulah University · agent instructions
+
+These instructions apply throughout `HephzibahBehulahHQ/HephzibahBehulahUniversity`.
+Read them at the start of every task. Preserve the owner's current instructions.
+When an older proposal or timing example conflicts with the owner's video requirements below, follow these requirements and update the outdated reference.
+
+## Start here
+
+1. Confirm this repository, current branch, base commit and outstanding PRs. Work only in the authorised workspace or GitHub branch. Do not copy the repository into another project.
+2. Read [the handoff](docs/AGENT-HANDOFF.md), [integrated plan](docs/INTEGRATED-UNIVERSITY-PLAN.md), [video direction](docs/ANIMATED-VIDEO-STYLE.md) and [channel plan](docs/YOUTUBE-CHANNEL-IDEAS-README.md). Check the actual code and assets before relying on a status statement.
+3. Preserve the catalogue IDs, existing owner work, accessible alternatives and multilingual Studio. Check existing tools, dependencies and caches before adding anything. Reuse the repository's package manager and lockfiles where present.
+4. Keep an accurate distinction between a design, a runnable pilot, an academically reviewed course and a published offering. Never claim credentials, accreditation, faculty appointments, live accounts, published videos or learner progress without evidence.
+
+## Owner rules for every University video · 20 December 2026
+
+- **Every video must be animated, educational and fun to watch.** Apply this across all five brands, every faculty, department, programme, course, module, lesson, demonstration, trailer and public video format. This includes short-form concepts, explainers and excerpts. A static slide deck, generic stock loop or footage with only a title animation does not satisfy this rule.
+- **Every finished video must run at least 120 seconds.** Measure the actual exported file. Reject 119.99 seconds. Do not pad with silence, repeated loops, frozen frames or long credits. Fill the time with explanation, a worked example, a meaningful change, a misconception, a prediction and a check. Use longer formats when a topic needs them.
+- **Every frame needs both the official Hephzibah Behulah logo and a readable, persistent watermark.** Use the approved [logo](proposal/assets/hb-official.jpg) at its correct aspect ratio. Include a separate, unobtrusive Hephzibah Behulah University watermark. Burn both into the encoded image, including titles, scene changes and the last frame. Player controls, external overlays, metadata and end cards alone are insufficient. Keep the two marks clear of captions, diagrams and platform controls. Check light and dark scenes and phone crops.
+- Apply these rules to all new work and check existing material before reuse. Supplied examples are educational style references only. Their runtime does not set the minimum. Do not republish, trace, copy the soundtrack, imitate a person's voice or assume usage rights. Keep private reference files and local paths out of the repository.
+- Keep the lesson accurate and enjoyable. Use original artwork, expressive movement, a clear visual focal point, short on-screen phrases and a visible consequence. Humor must suit the audience and subject. Avoid distracting motion, flashing or implying that a visualization is a physical measurement.
+- Supply synchronized captions, a readable transcript, scene timestamps and an accessible non-motion alternative. Identify silent animation, synthesized audio and unreviewed content accurately. Do not autoplay audio. Check units, names, references, pronunciation where applicable, contrast and controls. Retain editable animation sources and the production master. For vertical lessons start with 1080 × 1920, generally 30 fps. Check each derived version independently.
+
+## Give each subject its own story
+
+The two electronics examples demonstrate how a stable diagram, changing paths, animated indicators and playful guides can teach a process. Carry the teaching principle into each discipline. Do not put an electrical circuit behind every subject.
+
+| Faculty | Story and motion | Evidence to show |
+| --- | --- | --- |
+| ⚡ Elektroniker | Trace a circuit, change one component, animate the active path and update the meter. | Label conventional current, units, assumptions and limits. Use safe simulations. |
+| 📈 Trading | Give a household or small business a decision. Animate competing choices, fees and consequences. | Label hypothetical figures and uncertainty. No profit promises or personal financial advice. |
+| 🤖 AI | Follow a data item from input to prediction. Reveal a mistake and rerun the comparison. | Show reproducible inputs, limitations and held-out evaluation where applicable. Use synthetic or authorised data. |
+| ✝️ Evangelist | Tell a Bible story in sequence, show context, or explore a family or community situation with care. | Name the passage and edition. Separate source text, paraphrase, interpretation and invented scenarios. Never invent Scripture or imply doctrinal approval. |
+| 🏛️ Politics | Follow a civic decision through the people and institutions responsible. Show alternative outcomes. | Specify the jurisdiction, period and primary source. Keep explanations fair and distinguish fact from opinion. |
+
+Family, school and everyday education stories belong wherever they illuminate a learning goal. For each new brief name the learner, question, setting, visual action, turning point, checkable result and next task. Adapt language and pace to the audience. Keep subject-specific safety, dignity and rights in view.
+
+## University and YouTube
+
+- Use the existing hierarchy of faculty, department, programme, course, module, lesson, lab and assessment. Map releases back to the catalogue and retain stable IDs.
+- The [main channel](https://www.youtube.com/@hephzibahbehulah) is the intended public video classroom. Organize real playlists through the catalogue. Until a video is published, show a preview and channel link. Never substitute a guessed video ID or an unrelated upload.
+- Keep the plan of one concept and one explainer per brand per day as an editorial target. Ten videos means at least 20 minutes of finished teaching per day and 140 minutes per seven days. Quality, subject review and capacity come first. Do not announce a schedule without approval.
+- Package each episode with title, lesson mapping, intended audience, learning outcome, transcript, caption file, sources, rights status, practice prompt, reviewer status and correction history. Verify the exported duration and branding before publication. Log actual public URLs only after publication.
+- Do not upload, schedule, post, change channel settings, deploy, merge or contact third parties without the owner's authorization for that action. Do not put credentials in the client or repository.
+
+## Learning records and release checks
+
+- Follow [the learning-record contract](docs/ACCOUNT-AND-LEARNING-RECORDS.md). Keep drafts, identity, enrolment, submission, review and publication separate. State exactly where data is saved and how to reopen it. No public student submissions, grades, personal data or identifiers. Sharing needs separate informed consent and rights review.
+- Preserve the full learning loop. Explain, demonstrate, let the learner practice, collect evidence, give feedback and support revision. A click, watch count or formative answer never awards credit.
+- Run relevant tests and report what actually ran. Check the five faculties, 25 departments, 50 course designs, 200 modules and 800 lesson briefs against the catalogue baseline. Test desktop and mobile, keyboard navigation, motion controls, captions, invalid inputs, numerical results and any save/reopen path. Verify all videos against the owner rules above.
+- Before handing off, update [AGENT-HANDOFF.md](docs/AGENT-HANDOFF.md) with the branch, changed files, reproducible checks, completed and pending work, evidence and next step. Do not hide failures or describe an unverified feature as live.
