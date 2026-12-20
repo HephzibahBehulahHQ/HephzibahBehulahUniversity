@@ -93,3 +93,11 @@ The University of Kansas Community Tool Box informs [assessment planning](https:
 | Buck converter clip | At 02:00–02:24 Mina follows the rehearsal tickets, widens her eyes and stops the stamp as two people lose access. | At 02:06 Mina questions whether a spare seat means success. At 02:11 two rehearsal places are lost and she raises her hand with a startled expression. At 02:15 the stamp stops. A reader-only success measure misses displaced participants. Codex sampled the encoded file. |
 
 Record reviewer, exact export, observed goal, mechanism change, reaction, prediction and answer timestamps, inference, issues, corrections and recheck. Both rows require direct review against the owner references. Keep private recordings outside the repository. The [character, narration and reference gates](../ANIMATED-VIDEO-STYLE.md), subject, rights, accessibility, timing and distribution checks remain pending. No approval or release is implied.
+
+## Motion comparison · 20 December 2026
+
+Codex coordinator sampled both private owner references locally. In the WhatsApp rectifier clip the conducting path lights at 00:16.3 and goes dark at 00:17.4. In example.mp4 the traveller moves from input to switch over 00:01–00:09, descends toward the output at 00:13 and the lamp glows at 00:15.2.
+
+In the #193 export tickets 1–4 occupy the seats at 01:21.9 while 5–8 wait. After the reset at 01:22.1, the chairs empty at 01:24.8 and 5–8 sit by 01:26.6. Staggering the same requests clears the queue. Mina reacts with wide eyes and holds the stamp at 02:11 after two rehearsal places are lost. Check whether the thinking pause at 01:44 is long enough.
+
+The character reacts to a visible change in the system in both comparisons. This sampling supplements the listening and caption notes. Human editorial, rights, accessibility and publication decisions remain open. Keep the source clips and frame sheet private.

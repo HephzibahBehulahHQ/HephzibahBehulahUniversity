@@ -180,3 +180,10 @@ Record reviewer, review date, exact export filename and revision, measured runti
 | Publication | Coordinator only after approval. Verify lesson ID, intended adult audience, English, channel, playlist and order. Register one matching lesson. Check both destinations signed out after processing, including sound, captions, return link, thumbnail and fallback. Record actual watch and campus URLs and any gap. Run classroom-link and public-faculty checks alongside manual playback. |
 
 This review covers production evidence only. Keep the lesson and channel unchanged pending the checks above.
+## Motion comparison · 20 December 2026
+
+Codex coordinator sampled both private owner references locally. In the WhatsApp rectifier clip the conducting path lights at 00:16.3 and goes dark at 00:17.4. In example.mp4 the traveller moves from input to switch over 00:01–00:09, descends toward the output at 00:13 and the lamp glows at 00:15.2.
+
+In the #200 voice export Tola stamps COUNT at 02:33, looks startled by 02:38 and moves the lever to SHARE at 02:45.4–02:49. The switch changes the denominator under inspection. By 03:30 the class sees the fall from 60% to 50%, ten percentage points. At 00:40–00:45 the voice asks learners to circle “share” while the film underlines it. Check this cue at editorial review.
+
+The character reacts to a visible change in the system in both comparisons. This sampling supplements the listening and caption notes. Human editorial, rights, accessibility and publication decisions remain open. Keep the source clips and frame sheet private.
