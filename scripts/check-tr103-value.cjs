@@ -23,7 +23,8 @@ async function verifyTRValue(t) {
     for await (const chunk of stream) content += chunk;
     check(content.includes('OpenStax · Business model design') && content.includes('No credit') &&
       content.includes('TR103-M2-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
-    if(name==='assessment') check(content.includes('Four follow-ups leave 24 minutes of work. Rider outcomes still need a comparison.') && content.includes('Unscored value proposition'), 'Record evidence');
+    check(content.includes('Attempt 2') && content.includes('Previous score '+(name==='assessment'?'4/5':'5/6')), 'Attempt record');
+    if(name==='assessment') check(content.includes('Worked answer') && content.includes('Four follow-ups leave 24 minutes of work. Rider outcomes still need a comparison.') && content.includes('Unscored value proposition'), 'Record evidence');
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
@@ -45,7 +46,7 @@ async function verifyTRValue(t) {
     check(!await feedback(),'Incomplete classification');
     await fill([0,2,2,0,2,1]);
     await submit();
-    check((await feedback()).includes('5/6') && (await feedback()).includes('Planning travel'),'Practice explanation');
+    check((await feedback()).includes('5/6') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Planning travel'),'Practice explanation');
     await fit();
     await pick(1,1);
     check(!await feedback(),'Stale practice');
@@ -60,7 +61,7 @@ async function verifyTRValue(t) {
     const note='Four follow-ups leave 24 minutes of work. Rider outcomes still need a comparison.';
     await t.fill('#trv-study textarea',note);
     await submit();
-    check((await feedback()).includes('4/5') && (await feedback()).includes('Time saved'),'Assessment explanation');
+    check((await feedback()).includes('4/5') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Time saved'),'Assessment explanation');
     await fit();
     await t.click('#trv-retry');
     check(!await feedback() && await t.locator('#trv-study input:checked').count()===0,'Clear choices');

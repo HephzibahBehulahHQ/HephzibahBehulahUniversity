@@ -79,6 +79,8 @@ window.TRValue = (() => {
     ["What keeps the proposal useful to someone without messaging access?",["Assume a smartphone","Remove assistance","Retain the staffed option and test whether it works"],2,"The alternative needs its own usability check."]
   ];
   const evidence = 'Write a value proposition for riders and a separate reason the owner might pay. Compare the desk alternative, cite a number with units, identify an access risk and state which claim still needs testing.';
+  const extension = "Assume the original desk gave ten timely, accurate answers in twelve cases. The new workflow gives nine in twelve and saves twelve minutes in total. The owner requires at least the original quality. Should the change proceed? Identify a fairer next comparison.";
+  const solution = "Ten of twelve is about 83.3%. Nine of twelve is 75%, a drop of about 8.3 percentage points. The quality condition fails despite the time saving. Compare both workflows on equivalent tasks using the same deadlines, including riders who need staffed access. A small unmatched comparison cannot establish causation.";
   function layout(i) {
     if (i === 1) return opening();
     if (i === 2) return worked();
@@ -90,7 +92,8 @@ window.TRValue = (() => {
       'A feature describes what the service does. A benefit describes a hoped-for result for someone. Evidence here means a recorded observation in the invented trial.';
     return '<h1>' + title + '</h1><div class="read"><p>' + prompt + '</p>' +
       '<details class="ai-day"><summary>Consult the three sources</summary><ul>' + sources.map((_,k)=>'<li>'+source(k)+'</li>').join('') + '</ul></details>' +
-      '<p>Only choices are scored. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Do not recruit people or submit real records. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
+      (test ? '<h2>Does a faster desk justify the change?</h2><p>' + extension + '</p><p>Include your reasoning in the written response. Compare it with the worked answer after checking.</p>' : '') +
+      '<p>Only choices are scored. Each valid check counts as one attempt on this page. Leaving resets the count. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Do not recruit people or submit real records. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
       '<form class="ai-form" id="trv-study" data-lesson="' + i + '" autocomplete="off">' +
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="trv-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
@@ -125,6 +128,8 @@ window.TRValue = (() => {
     const output = document.getElementById('trv-feedback');
     const note = form.querySelector('textarea');
     const items = note ? assessment : practice;
+    let attempts = 0;
+    let previous = null;
     function clear() {
       if (note) note.setCustomValidity('');
       output.replaceChildren();
@@ -144,21 +149,24 @@ window.TRValue = (() => {
           (correct ? 'Correct. ' : 'Review. Best answer — ' + options[key] + '. ') + why;
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
+      attempts += 1;
+      const progress = 'Attempt ' + attempts + (previous === null ? '' : ' · Previous score ' + previous + '/' + items.length);
+      previous = score;
       const rubric = note ? 'Your note is unscored. Check the audience, alternative, measurable benefit, hidden work, access route and uncertainty. Avoid promises that the figures cannot support.' :
         'Try ten follow-up calls. Revise the owner benefit if the model no longer saves time.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="trv-save">Download my record</button> <button type="button" id="trv-retry">Try again</button>';
-      output.querySelector('h2').textContent = heading;
+      output.querySelector('h2').textContent = heading + ' · ' + progress;
       const list = output.querySelector('ol');
       for (const record of records) {
         const li = document.createElement('li');
         li.textContent = record;
         list.append(li);
       }
-      output.querySelector('p').textContent = rubric;
+      output.querySelector('p').textContent = rubric + (note ? ' Worked answer. ' + solution : '');
       output.querySelector('#trv-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
-        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored value proposition', note.value.trim()] : [])
+        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
+        ...(note ? [evidence, extension, 'Worked answer', solution, 'Unscored value proposition', note.value.trim()] : [])
       ]);
       output.querySelector('#trv-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });

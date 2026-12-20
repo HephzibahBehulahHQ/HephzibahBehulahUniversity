@@ -23,3 +23,11 @@ A rider cartoon checks the time and nearly heads out on the strength of a quick 
 Load [the study](../../proposal/tr103-value.js) before campus.js. Allowlist the file in the build. Register `TR103-M2` with `window.TRValue`. Reuse the standard start, layout, after and mount calls. Extend path coverage and update AGENT-HANDOFF.md at integration.
 
 In-memory tests passed for navigation, disclosures, partial and full scores, whitespace validation, stale results, retry and text evidence. Run `node scripts/check-tr103-value.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM or call `verifyTRValue(t)`. Browser tests, mobile and keyboard review, accessibility and independent subject review remain pending. Exports are private text records for a text editor. No import, server submission, live service or credit.
+
+## Transfer and review
+
+Assume the original desk gave ten timely, accurate answers in twelve cases. The new workflow gives nine in twelve and saves twelve minutes in total. The owner requires at least the original quality. Should the change proceed? Identify a fairer next comparison.
+
+Ten of twelve is about 83.3%. Nine of twelve is 75%, a drop of about 8.3 percentage points. The quality condition fails despite the time saving. Compare both workflows on equivalent tasks using the same deadlines, including riders who need staffed access. A small unmatched comparison cannot establish causation.
+
+Ask for a justified revision and a limitation. Each valid check increments a page-local attempt count. Downloads include the previous score where available and the current feedback. Navigation clears the count. The written response stays ungraded.
