@@ -1,5 +1,9 @@
 # University master goal · active
 
+## Laboratory precision and cash timing
+
+EE101-M4-L3 now calculates both error limits in integer units of 0.00001 V. TR102-M3 compares receipt and payment order against the minimum opening balance. See the [handoff](AGENT-HANDOFF.md) for reproduction steps. Both exercises remain formative.
+
 ## Independent classroom
 
 [The campus](https://hephzibahbehulahuniversity.hephzibahbehulah.com/hbu) now uses [University HQ](https://www.youtube.com/@HephzibahBehulahUniversityHQ) for ten lessons and five playlists. Signed-out playback starts and campus links were checked for #140. Use the [current lesson map](YOUTUBE-PUBLISHING.md). EE101 includes five 128-second films totalling 10 minutes 40 seconds. Earlier release counts below are historical. The Trading module 2 joint probability exercise extends self-study. A matching lesson film and independent academic review remain open.
