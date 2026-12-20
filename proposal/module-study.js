@@ -95,10 +95,10 @@
     return `<a class="ee-link" href="#/course/EE101">← Electrical Foundations</a>
       <div class="eyebrow">PRODUCT WORKSHOP · EE101 / MODULE 2</div>
       <h1>Run your first divider in AdigunSimulator</h1>
-      <p>Open an editable circuit, change one component and bring the saved design back to your lab. Use the on-screen circuit only. Keep both files so you can explain what changed.</p>
+      <p>Open an editable circuit, change one component and bring the saved design back to your lab. Use the on-screen circuit only. Keep both circuit files and a separate practice record.</p>
       <section class="ee-panel"><h2>1. Prepare a baseline</h2>
-      <p>In the <a class="ee-link" target="_blank" rel="noopener" href="#/lesson/EE101/EE101-M2-L3">University lab ↗</a>, use 5 V, R₁ = 1,000 Ω and R₂ = 2,000 Ω. Predict Vout, choose Calculate, then Download simulator project. Leave the lab tab open.</p>
-      <p>Choose the file ending in .adigun.json for Studio. The separate practice JSON holds your notes and readings.</p></section>
+      <p>In the <a class="ee-link" target="_blank" rel="noopener" href="#/lesson/EE101/EE101-M2-L3">University lab ↗</a>, use 5 V, R₁ = 1,000 Ω and R₂ = 2,000 Ω. Predict Vout, choose Calculate, then Add reading to evidence. Check that the baseline appears under Practice readings.</p>
+      <p>Choose Download simulator project to save EE101-divider.adigun.json. This file contains the circuit only. Keep the lab tab open for both trials.</p></section>
       <section class="ee-panel"><h2>2. Run the circuit</h2>
       <p>Launch <a class="ee-link" target="_blank" rel="noopener noreferrer" href="https://adigunsimulator.hephzibahbehulah.com/#studio">AdigunSimulator ↗</a>. Save any existing work first. Choose Open, select the divider file and choose Run calculation.</p>
       <p>Find Lower resistor drop in Simulation Output. It should read about 3.33333 V. The upper resistor drops about 1.66667 V. Together they account for the full 5 V.</p></section>
@@ -110,9 +110,12 @@
       <button class="ee-primary">Check readings</button><output role="status"></output></form></section>
       <section class="ee-panel"><h2>4. Save, reopen and compare</h2>
       <p>Use File → Save as file. Give the changed design a distinct name and choose the device file option. Save to the selected destination. Reopen that copy in Studio and run it again.</p>
-      <p>Back in the University lab, choose Load simulator values, select the edited file, make a fresh prediction and calculate again. Record both trials. The import expects the original wiring. If you changed the connections, reopen your baseline and edit only R2.</p>
-      <p>Explain why the output increased even though the source current fell. Include the two filenames, values and units in your evidence. The files stay on your device unless you choose to share them.</p></section>
-      <a class="cta" href="#/lesson/EE101/EE101-M2-L4">Record evidence →</a>`;
+      <p>Return to the same lab tab. Choose Load simulator values and select the edited circuit. If the lab asks about an unrecorded baseline, choose Add reading and load to keep it. If the wiring changed, reopen the original project in Studio and edit only R2.</p>
+      <p>If Studio is unavailable, change R₂ to 4,000 Ω directly in the lab. In either case, enter a fresh prediction, choose Calculate, then Add reading to evidence. Check that Practice readings shows both 2,000 Ω and 4,000 Ω trials.</p></section>
+      <section class="ee-panel"><h2>5. Keep your evidence</h2>
+      <p>In the lab tab, choose Evidence. Explain why the output rose while the current fell. Include values, units and the two project filenames if you used Studio. Otherwise, describe your calculation.</p>
+      <p>Choose Download file to save EE101-M2-practice.json before closing or reloading. Other tabs cannot see unsaved readings or notes. To continue in this workshop tab, follow the link below and choose Open file with your saved practice JSON.</p></section>
+      <a class="cta" href="#/lesson/EE101/EE101-M2-L4">Open Evidence for a saved record →</a>`;
   }
   function wireWorkshop(){
     const form=document.querySelector('#studio-check'),out=form.querySelector('output');
