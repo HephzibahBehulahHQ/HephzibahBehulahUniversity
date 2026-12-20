@@ -27,12 +27,14 @@ window.ListeningStudy = (() => {
       '<p><strong>Tola</strong> · “Okay, four still works. I’ll leave the next test for tomorrow.”</p>' +
       '<p>Ayo states a limit without giving a personal reason. Tola accepts it and changes a task under Tola’s own control. If they cannot agree, they can pause and ask a facilitator to help schedule another turn.</p></div>';
   }
+  const correction = 'Sam explains, “I need quiet for the opening lines. Then the others can start setting up.”';
+  const replyPrompt = 'Your turn at 02:00 in the film. Before choosing, write a reply that checks Sam’s meaning. Leave room for a correction before suggesting a plan.';
   const lab = [
     ['Sam says, “I need the club room for our reading.” What could you ask first?',
       ['I’ll reserve the room for an hour.', 'What part of the reading needs the room?', 'You want everyone else to leave, right?'], 1,
       'The open question lets Sam explain the request before you assign time or infer a motive.',
-      'Sam explains, “I need quiet for the opening lines. Then the others can start setting up.”'],
-    ['You thought Sam needed silence throughout. How do you check the correction?',
+      correction],
+    [correction + ' You thought Sam needed silence throughout. How do you check the correction?',
       ['So it’s just the opening lines that need quiet. Have I got that right?', 'I’ll explain to everyone why you dislike noise.', 'Let’s cancel the setup.'], 0,
       'The first reply restates a specific change and invites correction. The other replies add a motive or impose a change.',
       'Sam confirms the opening lines are the only quiet part.'],
@@ -75,6 +77,7 @@ window.ListeningStudy = (() => {
       '</p><p>Use fictional details only. Skip or pause if you prefer. This is listening practice, outside the role of counselling. No grade or credit is issued. Your answers clear when you leave. You can download a plain text record and open it in a text editor. Keep the file private.</p>' +
       '<form class="ai-form" id="listen-study" data-lesson="' + i + '" autocomplete="off">' +
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
+        (!test && j===1 ? '<label>' + replyPrompt + ' Optional and unscored.<textarea name="listen-check" maxlength="600" rows="3"></textarea></label>' : '') +
         options.map((o,k) => '<label><input type="radio" name="listen-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
         '</fieldset>').join('') +
       (test ? '<label>' + notePrompt + '<textarea name="listen-note" maxlength="1200" rows="6" required></textarea></label>' : '') +
@@ -98,7 +101,8 @@ window.ListeningStudy = (() => {
     const form = document.getElementById('listen-study');
     if (!form) return;
     const output = document.getElementById('listen-feedback');
-    const note = form.querySelector('textarea');
+    const note = form.querySelector('[name="listen-note"]');
+    const reply = form.querySelector('[name="listen-check"]');
     const items = note ? quiz : lab;
     function clear() {
       if (note) note.setCustomValidity('');
@@ -120,7 +124,7 @@ window.ListeningStudy = (() => {
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
       const rubric = note ? 'Your reply is unscored. Check for a question about the task, no photos, a five-minute limit and a real choice. One example — “Do you want help arranging the posters? I’ll leave the camera off. I can help for five minutes. Would that be useful?”' :
-        'Replay one turn. Which words gave Sam a chance to correct you or decline? The example replies are possibilities, not a required script.';
+        'Compare your reply with turn 2. Did you mention the opening lines and invite Sam to correct you? Leave the setup decision until Sam answers. Only the four choices count. Edit your reply and check again to save a revision.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="listen-save">Download my record</button> <button type="button" id="listen-retry">Try again</button>';
       output.querySelector('h2').textContent = heading;
       const list = output.querySelector('ol');
@@ -133,7 +137,8 @@ window.ListeningStudy = (() => {
       output.querySelector('#listen-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
         'The eight-minute family meeting · HBU', film, 'Fictional classroom practice', heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored fictional reply', note.value.trim()] : [])
+        ...(note ? [notePrompt, 'Unscored fictional reply', note.value.trim()] : []),
+        ...(reply?.value.trim() ? [replyPrompt, 'Unscored listening check', reply.value.trim()] : [])
       ]);
       output.querySelector('#listen-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });
