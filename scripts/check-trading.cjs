@@ -7,7 +7,49 @@ async function verifyTrading(t){
  await t.evaluate(()=>location.hash='/course/TR102');
  await go('Start module 3 →');
  await t.locator('article video').first().waitFor({state:'attached'});
+ const comparison=t.locator('#fee-threshold');
+ check(await comparison.count()===1,'one film transfer');
+ for(const control of await comparison.locator('input').all()){
+   check(await control.evaluate(e=>e.labels.length===1),'invoice input label');
+ }
+ const amount=name=>comparison.locator('[name="'+name+'"]');
+ const choosePlan=key=>comparison.locator('[name=plan][value='+key+']').check();
+ const explanation=comparison.getByRole('status');
+ async function compare(expected){
+   await comparison.getByRole('button').press('Enter');
+   check((await explanation.innerText()).includes(expected),'invoice feedback '+expected);
+ }
+ await compare('Enter euros');
+ await amount('tie').fill('100');
+ await compare('all three');
+ await amount('tie').fill('300.00');
+ await choosePlan('tie');
+ await compare('four €2');
+ await choosePlan('green');
+ check(!await explanation.innerText(),'choice resets explanation');
+ await amount('mixed').fill('6');
+ await compare('each invoice separately');
+ await amount('mixed').fill('5,00');
+ for(const value of ['1.001','-1','1e0','']){
+   await amount('premium').fill(value);
+   await compare('Enter euros');
+ }
+ await amount('premium').fill('0.99');
+ await compare('applies once');
+ await amount('premium').fill('1');
+ await compare('T = €100 × n');
+ const answer=await explanation.innerText();
+ for(const text of ['€300 with €6','tie to €400','€1.20 + €1.80 + €2 = €5','€1 charge','no saving']){
+   check(answer.includes(text),'break-even reasoning '+text);
+ }
+ await fit();
+ await amount('mixed').fill('5.01');
+ check(!await explanation.innerText(),'edited fee clears feedback');
+ await compare('each invoice separately');
+ await amount('mixed').fill('5');
+ await compare('T = €100 × n');
  await go('Work through the case →');
+ check(await comparison.count()===0,'film-only transfer');
  const values=()=>t.locator('.till-grid dd').allTextContents();
  check((await values()).join('|')==='€2.00|€2.00|−€48.00|€12.00|−€48.00|€3.60|€0.40|−€49.60|€10.40|−€49.60|€4.00|€92.00|€42.00|€10.00|€10.00|€3.60|€92.20|€42.20|€10.40|€10.40','ledger');
  await go('Try the till →');
@@ -41,7 +83,7 @@ async function verifyTrading(t){
  check(['Attempt 2','second bakery opens','TR102-M3-L2','€112.40','€152.40'].every(x=>evidence.includes(x)),'private evidence');
  await go('Revisit the film →');
  }
- return 'Trading · 2 widths, 4 lessons, cash, timing, validation, retry and downloads passed';
+ return 'Trading · 2 widths, 4 lessons, break-even, cash, timing, validation, retry and downloads passed';
 }
 const {chromium}=require('playwright-core');
 (async()=>{
