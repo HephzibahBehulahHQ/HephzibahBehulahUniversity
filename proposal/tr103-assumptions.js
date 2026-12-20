@@ -78,6 +78,8 @@ window.TRAssumptions = (() => {
     ["What should accompany a revised design?",["A named role, deadline and repeatable follow-up check","A promise of sales","A deleted original result"],0,"Keep earlier evidence and state who will check the change and when."]
   ];
   const evidence = 'Write a delivery plan for the fictional shop. Cite version A and B counts and the rule, name one change, assign a role and review date, and state what would stop the next step. Identify a separate business assumption still untested.';
+  const extension = "Version B has eight correct decisions, one unnecessary wait and one abandonment. Suppose one of the eight correct records cannot be verified. Keep all ten started tasks in scope. Bound the correct rate and decide whether to advance.";
+  const solution = "Seven verified successes give a lower bound of 70%. If the disputed task was correct, the upper bound is 80%. It might also hide a premature trip. Hold the decision, document the gap and recover or repeat the task under the agreed protocol. Dropping the disputed record would change the denominator.";
   function layout(i) {
     if (i === 1) return opening();
     if (i === 2) return worked();
@@ -89,7 +91,8 @@ window.TRAssumptions = (() => {
       'Use ten started tasks, a minimum of eight correct decisions and zero false-ready errors. Advance means another supervised exercise only.';
     return '<h1>' + title + '</h1><div class="read"><p>' + prompt + '</p>' +
       '<details class="ai-day"><summary>Consult the three sources</summary><ul>' + sources.map((_,k)=>'<li>'+source(k)+'</li>').join('') + '</ul></details>' +
-      '<p>Only choices are scored. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Do not recruit people or submit real records. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
+      (test ? '<h2>Would the verdict survive a missing result?</h2><p>' + extension + '</p><p>Include your reasoning in the written response. Compare it with the worked answer after checking.</p>' : '') +
+      '<p>Only choices are scored. Each valid check counts as one attempt on this page. Leaving resets the count. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Do not recruit people or submit real records. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
       '<form class="ai-form" id="tra-study" data-lesson="' + i + '" autocomplete="off">' +
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="tra-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
@@ -124,6 +127,8 @@ window.TRAssumptions = (() => {
     const output = document.getElementById('tra-feedback');
     const note = form.querySelector('textarea');
     const items = note ? assessment : practice;
+    let attempts = 0;
+    let previous = null;
     function clear() {
       if (note) note.setCustomValidity('');
       output.replaceChildren();
@@ -143,21 +148,24 @@ window.TRAssumptions = (() => {
           (correct ? 'Correct. ' : 'Review. Best answer — ' + options[key] + '. ') + why;
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
+      attempts += 1;
+      const progress = 'Attempt ' + attempts + (previous === null ? '' : ' · Previous score ' + previous + '/' + items.length);
+      previous = score;
       const rubric = note ? 'Your note is unscored. Check versions, denominators, both criteria, decision, responsibility, deadline and limitations. Assemble a business case with the rider problem, value claim, weekly cost model and this auditable plan.' :
         'Choose a failed task and explain why it changes the decision. Keep the original result visible when proposing a revision.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="tra-save">Download my record</button> <button type="button" id="tra-retry">Try again</button>';
-      output.querySelector('h2').textContent = heading;
+      output.querySelector('h2').textContent = heading + ' · ' + progress;
       const list = output.querySelector('ol');
       for (const record of records) {
         const li = document.createElement('li');
         li.textContent = record;
         list.append(li);
       }
-      output.querySelector('p').textContent = rubric;
+      output.querySelector('p').textContent = rubric + (note ? ' Worked answer. ' + solution : '');
       output.querySelector('#tra-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
-        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored delivery plan', note.value.trim()] : [])
+        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
+        ...(note ? [evidence, extension, 'Worked answer', solution, 'Unscored delivery plan', note.value.trim()] : [])
       ]);
       output.querySelector('#tra-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });

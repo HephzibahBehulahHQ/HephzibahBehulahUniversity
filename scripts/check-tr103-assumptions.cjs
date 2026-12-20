@@ -23,7 +23,8 @@ async function verifyTRAssumptions(t) {
     for await (const chunk of stream) content += chunk;
     check(content.includes('GOV.UK · Plan user research') && content.includes('No credit') &&
       content.includes('TR103-M4-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
-    if(name==='assessment') check(content.includes('Version A had nine correct and one false-ready error. Revise before advancing.') && content.includes('Unscored delivery plan'), 'Record evidence');
+    check(content.includes('Attempt 2') && content.includes('Previous score '+(name==='assessment'?'4/5':'5/6')), 'Attempt record');
+    if(name==='assessment') check(content.includes('Worked answer') && content.includes('Version A had nine correct and one false-ready error. Revise before advancing.') && content.includes('Unscored delivery plan'), 'Record evidence');
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
@@ -45,7 +46,7 @@ async function verifyTRAssumptions(t) {
     check(!await feedback(),'Incomplete classification');
     await fill([0,2,2,0,1,2]);
     await submit();
-    check((await feedback()).includes('5/6') && (await feedback()).includes('One false'),'Practice explanation');
+    check((await feedback()).includes('5/6') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('One false'),'Practice explanation');
     await fit();
     await pick(1,1);
     check(!await feedback(),'Stale practice');
@@ -60,7 +61,7 @@ async function verifyTRAssumptions(t) {
     const note='Version A had nine correct and one false-ready error. Revise before advancing.';
     await t.fill('#tra-study textarea',note);
     await submit();
-    check((await feedback()).includes('4/5') && (await feedback()).includes('An abandoned'),'Assessment explanation');
+    check((await feedback()).includes('4/5') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('An abandoned'),'Assessment explanation');
     await fit();
     await t.click('#tra-retry');
     check(!await feedback() && await t.locator('#tra-study input:checked').count()===0,'Clear choices');

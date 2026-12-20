@@ -23,3 +23,11 @@ A cartoon clerk counts nine green cards, then notices the last rider about to se
 Load [the study](../../proposal/tr103-assumptions.js) before campus.js. Allowlist the file in the build. Register `TR103-M4` with `window.TRAssumptions`. Reuse the standard start, layout, after and mount calls. Extend path coverage and update AGENT-HANDOFF.md at integration.
 
 In-memory tests passed for navigation, disclosures, partial and full scores, whitespace validation, stale results, retry and text evidence. Run `node scripts/check-tr103-assumptions.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM or call `verifyTRAssumptions(t)`. Browser tests, mobile and keyboard review, accessibility and independent subject review remain pending. Exports are private text records for a text editor. No import, server submission, live service or credit.
+
+## Transfer and review
+
+Version B has eight correct decisions, one unnecessary wait and one abandonment. Suppose one of the eight correct records cannot be verified. Keep all ten started tasks in scope. Bound the correct rate and decide whether to advance.
+
+Seven verified successes give a lower bound of 70%. If the disputed task was correct, the upper bound is 80%. It might also hide a premature trip. Hold the decision, document the gap and recover or repeat the task under the agreed protocol. Dropping the disputed record would change the denominator.
+
+Ask for a justified revision and a limitation. Each valid check increments a page-local attempt count. Downloads include the previous score where available and the current feedback. Navigation clears the count. The written response stays ungraded.
