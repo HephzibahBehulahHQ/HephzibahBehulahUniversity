@@ -1,5 +1,11 @@
 # University handoff
 
+## Independent YouTube classroom · codex/hbu-independent-classroom
+
+Use [@HephzibahBehulahUniversityHQ](https://www.youtube.com/@HephzibahBehulahUniversityHQ) and channel ID UCmeYrGHoxEQHF2WBtL4x88w. Studio confirmed ten public Shorts, five public faculty playlists, custom covers, English tracks and lesson return URLs. No original uploads were deleted. The channel profile links to campus. Clickable external links in descriptions may require further YouTube verification. Check the [publishing map](YOUTUBE-PUBLISHING.md), including exact playlist order, before releasing more films. Never publish account emails in the repository.
+
+Pages run 50649394063 published #139. Live checks covered 22 study paths including EE101, 336 other lessons and 1,098 routes at 320 and 1440 pixels. Recheck both index documents, gate, portal, cinema, EE101, listening and the lesson and faculty links with each migration.
+
 ## Software design and international relations · codex/hbu-software-diplomacy
 
 Pages 50647725480 published #133. Live results included 20 self-study courses and 304 non-EE101 lessons. Verified all 1,098 routes at 320 and 1440 pixels. New AI201 and PO104 add 32 lessons and eight formative assessments. Test the 22 self-study paths including EE101, plus individual module suites. Independent subject review, video coverage and formal evidence remain open.
@@ -54,7 +60,7 @@ The signed-out channel Home now displays only University films. The institutiona
 
 ## HBU channel and AI103 · codex/hbu-channel-ai-evaluation
 
-Official [YouTube classroom](https://www.youtube.com/@HephzibahBehulahUniversity) verified signed out with the motto, gold HB mark, five faculty playlists and campus link. Banner and avatar in docs/brand. Keep channel ID UC3J6RK3_enS5KpaUbfPXrUA stable. Check current permissions in Studio privately. Campus, cinema, EE101 and teaching docs use the new handle. The AI playlist opens XpkxsOne2Ao. Review clickable return links in Studio where account features allow.
+Historical classroom references above and below are superseded by the current [publishing map](YOUTUBE-PUBLISHING.md). Use the independent University channel for all releases.
 
 AI103 module 4 now has a prediction exercise and assessment in proposal/ai-evaluation.js, mounted through campus.html and campus.js with pilot.css. Build includes the new script. Run scripts/check-ai-evaluation.cjs with CAMPUS_BASE_URL at the campus root. Pre-release Playwright at 320 and 1440 passed. Independent review confirmed 4/6 vs 3/6 and a tie at 13. See PR for live results. The fixed rule is a classroom exercise. Further modules and formal review remain open.
 

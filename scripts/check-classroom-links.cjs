@@ -5,71 +5,71 @@ async function verifyClassroom(page,base) {
     "loop",
     "EE101-M1-L1",
     "elektroniker",
-    "ht_SuM5eBMA"
+    "iqPi6QzjJNc"
   ],
   [
     "divider",
     "EE101-M2-L1",
     "elektroniker",
-    "BcO4qiDTLN4"
+    "-bDupEVb2YE"
   ],
   [
     "paths",
     "EE101-M3-L1",
     "elektroniker",
-    "rGiY4_yXwAE"
+    "pyHzyXwxcwY"
   ],
   [
     "meter",
     "EE101-M4-L1",
     "elektroniker",
-    "nk1jOtYW2y8"
+    "qKt9MPqC8zc"
   ],
   [
     "ribbons",
     "EE101-M4-L2",
     "elektroniker",
-    "wDhk50Or8pk"
+    "Ykqe205TCK0"
   ],
   [
     "fees",
     "TR102-M3-L1",
     "trading",
-    "FLeCxrv9_OQ"
+    "YPXaEjYZw4Q"
   ],
   [
     "leakage",
     "AI103-M4-L1",
     "ai",
-    "XpkxsOne2Ao"
+    "k1e8-N1s51k"
   ],
   [
     "neighbour",
     "EV101-M3-L1",
     "evangelist",
-    "w-_U9UTQN1I"
+    "3koYXuQ5_f4"
   ],
   [
     "square",
     "PO101-M2-L1",
     "politics",
-    "GLaj3LH9v_E"
+    "_1TEUf4z5tY"
   ],
   [
     "family",
     "EV104-M1-L1",
     "evangelist",
-    "9rvDuTLEXh0"
+    "yHa4u9hYN3k"
   ]
 ];
   const lists={
-  "elektroniker": "PLUc1XOGylmBg",
-  "trading": "PLelWBDGmJmRI",
-  "ai": "PLVMbjellWDTI",
-  "evangelist": "PLPEMHlqVFLRg",
-  "politics": "PLJXofMz1ncQI"
+  "elektroniker": "PLD_6dskYLKwI",
+  "trading": "PLQI_nXKGgF40",
+  "ai": "PLTZsxPtNpuyw",
+  "evangelist": "PLJ9hLccyuX10",
+  "politics": "PLQ4bnZDw_U6w"
 };
-  const channel='https://www.youtube.com/@HephzibahBehulahUniversity';
+  const channel='https://www.youtube.com/@HephzibahBehulahUniversityHQ';
   const open=async(route,href)=>{
     await page.goto(root+route,{waitUntil:'domcontentloaded'});
     await page.locator('a[href="'+href+'"]').first().waitFor({state:'visible',timeout:7000});
