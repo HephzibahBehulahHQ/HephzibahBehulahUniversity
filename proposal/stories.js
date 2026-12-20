@@ -1,0 +1,514 @@
+window.stories = [
+  {
+    "key": "divider",
+    "brand": "Elektroniker",
+    "id": "EE101-M2-L1",
+    "title": "Why not 2.5 volts?",
+    "theme": "Electricity",
+    "accent": "#68e0d4",
+    "goal": "Predict and explain the voltage across the lower resistor in an ideal, unloaded divider.",
+    "source": "Ohm’s law and Kirchhoff’s voltage law. Calculations use the ideal DC model shown in the lesson.",
+    "credit": "Original circuit simulation",
+    "prompt": "What happens when R₂ doubles from 2 kΩ to 4 kΩ?",
+    "choices": [
+      "Vout doubles",
+      "Vout becomes 4 V",
+      "Vout falls to 2 V"
+    ],
+    "correct": 1,
+    "reason": "The lower resistor now has four fifths of the total resistance. Four fifths of 5 V is 4 V.",
+    "scenes": [
+      [
+        "Five volts in",
+        "Two resistors share five volts. Do they always get half each? Make a prediction before the meter wakes up."
+      ],
+      [
+        "Choose your reference",
+        "The bottom wire is our zero. We want the voltage at the middle junction relative to that wire."
+      ],
+      [
+        "Follow the current",
+        "Trace conventional current from the positive terminal through both resistors and back. The moving dots show direction, not speed."
+      ],
+      [
+        "No side trip",
+        "Our output draws no current. With only one path, exactly the same current passes through R₁ and R₂."
+      ],
+      [
+        "Add the resistance",
+        "The upper resistor is 1 kΩ. The lower one is 2 kΩ. Together they give 3 kΩ, or 3,000 Ω."
+      ],
+      [
+        "Find the current",
+        "Ohm’s law gives I = V / R. Divide 5 V by 3,000 Ω to get about 1.667 mA. Keep the unrounded value."
+      ],
+      [
+        "Watch the lower drop",
+        "Multiply that current by 2,000 Ω. The meter across R₂ reads about 3.33 V."
+      ],
+      [
+        "Find the missing volts",
+        "The upper resistor drops about 1.67 V. Together the drops account for all five volts from the source."
+      ],
+      [
+        "A useful shortcut",
+        "Vout = Vin × R₂ / (R₁ + R₂). The lower resistor gets two thirds of the voltage because it holds two thirds of the resistance."
+      ],
+      [
+        "Count the power",
+        "The source delivers voltage times current. Five volts times 1.667 mA gives about 8.33 mW, using the unrounded current."
+      ],
+      [
+        "When is it half?",
+        "Replace the lower resistor with 1 kΩ. Now the two resistances match. Predict what the meter shows."
+      ],
+      [
+        "A perfect split",
+        "Each resistor drops 2.50 V. The equal split came from equal resistance, not from counting two parts."
+      ],
+      [
+        "Double the original R₂",
+        "Keep 1 kΩ above and put 4 kΩ below. Will the output double from 3.33 V? Check the fraction first."
+      ],
+      [
+        "Four shares out of five",
+        "R₂ now gets four fifths of 5 V. That is 4 V. The total current has fallen to 1 mA."
+      ],
+      [
+        "What if we add a load?",
+        "Return to 2 kΩ below. A second 2 kΩ in parallel would give 1 kΩ below, changing the output to 2.50 V."
+      ],
+      [
+        "Your turn",
+        "Try the 2 kΩ and 4 kΩ cases in the EE101 simulation. Save your predictions and explain why the current changes."
+      ]
+    ]
+  },
+  {
+    "key": "fees",
+    "brand": "Trading",
+    "id": "TR102-M3-L1",
+    "title": "The fee you forgot",
+    "theme": "Decisions",
+    "accent": "#82e6a3",
+    "goal": "Compare a flat fee with a percentage using the same payment size.",
+    "source": "Fictional payment choices and arithmetic for practice. No real service, forecast or investment recommendation.",
+    "credit": "Fictional family budget",
+    "prompt": "For a €60 payment, which hypothetical fee is smaller?",
+    "choices": [
+      "€2 flat",
+      "2% of the payment",
+      "They are equal"
+    ],
+    "correct": 1,
+    "reason": "Two percent of €60 equals €1.20. The flat fee is €0.80 higher.",
+    "scenes": [
+      [
+        "The family challenge",
+        "Mia and her brother have €1,000 for a school project. They must pay suppliers. Each payment has a fee."
+      ],
+      [
+        "Two fictional offers",
+        "Blue charges €2 for each payment. Green charges 2% of each payment. Which one costs less?"
+      ],
+      [
+        "Same starting point",
+        "Compare both offers on the same payment. Fees come out of the family budget in addition to the purchase."
+      ],
+      [
+        "Start small",
+        "Mia orders €20 of paper. Blue takes the same €2 it charges every time."
+      ],
+      [
+        "What is two percent?",
+        "Two percent means two parts per hundred. Multiply €20 by 0.02 to get €0.40."
+      ],
+      [
+        "First result",
+        "Green costs €0.40. Blue costs €2. The difference is €1.60 for this one payment."
+      ],
+      [
+        "Keep a receipt",
+        "A €20 order with the Green fee uses €20.40. From €1,000, that would leave €979.60."
+      ],
+      [
+        "Now try €100",
+        "Blue still charges €2. Green takes two percent of €100. Can you spot the tie?"
+      ],
+      [
+        "The crossover",
+        "Both cost €2 at €100. Solve 0.02 × payment = 2 to find that amount."
+      ],
+      [
+        "A bigger order",
+        "Now compare a separate €200 payment. How many two-euro pieces will Green collect?"
+      ],
+      [
+        "A reversal",
+        "Two percent of €200 is €4. Blue costs €2. The fee that was cheaper for paper is now more expensive."
+      ],
+      [
+        "One or many?",
+        "Compare one €200 payment with ten €20 payments. Both purchase the same total amount."
+      ],
+      [
+        "Count the flat fees",
+        "One Blue payment costs €2 in fees. Ten Blue payments cost €20 in fees."
+      ],
+      [
+        "Count the percentages",
+        "With Green, ten lots of €0.40 still total €4. This assumes no rounding adjustments or minimum fees."
+      ],
+      [
+        "What did we leave out?",
+        "Real services can have minimums, limits and other terms. This fictional model includes only the two stated fees."
+      ],
+      [
+        "Your turn",
+        "Try a €60 payment. Calculate both fees, write down the difference and explain which assumption could change the decision."
+      ]
+    ]
+  },
+  {
+    "key": "leakage",
+    "brand": "AI",
+    "id": "AI103-M4-L1",
+    "title": "The model saw the answer",
+    "theme": "Machine learning",
+    "accent": "#94caff",
+    "goal": "Recognize a feature that is available only after the outcome.",
+    "source": "Synthetic library loans. The illustrated rule uses deliberately leaked information. No real-world performance is claimed.",
+    "credit": "Synthetic data · 4 examples",
+    "prompt": "Which field is unavailable when a book is checked out?",
+    "choices": [
+      "Loan period",
+      "Book category",
+      "Actual return date"
+    ],
+    "correct": 2,
+    "reason": "The actual return date belongs to the future at checkout. Keep it out of the model inputs.",
+    "scenes": [
+      [
+        "A suspicious score",
+        "A school library wants to predict late returns when books leave the desk. A tiny demo gets four answers right."
+      ],
+      [
+        "Meet the books",
+        "Four fictional loans have the same due day, day 10. Our target is whether each returns after that day."
+      ],
+      [
+        "Freeze the clock",
+        "At checkout we know the loan period and book category. The actual return day is still in the future."
+      ],
+      [
+        "Someone left a clue",
+        "Our spreadsheet accidentally includes the actual return day in the input columns. Can you see the problem?"
+      ],
+      [
+        "Loan A",
+        "A came back on day 8. A rule using the return day says it was on time."
+      ],
+      [
+        "Loan B",
+        "B came back on day 12. The same rule says late. It has already seen what happened."
+      ],
+      [
+        "Loans C and D",
+        "C came back on day 10. D came back on day 13. The rule labels both correctly."
+      ],
+      [
+        "Four out of four",
+        "The rule reads the outcome from the future. A perfect result on these four rows tells us nothing about forecasting."
+      ],
+      [
+        "Name the mistake",
+        "This is target leakage. An input reveals information that would not be available at prediction time."
+      ],
+      [
+        "Move the clock back",
+        "Return to the checkout desk. Remove the actual return day from every feature row."
+      ],
+      [
+        "Keep the outcome",
+        "We still need the later return to check past predictions. Store it separately as a label for evaluation."
+      ],
+      [
+        "Try a baseline",
+        "A simple baseline guesses on time for every book. It uses no future information."
+      ],
+      [
+        "Count again",
+        "A and C were on time. B and D were late. That is two correct out of four for the baseline."
+      ],
+      [
+        "Test the timeline",
+        "Train only on earlier loans whose outcomes are known. Reserve a later group to evaluate the finished approach."
+      ],
+      [
+        "Ask before you trust",
+        "For every input, ask when it was recorded and whether it exists at the instant a prediction is made."
+      ],
+      [
+        "Your turn",
+        "Pick a library field and draw its place on the timeline. Would the checkout desk actually know it yet?"
+      ]
+    ]
+  },
+  {
+    "key": "neighbour",
+    "brand": "Evangelist",
+    "id": "EV101-M3-L1",
+    "title": "Who acted as a neighbour?",
+    "theme": "Bible story",
+    "accent": "#ffcf94",
+    "goal": "Compare the opening question and the closing question in Luke 10:29–37.",
+    "source": "World English Bible Classic, Luke 10:29–37. Original paraphrase and reading prompt. The route is illustrative.",
+    "url": "https://ebible.org/eng-web/LUK10.htm",
+    "credit": "Luke 10:29–37 · WEB Classic",
+    "prompt": "What action does the answer in verse 37 emphasize?",
+    "choices": [
+      "Knowing the route",
+      "Showing mercy",
+      "Passing by quickly"
+    ],
+    "correct": 1,
+    "reason": "The answer identifies the person who showed mercy. Read the exchange in verses 36 and 37.",
+    "scenes": [
+      [
+        "A question for Jesus",
+        "In Luke 10, a lawyer asks whom he should regard as his neighbour. Listen for how the question changes."
+      ],
+      [
+        "On the road",
+        "Jesus tells a story about a man travelling down from Jerusalem to Jericho. Follow the road on the map."
+      ],
+      [
+        "A traveller in need",
+        "Robbers attack the man, take his belongings and leave him badly hurt. The story now turns to those passing by."
+      ],
+      [
+        "The first passerby",
+        "A priest comes down the road, sees the man and goes past on the other side."
+      ],
+      [
+        "The next passerby",
+        "A Levite also comes to the place. He sees the man and passes by on the other side."
+      ],
+      [
+        "A different choice",
+        "A Samaritan travelling along the road sees the man and feels compassion. Watch where his path goes."
+      ],
+      [
+        "He comes closer",
+        "The Samaritan approaches the injured traveller. The two paths meet where the others had separated."
+      ],
+      [
+        "Care on the road",
+        "He tends the man’s wounds with oil and wine and binds them up. These details belong to the story."
+      ],
+      [
+        "A journey together",
+        "He puts the man on his own animal and takes him to an inn."
+      ],
+      [
+        "Care continues",
+        "At the inn, the Samaritan cares for him. The account follows them beyond the roadside encounter."
+      ],
+      [
+        "The next day",
+        "The Samaritan gives the innkeeper two denarii to continue the care and promises to cover additional costs."
+      ],
+      [
+        "The closing question",
+        "Jesus asks which of the three acted as a neighbour to the injured man. Compare that with the opening question."
+      ],
+      [
+        "The answer",
+        "The lawyer identifies the one who showed mercy. Jesus tells him to act in the same way."
+      ],
+      [
+        "Read the verbs",
+        "Study prompt. Notice who saw, who passed by and who approached. Which actions help you understand the answer?"
+      ],
+      [
+        "Look at the shift",
+        "One way to read this exchange is to move from identifying a neighbour to asking how to become one."
+      ],
+      [
+        "Your turn",
+        "Read Luke 10, verses 29 to 37. Mark one detail in the text and one interpretation you would like to discuss."
+      ]
+    ]
+  },
+  {
+    "key": "square",
+    "brand": "Politics",
+    "id": "PO101-M2-L1",
+    "title": "Who decides on a federal bill?",
+    "theme": "Civic education",
+    "accent": "#c9b8ff",
+    "goal": "Trace the usual path of a German federal bill and distinguish parliamentary roles.",
+    "source": "German Bundestag, “Passage of legislation”. Simplified educational overview for Germany. Individual procedures can vary.",
+    "url": "https://www.bundestag.de/en/parliament/function/legislation/passage-245704",
+    "credit": "Germany · Bundestag procedure",
+    "prompt": "Who normally examines the details between readings?",
+    "choices": [
+      "The relevant committees",
+      "Only the Federal President",
+      "The press gallery"
+    ],
+    "correct": 0,
+    "reason": "The designated committees examine the proposal and prepare recommendations for the plenary.",
+    "scenes": [
+      [
+        "One bill, many desks",
+        "A headline says a proposal has been introduced in Germany. Is it already a federal law? Follow our fictional bill."
+      ],
+      [
+        "Meet the institutions",
+        "The Bundestag is the elected federal parliament. The Bundesrat represents the federal states in legislation."
+      ],
+      [
+        "Start with a proposal",
+        "Bills can originate with the Federal Government, the Bundesrat or members of the Bundestag under the relevant rules."
+      ],
+      [
+        "A simplified journey",
+        "We will follow the usual parliamentary stages after the draft reaches the Bundestag. Some procedures differ."
+      ],
+      [
+        "First reading",
+        "The first reading generally determines which committees will examine the proposal."
+      ],
+      [
+        "Open the file",
+        "Committees look closely at details. They may hear experts and discuss amendments."
+      ],
+      [
+        "A recommendation",
+        "A committee can recommend changes. Its recommendation does not by itself turn the draft into a law."
+      ],
+      [
+        "Second reading",
+        "The Bundestag considers the proposal and possible amendments. Members can debate the suggested changes."
+      ],
+      [
+        "Third reading",
+        "A third reading usually follows. The Bundestag then takes its final vote on the bill."
+      ],
+      [
+        "After the vote",
+        "If adopted, the bill goes to the Bundesrat. The next steps depend on the kind of legislation."
+      ],
+      [
+        "Two routes",
+        "Some bills need the Bundesrat’s consent. For others, the Bundesrat may lodge an objection under the applicable procedure."
+      ],
+      [
+        "When views differ",
+        "A Mediation Committee can help resolve differences. The process is not identical for every bill."
+      ],
+      [
+        "A further step",
+        "Once the required legislative steps are complete, the act still needs the required signatures and promulgation."
+      ],
+      [
+        "When does it apply?",
+        "The publication date and the effective date can differ. Check the actual text for its commencement provision."
+      ],
+      [
+        "Read the headline again",
+        "Introduced, adopted and in force describe different stages. Which one did our original headline actually claim?"
+      ],
+      [
+        "Your turn",
+        "Find the Bundestag guide linked below. Which group examines the details between the first and second readings?"
+      ]
+    ]
+  },
+  {
+    "key": "family",
+    "brand": "Evangelist",
+    "id": "EV104-M1-L1",
+    "title": "The eight-minute family meeting",
+    "theme": "Family and communication",
+    "accent": "#ffb49a",
+    "goal": "Distinguish paraphrasing, asking and agreeing in a fictional family conversation.",
+    "source": "Original fictional classroom scenario. The sequence is a practice exercise, not counselling or a universal family rule.",
+    "credit": "Fictional family scenario",
+    "prompt": "Which reply checks what you heard before solving?",
+    "choices": [
+      "I already know.",
+      "Here is the timetable.",
+      "Do you mean you need quiet first?"
+    ],
+    "correct": 2,
+    "reason": "A question gives the speaker a chance to confirm or correct your understanding.",
+    "scenes": [
+      [
+        "One table, two plans",
+        "Ayo needs the kitchen table for homework. Tola wants to finish a model bridge. They have one table and two deadlines."
+      ],
+      [
+        "Meet the clock",
+        "They give themselves eight minutes to decide what to do. Follow their conversation in this fictional story."
+      ],
+      [
+        "A quick fix",
+        "Ayo suggests splitting the table down the middle. It sounds fair. Will both projects fit?"
+      ],
+      [
+        "The bridge problem",
+        "Tola lays out the bridge. It stretches across the whole table. A line down the middle will not solve the problem."
+      ],
+      [
+        "Ask first",
+        "Ayo puts the pencil down and asks which part of the task needs the most space."
+      ],
+      [
+        "Listen for the need",
+        "Tola explains that the bridge only needs the entire table for the final test. Assembly can happen on a tray."
+      ],
+      [
+        "Check the meaning",
+        "Ayo asks if Tola needs the full table only at the end. Tola confirms. A small question changed the plan."
+      ],
+      [
+        "Swap roles",
+        "Now Tola asks what Ayo needs. Ayo has an oral presentation to rehearse and needs quiet."
+      ],
+      [
+        "Check again",
+        "Tola asks whether a quiet room matters more than having the whole table. Ayo agrees."
+      ],
+      [
+        "Name both needs",
+        "One person needs quiet. The other needs space later. Can they make those conditions happen at different times?"
+      ],
+      [
+        "Option one",
+        "They could take turns. Ayo rehearses first while Tola works quietly on the tray."
+      ],
+      [
+        "Option two",
+        "They could use different rooms until the bridge is ready. Tola asks which choice Ayo prefers."
+      ],
+      [
+        "Make an agreement",
+        "They choose turns and agree on a time to switch. Both repeat the plan in their own words."
+      ],
+      [
+        "Leave room to revise",
+        "If the bridge takes longer, they will ask before changing the plan. Neither person has to guess."
+      ],
+      [
+        "Look back",
+        "The breakthrough came when they checked what each person needed. Their first guess had been too simple."
+      ],
+      [
+        "Your turn",
+        "In a fictional classroom disagreement, write a reply that checks what you heard before proposing a solution."
+      ]
+    ]
+  }
+];

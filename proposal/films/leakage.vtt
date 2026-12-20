@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+A school library wants to predict late returns when books leave the desk. A tiny demo gets four answers right.
+
+00:00:08.000 --> 00:00:16.000
+Four fictional loans have the same due day, day 10. Our target is whether each returns after that day.
+
+00:00:16.000 --> 00:00:24.000
+At checkout we know the loan period and book category. The actual return day is still in the future.
+
+00:00:24.000 --> 00:00:32.000
+Our spreadsheet accidentally includes the actual return day in the input columns. Can you see the problem?
+
+00:00:32.000 --> 00:00:40.000
+A came back on day 8. A rule using the return day says it was on time.
+
+00:00:40.000 --> 00:00:48.000
+B came back on day 12. The same rule says late. It has already seen what happened.
+
+00:00:48.000 --> 00:00:56.000
+C came back on day 10. D came back on day 13. The rule labels both correctly.
+
+00:00:56.000 --> 00:01:04.000
+The rule reads the outcome from the future. A perfect result on these four rows tells us nothing about forecasting.
+
+00:01:04.000 --> 00:01:12.000
+This is target leakage. An input reveals information that would not be available at prediction time.
+
+00:01:12.000 --> 00:01:20.000
+Return to the checkout desk. Remove the actual return day from every feature row.
+
+00:01:20.000 --> 00:01:28.000
+We still need the later return to check past predictions. Store it separately as a label for evaluation.
+
+00:01:28.000 --> 00:01:36.000
+A simple baseline guesses on time for every book. It uses no future information.
+
+00:01:36.000 --> 00:01:44.000
+A and C were on time. B and D were late. That is two correct out of four for the baseline.
+
+00:01:44.000 --> 00:01:52.000
+Train only on earlier loans whose outcomes are known. Reserve a later group to evaluate the finished approach.
+
+00:01:52.000 --> 00:02:00.000
+For every input, ask when it was recorded and whether it exists at the instant a prediction is made.
+
+00:02:00.000 --> 00:02:08.000
+Pick a library field and draw its place on the timeline. Would the checkout desk actually know it yet?

@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Two resistors share five volts. Do they always get half each? Make a prediction before the meter wakes up.
+
+00:00:08.000 --> 00:00:16.000
+The bottom wire is our zero. We want the voltage at the middle junction relative to that wire.
+
+00:00:16.000 --> 00:00:24.000
+Trace conventional current from the positive terminal through both resistors and back. The moving dots show direction, not speed.
+
+00:00:24.000 --> 00:00:32.000
+Our output draws no current. With only one path, exactly the same current passes through R₁ and R₂.
+
+00:00:32.000 --> 00:00:40.000
+The upper resistor is 1 kΩ. The lower one is 2 kΩ. Together they give 3 kΩ, or 3,000 Ω.
+
+00:00:40.000 --> 00:00:48.000
+Ohm’s law gives I = V / R. Divide 5 V by 3,000 Ω to get about 1.667 mA. Keep the unrounded value.
+
+00:00:48.000 --> 00:00:56.000
+Multiply that current by 2,000 Ω. The meter across R₂ reads about 3.33 V.
+
+00:00:56.000 --> 00:01:04.000
+The upper resistor drops about 1.67 V. Together the drops account for all five volts from the source.
+
+00:01:04.000 --> 00:01:12.000
+Vout = Vin × R₂ / (R₁ + R₂). The lower resistor gets two thirds of the voltage because it holds two thirds of the resistance.
+
+00:01:12.000 --> 00:01:20.000
+The source delivers voltage times current. Five volts times 1.667 mA gives about 8.33 mW, using the unrounded current.
+
+00:01:20.000 --> 00:01:28.000
+Replace the lower resistor with 1 kΩ. Now the two resistances match. Predict what the meter shows.
+
+00:01:28.000 --> 00:01:36.000
+Each resistor drops 2.50 V. The equal split came from equal resistance, not from counting two parts.
+
+00:01:36.000 --> 00:01:44.000
+Keep 1 kΩ above and put 4 kΩ below. Will the output double from 3.33 V? Check the fraction first.
+
+00:01:44.000 --> 00:01:52.000
+R₂ now gets four fifths of 5 V. That is 4 V. The total current has fallen to 1 mA.
+
+00:01:52.000 --> 00:02:00.000
+Return to 2 kΩ below. A second 2 kΩ in parallel would give 1 kΩ below, changing the output to 2.50 V.
+
+00:02:00.000 --> 00:02:08.000
+Try the 2 kΩ and 4 kΩ cases in the EE101 simulation. Save your predictions and explain why the current changes.
