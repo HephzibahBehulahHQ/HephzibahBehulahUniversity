@@ -468,11 +468,11 @@ function bindCatalogue(){
   const el=id=>document.getElementById(id);
   const fields={q:'query',faculty:'faculty-filter',level:'level-filter',study:'self-study',video:'with-film'};
   function filter(){
-    const terms=courseView.q.trim().toLowerCase().split(/\s+/);
+    const terms=courseView.q.trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().split(/\s+/);
     const matches=all.filter(({f,d,c})=>{
       if(courseView.faculty&&courseView.faculty!==f.id||courseView.level&&courseView.level!==c.level)return false;
       if(courseView.study&&!readyModules(c)||courseView.video&&!hasFilm(c))return false;
-      const words=[f.brand,f.title,d.name,c.title,c.id,...c.modules.flatMap(m=>[m.title,...m.lessons.map(l=>l.title)])].join(' ').toLowerCase();
+      const words=[f.brand,f.title,d.name,c.title,c.id,...c.modules.flatMap(m=>[m.title,...m.lessons.map(l=>l.title)])].flatMap(t=>[t,Gate.translate(t)]).join(' ').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
       return terms.every(q=>words.includes(q));
     });
     el('results').innerHTML=matches.length?matches.map(courseCard).join(''):'<p class="empty">No courses match these filters. Clear a filter or try a different search.</p>';

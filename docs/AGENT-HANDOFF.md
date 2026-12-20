@@ -1,5 +1,14 @@
 # University handoff
 
+## codex/hbu-localized-catalogue · Course directory and study navigation
+
+The owner authorised remote University edits, merges and deployment while leaving AdigunBible untouched. The shared Gate dictionary includes the translated course and department names, module titles, portfolio requirements, programme navigation, research prompts, library cards and film controls. Keep the 199 unique module names for 200 entries in docs/locales aligned with gate.js. TR201 and TR204 share Scenario evaluation. Maintain English and translated search and stable course IDs.
+
+Run node scripts/check-campus-translations.cjs and node scripts/check-campus-languages.cjs against the preview and live entrances with Playwright Core, PRODUCT_TEST_CHROMIUM and CAMPUS_BASE_URL. Subject text, quizzes, account services, narration and some activity controls still include English. Native language review remains open.
+
+The public EE101 guest Studio round trip and parallel exercise passed in isolated Edge sessions. A 3,000 Ω lower resistor gave 3.75 V, 1.25 mA and 6.25 mW on both surfaces. All three parallel mismatch cases were rejected. Progress and certificate checks used synthetic responses only. Begin the certificate check at /hbu#/faculties where the footer is visible. No new grades, credentials or uploads.
+
+
 ## codex/hbu-language-menu · Campus navigation
 
 The owner places the native four-language selector beside theme from /hbu onward. Keep the public first gate clear. HBU reuses hbu.gate.language, with the en, de, yo and pcm allowlist used by AdigunSimulator and AdigunSPs. Never change quoted editions, identifiers, answers, lesson content or media by automated replacement.
