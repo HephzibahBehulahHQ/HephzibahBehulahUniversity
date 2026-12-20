@@ -1,5 +1,11 @@
 # University handoff
 
+## Verified campus release #208 · 20 December 2026
+
+Pages run 50671785443 succeeded for gh-pages 55b4b92bd0e89858aa6abcfd399516a18d702ba9. Both / and /hbu/ served b0654de, cbe98e2, 9381e98 and c09208b. The four checks below passed on the published routes. The five /hbu menu choices each selected exactly one matching gold link.
+
+Run node scripts/check-film-playback.cjs with CAMPUS_BASE_URL set to the deployed origin and PRODUCT_TEST_CHROMIUM set to the browser executable. The exported check started muted playback and parsed the English tracks on all ten live lesson pages. Each had a 128-second duration and 16 non-empty, ordered cues within the runtime. This checks startup and cue structure. Full audio, synchronization and academic review require separate evidence. Signed-out YouTube counts refer to the playlist and Shorts listings, independent of the campus players.
+
 ## Classroom links and module feedback · 20 December 2026
 
 #204 pairs each of the ten classroom watch links with its faculty playlist. Signed-out YouTube Shorts and the ordered playlists yielded the same ten IDs (5 Electrical, 1 Trading, 1 AI, 2 Evangelist, 1 Politics). The channel summary said eight. Recheck individual IDs before considering another upload.
