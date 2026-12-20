@@ -1,5 +1,11 @@
 # University handoff
 
+## Workshop and ledger · codex/hbu-workshop-ledger
+
+[Pages 50657997752](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50657997752) deployed #149. Confirmed 23 self-study courses out of 50. Live PO204 module tests and all 352 lesson routes outside EE101 passed at 320 and 1440 pixels. The divider return and refund timing checks also passed.
+
+#150 corrects the instructions for moving private evidence between tabs. #151 extends transfer timing in TR102-M1. Check scripts/check-budget.cjs at the public root. At #/workshop/EE101, open the University lab, record 2 kΩ and 4 kΩ trials, add an interpretation and download EE101-M2-practice.json. Open the saved file in the original workshop tab and check both readings and the note. Candidate Edge checks passed at 320 and 1440 including the lab-only alternative. No external Studio changes. Academic review and matching film coverage remain open.
+
 ## Classroom cache and learner evidence · codex/hbu-evidence-return
 
 Pages run 50655978381 succeeded but the public catalogue still showed 22 paths. The edge cached an earlier campus.js at v=145. The release=72f63cfc URL returned the current PO204 mapping. Do not fetch a future production asset URL during a test. Substitute test assets directly or use a separate preview hostname.
