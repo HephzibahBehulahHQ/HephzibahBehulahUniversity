@@ -54,3 +54,9 @@ Production uses synthetic English teacher audio, Kokoro-82M v1.0 via kokoro-js 1
 Automated checks compare ledger results against the campus, exercise all 10,800 frame calls, verify cue boundaries and reject malformed clips. A headless Edge visual encode produced 360 seconds at 1080 × 1920 and 30 fps. The first English timing pass measured 55 takes and a maximum 5.075 s. These checks cannot establish speech clarity or final approval.
 
 Before release record exact master digest, reviewer, complete listening and visual timestamps, observed actions and inferences, corrections and recheck. Confirm academic alignment, branding on all frames, phone legibility, narration and asset rights, captions, transcript, both covers and owner approval. Follow [reference gates](../ANIMATED-VIDEO-STYLE.md) and [publishing instructions](../YOUTUBE-PUBLISHING.md). Use only the [Trading playlist](https://www.youtube.com/playlist?list=PLQI_nXKGgF40), after coordinator approval. Preserve existing films. No channel change, assigned watch ID or deployment in this work.
+
+## Private review package
+
+TR102-M1-L1-review.zip · 107,035,770 bytes · SHA-256 `E9ECE8F6D057531983514134C5E6C65C9F76743A9E65E2A966A96371EC8FFFA1`. Six root entries matched their source digests. Extract together and open watch.html. The offline player starts paused. Timestamp controls and layout were tested in Edge at widths 375 and 1280.
+
+TR102-M1-L1.mp4 · 102,518,485 bytes · SHA-256 `6804E33719D402523502561FDD5D3D54A460F98920419C604856669BE9883968`. Decoded 1080 × 1920, duration 360.021333 seconds including AAC padding. Peak amplitude 0.768. All 55 speech slots had signal, and only the five expected prediction slots were silent. Sixteen settled video samples were inspected, including the prediction at 02:25, shortfall at 02:34, restored waveform at 05:46 and chess target at 05:59.6. Sampling does not replace full listening and visual reference review. Keep the release holds above.
