@@ -18,12 +18,20 @@ async function verifyPilot(page) {
       return [v.duration,v.videoWidth,v.videoHeight,track.cues?.length,track.cues?.[15]?.endTime];
     });
     check(data.join(',')==='128,1080,1920,16,128',e.key+' '+data);
-    check(await lookup('details p').count()===16,'transcript '+e.key);
+    check(await lookup('.ee-details p').count()===16,'transcript '+e.key);
     if(e.key!=='divider'){
       await lookup('input[value="'+e.correct+'"]').check();
       await lookup('#review').click();
       check((await lookup('#response').textContent()).startsWith('Correct.'),e.key);
     }
+  }
+  for(const id of ['EE101-M4-L1','TR102-M3-L1','AI103-M4-L1','EV101-M3-L1','PO101-M2-L1']){
+    await page.evaluate(id=>location.hash='#/lesson/'+id.split('-')[0]+'/'+id,id);
+    await page.waitForFunction(id=>location.hash.endsWith(id)&&document.querySelector('.faculty-practice details:not([open])'),id);
+    const answer=lookup('.faculty-practice details p');
+    check(!await answer.isVisible(),'initial reveal '+id);
+    await lookup('.faculty-practice summary').click();
+    check(await answer.isVisible() && (await answer.innerText()).length>40,'answer '+id);
   }
   await go(1);
   await lookup('#r1').fill('0');
