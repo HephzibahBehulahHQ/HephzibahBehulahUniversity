@@ -4,6 +4,8 @@ Deliver and operate the entire University, from first visit through verified lea
 
 ## Release ledger
 
+- [EE101 module 2](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M2-L3) exchanges editable native projects with AdigunSimulator through local files. The 5 V, 1 kΩ and 2 kΩ case passed Studio validation and produced 3.33333 V. Reimport of the Studio download, a modified 4 kΩ value and rejection of altered wiring were checked. No cross-product login or automatic account transfer.
+
 - [Member files deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50615850335) passed the hosted fixture checks for private file selection, conflict handling, offline use, sign-out and inactive member denial. See [University data boundary](UNIVERSITY-DATABASE.md). Keep live delivery and cross-account checks separate from fixture results.
 - The [EE101 sensor challenge](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/practice/EE101) adds four practice questions, worked feedback, review links and a downloadable report. Keep independent practice distinct from marked submissions.
 

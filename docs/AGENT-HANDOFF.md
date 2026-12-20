@@ -1,5 +1,7 @@
 # University handoff
 
+The EE101 module 2 explanation and guided lab can exchange native files with AdigunSimulator. Open or calculate an unloaded divider, download the project, run it in Studio, then use File → Save as file and load the saved project back in the lab. Only values from the original four-part divider topology and breadboard map are accepted. Generated files omit student notes, account identifiers and predictions. Existing lab readings remain separate from imported bench values. Run [check-divider-bridge.cjs](../scripts/check-divider-bridge.cjs) with an isolated Playwright page on the built campus. It uses Studio's browser download fallback. Native project ownership after sign-in, receipts and assessment remain unverified.
+
 The sensor practice route connects the four EE101 modules. Run the exported function in [check-sensor.cjs](../scripts/check-sensor.cjs) with an isolated Playwright page on the built campus. Checks cover omissions, incorrect and corrected answers, navigation, download, reset and three screen widths. This exercise is ungraded and held in memory. Subject review and formal assessment remain open.
 
 The [private practice service](UNIVERSITY-DATABASE.md) is deployed in HQ. Active membership and confirmed email are required. Member files in My study space uses existing-user email codes only. The two HQ templates use shared Hephzibah Behulah wording. Live mail delivery, account separation and end-to-end saving still require verification. No public registration or enrolment has opened.
