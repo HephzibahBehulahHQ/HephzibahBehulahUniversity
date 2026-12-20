@@ -1,0 +1,125 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Pip paused the gallery show.
+Why is the moon still shining?
+
+00:00:05.000 --> 00:00:10.000
+Two editors wrote rules
+for the very same cartoon.
+
+00:00:10.000 --> 00:00:15.000
+Can you find a single frame
+that proves they disagree?
+
+00:00:15.000 --> 00:00:20.000
+Each scan takes a snapshot
+of three yes or no answers.
+
+00:00:20.000 --> 00:00:25.000
+A is the timetable request.
+B is the host request.
+
+00:00:25.000 --> 00:00:30.000
+P means pause. One means
+yes. Zero means no.
+
+00:00:30.000 --> 00:00:35.000
+Our brief says either request
+can bring out the moon.
+
+00:00:35.000 --> 00:00:40.000
+But pause must block both. Watch
+where Pip puts the bracket.
+
+00:00:40.000 --> 00:00:45.000
+First combine the requests
+with inclusive or.
+
+00:00:45.000 --> 00:00:50.000
+Then require the opposite of
+pause. Both conditions must hold.
+
+00:00:50.000 --> 00:00:55.000
+The other editor put the pause
+test inside the second branch.
+
+00:00:55.000 --> 00:01:00.000
+Look at the first path.
+What did that change?
+
+00:01:00.000 --> 00:01:05.000
+[Time to think]
+
+00:01:05.000 --> 00:01:10.000
+The timetable path now goes
+straight past the pause test.
+
+00:01:10.000 --> 00:01:15.000
+Try one timetable request,
+no host request, and pause.
+
+00:01:15.000 --> 00:01:20.000
+Follow the required rule.
+Either request is true.
+
+00:01:20.000 --> 00:01:25.000
+But the opposite of pause is
+zero. The result is zero.
+
+00:01:25.000 --> 00:01:30.000
+In the other rule, the
+host branch gives zero.
+
+00:01:30.000 --> 00:01:35.000
+The timetable still contributes
+one. The moon appears.
+
+00:01:35.000 --> 00:01:40.000
+One counterexample disproves equivalence.
+Can we find every difference?
+
+00:01:40.000 --> 00:01:45.000
+There are eight snapshots.
+Divide them by the pause flag.
+
+00:01:45.000 --> 00:01:50.000
+When pause is zero, both
+rules accept either request.
+
+00:01:50.000 --> 00:01:55.000
+When pause is one, the required
+result is always zero.
+
+00:01:55.000 --> 00:02:00.000
+What can still make the other result one?
+
+00:02:00.000 --> 00:02:05.000
+[Time to think]
+
+00:02:05.000 --> 00:02:10.000
+Only the timetable request. The
+host value no longer matters.
+
+00:02:10.000 --> 00:02:15.000
+Two rows disagree. Both have
+timetable and pause equal to one.
+
+00:02:15.000 --> 00:02:20.000
+Now compare four scans. Predict
+which one separates the rules.
+
+00:02:20.000 --> 00:02:25.000
+[Time to think]
+
+00:02:25.000 --> 00:02:30.000
+Scan two. The required result
+is zero. The other gives one.
+
+00:02:30.000 --> 00:02:35.000
+A scan records a calculation. It cannot
+reveal every event between scans.
+
+00:02:35.000 --> 00:02:40.000
+Keep the counterexample and explain why
+your test can distinguish the rules.
