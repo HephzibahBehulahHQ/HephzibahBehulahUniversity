@@ -3,7 +3,7 @@ window.AIThird = (() => {
   const start = '<section class="read"><h2>Train, validation and test splits</h2><p>Keep tomorrow’s bike counts out of today’s decisions. Choose a rule before opening the final records.</p>'+link(1,'Start module 3')+link(4,'Check your split plan')+'</section>';
   const setting = '<p>Each row is one fictional morning at East Gate with no van delivery. At 08:00, use the number of available bikes to predict whether the rack will be empty at 09:00. Zero at nine means Empty. Otherwise the label is Bikes left.</p>';
   const reading = `<h1>Which mornings should you save?</h1><div class="read">${setting}
-    <p>A team tries ten warning rules on Monday’s records and reports the best Monday score. What happens when Tuesday has a different rush hour? The winning rule had ten chances to fit Monday’s quirks.</p>
+    <p>A team compares ten warning rules on the previous ten mornings and reports the highest score. Each morning contributes one row. The team may have picked a rule that suits those particular mornings by chance. How would you check whether it works next week?</p>
     <h2>Give each period one job</h2>
     <ol><li><strong>Training.</strong> Use the earliest completed mornings to learn patterns. For example, count which label occurs most often to fit a constant baseline.</li>
     <li><strong>Validation.</strong> Compare possible rules on the next mornings. Pick a scoring measure and a way to break ties before looking. The validation results help you choose, so the winner’s score may be optimistic.</li>
