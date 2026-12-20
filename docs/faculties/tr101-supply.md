@@ -23,3 +23,11 @@ Baker Jo slides one loaf towards each waiting customer. At €3 there is a queue
 Load [the study](../../proposal/tr101-supply.js) before campus.js. Allowlist the file in the build. Register `TR101-M2` with `window.TRSupply`. Reuse the standard start, layout, after and mount calls. Extend path coverage and update AGENT-HANDOFF.md at integration.
 
 In-memory tests passed for navigation, disclosures, partial and full scores, whitespace validation, stale results, retry and text evidence. Run `node scripts/check-tr101-supply.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM or call `verifyTRSupply(t)`. Browser tests, mobile and keyboard review, accessibility and independent subject review remain pending. Exports are private text records for a text editor. No import, server submission, live service or credit.
+
+## Transfer and review
+
+Start from €4 and 30 loaves. Compare the festival with a separate case in which sellers offer 20 fewer loaves at every price, down to a minimum of zero. Use the original buyer schedule in this second case. Compare both new equilibria. Which observation would distinguish them?
+
+At €5 the original buyer and seller quantities are 20 and 40. Extra festival demand gives 40 on both sides. Reduced supply gives 20 on both sides. Price rises to €5 in either case. The quantity relative to 30 distinguishes these two models if the market clears. Simultaneous changes would require more evidence.
+
+Ask for a justified revision and a limitation. Each valid check increments a page-local attempt count. Downloads include the previous score where available and the current feedback. Navigation clears the count. The written response stays ungraded.

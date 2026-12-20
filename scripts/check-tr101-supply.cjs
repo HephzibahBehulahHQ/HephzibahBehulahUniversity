@@ -23,7 +23,8 @@ async function verifyTRSupply(t) {
     for await (const chunk of stream) content += chunk;
     check(content.includes('St. Louis Fed · Supply and demand') && content.includes('No credit') &&
       content.includes('TR101-M2-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
-    if(name==='assessment') check(content.includes('At €3 the shortage is 20. At €5 the surplus is 20.') && content.includes('Unscored market note'), 'Record evidence');
+    check(content.includes('Attempt 2') && content.includes('Previous score '+(name==='assessment'?'4/5':'5/6')), 'Attempt record');
+    if(name==='assessment') check(content.includes('Worked answer') && content.includes('At €3 the shortage is 20. At €5 the surplus is 20.') && content.includes('Unscored market note'), 'Record evidence');
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
@@ -45,7 +46,7 @@ async function verifyTRSupply(t) {
     check(!await feedback(),'Incomplete classification');
     await fill([0,0,1,0,1,2]);
     await submit();
-    check((await feedback()).includes('5/6') && (await feedback()).includes('At €4'),'Practice explanation');
+    check((await feedback()).includes('5/6') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('At €4'),'Practice explanation');
     await fit();
     await pick(1,2);
     check(!await feedback(),'Stale practice');
@@ -60,7 +61,7 @@ async function verifyTRSupply(t) {
     const note='At €3 the shortage is 20. At €5 the surplus is 20.';
     await t.fill('#trq-study textarea',note);
     await submit();
-    check((await feedback()).includes('4/5') && (await feedback()).includes('Both sides'),'Assessment explanation');
+    check((await feedback()).includes('4/5') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Both sides'),'Assessment explanation');
     await fit();
     await t.click('#trq-retry');
     check(!await feedback() && await t.locator('#trq-study input:checked').count()===0,'Clear choices');

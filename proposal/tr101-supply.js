@@ -80,6 +80,8 @@ window.TRSupply = (() => {
     ["Two prices permit the same maximum sales. What should the analyst check?",["Only the currency","Only the opening time","Which side has excess quantity at each price"],2,"Sales alone cannot distinguish a shortage from a surplus."]
   ];
   const evidence = 'Write a market note comparing €3 with €5. Cite the case, show each gap and sales limit, then explain how the festival changes the balance and give one limitation.';
+  const extension = "Start from €4 and 30 loaves. Compare the festival with a separate case in which sellers offer 20 fewer loaves at every price, down to a minimum of zero. Use the original buyer schedule in this second case. Compare both new equilibria. Which observation would distinguish them?";
+  const solution = "At €5 the original buyer and seller quantities are 20 and 40. Extra festival demand gives 40 on both sides. Reduced supply gives 20 on both sides. Price rises to €5 in either case. The quantity relative to 30 distinguishes these two models if the market clears. Simultaneous changes would require more evidence.";
   function layout(i) {
     if (i === 1) return opening();
     if (i === 2) return worked();
@@ -91,7 +93,8 @@ window.TRSupply = (() => {
       'Use the original Saturday schedule unless the festival is specified. The units are loaves per hour at each price.';
     return '<h1>' + title + '</h1><div class="read"><p>' + prompt + '</p>' +
       '<details class="ai-day"><summary>Consult the three sources</summary><ul>' + sources.map((_,k)=>'<li>'+source(k)+'</li>').join('') + '</ul></details>' +
-      '<p>Only choices are scored. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
+      (test ? '<h2>Can a higher price identify the cause?</h2><p>' + extension + '</p><p>Include your reasoning in the written response. Compare it with the worked answer after checking.</p>' : '') +
+      '<p>Only choices are scored. Each valid check counts as one attempt on this page. Leaving resets the count. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
       '<form class="ai-form" id="trq-study" data-lesson="' + i + '" autocomplete="off">' +
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="trq-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
@@ -126,6 +129,8 @@ window.TRSupply = (() => {
     const output = document.getElementById('trq-feedback');
     const note = form.querySelector('textarea');
     const items = note ? assessment : practice;
+    let attempts = 0;
+    let previous = null;
     function clear() {
       if (note) note.setCustomValidity('');
       output.replaceChildren();
@@ -145,21 +150,24 @@ window.TRSupply = (() => {
           (correct ? 'Correct. ' : 'Review. Best answer — ' + options[key] + '. ') + why;
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
+      attempts += 1;
+      const progress = 'Attempt ' + attempts + (previous === null ? '' : ' · Previous score ' + previous + '/' + items.length);
+      previous = score;
       const rubric = note ? 'Your note is unscored. Check units, direction of each gap, sales cap, revised equilibrium and one limit.' :
         'State which side is limiting at €3 and €5 and explain the shared sales ceiling.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="trq-save">Download my record</button> <button type="button" id="trq-retry">Try again</button>';
-      output.querySelector('h2').textContent = heading;
+      output.querySelector('h2').textContent = heading + ' · ' + progress;
       const list = output.querySelector('ol');
       for (const record of records) {
         const li = document.createElement('li');
         li.textContent = record;
         list.append(li);
       }
-      output.querySelector('p').textContent = rubric;
+      output.querySelector('p').textContent = rubric + (note ? ' Worked answer. ' + solution : '');
       output.querySelector('#trq-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
-        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored market note', note.value.trim()] : [])
+        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
+        ...(note ? [evidence, extension, 'Worked answer', solution, 'Unscored market note', note.value.trim()] : [])
       ]);
       output.querySelector('#trq-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });
