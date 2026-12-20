@@ -1,5 +1,9 @@
 # University master goal · active
 
+## Independent classroom
+
+[The campus](https://hephzibahbehulahuniversity.hephzibahbehulah.com/hbu) now uses [University HQ](https://www.youtube.com/@HephzibahBehulahUniversityHQ) for ten lessons and five playlists. Signed-out playback starts and campus links were checked for #140. Use the [current lesson map](YOUTUBE-PUBLISHING.md). EE101 includes five 128-second films totalling 10 minutes 40 seconds. Earlier release counts below are historical. The Trading module 2 joint probability exercise extends self-study. A matching lesson film and independent academic review remain open.
+
 ## Narrated film release
 
 Branch codex/pip-zuri-narrated adds the [first narrated cartoon](EE101-RIBBONS.md). Current total is ten films, five for EE101 (10 min 40 sec). Existing nine films unchanged. This supersedes older counts. The production record covers source files and voice, captions, artwork, rights, checks and Studio limits. Recheck scripts/check-pilot.cjs and scripts/check-course.cjs against Pages. Verify audio on both platforms. Record results in the PR. Continue independent faculty review and private account testing. Keep enrolment and certification closed until verified.

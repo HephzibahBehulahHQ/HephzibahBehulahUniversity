@@ -1,5 +1,11 @@
 # University handoff
 
+## Classroom migration and Trading lab · codex/hbu-joint-risk-release
+
+[Pages 50654255138](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50654255138) deployed #140. All ten HQ lessons started playing signed out. The live classroom check passed for ten destinations, media durations, caption references and five playlists. Navigation passed at 390 and 1440 pixels. #137 merged the instructor evidence guide and its checker.
+
+#136 adds optional overlap to proposal/diversification.js. The campus entry document now requests the revised module. Run scripts/check-diversification.cjs with CAMPUS_BASE_URL pointed at the campus root. The browser check with the candidate script passed at 320 and 1440 pixels including both downloads. Recheck on Pages. Independent academic review and a matching TR102-M2 film remain open. No account or enrolment changes.
+
 ## Independent YouTube classroom · codex/hbu-independent-classroom
 
 Use [@HephzibahBehulahUniversityHQ](https://www.youtube.com/@HephzibahBehulahUniversityHQ) and channel ID UCmeYrGHoxEQHF2WBtL4x88w. Studio confirmed ten public Shorts, five public faculty playlists, custom covers, English tracks and lesson return URLs. No original uploads were deleted. The channel profile links to campus. Clickable external links in descriptions may require further YouTube verification. Check the [publishing map](YOUTUBE-PUBLISHING.md), including exact playlist order, before releasing more films. Never publish account emails in the repository.
