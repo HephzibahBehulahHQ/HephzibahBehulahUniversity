@@ -36,8 +36,9 @@
       el('send').onclick=sendCode;
       panel.querySelector('form').onsubmit=e=>{e.preventDefault();verify(el('otp').value)};
     }else{
-      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><button id="start-portfolio">Start a portfolio from cloud records</button><button id="receipts">EE101 submission receipts</button><button id="find-review">Review and appeals</button><button id="award">My EE101 certificate</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
+      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress-summary">My EE101 progress summary</button><button id="progress">My study progress</button><button id="start-portfolio">Start a portfolio from cloud records</button><button id="receipts">EE101 submission receipts</button><button id="find-review">Review and appeals</button><button id="award">My EE101 certificate</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
       panel.querySelector('strong').textContent=address;
+      el('progress-summary').onclick=openSummary;
       el('start-portfolio').onclick=startPortfolio;
       el('award').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected file on this device?'))run(CertificateCheck.mine)};
       el('find-review').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected file on this device?'))findReview()};
@@ -51,6 +52,98 @@
     }
     cooldown();
     panel.querySelector('input,select')?.focus();
+  }
+
+  // Use only existing read operations. Keep response documents, identifiers and
+  // certificate codes out of the summary DOM and its navigation handlers.
+  function openSummary(){
+    if(request||stage!=='files')return;
+    if(el('local')?.files.length&&!confirm('Leave the selected file on this device without uploading it?'))return;
+    record=revision=null;
+    stage='summary';
+    panel.innerHTML='<h3 tabindex="-1">EE101 · My progress summary</h3>'+
+      '<p>These are separate private records. Study, practice and submissions do not establish eligibility for a certificate. Enrolment is closed.</p>'+
+      '<h4>Study checklist</h4><p id="summary-study"></p>'+
+      '<h4>Loaded divider assignment</h4><p id="summary-attempt"></p>'+
+      '<h4>Feedback on that attempt</h4><p id="summary-feedback"></p>'+
+      '<h4>Course certificate</h4><p id="summary-award"></p>'+
+      '<button id="summary-refresh">Refresh summary</button> <button id="summary-back">Back to files</button>';
+    el('summary-back').onclick=()=>{stage='files';show();cloud()};
+    el('summary-refresh').onclick=loadSummary;
+    panel.querySelector('h3').focus();dialog.scrollTop=0;
+    loadSummary();
+  }
+  function loadSummary(){
+    if(request||stage!=='summary'||!dialog.open)return;
+    for(const id of ['study','attempt','feedback','award'])el('summary-'+id).textContent='Unavailable. Refresh to check again.';
+    if(!navigator.onLine){note('Offline. Reconnect and refresh the summary.');return}
+    run(readSummary);
+  }
+  async function readSummary(post,current){
+    const active=()=>current()&&stage==='summary'&&dialog.open&&Date.now()<expiresAt;
+    const date=value=>typeof value==='string'&&Number.isFinite(Date.parse(value))?new Date(value).toLocaleString():'';
+    let limited=false;
+    const read=async(name,body)=>{
+      let reply;
+      try{reply=await post('/functions/v1/hephzibah-university-'+name,body)}
+      catch{return null}
+      if(!active())return null;
+      if(!reply){limited=true;return null}
+      if(reply.code===401||(name==='practice'&&reply.code===403)){
+        end();show();note('An active membership and a current sign-in are required.');return null;
+      }
+      return reply;
+    };
+    const progress=await read('practice',{action:'progress',course:'EE101'});
+    if(!active()||!progress?.ok){
+      if(active()&&!limited)note('Could not confirm your study record. Refresh to try again.');
+      return;
+    }
+    const p=progress.data;
+    const rows={};
+    if(p?.status==='empty')rows.study='No saved checklist. Open My study progress to begin.';
+    else if(p?.status==='ok'&&Array.isArray(p.reviewed)&&p.reviewed.every(id=>typeof id==='string'&&/^EE101-M[1-4]-L[1-4]$/.test(id))&&
+      new Set(p.reviewed).size===p.reviewed.length&&Number.isSafeInteger(p.revision)&&p.revision>0&&date(p.savedAt)){
+      rows.study=p.reviewed.length+' of 16 lessons marked studied. Saved '+date(p.savedAt)+'. '+
+        (p.reviewed.length===16?'Review your device portfolio separately.':'Open My study progress to resume.');
+    }
+    const [submission,certificate]=await Promise.all([
+      read('receipt',{action:'latest'}),read('certificate',{action:'mine'})
+    ]);
+    if(!active())return;
+    const item=submission?.data;
+    if(submission?.code===403){
+      rows.attempt='Unavailable. An active membership and EE101 enrolment are required.';
+      rows.feedback='Unavailable without access to the assignment.';
+    }else if(submission?.ok&&item?.status==='empty'){
+      rows.attempt='No submitted attempts. Device drafts stay separate.';
+      rows.feedback='No attempt to review.';
+    }else if(submission?.ok&&item?.status==='ok'&&Number.isSafeInteger(item.attempt)&&item.attempt>0&&
+        typeof item.receipt==='string'&&item.receipt&&date(item.submittedAt)){
+      rows.attempt='Attempt '+item.attempt+' received '+date(item.submittedAt)+'. Open EE101 submission receipts for details.';
+      if(!limited){
+        const result=await read('review',{receipt:item.receipt,operation:'read'});
+        if(!active())return;
+        const review=result?.data;
+        if(result?.ok&&review?.status==='ok'&&review.role==='learner'&&review.attempt===item.attempt&&Array.isArray(review.history)){
+          const event=review.history.at(-1);
+          const labels={approve:'Feedback released',appeal:'Appeal recorded',resolve:'Appeal resolved'};
+          if(!review.history.length)rows.feedback='No feedback has been released for this attempt.';
+          else if(Object.hasOwn(labels,event?.event)&&date(event.recordedAt)){
+            rows.feedback=labels[event.event]+' · '+date(event.recordedAt)+'. See View feedback and appeals under EE101 submission receipts.';
+          }
+        }
+      }
+    }
+    const award=certificate?.data;
+    const labels={valid:'Valid',held:'On hold',revoked:'Revoked'};
+    if(certificate?.ok&&award?.status==='unknown')rows.award='No EE101 certificate on record.';
+    else if(certificate?.ok&&Object.hasOwn(labels,award?.status)&&date(award.issuedAt)){
+      rows.award=labels[award.status]+' · Issued '+date(award.issuedAt)+'. Open My EE101 certificate for details.';
+    }
+    for(const [id,text] of Object.entries(rows))el('summary-'+id).textContent=text;
+    if(!limited)note(Object.keys(rows).length===4?
+      'Summary checked. Return to files for details.':'Some records are unavailable. Refresh to try again.');
   }
 
   function startPortfolio(){
@@ -162,6 +255,7 @@
     }finally{
       clearTimeout(timeout);
       if(id===generation){
+        if(stage==='summary'&&active.signal.aborted)note('Summary timed out. Refresh to try again.');
         request=null;
         panel.querySelectorAll('input,button,select').forEach(x=>x.disabled=false);
         cooldown();
