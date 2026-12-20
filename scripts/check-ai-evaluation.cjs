@@ -54,7 +54,7 @@ async function verifyAI(t){
  check((await t.innerText('#ai-feedback')).includes('5/5'),'retry');await save('#ai-feedback button','answers');
  await go('Revisit the film →');
  await t.evaluate(()=>location.hash='/library');
- await t.locator('a[href="https://www.youtube.com/@HephzibahBehulahUniversity"]').first().waitFor({state:'attached'});
+ await t.locator('a[href="https://www.youtube.com/@HephzibahBehulahUniversityHQ"]').first().waitFor({state:'attached'});
  }
  return 'AI103 · two widths, four lessons, keyboard, validation, scores, cutoffs, retries, downloads and HBU link passed';
 }
