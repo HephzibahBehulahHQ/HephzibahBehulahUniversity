@@ -224,3 +224,25 @@ footer>div a{display:inline-flex;align-items:center;min-height:32px}
 .path-unit .read{margin:0;padding:0}
 .path-unit h2{font-size:1.28rem;line-height:1.24;margin:.5rem 0}
 .path-unit .ee-link,.box .read a{display:block;margin:.45rem 0}
+
+.faculty-intro{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:4vw;padding:clamp(20px,3vw,48px);background:linear-gradient(110deg,var(--fill),transparent);border:1px solid var(--line);border-radius:18px;margin:18px 0 32px}
+.faculty-intro h1{font-size:clamp(36px,5.6vw,84px);margin:12px 0}
+.faculty-intro p{color:var(--muted)}
+.faculty-film{display:block;position:relative;overflow:hidden;border-radius:12px;color:white}
+.faculty-film img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.faculty-film span{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,#030a1cf5);font-weight:600}
+@media(max-width:740px){.faculty-intro{grid-template-columns:1fr;gap:16px;margin:12px 0 24px}.faculty-intro .ee-link{white-space:normal}.faculty-intro h1{font-size:clamp(29px,8vw,48px)}}
+
+.faculty-path,.faculty-access{margin:14px 0;padding:18px 22px;background:var(--fill);border:1px solid var(--line);border-radius:14px}
+.faculty-path summary{font-size:clamp(17px,2vw,22px);font-weight:600;cursor:pointer}
+.faculty-path summary span{color:var(--gold);margin-right:12px;font-size:14px}
+.faculty-path[open] summary{margin-bottom:16px}
+.study-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:18px}
+.study-choice{padding-top:16px;border-top:1px solid var(--line)}
+.study-choice small,.study-choice p{color:var(--muted)}
+.study-choice h3{margin:8px 0}
+.study-choice ol{padding-left:22px;line-height:1.75}
+.study-choice a{color:var(--active);text-decoration:underline;text-underline-offset:3px}
+.faculty-home .ee-link{white-space:normal;max-width:100%}
+.faculty-access button{margin:8px}
+@media(max-width:740px){.study-choices{grid-template-columns:1fr}.faculty-path,.faculty-access{padding:14px}.faculty-access button{margin:12px 0 0}}

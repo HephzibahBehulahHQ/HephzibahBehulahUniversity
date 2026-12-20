@@ -2,7 +2,7 @@ async function verifyPaths(t){
 return t.evaluate(()=>{
  const original=location.hash;let count=0;
  const navigate=path=>{history.replaceState(null,'','#/'+path);render()};
- for(const [id,n] of Object.entries({AI103:4,TR102:4,EV101:3,EV104:1})){
+ for(const [id,n] of Object.entries({"AI103":4,"TR102":4,"EV101":4,"EV104":4,"EE201":4,"PO101":4})){
   navigate('course/'+id);
   if(document.querySelectorAll('.path-unit').length!==n)throw Error(id+' study path');
   for(let i=1;i<=n;i++){
@@ -14,6 +14,8 @@ return t.evaluate(()=>{
     if(!lesson.querySelector('h1')||lesson.innerText.includes('Study outline'))throw Error(key+' lesson '+j);
     if(j===4&&i<n&&!lesson.innerText.includes('Next module'))throw Error(key+' continuation');
     if(i===4&&j===4&&!lesson.innerText.includes('Assemble your course portfolio'))throw Error(key+' portfolio');
+    if(id==='EV101'&&i===4&&j===4&&(!lesson.innerText.includes('verse references')||lesson.innerText.includes('Reconcile your ledger')))throw Error('EV101 portfolio mismatch');
+    if(i===4&&j===4&&id!=='TR102'&&lesson.innerText.includes('Reconcile your ledger'))throw Error(id+' unrelated trading task');
     count++;
    }
   }

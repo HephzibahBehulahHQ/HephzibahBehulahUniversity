@@ -1,6 +1,6 @@
 // Only student-facing assets belong in the static site.
 function campusFiles(html, js) {
-  const assets = ['neighbour.js','ai-intro.js','budget.js','listening.js','ai-second.js','diversification.js','trading-fourth.js','ai-third.js','ev-first.js','ev-second.js','ai-evaluation.js','trading.js','load-case.js','study-plan.js','campus.css','account.js','module-study.js','sensor.js','pilot.css','curriculum-data.js','stories.js','ee101.js','foundations.js','cinema.js','assets/HBU-logo.png','assets/hb-official.jpg','assets/pilot-frames.jpg','assets/EE101.png'];
+  const assets = ['ev-fourth.js','rms-study.js','citizenship.js','needs-study.js','phase-study.js','branches.js','safeguarding-study.js','filter-study.js','public-services.js','referral-study.js','sampling-study.js','accountability.js','neighbour.js','ai-intro.js','budget.js','listening.js','ai-second.js','diversification.js','trading-fourth.js','ai-third.js','ev-first.js','ev-second.js','ai-evaluation.js','trading.js','load-case.js','study-plan.js','campus.css','account.js','module-study.js','sensor.js','pilot.css','curriculum-data.js','stories.js','ee101.js','foundations.js','cinema.js','assets/HBU-logo.png','assets/hb-official.jpg','assets/pilot-frames.jpg','assets/EE101.png'];
   for (const key of ['loop','divider','paths','meter','ribbons','fees','leakage','neighbour','square','family']) {
     assets.push('assets/'+key+'.png');
     for(const extension of ['mp4','jpg','vtt']) assets.push('films/'+key+'.'+extension);

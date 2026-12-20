@@ -1,5 +1,11 @@
 # University handoff
 
+## Faculty home pages and 12 modules · codex/hbu-faculty-homes
+
+Integrated #49–51 and #53–61. Each faculty has a separate landing page at #/faculty/{id}. The five departments each open a programme with course hours, prerequisites, modules and portfolio. Current registration remains closed. Account access is for existing members only. No account data was changed. The entrance preview remains separate.
+
+The new self-study material covers EV101 M4, EV104 M2–4, EE201 M1–4 and PO101 M1–4. Check proposal/campus.js, campus.html, pilot.css and scripts/build-campus.cjs when adding modules. Run the corresponding module checks, scripts/check-faculty-homes.cjs and scripts/check-faculty-paths.cjs with CAMPUS_BASE_URL. Browser checks passed at 320 and 1440 across 5 faculties, 25 programmes, 50 courses, 200 modules, 96 self-study lessons and 1,096 routes. See integration PR for live evidence. Academic review and qualified safeguarding review remain separate. EV104 uses fictional training scenarios only. No new films or awards in this release. Next queue includes TR101, AI101 and PO201. Keep film publication evidence separate.
+
 ## Continuous assignments · codex/hbu-faculty-rotation
 
 AGENTS.md, MASTER-GOAL.md and FACULTY-TEAM.md now govern continuous assignments. Check open PRs before claiming work. Begin integration with EV101 M4 and EE201 M1, then PO101. Check final portfolio text and navigation for courses without a film. Keep both entrance pages out of course releases pending preview approval. This change only updates documentation.
