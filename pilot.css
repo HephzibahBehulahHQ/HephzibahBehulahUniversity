@@ -138,3 +138,7 @@
 #member progress{display:block;width:100%;margin:.5rem 0 .75rem;accent-color:#07877c}
 #member a[hidden]{display:none}
 #member h3{margin:.4rem 0}
+
+.skip-outline{position:absolute;left:8px;top:8px;transform:translateY(-200%);z-index:1000}
+.skip-outline:focus{position:fixed;transform:none;padding:12px;background:#95e6d6;color:#092637}
+#member #total{display:block;margin-top:8px}

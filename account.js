@@ -7,7 +7,7 @@
   const status = dialog.querySelector('output');
   const el = id => dialog.querySelector('#'+id);
   let address='', stage='email', token='', revision=null, record=null, module='EE101-M1';
-  let request=null, next=0, timer, expiry, generation=0;
+  let request=null, next=0, timer, expiry, expiresAt, generation=0;
 
   function note(message){ status.textContent=message; }
   function cooldown(){
@@ -39,6 +39,7 @@
       panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
       panel.querySelector('strong').textContent=address;
       el('progress').onclick=()=>{if(!el('local')?.files.length || confirm('Leave the selected file on this device without uploading it?'))run(send=>checklist(send))};
+      if(request)panel.querySelectorAll('input,button,select').forEach(x=>x.disabled=true);
       el('module').value=module;
       el('module').onchange=()=>{module=el('module').value;revision=record=null;el('copy').replaceChildren();note('')};
       el('read').onclick=()=>cloud();
@@ -62,10 +63,11 @@
   }
   async function run(work){
     if(request)return;
-    if(!navigator.onLine){note(stage==='progress'?'Offline. Keep this window open until you can save.':'Offline. Keep your downloaded file and try again when connected.');return}
+    if(!navigator.onLine){note(stage==='progress'?'Offline. Download your checklist before the window closes.':'Offline. Keep your downloaded file and try again when connected.');return}
     const id=generation;
     request=new AbortController();
     const active=request;
+    const focus=document.activeElement;
     const timeout=setTimeout(()=>active.abort(),18000);
     panel.querySelectorAll('input,button,select').forEach(x=>x.disabled=true);
     note('Working…');
@@ -93,6 +95,8 @@
         request=null;
         panel.querySelectorAll('input,button,select').forEach(x=>x.disabled=false);
         cooldown();
+        if(focus?.isConnected && panel.contains(focus) && !focus.disabled)focus.focus({preventScroll:true});
+        else if(!panel.contains(document.activeElement))panel.querySelector('input,select,summary,button:enabled')?.focus({preventScroll:true});
       }
     }
   }
@@ -121,9 +125,18 @@
     const checked=new Set(empty?[]:data.reviewed);
     const course=window.HB_CURRICULUM.faculties.flatMap(f=>f.departments).flatMap(d=>d.courses).find(c=>c.id==='EE101');
     stage='progress';changed=false;
-    panel.innerHTML='<h3>Electrical Foundations</h3><p>Tick lessons you have studied. Your checklist is private to your account. These marks carry no academic credit.</p><strong id="total"></strong><progress max="16" aria-labelledby="total"></progress><div id="modules"></div><button id="save-progress">Save progress</button> <button id="reload-progress">Reload</button> <button id="files">Back to files</button>';
+    panel.innerHTML='<h3>Electrical Foundations</h3><p>Tick lessons you have studied. Your checklist is private to your account. These marks carry no academic credit.</p><p id="deadline"></p><button id="backup">Download checklist</button><strong id="total"></strong><progress max="16" aria-labelledby="total"></progress><div id="modules"></div><button id="save-progress">Save progress</button> <button id="reload-progress">Reload</button> <button id="files">Back to files</button>';
+    el('deadline').textContent='This window closes at '+new Date(expiresAt).toLocaleTimeString()+'. Save or download changes before then, even when offline.';
     const boxes=[];
     const selected=()=>boxes.filter(b=>b.checked).map(b=>b.value);
+    el('backup').onclick=()=>{
+      const lines=['EE101 · Personal study checklist',...boxes.map(b=>
+        (b.checked?'[x] ':'[ ] ')+b.value+' '+b.parentElement.textContent)];
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+      a.download='EE101-study-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      note('Download requested. Check your device. This does not save to the cloud.');
+    };
     const refresh=()=>{
       const values=selected();
       changed=values.length!==checked.size||values.some(id=>!checked.has(id));
@@ -186,7 +199,9 @@
       if(!r)return;
       if(!r.ok||!r.data.access_token){note('Code unavailable or expired. Check your latest email.');return}
       token=r.data.access_token;
-      expiry=setTimeout(()=>dialog.close(),Math.max(1,Math.min(900,Number(r.data.expires_in)||900))*1000);
+      const lifetime=Math.max(1,Math.min(900,Number(r.data.expires_in)||900))*1000;
+      expiresAt=Date.now()+lifetime;
+      expiry=setTimeout(()=>dialog.close(),lifetime);
       stage='files';show();
       await readOrSave(post);
     });
@@ -196,15 +211,16 @@
       if(!file)return readOrSave(post);
       if(file.size>65536){note('Choose a lab file up to 64 KB.');return}
       let document;
-      try{document=JSON.parse(await file.text())}catch{note('Choose a valid lab JSON file.');return}
+      try{document=JSON.parse(await file.text())}catch{if(current())note('Choose a valid lab JSON file.');return}
       if(!current())return;
       await readOrSave(post,{revision,document});
     });
   }
   async function readOrSave(post,save){
+    const requested=module;
     const r=await post('/functions/v1/hephzibah-university-practice',
       {module,action:save?'save':'read',...save});
-    if(!r)return;
+    if(!r||module!==requested||stage!=='files')return;
     if(!r.ok){
       if(r.code===401||r.code===403){
         end();show();note('An active University membership and a current sign-in are required.');return;
