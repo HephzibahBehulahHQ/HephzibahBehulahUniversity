@@ -1,4 +1,4 @@
-// Only student-facing pilot assets belong in the static site.
+// Only student-facing assets belong in the static site.
 function campusFiles(html, js) {
   const assets = ['campus.css','pilot.css','curriculum-data.js','stories.js','ee101.js','cinema.js','assets/hb-official.jpg','assets/pilot-frames.jpg'];
   for (const key of ['divider','fees','leakage','neighbour','square','family']) {
@@ -6,10 +6,7 @@ function campusFiles(html, js) {
   }
   const index = html.replace('../README.md','#/faculties').replace('>Plan</a>','>Faculties</a>')
     .replace('href="index.html">Original Studio','href="#/films">Animations');
-  const campus = js.replace(/<a class="card" href="\.\.\/docs\/YOUTUBE[^]*?<\/a>/,
-    '<a class="card" href="#/films"><h2>Animation library</h2><p>Six animated practice lessons with captions and transcripts.</p></a>')
-    .replace('../docs/ARCHITECTURE.md','#/support').replace('Read account & storage rules','Visit student support')
-    .replace("modal.showModal()","modal.querySelector('a')?.addEventListener('click',()=>modal.close());modal.showModal()");
+  const campus = js;
   if ([index,campus].some(file=>file.includes('../'))) throw Error('Review internal links');
   return {assets,index,campus};
 }

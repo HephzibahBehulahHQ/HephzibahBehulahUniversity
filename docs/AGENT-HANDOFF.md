@@ -1,5 +1,7 @@
 # University handoff
 
+Public wording follows the student-facing language rule in AGENTS.md. Keep release status in the handoff and PRs. Verify the study space, the saving instructions and the lesson gallery after changes.
+
 Start with the active [master goal](MASTER-GOAL.md). The campus is live through gh-pages. The entrance includes six posters, with 18 scene shortcuts under Videos. The existing channel links back to campus. The new EE101 playlist awaits reviewed uploads.
 
 Start with [the owner rules](../AGENTS.md). Follow [PR #2](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/pull/2) from `codex/ee101-classroom-pilot` based on `4e69d5cc497903b6e21d506b4629f30d3d2c4cf8`. Verify main and the deployment independently. The owner has requested incremental releases.

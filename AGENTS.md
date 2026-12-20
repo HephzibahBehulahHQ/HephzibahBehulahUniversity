@@ -18,6 +18,10 @@ Work through these milestones in order. A downstream prototype is evidence for i
 6. Assessment, saved progress, human review and verifiable certificates.
 7. Expansion across all five faculties.
 
+## Student-facing language
+
+Use Hephzibah Behulah University consistently on the site and in YouTube metadata. Never label the University a demo, proposal, prototype, preview, mock-up or sample. Keep engineering comments, project stages and internal review notes in contributor documents. Distinguish course outlines, videos, labs and personal work accurately. Show relevant access, data and credit information without implying enrolment, approval, accreditation or certification that has not been verified.
+
 ## Start here
 
 1. Confirm this repository, current branch, base commit and outstanding PRs. Work only in the authorised workspace or GitHub branch. Do not copy the repository into another project.
