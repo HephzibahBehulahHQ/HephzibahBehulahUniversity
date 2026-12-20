@@ -27,6 +27,7 @@ async function verifyTradingFourth(t){
     await go('Trace the lamp order',2);
     check((await t.innerText('article')).includes('May 6'),'timeline');
     await go('Sort the poster evidence',3);
+    check((await t.innerText('article')).includes('The receipt lists $36 for the poster and promises shipment by June 10.'),'poster receipt');
     const pick=(name,k)=>t.locator('input[name="'+name+'"]').nth(k).check();
     const first=()=>t.click('#consumer-lab button:first-of-type');
     const revise=()=>t.click('#consumer-reveal form button');
@@ -49,10 +50,10 @@ async function verifyTradingFourth(t){
     const grade=()=>t.click('#consumer-test button');
     const score=()=>t.innerText('#consumer-feedback');
     await grade();check(!await score(),'incomplete assessment');
-    for(let i=0;i<5;i++)await pick('consumer'+i,[0,0,2,1,0][i]);
+    for(let i=0;i<5;i++)await pick('consumer'+i,[1,2,1,2,1][i]);
     await grade();
     check((await score()).includes('4/5')&&(await score()).includes('Review. Answer — The shipping date'),'feedback');
-    await pick('consumer0',1);check(!await score(),'stale score');await grade();
+    await pick('consumer0',0);check(!await score(),'stale score');await grade();
     check((await score()).includes('5/5'),'retry');await fit();
     await save('#consumer-feedback button','answers',['5/5','$72','backpack','online-shopping','refund-and-recovery-scams']);
     await go('Revisit the missing parcel',1);
