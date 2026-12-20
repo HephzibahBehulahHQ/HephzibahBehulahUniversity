@@ -72,26 +72,33 @@ async function verifyAI(t){
  check(restored.includes('Practice after reveal · Attempt 3')&&restored.includes('Days changed since the first calls — none.'),'restored calls still practice');
  await go('Take the assessment →');
  for(let i=0;i<5;i++)await pick('q'+i,[0,2,0,0,0][i]);
+ await t.fill('#ai-test textarea','Working draft');await t.click('#ai-test button');
+ check(!await t.innerText('#ai-feedback')&&(await t.innerText('#ai-test')).includes('6 of 60 fictional mornings'),'require transfer answers');
+ await pick('q5',0);await pick('q6',1);
  await t.fill('#ai-test textarea','   ');await t.click('#ai-test button');check(!await t.innerText('#ai-feedback'),'blank evidence');
- const decision='Use paid orders visible by 08:00. Noon sales reveal the outcome. On ten bakery mornings the cutoff costs 10 and the baseline 8. Compare a frozen rule on later unseen mornings. Ten mornings may not reflect seasonal demand.';
+ const decision='Use paid orders visible by 08:00. Noon sales reveal the outcome. On ten bakery mornings the cutoff costs 10 and the baseline 8. Compare a frozen rule on later unseen mornings. Ten mornings may not reflect seasonal demand. Sellouts 4 warned and 2 missed. Leftovers 18 warned and 36 unflagged. Recheck error rates and staffing costs.';
  await t.fill('#ai-test textarea',decision);await t.click('#ai-test button');
  const review=await t.innerText('#ai-feedback');
- const evidence=['2 × 4 + 1 × 2 = 10 units','4 × 2 = 8 units','3 units per false alarm','validation data','loss per morning','new test period'];
- check(review.includes('2/5')&&evidence.every(x=>review.includes(x)),'cost and selection feedback');await fit();
- await save('#ai-feedback button','answers',['Self-check 2/5','Correct answer — The baseline','Correct answer — Freeze the cutoff',...evidence]);
- for(const [index,answer,points] of [[3,1,3],[4,2,4],[0,1,5]]){
+ const hits=6*2/3,alarms=(60-6)/3,correctLeft=54-alarms;
+ const precision=hits+'/'+(hits+alarms)+' ('+(100*hits/(hits+alarms)).toFixed(1)+'%)';
+ const evidence=[precision,'Recall divides 4 by all 6',alarms+' trigger false alarms',correctLeft+' are correctly', 'Fixed rule '+(hits+correctLeft)+'/60, baseline 54/60','fresh consecutive mornings','2 × 4 + 1 × 2 = 10 units','4 × 2 = 8 units','3 units per false alarm','validation data','loss per morning','new test period'];
+ check(review.includes('2/7')&&evidence.every(x=>review.includes(x)),'cost and selection feedback');await fit();
+ await save('#ai-feedback button','answers',['Self-check 2/7','Correct answer — The baseline','Correct answer — Freeze the cutoff',...evidence]);
+ for(const [index,answer,points] of [[3,1,3],[4,2,4],[0,1,5],[5,2,6],[6,0,7]]){
   await pick('q'+index,answer);
   check(!await t.innerText('#ai-feedback'),'stale score');
   await t.locator('#ai-test button').press('Enter');
-  check((await t.innerText('#ai-feedback')).includes(points+'/5'),'retry '+index);
+  check((await t.innerText('#ai-feedback')).includes(points+'/7'),'retry '+index);
  }
  await fit();
- await save('#ai-feedback button','answers',['Self-check 5/5','Unscored decision note',decision,...evidence]);
+ await save('#ai-feedback button','answers',['Self-check 7/7','No credit','6 of 60 fictional mornings','Make a table','Unscored decision note',decision,...evidence]);
+ await t.fill('#ai-test textarea',decision+' Revised.');
+ check(!await t.innerText('#ai-feedback'),'stale record after note change');
  await go('Revisit the film →');
  await t.evaluate(()=>location.hash='/library');
  await t.locator('a[href="https://www.youtube.com/@HephzibahBehulahUniversityHQ"]').first().waitFor({state:'attached'});
  }
- return 'AI103 · two widths, four lessons, keyboard, validation, scores, 63 cost comparisons per width, ten-day assessment, retries, downloads and HBU link passed';
+ return 'AI103 · two widths, four lessons, keyboard, validation, scores, 63 cost comparisons per width, ten-day costs, 60-morning precision, recall and accuracy, retries, downloads and HBU link passed';
 }
 const {chromium}=require('playwright-core');
 (async()=>{
