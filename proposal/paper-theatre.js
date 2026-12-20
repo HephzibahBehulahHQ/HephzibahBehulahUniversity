@@ -114,7 +114,7 @@ function movie(bible){
   for(let n=0;n<26;n++)dot((17+n*79+t*4)%540,145+(n*53+600-t*2%600)%600,1+n%2,'#ffe09677');
   block(26,158,488,365,23,'#0004');block(26,152,488,365,23,'#c6864a');block(31,157,478,355,20,navy);
   if(!cover){
-   c.drawImage(logo,22,18,88,49);word('HEPHZIBAH BEHULAH UNIVERSITY',311,35,15,paper,800);word(id+'    /    '+(bible?'BIBLICAL STUDIES':'ARTIFICIAL INTELLIGENCE'),311,55,12,accent);
+   c.drawImage(logo,13,23,106,38);word('HEPHZIBAH BEHULAH UNIVERSITY',311,35,15,paper,800);word(id+'    /    '+(bible?'BIBLICAL STUDIES':'ARTIFICIAL INTELLIGENCE'),311,55,12,accent);
    word(title,270,111,36,paper,850);word(sub,270,192,22,accent,700,432)
   }
   c.save();c.translate(0,12*(1-reveal));c.globalAlpha=.35+.65*reveal;
@@ -141,8 +141,8 @@ function movie(bible){
     word('R3 leaves this open',270,467,24,teal)
    }
    if(scene>=10&&scene<=14){
-    let shift=scene===13?move:0;
-    for(let i=0;i<4;i++){let x=120+100*i,y=279+(i>=2?59:i===1?59*shift:0)-((scene===11&&i<2)||(scene===12&&i===0)?15*move:0);card(x,y,82,72,i===0?teal:i===1&&shift<.5?orange:paper);word('#'+(i+1),x,y-11,19,ink);word(i>=2||i===1&&shift>=.5?'Decline':'Answer',x,y+13,13,ink)}
+    let shift=scene===13?move:scene===14?1:0;
+    for(let i=0;i<4;i++){if(i===1&&scene===13&&p>.06&&move<1)continue;let x=120+100*i,y=279+(i>=2?59:i===1?59*shift:0)-((scene===11&&i<2)||(scene===12&&i===0)?15*move:0);card(x,y,82,72,i===0?teal:i===1&&shift<.5?orange:paper);word('#'+(i+1),x,y-11,19,ink);word(i>=2||i===1&&shift>=.5?'Decline':'Answer',x,y+13,13,ink)}
     const labels=['Which gave an answer?','2 / 4   =   50%','1 / 2   =   50%',shift>.5?'1 / 1   =   100%':'1 / 2   =   50%','Still 2 correct decisions'];
     word(labels[scene-10],270,425,28,gold);
     word(['Count the incorrect one too','Definite answers / all requests','Supported / definite answers',shift>.5?'Coverage falls to 1 / 4':'Coverage is 2 / 4','Fix tickets 2 and 4'][scene-10],270,466,18,teal)
@@ -160,16 +160,29 @@ function movie(bible){
    }
    if(scene===4){dot(140+260*move,264-27*Math.sin(move*Math.PI),29,gold);if(move>.53)dot(151+260*move,255-27*Math.sin(move*Math.PI),27,navy);book(270,374,1.3);word('Reflection by day and night',270,465,22)}
    if(scene===6||scene===7){
-    word('TEXT',161,256,17,teal);word('INFERENCE',375,256,17,gold);
-    for(let i=0;i<3;i++)tab(['Water','Seasonal fruit','Leaf'][i],161,310+i*60,176,paper,17);
-    tab('Deadline?',370,430-100*(scene===7?move:0),176,gold,18)
+    if(scene===7){word('TEXT',161,256,17,teal);word('INFERENCE',375,256,17,gold)}else word('Which detail comes from Mara?',270,249,21,gold);
+    for(let i=0;i<3;i++){let u=scene===7?move:0;tab(['Water','Seasonal fruit','Leaf'][i],161+(i===1?209:0)*(1-u),310+i*60+(i===1?-60*(1-u):0),176,paper,17)}
+    if(scene!==7||move===1)tab('Deadline?',370,430-100*(scene===7?move:0),176,scene===7&&move>.45?gold:paper,18)
    }
    if(scene===8||scene===9){book(270,306,1.3);tab('Prosperity',270,385,320,gold,24);word(scene===8?'Account for the whole verse':'Project?   Price?   Deadline?',270,459,22)}
    if(scene===11){for(let j of [-1,1]){line(270,447,270+135*j*move,447-136*move,12,j===1?gold:teal);tab(j===1?'Judgment':'Community',270+112*j,268,192,j===1?gold:teal)}word('Two ways',270,475,18)}
    if(scene===14||scene===15){for(let i=0;i<(scene===15?3:2);i++)tab(['1    Observation','2    Interpretation','3    Challenge'][i],270+30*(1-ease(p*6-i)),275+i*78,313,[paper,teal,gold][i],22);word('Which words support your claim?',270,479,18)}
   }
   c.restore();
-  actor(136+10*wave,621,false);actor(405-9*wave,622,true);
+  const handling=scene===0||scene===13||scene===14;
+  actor(136+10*wave+(handling?24:0),621,false);actor(405-9*wave-(handling?24:0),622,true);
+  if(!bible&&scene>=10&&scene<=14){
+   // A hand carries the changed ticket from the desk into the refusal group.
+   if(scene===13&&move<1){
+    const u=ease((p-.06)*2);
+    c.save();c.translate(313-93*u,599-261*u);c.rotate(.22*Math.sin(Math.PI*u));
+    tab('#2',0,0,66,orange,19);c.restore();
+   }
+  }
+  if(bible&&scene===7){
+   const u=ease((p-.06)*2);
+   if(u<1)tab('Friday',211+159*u,595-265*u,96,gold,17)
+  }
   block(0,716,540,80,4,'#814a35');block(0,716,540,10,4,'#d29560');
   if(bible)book(270,717,.79);else if([0,13,14].includes(scene))trophy(267,681-40*(scene===14?1-move:move),.62);
   else{card(270,691+wave*4,118,69,paper);word(scene<5?'EAST':'AUDIT',270,689+wave*4,17,ink)}
