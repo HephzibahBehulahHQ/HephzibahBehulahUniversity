@@ -23,6 +23,9 @@ async function verifyDiversity(t){
     check(await t.locator('article details[open]').first().isVisible(),'keyboard reveal');
     await go('Count the outcomes',2);
     check((await t.innerText('article')).includes('43.75%'),'worked case');
+    check(await t.locator('article a[href*="openstax.org"]').count()===3,'method links');
+    await t.locator('article .ai-day summary').nth(1).press('Enter');
+    check((await t.innerText('article details[open]')).includes('at least 50%'),'feasibility explanation');
     await go('Compare van delays',3);
     const calc=()=>t.click('#div-lab button:first-of-type');
     const result=()=>t.innerText('#div-results');
@@ -33,6 +36,25 @@ async function verifyDiversity(t){
     check(['Correct.','Both late 25.00%','Both late 6.25%','Any late 43.75%','18.75 percentage points','€20.00'].every(s=>original.includes(s)),'market');
     await fit();
     await save('#div-results button','practice',['25%','625 out of 10,000','43.75%','€20.00']);
+    const joint=async value=>t.fill('#div-overlap',String(value));
+    await joint(12.5);await calc();
+    const changed=await result();
+    check(['Neither late 62.50%','Flowers only 12.50%','Both late 12.50%','Any late 37.50%','Expected daily loss €20.00'].every(s=>changed.includes(s)),'partial dependence');
+    await save('#div-results button','practice',['Joint model','37.50%','OpenStax']);
+    await fit();
+    await joint(0);await calc();
+    check((await result()).includes('largest possible loss is €40'),'disjoint support');
+    await joint(25.01);await calc();
+    check(!await result()&&await t.locator('#div-overlap').evaluate(e=>e.validity.customError),'upper bound');
+    await set(0,75);await set(2,56.25);await joint(49.99);await calc();
+    check(!await result()&&await t.locator('#div-overlap').evaluate(e=>e.validationMessage.includes('50.00%')),'lower bound');
+    await joint(50);await calc();
+    check((await result()).includes('Any late 100.00%'),'inclusive lower bound');
+    await joint(75);await calc();
+    check((await result()).includes('Exactly one late 0.00%. The overlap exceeds'),'inclusive upper bound');
+    await joint(56.25);await calc();
+    check((await result()).includes('overlap equals the independent value'),'independence');
+    await joint('');await set(2,6.25);
     await set(0,50);check(!await result(),'stale results');await calc();
     check((await result()).includes('Any late 75.00%')&&(await result()).includes('Review the overlap'),'changed chance');
     await set(1,80);await set(2,25);await calc();
@@ -56,7 +78,7 @@ async function verifyDiversity(t){
     check((await score()).includes('4/5')&&(await score()).includes('Review. Answer — 20%'),'feedback');
     await pick(0,2);check(!await score(),'stale score');await grade();
     check((await score()).includes('5/5'),'retry');await fit();
-    await save('#div-feedback button','answers',['5/5','Kiosk exercise','€12','school kiosks']);
+    await save('#div-feedback button','answers',['5/5','Kiosk exercise','€12','school kiosks','Attempt 2','Worked transfer','30%','OpenStax']);
     await go('Revisit the market stalls',1);
   }
   return 'TR102-M2 · four lessons at 320 and 1440, keyboard, probabilities, limits, retries and both text records passed';

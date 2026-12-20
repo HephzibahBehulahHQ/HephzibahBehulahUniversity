@@ -38,3 +38,25 @@ Both [reference gates](../ANIMATED-VIDEO-STYLE.md#mandatory-reference-gate) rema
 | Buck converter clip | Compare the traveller at 0:05–0:10 and result near 0:15 with Jo moving through the grid and catching the double count at 1:04–1:54. | Pending |
 
 Require factual and character review, at least 120 measured seconds, continuous official logo and separate watermark, rights checks, synchronized captions, transcript, muted and phone viewing, thumbnail and matching campus and Trading playlist links before release. Preserve existing published films.
+
+## Joint delivery risk · codex/tr102-joint-delay
+
+Base `0a4904e3ec7812ef0497de9597095961f99d61e8`. This addition connects the bridge question to a checkable alternative to independence. Existing routes, core five assessment choices and original two-model comparison remain available. No financial products, live records or recommendations are involved.
+
+### Source check and method
+
+- [OpenStax Introductory Statistics 2e §3.2](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events) distinguishes independent from mutually exclusive events.
+- [§3.3](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) supplies the union and product rules.
+- [§4.2](https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation) supports the probability-weighted mean.
+
+Measure p and q in percentage points. Both stalls have marginal delay probability p. Specify q for both late. The four probabilities are q, p − q, p − q and 100 − 2p + q. Requiring all four to be nonnegative gives max(0, 2p − 100) ≤ q ≤ p. Independence is the particular case q = p² / 100. In the interactive control, leaving the optional field empty retains the original two scenarios. Entering zero explicitly models mutually exclusive delays when feasible.
+
+### Additional independent study
+
+For TR102-M2-L2 and L3, reconstruct the table on paper. At 25% per stall and 12.5% overlap, 62.5% of days have no loss, 25% have exactly one loss and 12.5% a double loss. Any loss has probability 37.5%. The average loss remains €20. Compare this with independence, complete overlap and zero overlap. At zero overlap the double loss becomes impossible. At 75% per stall, 49.99% overlap would imply a negative probability for neither late. Correct it to 50% and explain the 100% probability of at least one late.
+
+For L4, change the original kiosk overlap to 10% while holding marginal delays at 20%. The probability of any loss falls from 36% to 30%, while the double-loss probability rises from 4% to 10%. Exactly one late has probability 20%. Expected loss remains €12. Assess whether a shared bridge story can justify the assumed overlap. Ask for matched daily records including days when neither delivery was late. The note stays unscored. Valid checks increment the page-local attempt count. Downloads preserve the case, response, evidence, reference links and worked feedback. Navigation clears attempts.
+
+### Verification
+
+V8 checked all 990,099 pairs of whole per-stall rates from 1 through 99 and overlap rates in hundredths of a percentage point from 0 to 100. Of these, 250,099 yielded nonnegative outcomes summing to one and 740,000 were rejected. A separate form harness covered omitted overlap, correction, zero, reset, stale results, whitespace, retry and both text records. Run `node scripts/check-diversification.cjs` with the campus Playwright setup or call `verifyDiversity(t)` at integration. Browser, accessibility and independent subject review remain pending. Only the coordinator updates shared files or deploys.
