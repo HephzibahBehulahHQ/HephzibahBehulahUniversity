@@ -29,7 +29,7 @@ async function verifyAISecond(t) {
     check((await t.innerText('article.lesson')).includes('reference prediction'),'explanation');
     await go('Compare four mornings',2);
     await t.locator('#feature-boundary summary').press('Enter');
-    check(await t.locator('#feature-early p').isVisible(),'keyboard reveal');
+    check(await t.locator('#feature-boundary p').isVisible(),'keyboard reveal');
     await go('Test a warning rule',3);
     await t.click('#feature-lab button');
     check(!await t.innerText('#feature-results'),'empty lab');
