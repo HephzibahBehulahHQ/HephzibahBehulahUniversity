@@ -184,7 +184,7 @@
       ${i>1?files():''}
       <div class="ee-actions ee-next">
         <a href="${i===0?'#/module/EE101/EE101-M2':url(i-1)}">← ${i===0?'Module':steps[i-1]}</a>
-        <a class="cta" href="${i===3?'#/course/EE101':url(i+1)}">${i===3?'Course overview':steps[i+1]} →</a>
+        <a class="cta" href="${i===3?'#/lesson/EE101/EE101-M3-L1':url(i+1)}">${i===3?'Next module':steps[i+1]} →</a>
       </div>
     </div>`;
   }

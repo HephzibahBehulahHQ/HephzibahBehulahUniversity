@@ -6,6 +6,14 @@ Start with the active [master goal](MASTER-GOAL.md). The campus is live through 
 
 Start with [the owner rules](../AGENTS.md). Follow [PR #2](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/pull/2) from `codex/ee101-classroom-pilot` based on `4e69d5cc497903b6e21d506b4629f30d3d2c4cf8`. Verify main and the deployment independently. The owner has requested incremental releases.
 
+## Electrical Foundations
+
+All 16 EE101 routes now have authored self-study materials. Modules 1, 3 and 4 use [foundations.js](../proposal/foundations.js). Module 2 retains its divider, film and existing JSON format. These files are local practice records. There is no enrolment, submission, review decision or credential attached to them.
+
+Check the six independent cases in [check-campus.cjs](../scripts/check-campus.cjs). At 6 V, 2 and 4 kΩ yield 3 and 1.5 mA. At 6 V, the 1 and 2 kΩ pair draws 2 mA in series and 9 mA in parallel. For the fictional meter, 3.32 V includes the 10/3 V reference within the specified limits and 3.20 V excludes it. The comparison is a bounded-error exercise, not a full uncertainty analysis.
+
+Pending for EE101 are independent subject and accessibility review, additional teaching films, assessed evidence and product interoperability. Keep accounts separate from the public curriculum.
+
 ## What works
 
 - The [animated entrance](../proposal/assets/pilot-landing.jpg) leads into the catalogue, EE101 and the film library. A pause control and reduced motion preference stop the background animation.
@@ -36,6 +44,6 @@ The browser checks used in-memory routes with the branch assets. The campus brow
 
 ## Deployment and next work
 
-The configured host is [University](https://hephzibahbehulahuniversity.hephzibahbehulah.com/). It returned a GitHub Pages 404 before release. The owner made this repository public. Use the dedicated `gh-pages` branch and preserve the root CNAME and .nojekyll files. Use `node scripts/build-campus.cjs` in a clean checkout and publish only the contents of `public-campus` alongside those two files. The output is an allowlist of 35 public files. Validate the public entrance, lesson deep link and media before recording a successful launch.
+The configured host is [University](https://hephzibahbehulahuniversity.hephzibahbehulah.com/). It returned a GitHub Pages 404 before release. The owner made this repository public. Use the dedicated `gh-pages` branch and preserve the root CNAME and .nojekyll files. Use `node scripts/build-campus.cjs` in a clean checkout and publish only the contents of `public-campus` alongside those two files. The output is an allowlist of 36 public files. Validate the public entrance, lesson deep link and media before recording a successful launch.
 
 The next infrastructure milestone needs private student accounts and server-side record isolation. Follow the [learning record contract](ACCOUNT-AND-LEARNING-RECORDS.md). Test with two isolated users before accepting real data. Then maintain the verified YouTube playlists, complete Electrical Foundations, add product labs and establish reviewed assessment, progress and certificates before faculty expansion. Never substitute practice feedback for a grade.
