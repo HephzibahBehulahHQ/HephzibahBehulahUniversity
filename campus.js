@@ -191,6 +191,7 @@ function courseStart(c){
  <p>16 lessons · 4 module assessments · 1 sensor challenge</p>
  <a class="cta" href="#/lesson/EE101/EE101-M1-L1">Start course →</a>
  <a class="ee-link" href="#/workshop/EE101">Learn AdigunSimulator →</a>
+ <a class="ee-link" href="#/portfolio/EE101">Build a portfolio on this device →</a>
  <a class="ee-link" href="#/assignment/EE101">Prepare the independent assignment →</a>
  </section>`;
 }
@@ -337,6 +338,7 @@ else if(type==='assessment'&&id==='EE101'){
  if(i<0)return missing();
  html=ModuleStudy.assessment(c,i);
 }
+else if(type==='portfolio'&&id==='EE101')html=EE101Portfolio.layout();
 else if(type==='assignment'&&id==='EE101')html=EELoadCase.layout();
 else if(type==='practice'&&id==='EE101')html=SensorPractice.layout();
 else if(type==='dashboard'){html=crumbs([['My study space']])+heading('MY STUDY SPACE','Continue learning','Open a lesson, run a calculation or pick up your saved work.')+`<div class="grid">
@@ -372,6 +374,7 @@ if(type==='lesson'&&id==='EE101'){
  app.querySelector('.lesson h1').insertAdjacentHTML('afterend',ModuleStudy.notes(c.modules[i],i));
 }
 if(type==='practice'&&id==='EE101')SensorPractice.mount();
+if(type==='portfolio'&&id==='EE101')EE101Portfolio.mount();
 if(type==='assignment'&&id==='EE101')EELoadCase.mount();
 if(type==='verify')CertificateCheck.mount();
 if(type==='lesson'&&id==='EE101'&&/^EE101-M2-L[1-4]$/.test(sub)) EE101.mount(Number(sub.slice(-1))-1);
