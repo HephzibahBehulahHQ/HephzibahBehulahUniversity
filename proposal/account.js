@@ -678,22 +678,22 @@ window.CertificateCheck=CertificateCheck;
     else el('get-receipt').onclick=()=>download({activity,attempt:data.attempt,submittedAt:data.submittedAt,receipt:data.receipt,evidence},activity+'-receipt-'+data.attempt+'.json');
     el('latest').onclick=()=>run(send=>receipts(send));
     el('case-back').onclick=()=>{stage='files';show();cloud()};
-    const file=el('case-file'),review=el('case-review');
+    const file=el('case-file'),preview=el('case-review');
     file.onchange=async()=>{
-      const selected=file.files[0];review.replaceChildren();if(!selected)return;
+      const selected=file.files[0];preview.replaceChildren();if(!selected)return;
       const active=()=>file.isConnected&&file.files[0]===selected&&stage==='receipt'&&!request;
       let payload;
       try{payload=await open(selected)}catch{if(active())note('Choose a valid loaded divider draft.');return}
       if(!active())return;
       [...fields.map((f,i)=>f+' · '+payload.answers[i]),payload.reason].forEach(value=>{
-        const row=document.createElement('p');row.textContent=value;review.append(row);
+        const row=document.createElement('p');row.textContent=value;preview.append(row);
       });
       const button=document.createElement('button');button.textContent='Submit attempt '+attempt;
       button.onclick=()=>{
         if(!active()||!button.isConnected||!confirm('Submit EE101 attempt '+attempt+' for '+address+' to the University? Earlier attempts will remain on record.'))return;
         run(send=>receipts(send,{action:'submit',attempt,evidence:payload}));
       };
-      review.append(button);note('Review this file. Nothing has been submitted yet.');
+      preview.append(button);note('Review this file. Nothing has been submitted yet.');
     };
     note(empty?'Ready to review a draft.':'Latest receipt confirmed.');
     panel.querySelector('h3').focus();dialog.scrollTop=0;
