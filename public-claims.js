@@ -64,6 +64,49 @@ window.PublicClaimsStudy = (() => {
     ['source','Source and version','Identify the bulletin and the ledger version. Include the definition of a timely reply.'],
     ['cause','Causal caveat','What can’t this ledger tell you about the new rota? What comparison would help?']
   ];
+  const decision = `<section class="read" aria-labelledby="pclaim-decision-title">
+    <h2 id="pclaim-decision-title">Should we print it?</h2>
+    <p>Optional, ungraded practice. Tola is editing a fictional council bulletin. It credits the new rota with raising the timely share by 25%. Check Ledger B, version 1. In May, 36 of 60 booking enquiries received timely first replies. In June, 45 of 90 did.</p>
+    <form class="ai-form" id="pclaim-decision" novalidate>
+      <p id="pclaim-units">Compare June with May. Enter numbers with a minus sign for a fall. Round only the final changes to one decimal place. Whole numbers are fine.</p>
+      <label>Change in the count of timely replies (%)<input type="text" name="count" style="display:block;width:100%;box-sizing:border-box" maxlength="24" autocomplete="off" aria-describedby="pclaim-units"></label>
+      <label>Change in the timely share (percentage points)<input type="text" name="share" style="display:block;width:100%;box-sizing:border-box" maxlength="24" autocomplete="off" aria-describedby="pclaim-units"></label>
+      ${choices('print','What should Tola do?',['Print the claim as written','Revise the claim before printing'])}
+      <button>Check my decision</button>
+      <p role="status" id="pclaim-decision-result"></p>
+    </form>
+  </section>`;
+
+  function mountDecision(form) {
+    const feedback = form.querySelector('#pclaim-decision-result');
+    const {count,share} = form.elements;
+    const print = form.elements['pclaim-print'];
+    // Keep the units distinct. Round ties away from zero for both signs.
+    function rounded(input, unit) {
+      const raw = input.value.trim().replace(/^−/,'-').replace(unit,'').trim();
+      if (!/^[+-]?\d+(?:[.,]\d{1,6})?$/.test(raw)) return null;
+      const n = Number(raw.replace(',','.'));
+      return Math.sign(n)*Math.round(Math.abs(n)*10)/10;
+    }
+    function retry(control, hint) {
+      feedback.textContent = hint+' Try again.';
+      control.focus();
+    }
+    form.oninput = () => { feedback.textContent = ''; };
+    form.onsubmit = event => {
+      event.preventDefault();
+      const growth = rounded(count,/%$/);
+      const points = rounded(share,/(?:pp|percentage points)$/i);
+      if (growth===null) return retry(count,'Enter the count change as a number, optionally followed by %.');
+      if (growth!==25) return retry(count,'The count rose by nine replies. Divide nine by May’s 36 and multiply by 100.');
+      if (points===null) return retry(share,'Use a signed number for percentage points. Leave off the % sign.');
+      if (points!==-10) return retry(share,'Divide each timely count by that month’s total. Subtract May’s percentage from June’s. A fall needs a minus sign.');
+      if (!print.value) return retry(print[0],'Choose whether to print the original claim.');
+      if (print.value==='0') return retry(print[0],'The 25% belongs to the count. Does the bulletin describe that quantity? Can the ledger isolate the effect of the rota?');
+      feedback.textContent = 'Revise the claim. The count rose by (45 − 36) ÷ 36 × 100 = 25%. May’s share was 36 ÷ 60 = 60%. June’s was 45 ÷ 90 = 50%. The change was 50% − 60% = −10 percentage points. The ledger cannot tell us what would have happened without the new rota. Write a corrected headline in your notebook.';
+    };
+  }
+
   // The campus renders after(1) beside both reading and classroom layouts.
   const notebook = '<section class="read" aria-labelledby="pclaim-notebook-title">'+
     '<h2 id="pclaim-notebook-title">Your evidence notebook</h2>'+
@@ -118,7 +161,7 @@ window.PublicClaimsStudy = (() => {
 
   function after(i) {
     const next = ['','Recalculate the bulletin','Test six public statements','Check your reasoning','Review the headline'];
-    return (i===1?notebook:'')+'<div class="read">'+(i>1?link(i-1,'Previous lesson'):'')+link(i===4?1:i+1,next[i])+'</div>';
+    return (i===1?decision+notebook:'')+'<div class="read">'+(i>1?link(i-1,'Previous lesson'):'')+link(i===4?1:i+1,next[i])+'</div>';
   }
 
   function report(panel, title, lines, guidance, file, note) {
@@ -142,6 +185,8 @@ window.PublicClaimsStudy = (() => {
   }
 
   function mount() {
+    const editor = document.querySelector('#pclaim-decision');
+    if (editor) mountDecision(editor);
     const panel = document.querySelector('#pclaim-notebook');
     if (panel) mountNotebook(panel);
     const lab = document.querySelector('#pclaim-lab');
