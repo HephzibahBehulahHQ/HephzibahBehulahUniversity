@@ -585,6 +585,21 @@ window.CertificateCheck=CertificateCheck;
       }
       para(block,entry.feedback);el('review-log').append(block);
     }
+    if(data.role==='learner'){
+      const copy=document.createElement('div');
+      copy.innerHTML='<h4>Revise your work</h4>'+
+        '<p id="review-copy-help">Use a private device. This copy contains your four answers and working from this attempt. It stays on your device after sign-out. Keep your receipt separately.</p>'+
+        '<button type="button" id="review-copy" aria-describedby="review-copy-help">Download editable copy</button>'+
+        '<p id="review-copy-status" role="status"></p>'+
+        '<p>After signing out, choose Prepare the independent assignment in EE101, then Open draft. Edit your working and download a new draft. To submit it as a new attempt, return to EE101 submission receipts and confirm separately. Revising a draft leaves this review and any appeal unchanged.</p>';
+      el('review-log').after(copy);
+      const button=el('review-copy');
+      button.onclick=()=>{
+        if(!button.isConnected||request||stage!=='review'||!dialog.open||Date.now()>=expiresAt)return;
+        EELoadCase.download({activity:EELoadCase.activity,evidence},'EE101-load-v1-editable.json');
+        el('review-copy-status').textContent='Download requested. Check your device for EE101-load-v1-editable.json. Nothing was submitted.';
+      };
+    }
     const controls=el('review-choices');
     const scoring=data.actions.some(a=>a==='mark'||a==='resolve');
     if(scoring){
@@ -663,22 +678,22 @@ window.CertificateCheck=CertificateCheck;
     else el('get-receipt').onclick=()=>download({activity,attempt:data.attempt,submittedAt:data.submittedAt,receipt:data.receipt,evidence},activity+'-receipt-'+data.attempt+'.json');
     el('latest').onclick=()=>run(send=>receipts(send));
     el('case-back').onclick=()=>{stage='files';show();cloud()};
-    const file=el('case-file'),review=el('case-review');
+    const file=el('case-file'),preview=el('case-review');
     file.onchange=async()=>{
-      const selected=file.files[0];review.replaceChildren();if(!selected)return;
+      const selected=file.files[0];preview.replaceChildren();if(!selected)return;
       const active=()=>file.isConnected&&file.files[0]===selected&&stage==='receipt'&&!request;
       let payload;
       try{payload=await open(selected)}catch{if(active())note('Choose a valid loaded divider draft.');return}
       if(!active())return;
       [...fields.map((f,i)=>f+' · '+payload.answers[i]),payload.reason].forEach(value=>{
-        const row=document.createElement('p');row.textContent=value;review.append(row);
+        const row=document.createElement('p');row.textContent=value;preview.append(row);
       });
       const button=document.createElement('button');button.textContent='Submit attempt '+attempt;
       button.onclick=()=>{
         if(!active()||!button.isConnected||!confirm('Submit EE101 attempt '+attempt+' for '+address+' to the University? Earlier attempts will remain on record.'))return;
         run(send=>receipts(send,{action:'submit',attempt,evidence:payload}));
       };
-      review.append(button);note('Review this file. Nothing has been submitted yet.');
+      preview.append(button);note('Review this file. Nothing has been submitted yet.');
     };
     note(empty?'Ready to review a draft.':'Latest receipt confirmed.');
     panel.querySelector('h3').focus();dialog.scrollTop=0;
