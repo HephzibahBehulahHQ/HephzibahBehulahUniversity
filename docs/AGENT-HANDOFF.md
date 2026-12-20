@@ -1,5 +1,11 @@
 # University handoff
 
+## Three further study paths · codex/hbu-automation-media-policy
+
+Pages 50646947691 published #124. The public catalogue showed 17 available courses and all 1,098 routes passed at 320 and 1440 pixels. #123 adds offline EE101 checks. The Node run used the three inputs from b277f98 in memory and passed 108 combinations and six invalid imports. Live account isolation, approved enrolment, independent review and certificate issuance remain outstanding.
+
+EE103, EV105 and PO203 now have 12 modules with 48 lessons and 12 formative assessments. Test the screen simulation, fictional media plan and policy exercises via each module's check script. Run check-faculty-paths.cjs for all 304 non-EE101 lessons and check-catalogue.cjs for 20 paths including EE101. See the integration PR for deployment results. Exports are for personal study. Native project evidence, external subject and rights review, film production and measured workload are pending. AI201 and PO104 are next in the integration queue.
+
 ## Four study paths and searchable courses · codex/hbu-study-catalogue
 
 Menu #115 was verified on both live entrances, Pages run 50646011265. Preserve gate.js?v=111 and its aria-current styles. Check scripts/check-campus-menu.cjs.
