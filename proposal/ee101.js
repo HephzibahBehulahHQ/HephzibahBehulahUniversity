@@ -63,7 +63,7 @@
 
   function intro() {
     return `<div class="ee-intro">
-      <video id="ee-film" controls playsinline preload="metadata" poster="assets/divider.png"
+      <video id="ee-film" controls playsinline preload="metadata" poster="assets/divider.png?v=6"
              aria-label="Why not 2.5 volts? Silent animated explanation">
         <source src="films/divider.mp4" type="video/mp4">
         <track kind="captions" label="English" srclang="en" src="films/divider.vtt">
