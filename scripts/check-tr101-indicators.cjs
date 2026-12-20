@@ -22,8 +22,9 @@ async function verifyTRIndicators(t) {
     stream.setEncoding('utf8');
     for await (const chunk of stream) content += chunk;
     check(content.includes('US Bureau of Labor Statistics · CPS definitions') && content.includes('No credit') &&
-      content.includes('TR101-M4-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
-    check(content.includes('Attempt 2') && content.includes('Previous score '+(name==='assessment'?'4/5':'5/6')), 'Attempt record');
+      content.includes('TR101-M4-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'7/7':'6/6'), 'Record metadata');
+    check(content.includes('Attempt 2') && content.includes('Previous score '+(name==='assessment'?'4/7':'5/6')), 'Attempt record');
+    if(name==='assessment') check(['31 May 2026','2 June 2026','Higher receipts alone','Model revision','$196.36','What if the May index'].every(x=>content.includes(x)),'Portfolio record');
     if(name==='assessment') check(content.includes('Worked answer') && content.includes('April unemployment was 10% and May was 4%. The employment share stayed at 72%.') && content.includes('Unscored market brief'), 'Record evidence');
   };
   for (const width of [320,1440]) {
@@ -54,21 +55,32 @@ async function verifyTRIndicators(t) {
     check((await feedback()).includes('6/6'),'Practice revision');
     await save('practice');
     await go('Take the indicators assessment',4);
+    const stallText=await t.innerText('#trd-study');
+    check(stallText.includes('31 May 2026') && stallText.includes('2 June 2026') && !stallText.includes('$196.36'),'Dated records without solution');
     await fill([2,0,2,2,0]);
+    await t.fill('#trd-study textarea','Check both records.');
+    await submit();
+    check(!await feedback(),'Require both transfer choices');
+    await pick(5,2);
+    await pick(6,1);
     await t.fill('#trd-study textarea','   ');
     await submit();
     check(!await feedback(),'Whitespace note');
-    const note='April unemployment was 10% and May was 4%. The employment share stayed at 72%.';
+    const note='April unemployment was 10% and May was 4%. The employment share stayed at 72%. Higher receipts alone cannot establish demand growth.';
     await t.fill('#trd-study textarea',note);
     await submit();
-    check((await feedback()).includes('4/5') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Both totals'),'Assessment explanation');
+    check((await feedback()).includes('4/7') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Both totals'),'Assessment explanation');
     await fit();
+    const review=await feedback();
+    const revised=90*2.4*100/110;
+    check(review.includes('$216 × 100 ÷ 108 = $200') && review.includes('unchanged downward-sloping demand curve') &&
+      review.includes('$'+revised.toFixed(2)) && review.includes(((1-revised/200)*100).toFixed(2)+'%'),'Transfer explanations and sensitivity');
     await t.click('#trd-retry');
     check(!await feedback() && await t.locator('#trd-study input:checked').count()===0,'Clear choices');
     check(await t.inputValue('#trd-study textarea')===note,'Keep market brief');
-    await fill([2,0,1,2,0]);
+    await fill([2,0,1,2,0,1,0]);
     await submit();
-    check((await feedback()).includes('5/5') && (await feedback()).includes('unscored'),'Assessment retry');
+    check((await feedback()).includes('7/7') && (await feedback()).includes('unscored'),'Assessment retry');
     await save('assessment');
     await t.fill('#trd-study textarea',note+' Revised.');
     check(!await feedback(),'Stale download after edit');
