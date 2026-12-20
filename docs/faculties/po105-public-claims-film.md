@@ -2,7 +2,11 @@
 
 **Narrated review export · Hold both releases**
 
-On 20 December 2026 the Codex coordinator checked a private render from the #174 renderer at bd60c46d0ece5097f704a21f393b0c28e1e8b208. The review files are PO105-M4-L1-narrated-review.mp4, PO105-M4-L1-review.vtt and PO105-M4-L1-transcript.txt. Use only that narrated version for this record. The MP4 has 102,132,976 bytes and SHA-256 `0CE52C1AFDB3E42D74E4F48301102F6E63F027FCB102E2C736F8F02F4BABF06D`.
+Use **PO105-M4-L1-legibility-review.mp4** for further review. This private #184 render (ce0683abe8b2ee600544c6013ad14212bd488f93) supersedes the first narrated file. SHA-256 `048EF344B47883CF39A382716C65878F2B34EBB5E34F00E34694D77BF1ED5C22`, 102,136,873 bytes. On 20 December 2026 the Codex coordinator verified the production logo, 2,260 lettering positions, 10,800 frames, the same 66 takes and six pauses, 360.021 s muxed duration and decoded audio peak 0.850. Eighteen decoded samples at 03:11–03:19, 05:40–05:44 and 05:50–05:54 show the sleeve clearing the readout in scenes 39, 40, 69 and 71. The first file had partially obscured lettering. A second agent sampled 100 seconds of the first audio mix. Check the pronunciation of “rota” at 00:20 and the question inflection at 00:25 in the required full listen. Landscape and portrait covers with the fictional case label are private review assets. Neither destination has a published video for this lesson.
+
+### Prior export for comparison
+
+On 20 December 2026 the Codex coordinator checked a private render from the #174 renderer at bd60c46d0ece5097f704a21f393b0c28e1e8b208. The review files are PO105-M4-L1-narrated-review.mp4, PO105-M4-L1-review.vtt and PO105-M4-L1-transcript.txt. Keep its visual checks separate from the replacement. The MP4 has 102,132,976 bytes and SHA-256 `0CE52C1AFDB3E42D74E4F48301102F6E63F027FCB102E2C736F8F02F4BABF06D`.
 
 The picture runs for 360 seconds at 1080 × 1920, 30 fps, 10,800 frames. With mono AAC at 24 kHz the file measures 360.021 seconds. Decoded signal checks detected speech energy in all 66 narrated intervals and quiet in all six thinking pauses. Peak amplitude was 0.850. The synthetic English teacher uses Kokoro-82M af_heart. Cue 12 received peak control. Cues 30 and 67 were regenerated to fit without cutting words. The measurements do not establish intelligibility. A complete human listen and sign-off remain open.
 
