@@ -28,6 +28,17 @@
       <g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M92 16V35m0 40V119m0 40V187H262V159M92 96H262V108M262 134l-18 -24"/><rect x="81" y="35" width="22" height="40"/><rect x="81" y="119" width="22" height="40"/><rect x="251" y="134" width="22" height="25"/></g>
       <g fill="currentColor"><circle cx="92" cy="96" r="4"/><text x="44" y="19">+9 V</text><text x="30" y="60">3 kΩ</text><text x="30" y="145">6 kΩ</text><text x="48" y="192">0 V</text><text x="125" y="88">Output</text><text x="282" y="143">Sensor</text><text x="282" y="161">6 kΩ</text></g></svg>
       <p>Use exact values for this virtual circuit. Enter numbers without units. A comma or decimal point works.</p></div>
+      <section class="ee-panel" aria-labelledby="sensor-resume">
+        <h2 id="sensor-resume">Continue a saved attempt</h2>
+        <p>Use Download draft below to save unfinished answers and your explanation on your device. Reopen the JSON file here after a break. The text report is for reading only.</p>
+        <label class="ee-import">Preview a sensor draft<input type="file" id="sensor-file" accept=".json,application/json"></label>
+        <p role="status" id="sensor-preview"></p>
+        <div id="sensor-choice" hidden>
+          <p>Replace your current answers and explanation? Download your current draft first if you need both.</p>
+          <button type="button" id="sensor-apply">Replace with this draft</button>
+          <button type="button" id="sensor-cancel">Keep current work</button>
+        </div>
+      </section>
       <form id="assessment">${questions.map(([topic,prompt,unit],i)=>`<section class="ee-panel"><h2>0${i+1} · ${topic}</h2><label for="q${i}">${prompt} Answer in ${unit}.</label>
       <input id="q${i}" maxlength="24" inputmode="decimal" autocomplete="off" aria-describedby="reason${i}"><p id="reason${i}"></p><a class="ee-link" href="#/lesson/EE101/EE101-M${i+1}-L2">Revisit worked case →</a></section>`).join('')}
       <section class="ee-panel pilot">
@@ -37,9 +48,10 @@
         <small id="sensor-help">Try this before checking your answers. Only the four numbers count toward your score. The downloaded report includes your latest explanation. Leave personal details out.</small>
         <details id="sensor-example" class="ee-details" hidden><summary>Compare with one worked explanation</summary><p>${example}</p></details>
       </section>
-      <div class="ee-actions"><button class="ee-primary">Check answers</button><button type="button" id="report">Download practice report</button><button type="reset">Start again</button></div>
+      <div class="ee-actions"><button class="ee-primary">Check answers</button><button type="button" id="report">Download practice report</button><button type="button" id="sensor-save">Download draft</button><button type="reset">Start again</button></div>
       <p role="status" id="score" tabindex="-1"></p>
-      <p>This exercise stays in this tab until you refresh or close it. Download a copy for your own review. Practice results carry no academic credit.</p></form>
+      <p role="status" id="sensor-download"></p>
+      <p>Refreshing or closing this tab clears unsaved work. This practice stays on your device and carries no academic credit.</p></form>
       <p>The independent assignment uses a different circuit and a separate draft. Your practice answers stay here.</p>
       <a class="ee-link" href="#/assignment/EE101">Prepare the independent assignment →</a>`;
   }
@@ -72,6 +84,62 @@
       input.value=entry.answer;
       input.oninput=()=>{entry.answer=input.value;entry.checked=false;refresh()};
     });
+    const el=id=>document.getElementById('sensor-'+id);
+    const format='EE101-sensor-v1';
+    let pending=null, revision=0;
+    function clearDraft(){
+      revision++;
+      pending=null;
+      el('choice').hidden=true;
+      el('preview').textContent='';
+      el('download').textContent='';
+    }
+    const valid=d=>d && d.format===format && Object.keys(d).length===3 &&
+      Array.isArray(d.answers) && d.answers.length===questions.length &&
+      d.answers.every(s=>typeof s==='string' && s.length<=24 && !/[\r\n\0]/.test(s)) &&
+      typeof d.explanation==='string' && d.explanation.length<=1200 && !/[\r\0]/.test(d.explanation);
+    form.addEventListener('input',clearDraft);
+    el('save').onclick=()=>{
+      const draft={format,answers:entries.map(x=>x.answer),explanation:interpretation};
+      if(!valid(draft)){el('download').textContent='Check your entries for unsupported characters.';return}
+      const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));
+      const link=document.createElement('a');
+      link.href=url;link.download='EE101-sensor-draft.json';link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      el('download').textContent='Download requested. Check your device for EE101-sensor-draft.json.';
+    };
+    el('file').onchange=async e=>{
+      const file=e.target.files[0];e.target.value='';
+      clearDraft();
+      const token=revision;
+      try{
+        if(!file || file.size>16384 || !/\.json$/i.test(file.name))throw Error();
+        const d=JSON.parse(await file.text());
+        if(token!==revision || !form.isConnected)return;
+        if(!valid(d))throw Error();
+        pending=d;
+        el('preview').textContent='Sensor draft · '+d.answers.filter(x=>x.trim()).length+
+          ' of 4 answers · '+(d.explanation.trim()?'Includes an explanation.':'No explanation yet.');
+        el('choice').hidden=false;
+      }catch{
+        if(token===revision && form.isConnected)el('preview').textContent='Choose an EE101 sensor draft in JSON format. Your work is unchanged.';
+      }
+    };
+    el('cancel').onclick=()=>{
+      clearDraft();el('preview').textContent='Your work is unchanged.';el('file').focus();
+    };
+    el('apply').onclick=()=>{
+      if(!pending)return;
+      entries.forEach((entry,i)=>{
+        entry.answer=pending.answers[i];entry.checked=false;
+        form.querySelector('#q'+i).value=entry.answer;
+      });
+      interpretation=pending.explanation;field.value=interpretation;
+      clearDraft();refresh();
+      el('preview').textContent='Draft opened. Check your answers again to refresh your report.';
+      const blank=entries.findIndex(x=>!x.answer.trim());
+      form.querySelector('#q'+Math.max(0,blank)).focus();
+    };
     form.onsubmit=e=>{
       e.preventDefault();
       entries.forEach(entry=>entry.checked=!!entry.answer.trim());
@@ -82,7 +150,7 @@
     };
     form.onreset=e=>{
       if(!confirm('Clear your four practice answers and explanation?')){e.preventDefault();return}
-      interpretation='';
+      clearDraft();interpretation='';
       entries.forEach(entry=>{entry.checked=false;entry.answer=''});refresh();
     };
     report.onclick=()=>{
