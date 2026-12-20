@@ -90,16 +90,25 @@ module.exports=async function verifyEE101Summary(page){
   await refresh('held','Appeal recorded','On hold · Issued');
   await refresh('resolved','Appeal resolved','No EE101 certificate on record');
   await refresh('revoked','Revoked · Issued');
+  await page.context().setOffline(true);
+  try{
+    calls.length=0;
+    await loc('summary-refresh').click();
+    assert((await page.locator('#member output').innerText()).includes('Offline.')&&!calls.length,'offline read');
+    assert(!(await panel.innerText()).includes('Revoked · Issued'),'stale offline status');
+  }finally{await page.context().setOffline(false)}
   await refresh('staff','Unavailable. Refresh to check again.');
   assert(!(await panel.innerText()).includes('Feedback released'),'staff history');
   await refresh('failure','Feedback released','Unavailable. Refresh to check again.');
   assert(!(await panel.innerText()).includes('No EE101 certificate on record'),'failure reported as missing');
   mode='delay';
   await loc('summary-refresh').click();
-  await started;
+  await Promise.race([started,page.waitForTimeout(5000).then(()=>{throw Error('Missing delayed feedback request')})]);
   await page.keyboard.press('Escape');
   await panel.locator('h3').waitFor({state:'detached'});
   mode='empty';
+  // Advance only this isolated page past the existing 60-second request cooldown.
+  await page.clock.setFixedTime(new Date(await page.evaluate(()=>Date.now()+65000)));
   await login('second@example.invalid');
   release();
   await verify('No saved checklist','No submitted attempts');
