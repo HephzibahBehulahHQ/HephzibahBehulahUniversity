@@ -29,6 +29,7 @@ window.NeedsStudy = (() => {
   ];
   const trial = 'A separate trial moves a rehearsal to create six quiet places. Five readers arrive together. Two people lose rehearsal access. What would you recommend?';
   const actions = ['Keep the change because one quiet seat is spare.', 'Restore the previous layout and compare other times with the supervisor.', 'Count the spare reading seat as a rehearsal place.'];
+  const carry = 'Seven readers arrive together. Six quiet seats are free and nobody is waiting. How many wait? What would you check about rehearsal access at the same time? Write a recommendation and name one assumption you would test.';
   function arrivalLab() {
     return '<section class="ai-form"><h2>One rush or two waves?</h2>'+
       '<p>Suppose eight adults each request one quiet seat. These are invented arrival patterns. The cards record priorities only. Predict how many people are waiting immediately after the last arrival in each case. Count seats free just before the last group arrives. Nobody was already waiting.</p>'+
@@ -118,7 +119,7 @@ window.NeedsStudy = (() => {
   function after(i) {
     const next = ['','Check the room plan','Sort the service claims','Take the needs assessment','Return to the study hall'];
     return '<div class="read">' + (i===1 ? '' : link(i-1,'Previous lesson')) +
-      link(i===4 ? 1 : i+1, next[i]) + '</div>';
+      link(i===4 ? 1 : i+1, next[i]) + (i===4 ? '<div role="navigation" aria-label="Resume the needs study"><p>Save your answers before leaving. If you came directly from Lesson 1, continue the worked case here.</p>' + link(2,'Return to Lesson 2 · Check the room plan') + '</div>' : '') + '</div>';
   }
   function save(name, lines) {
     const a = document.createElement('a');
@@ -146,7 +147,12 @@ window.NeedsStudy = (() => {
           'No reader waits, but two people lose rehearsal access. A reading seat cannot replace rehearsal space. Restore the layout and compare unmet requests for both groups at matching times before trying a different schedule.');
         lines.push('The cards cannot tell us which arrival pattern occurred. Write down the assumption you would check. Which two cases have the same queue but different capacity? Change an answer to try again.');
         const title='Arrival comparison · Attempt '+(++attempt);
-        review.innerHTML='<h3 tabindex="-1"></h3><ol></ol><button type="button">Download my comparison</button>';
+        review.innerHTML='<h3 tabindex="-1"></h3><ol></ol>'+
+          '<h3>Try a new arrival pattern</h3><p>'+carry+'</p>'+
+          '<p>Download the comparison and this question before leaving. Keep your recommendation in your own notes. In Lesson 4, check question 2 and include your recommendation in the service proposal. Your answers do not carry over automatically.</p>'+
+          '<button type="button">Download my comparison</button>'+
+          '<div role="navigation" aria-label="Continue the needs study">'+link(2,'Continue to Lesson 2 · Worked case')+
+          link(4,'Jump to Lesson 4 · Needs assessment')+'</div>';
         const heading=review.querySelector('h3');
         heading.textContent=title;
         for(const line of lines){
@@ -156,7 +162,7 @@ window.NeedsStudy = (() => {
         }
         review.querySelector('button').onclick=()=>save('arrivals',[
           'Hephzibah Behulah University · EV104-M2-L1 · Fictional estimates · No credit',title,
-          'Eight readers each request one seat. Count the queue immediately after the final arrival.',...lines
+          'Eight readers each request one seat. Count the queue immediately after the final arrival.',...lines, 'EV104-M2-L4 · Question 2 and service proposal', carry
         ]);
         heading.focus();
       };
