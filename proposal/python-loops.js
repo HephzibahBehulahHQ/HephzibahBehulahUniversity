@@ -28,10 +28,12 @@ window.PythonLoops = (() => {
     ["If total resets to zero at the start of every turn, what survives?",["2","3","0"],0,"The final turn starts over and counts only the last sixteen badges."],
     ["Where should a single final print go?",["Inside the waiting branch","Inside the qualifying branch","After the loop at the loop header’s indentation"],2,"Dedenting to the header level puts the statement outside the loop."]
   ];
+  const transfer="A policy change lets teams combine leftovers. For trays of 8, 3 and 16, would the two policies produce different totals? Design another three-tray input that distinguishes them. Explain what the running total represents after each turn.";
+  const explanation="Both policies yield three packs for the original trays. Try 7, 1 and 8. Separate teams yield one pack while pooling yields two. After each turn the separate-team total equals the sum of full packs from all trays processed so far. The next update preserves that statement because it adds only the new tray’s complete packs.";
   const assessment='<h1>Audit the team count</h1><div class="read"><p>'+scenario+'</p>' + 
     '<p>Use fictional numbers only. This self-check awards no credit. Download your answers for private review before leaving. Editing clears the result.</p>'+
     '<form class="ai-form" id="py-loops-test">'+questions.map(([q,options],i)=>'<fieldset><legend>'+q+'</legend>'+options.map((a,j)=>'<label><input required type="radio" name="loopsq'+i+'" value="'+j+'"> '+a+'</label>').join('')+'</fieldset>').join('')+
-    '<label>Trace each running total. Explain the threshold, state the ownership rule and cite the example or reading.<textarea required rows="5" maxlength="1600"></textarea></label><button>Check my answers</button></form><section class="ai-form" id="py-loops-feedback"></section></div>';
+    '<h2>Apply the rule to a new case</h2><p>'+transfer+'</p><label>Include your reasoning for the new case in this unscored note. Trace each running total. Explain the threshold, state the ownership rule and cite the example or reading.<textarea required rows="5" maxlength="1600"></textarea></label><button>Check my answers</button></form><section class="ai-form" id="py-loops-feedback"></section></div>';
   function layout(i){return [intro,worked,practice,assessment][i-1]}
 
 
@@ -102,6 +104,7 @@ window.PythonLoops = (() => {
           if(ok)score++;
           return q+' You chose '+opts[choice]+'. '+(ok?'Correct. ':'Review. Answer — '+opts[key]+'. ')+why;
         });
+        lines.push(transfer,'Compare your reasoning. '+explanation);
         lines.push('Only the five choices are scored. Check your note for the totals 1, 1, 3, an inclusive comparison, separate teams and a source. Edit any answer and check again to retry.');
         show(feedback,score+'/5 · Self-check',[scenario,...lines],'answers','Unscored working\n'+note.value);
       };
