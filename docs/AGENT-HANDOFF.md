@@ -1,5 +1,13 @@
 # University handoff
 
+## codex/hbu-evaluation-paths · Assessing evidence in four settings
+
+#265 passed live on Pages run 50687155105 at 320 and 1440 pixels. Both entrances served that version. The live catalogue had 39 four-module paths. This increment connects TR204 (#266), EE204 (#267), EV204 (#268) and AI203. #269 restores paragraph breaks in EE203 comparison exports.
+
+Run node scripts/check-evaluation-paths.cjs using Node 26, Playwright Core, PRODUCT_TEST_CHROMIUM and CAMPUS_BASE_URL. Verify the 64 routes, 323 experiment settings, downloads and EE203 comparison paragraphs. Recount live paths after deployment. Independent subject and accessibility reviews remain open. No channel, enrolment or credential changes.
+
+AI203 uses invented frozen predictions. It reproduces evaluation only. Keep the audit separate from development. Learners can inspect and export a self-contained CommonJS experiment without sending personal data.
+
 ## codex/hbu-investigation-paths · Investigation and evidence
 
 #260 passed live at both widths on Pages run 50685908403. This release connects #261 EE203, #262 TR203, #263 AI202 and #264 EV203. Run node scripts/check-investigation-paths.cjs with Node 26, Playwright Core, PRODUCT_TEST_CHROMIUM and CAMPUS_BASE_URL. Check all 64 routes and 343 SQLite results. Confirm both public entries and count open paths after deployment.
