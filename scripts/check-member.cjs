@@ -1,6 +1,6 @@
 async function verifyMember(t){
  const calls=[];
- let record=null,mode='ok';
+ let progress=null,record=null,mode='ok';
  await t.route('https://*.supabase.co/**',async route=>{
   const req=route.request(),path=new URL(req.url()).pathname;
   const body=req.postDataJSON()||{};
@@ -10,6 +10,14 @@ async function verifyMember(t){
   if(path.endsWith('/verify'))return send({access_token:'fixture',expires_in:900});
   if(path.endsWith('/logout'))return send({});
   if(mode==='inactive')return send({status:'inactive'},403);
+  if(body.action==='progress'){
+   if(body.course!=='EE101')return send({},400);
+   if(body.reviewed){
+    if(mode==='conflict'||body.revision!==(progress?.revision||0))return send({status:'conflict'},409);
+    progress={status:'ok',reviewed:body.reviewed,revision:body.revision+1,savedAt:new Date().toISOString()};
+   }
+   return send(progress||{status:'empty'});
+  }
   if(body.action==='save'){
    if(body.revision!==0||mode==='conflict')return send({status:'conflict'},409);
    record={status:'ok',document:body.document,revision:1,savedAt:new Date().toISOString()};
@@ -31,7 +39,26 @@ async function verifyMember(t){
  if(!await loc('#send').isDisabled())throw Error('resend');
  await loc('form button').last().click();
  await wait('No cloud copy');
- t.on('dialog',d=>d.accept());
+ await loc('#progress').click();await wait('No progress saved');
+ if(await loc('#modules input').count()!==16)throw Error('lesson count');
+ await loc('#modules input').first().check();
+ await wait('Unsaved changes');
+ t.once('dialog',d=>d.dismiss());await t.keyboard.press('Escape');
+ if(!await loc('#modules input').first().isChecked())throw Error('dismiss');
+ await t.context().setOffline(true);await loc('#save-progress').click();await wait('Offline.');await t.context().setOffline(false);
+ await loc('#save-progress').click();await wait('Progress saved');
+ await loc('#reload-progress').click();await wait('Progress saved');
+ if(await loc('a').getAttribute('href')!=='#/lesson/EE101/EE101-M1-L2')throw Error('resume');
+ await loc('#modules input').nth(1).check();mode='conflict';await loc('#save-progress').click();await wait('Progress changed elsewhere');
+ if(!await loc('#modules input').nth(1).isChecked())throw Error('lost edits');
+ for(const width of [320,768,1280]){
+  await t.setViewportSize({width,height:700});
+  if(!await t.locator('#member').evaluate(el=>el.scrollWidth<=el.clientWidth+1))throw Error('progress overflow '+width);
+ }
+ mode='ok';t.on('dialog',d=>d.accept());
+ await loc('#reload-progress').click();await wait('Progress saved');
+ if(await loc('#modules input').nth(1).isChecked())throw Error('conflict reload');
+ await loc('#files').click();await wait('No cloud copy');
  const choose=async()=>loc('#local').setInputFiles({name:'EE101-M1.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'hbu.ee101.experiment/1',module:1,trials:[],note:'ok'}))});
  await choose();await loc('#upload').click();await wait('Cloud revision 1');
  for(const width of [320,768,1280]){
