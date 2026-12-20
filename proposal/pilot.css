@@ -423,3 +423,12 @@ body.first-gate{height:100dvh;overflow:hidden;background:#06131b}
 .course-modes input[type=checkbox]{width:19px;height:19px;margin:0;padding:0;accent-color:var(--cyan)}
 .course-modes button{min-height:42px;padding:8px 16px}
 #results-count{margin:18px 0}
+
+.film-faculties{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
+.film-faculties a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:24px;font-weight:600}
+.film-faculties b{font-variant-numeric:tabular-nums;color:var(--muted)}
+.film-faculties a[aria-current]{color:var(--gold);border-color:currentColor}
+.film-faculties a:hover,.film-faculties a:focus-visible{border-color:var(--cyan)}
+.film-copy{overflow-wrap:anywhere}
+.film-module{display:block;color:var(--cyan);text-decoration:underline;text-underline-offset:3px;padding:5px 0}
+@media(max-width:480px){.film-faculties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.film-faculties a{padding:7px;gap:2px;font-size:12px}}
