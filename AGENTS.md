@@ -52,6 +52,12 @@ While assigned and the goal is active, finish a task, post evidence and immediat
 - Keep the lesson accurate and enjoyable. Use original artwork, expressive movement, a clear visual focal point, short on-screen phrases and a visible consequence. Humor must suit the audience and subject. Avoid distracting motion, flashing or implying that a visualization is a physical measurement.
 - Supply synchronized captions, a readable transcript, scene timestamps and an accessible non-motion alternative. Identify silent animation, synthesized audio and unreviewed content accurately. Do not autoplay audio. Check units, names, references, pronunciation where applicable, contrast and controls. Retain editable animation sources and the production master. For vertical lessons start with 1080 × 1920, generally 30 fps. Check each derived version independently.
 
+## University standard for film and entrance imagery
+
+Treat every film as public teaching for adult students. Preserve the expressive characters and humour. A familiar story must lead to a university question, a meaningful method, evidence, limitations and a transfer task. Elementary arithmetic alone cannot stand in for the academic content. Check each formula, graph, code example, voice line, subtitle and linked exercise together. Show real disciplinary activity across electronics, programming, AI, defensive cybersecurity, economics, church and biblical studies, and politics. Identify imagined facilities truthfully.
+
+On the website, keep the five identities as plain text and icons on the first gate. The entry arrows open /hbu. Only there do the five identities become faculty links. Each must lead to its own department, programme, course and module directory with accurate registration status.
+
 ## Give each subject its own story
 
 The two electronics examples demonstrate how a stable diagram, changing paths, animated indicators and playful guides can teach a process. Carry the teaching principle into each discipline. Do not put an electrical circuit behind every subject.

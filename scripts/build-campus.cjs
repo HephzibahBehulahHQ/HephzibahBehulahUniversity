@@ -1,6 +1,6 @@
 // Only student-facing assets belong in the static site.
 function campusFiles(html, js) {
-  const assets = ['ev-fourth.js','rms-study.js','citizenship.js','needs-study.js','phase-study.js','branches.js','safeguarding-study.js','filter-study.js','public-services.js','referral-study.js','sampling-study.js','accountability.js','neighbour.js','ai-intro.js','budget.js','listening.js','ai-second.js','diversification.js','trading-fourth.js','ai-third.js','ev-first.js','ev-second.js','ai-evaluation.js','trading.js','load-case.js','study-plan.js','campus.css','account.js','module-study.js','sensor.js','pilot.css','curriculum-data.js','stories.js','ee101.js','foundations.js','cinema.js','assets/HBU-logo.png','assets/hb-official.jpg','assets/pilot-frames.jpg','assets/EE101.png'];
+  const assets = ['films/welcome.mp4','assets/welcome-cover.jpg','films/welcome.vtt','assets/cinema/chicago-aerial.mp4','assets/cinema/chicago-aerial.jpg','assets/cinema/energy-city-artwork.mp4','assets/cinema/energy-city-artwork.jpg','assets/fonts/Rajdhani-SemiBold.ttf','assets/fonts/Rajdhani-OFL.txt','assets/cinema/campus-life.png','gate.js','portal.js','assets/cinema/campus-life.vtt','assets/cinema/campus-life.mp4','ev-fourth.js','rms-study.js','citizenship.js','needs-study.js','phase-study.js','branches.js','safeguarding-study.js','filter-study.js','public-services.js','referral-study.js','sampling-study.js','accountability.js','neighbour.js','ai-intro.js','budget.js','listening.js','ai-second.js','diversification.js','trading-fourth.js','ai-third.js','ev-first.js','ev-second.js','ai-evaluation.js','trading.js','load-case.js','study-plan.js','campus.css','account.js','module-study.js','sensor.js','pilot.css','curriculum-data.js','stories.js','ee101.js','foundations.js','cinema.js','assets/HBU-logo.png','assets/hb-official.jpg','assets/pilot-frames.jpg','assets/EE101.png'];
   for (const key of ['loop','divider','paths','meter','ribbons','fees','leakage','neighbour','square','family']) {
     assets.push('assets/'+key+'.png');
     for(const extension of ['mp4','jpg','vtt']) assets.push('films/'+key+'.'+extension);
@@ -17,8 +17,9 @@ if (require.main===module) {
   const {assets,index,campus}=campusFiles(read('campus.html'),read('campus.js'));
   // Build into a fresh output directory to avoid shipping stale files.
   fs.mkdirSync('public-campus');
-  for(const dir of ['assets','films'])fs.mkdirSync('public-campus/'+dir);
+  for(const dir of ['assets','films','assets/cinema','assets/fonts','hbu'])fs.mkdirSync('public-campus/'+dir);
   for(const file of assets)fs.copyFileSync('proposal/'+file,'public-campus/'+file);
   fs.writeFileSync('public-campus/index.html',index);
+  fs.writeFileSync('public-campus/hbu/index.html',index);
   fs.writeFileSync('public-campus/campus.js',campus);
 }
