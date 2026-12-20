@@ -1,5 +1,11 @@
 # University handoff
 
+## Portfolio file guidance and account switching · 20 December 2026
+
+Pages 50672770034 served #213. Live checks passed the four EV104 M2 lessons, optional parallel lab on phones and desktops, the guest Studio round trip and rejection of three unrelated models. Member checks on the live frontend used intercepted responses. The summary, 33 member checks and study-plan recovery passed. The #215 test verified a delayed response from A did not overwrite B after sign-out and refresh. Run scripts/check-ee101-member-switch.cjs in a disposable context. Hosted verification still requires independent consenting test members.
+
+#214 explains why the optional M3 files stay separate. The portfolio browser test checks both M3 formats preserve the current work and a 4 kΩ project retains the 10/3 V reference for meter comparisons.
+
 ## EE101 parallel lab, member summary and EV104 · 20 December 2026
 
 #210 connects EV104-M2-L1 predictions to the Lesson 4 service proposal. The 320 and 1440 px checks include the return to Lesson 2 and a downloadable comparison.
