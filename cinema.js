@@ -13,7 +13,7 @@ function filmLesson(e) {
     <a class="ee-link" href="#/films">← Animation library</a>
     <h1>${e.title}</h1>
     <div class="ee-intro">
-      <video controls playsinline preload="metadata" poster="films/${e.key}.jpg" aria-label="${e.title}">
+      <video controls playsinline preload="metadata" poster="assets/${e.key}.png" aria-label="${e.title}">
         <source src="films/${e.key}.mp4" type="video/mp4">
         <track kind="captions" label="English" srclang="en" src="films/${e.key}.vtt">
         <a href="films/${e.key}.mp4">Open film</a>
@@ -73,7 +73,7 @@ function entrance() {
 function gallery(full=false) {
   const tiles=window.stories.map(e=>`<article class="film-tile">
     <button class="watch-film" data-play="${e.key}" aria-label="Play ${e.title}">
-      <img src="films/${e.key}.jpg" alt="" width="540" height="960">
+      <img src="assets/${e.key}.png" alt="" width="540" height="960">
       <span>▶ Play · 2:08</span>
     </button>
     <div class="film-copy"><small>${e.brand} · ${e.id.split('-')[0]}</small>
