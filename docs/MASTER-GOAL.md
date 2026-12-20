@@ -1,5 +1,9 @@
 # University master goal · active
 
+## Politics self-study
+
+[PO204](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/PO204) covers access to a relocated market, regional development data, negotiation and institutional reform. Four modules include 16 lessons, four formative checks and a portfolio exercise. The 40 hours are a study estimate. Film coverage and academic approval remain pending.
+
 ## Laboratory precision and cash timing
 
 EE101-M4-L3 now calculates both error limits in integer units of 0.00001 V. TR102-M3 compares receipt and payment order against the minimum opening balance. See the [handoff](AGENT-HANDOFF.md) for reproduction steps. Both exercises remain formative.

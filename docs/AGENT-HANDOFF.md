@@ -1,5 +1,13 @@
 # University handoff
 
+## Peace, Development and Global Governance · codex/hbu-po204-study
+
+[Pages 50655369176](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50655369176) deployed #144. Live EE101 meter endpoints, zero error and invalid precision passed at 320 and 1440, as did the Trading timing, retry and download tests.
+
+PO204 integrates #132, #134, #135 and #138. proposal/campus.html loads human-security.js, development.js, negotiation.js and reform.js. proposal/campus.js maps the four modules and portfolio. scripts/build-campus.cjs includes all four assets. Catalogue counts checked at 5 faculties, 25 departments, 50 courses, 200 modules and 800 briefs with unique IDs. At 320 and 1440 pixels the four module browser suites passed against the integrated candidate, including keyboard use, correction, worked feedback and exports. scripts/check-faculty-paths.cjs covered 352 lessons outside EE101 at each width.
+
+For Pages set CAMPUS_BASE_URL to the campus root and run scripts/check-{human-security,development,negotiation,reform,faculty-paths}.cjs individually. Confirm 23 self-study courses including EE101. PO204 has no matching published videos yet. Independent subject review, assessed submission and certification remain open.
+
 ## EE101 meter and TR102 till · codex/hbu-meter-till
 
 [Pages 50654735309](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50654735309) deployed #141. Live TR102-M2 passed at 320 and 1440 pixels including both downloads.
