@@ -46,6 +46,7 @@ async function verifyPythonLoops(t){
     await t.click('#py-loops-lab [type=reset]');
     check(!await result()&&await t.inputValue('#py-loops-lab [name=loops0]')==='7','reset');
     await go('Take the loop assessment',4);
+    check((await t.innerText('article')).includes('Apply the rule to a new case'),'transfer prompt');
     const pick=(i,k)=>t.locator('#py-loops-test input[name=loopsq'+i+']').nth(k).check();
     const grade=()=>t.click('#py-loops-test button');
     const score=()=>t.innerText('#py-loops-feedback');
@@ -54,8 +55,8 @@ async function verifyPythonLoops(t){
     await t.fill('#py-loops-test textarea','Classroom trace using the supplied badge example.');await grade();
     check((await score()).includes('4/5')&&(await score()).includes("Review. Answer — count >= 8"),'feedback');
     await pick(0,0);check(!await score(),'stale score');await grade();
-    check((await score()).includes('5/5'),'retry');await fit();
-    await save('#py-loops-feedback button','answers',['5/5','Classroom trace','docs.python.org']);
+    check((await score()).includes('5/5')&&(await score()).includes('pooling yields two'),'retry and transfer feedback');await fit();
+    await save('#py-loops-feedback button','answers',['5/5','Classroom trace','docs.python.org','pooling yields two']);
     await go('Revisit the threshold',1);
   }
   return 'AI101-M2 · four lessons at 320 and 1440, keyboard, loops trials, retries, source and records passed';
