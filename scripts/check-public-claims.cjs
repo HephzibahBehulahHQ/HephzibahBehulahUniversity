@@ -56,8 +56,48 @@ async function verifyPublicClaims(t) {
     const body = await record('#pclaim-notebook','L1-notebook',['PO105-M4-L1','Causal caveat','Ledger B, version 1','osr.statisticsauthority.gov.uk',...Object.values(entries)]);
     check(!body.includes('Preliminary draft')&&!body.includes('[Not entered]'),'stale notebook');
     check(await field('headline').inputValue()===entries.headline,'keep notes after download');
+    const editor=t.locator('#pclaim-decision');
+    const count=editor.locator('[name="count"]'),share=editor.locator('[name="share"]');
+    const message=editor.getByRole('status');
+    async function decide(expected) {
+      await editor.getByRole('button').press('Enter');
+      check((await message.innerText()).includes(expected),'decision feedback '+expected);
+    }
+    check(await editor.evaluate(form=>form.elements.count.getBoundingClientRect().left===form.elements.share.getBoundingClientRect().left),'aligned fields');
+    await decide('Enter the count change');
+    await count.fill('9');
+    await decide('May’s 36');
+    await count.fill('25.05');
+    await decide('May’s 36');
+    await count.fill('+25%');
+    await share.fill('−10%');
+    await decide('Leave off the % sign');
+    for (const value of ['10','-16.7','−10.05']) {
+      await share.fill(value);
+      await decide('A fall needs a minus');
+    }
+    await share.fill('-10');
+    await decide('Choose whether');
+    await pick('print',0);
+    await decide('belongs to the count');
+    await pick('print',1);
+    check(!await message.innerText(),'decision choice clears feedback');
+    await decide('−10 percentage points');
+    await count.fill('24.95');
+    check(!await message.innerText(),'decision input clears feedback');
+    await share.fill('−9,95 pp');
+    await decide('Revise the claim');
+    await count.fill('25');
+    await share.fill('−10');
+    await decide('without the new rota');
+    const resultText=await message.innerText();
+    for(const text of ['(45 − 36) ÷ 36 × 100 = 25%','36 ÷ 60 = 60%','45 ÷ 90 = 50%','50% − 60% = −10 percentage points']){
+      check(resultText.includes(text),'film arithmetic '+text);
+    }
+    check(await record('#pclaim-notebook','L1-notebook',Object.values(entries))===body,'identical notebook after practice');
     await fit();
     await go('Recalculate the bulletin',2);
+    check(await editor.count()===0,'decision lesson scope');
     check(await notebook.count()===0,'notebook lesson scope');
     await t.locator('#pclaim-count summary').press('Enter');
     check(await t.locator('#pclaim-count p').isVisible(),'keyboard reveal');
@@ -97,6 +137,7 @@ async function verifyPublicClaims(t) {
     await t.fill('#pclaim-quiz textarea','Revised');
     check(!await t.innerText('#pclaim-feedback'),'stale brief');
     await go('Review the headline',1);
+    check(await count.inputValue()===''&&await share.inputValue()===''&&!await message.innerText(),'fresh decision');
     check(await download.isDisabled()&&await field('headline').inputValue()==='','no retained notebook');
   }
   return 'PO105-M4 · four lessons, two widths, notebook drafts, keyboard, evidence, validation, feedback, retry and text records passed';
