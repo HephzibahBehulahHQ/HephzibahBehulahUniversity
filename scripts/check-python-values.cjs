@@ -46,6 +46,7 @@ async function verifyPythonValues(t){
     await t.click('#py-values-lab [type=reset]');
     check(!await result()&&await t.inputValue('#py-values-lab [name=values0]')==='53','reset');
     await go('Take the values assessment',4);
+    check((await t.innerText('article')).includes('Apply the rule to a new case'),'transfer prompt');
     const pick=(i,k)=>t.locator('#py-values-test input[name=valuesq'+i+']').nth(k).check();
     const grade=()=>t.click('#py-values-test button');
     const score=()=>t.innerText('#py-values-feedback');
@@ -54,8 +55,8 @@ async function verifyPythonValues(t){
     await t.fill('#py-values-test textarea','Classroom trace using the supplied badge example.');await grade();
     check((await score()).includes('4/5')&&(await score()).includes("Review. Answer — 29 + 5"),'feedback');
     await pick(0,1);check(!await score(),'stale score');await grade();
-    check((await score()).includes('5/5'),'retry');await fit();
-    await save('#py-values-feedback button','answers',['5/5','Classroom trace','docs.python.org']);
+    check((await score()).includes('5/5')&&(await score()).includes('remainder bound'),'retry and transfer feedback');await fit();
+    await save('#py-values-feedback button','answers',['5/5','Classroom trace','docs.python.org','remainder bound']);
     await go('Revisit values and types',1);
   }
   return 'AI101-M1 · four lessons at 320 and 1440, keyboard, values trials, retries, source and records passed';
