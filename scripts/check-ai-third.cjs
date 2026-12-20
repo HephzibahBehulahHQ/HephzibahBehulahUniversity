@@ -26,6 +26,7 @@ async function verifyAIThird(t) {
     await t.setViewportSize({width,height:900});
     await t.evaluate(()=>location.hash='/course/AI103');
     await go('Start module 3',1);
+    check((await t.innerText('article.lesson')).includes('ten warning rules on the previous ten mornings'),'decision example');
     check((await t.innerText('article.lesson')).includes('Training.'),'explanation');
     await go('Open the three envelopes',2);
     await t.locator('#split-training summary').press('Enter');
