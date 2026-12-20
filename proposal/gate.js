@@ -30,6 +30,25 @@ window.Gate=(()=>{
  '<div class="hb-rail">'+icon('about','ⓘ',9)+external(links[0])+icon('contact','@',10)+icon('home','⌂',11)+links.slice(1).map(external).join('')+'</div>'+dialog+'</section>'
  }
  const controls={
+ 'COURSE OUTLINE':['KURSÜBERSICHT','ÀKÓÓNÚ KÓÒSÌ','WETIN DEY DI COURSE'],
+ 'Lessons and activities':['Lektionen und Aufgaben','Àwọn ẹ̀kọ́ àti iṣẹ́','Lessons and wetin to do'],
+ 'Open →':['Öffnen →','Ṣí →','Open am →'],
+ 'Study activity':['Lernaufgabe','Iṣẹ́ ẹ̀kọ́','Wetin to practise'],
+ 'Study help':['Lernhilfe','Ìrànlọ́wọ́ ẹ̀kọ́','Help for study'],
+ 'STUDY HELP':['LERNHILFE','ÌRÀNLỌ́WỌ́ Ẹ̀KỌ́','HELP FOR STUDY'],
+ 'Using the campus':['Den Campus nutzen','Bí a ṣe ń lo ilé ẹ̀kọ́','How to use di campus'],
+ 'Choose a topic for instructions.':['Wähle ein Thema für die Anleitung.','Yan àkòrí kan fún ìtọ́sọ́nà.','Pick topic to see how e work.'],
+ 'MY STUDY SPACE':['MEIN LERNBEREICH','IBI Ẹ̀KỌ́ MI','MY STUDY SPACE'],
+ 'Continue learning':['Weiterlernen','Tẹ̀ síwájú nínú ẹ̀kọ́','Continue to learn'],
+ 'Open a lesson, run a calculation or pick up your saved work.':['Öffne eine Lektion, rechne etwas aus oder arbeite an gespeicherten Aufgaben weiter.','Ṣí ẹ̀kọ́ kan, ṣe ìṣirò tàbí tẹ̀ síwájú nínú iṣẹ́ tí o fi pamọ́.','Open lesson, calculate or continue di work wey you save.'],
+ 'KNOWLEDGE COMMONS':['BIBLIOTHEK','ILÉ ÌKÀWÉ','LIBRARY'],
+ 'Read. Watch. Investigate.':['Lesen, ansehen und nachforschen','Kàwé, wo fídíò, ṣe ìwádìí','Read, watch and find out more'],
+ 'The University library connects subjects and sources to its primary YouTube video classroom.':['Die Bibliothek verbindet Fächer und Quellen mit den Lektionen auf YouTube.','Ilé ìkàwé so àwọn kókó ẹ̀kọ́ àti orísun wọn pọ̀ mọ́ àwọn ẹ̀kọ́ lórí YouTube.','Di library join subjects and sources with our lessons for YouTube.'],
+ 'Watch animated lessons →':['Animierte Lektionen ansehen →','Wo àwọn ẹ̀kọ́ aláwòrán →','Watch animated lessons →'],
+ 'RESEARCH & PROJECTS':['FORSCHUNG UND PROJEKTE','ÌWÁDÌÍ ÀTI IṢẸ́ ÀKÀNṢẸ','RESEARCH AND PROJECTS'],
+ 'Build your portfolio':['Portfolio erstellen','Ṣe àkójọpọ̀ iṣẹ́ rẹ','Gather your work together'],
+ 'Use these questions to organise your research and document your work.':['Nutze diese Fragen für deine Recherche und Dokumentation.','Lo àwọn ìbéèrè yìí láti ṣètò ìwádìí rẹ kí o sì kọ iṣẹ́ rẹ sílẹ̀.','Use these questions arrange your research and record your work.'],
+ 'THE SCREENING ROOM':['KINOSAAL','YÀRÁ FÍÌMÙ','WHERE TO WATCH FILMS'],
  'Five faculties. One home for each lesson.':['Fünf Fakultäten. Alle Lektionen an einem Ort.','Ẹ̀ka márùn-ún. Gbogbo ẹ̀kọ́ ní ibi kan.','Five faculties. All di lessons dey here.'],
  'Self-paced study':['Selbststudium','Kọ́ ní ìyára tirẹ','Learn as e suit you'],
  'Skip to lesson':['Zur Lektion springen','Lọ sí ẹ̀kọ́','Go straight to di lesson'],
@@ -94,7 +113,7 @@ window.Gate=(()=>{
   const input=document.getElementById('query');
   if(input){input.placeholder=translate('Search by course, module or lesson…');input.setAttribute('aria-label',tx(40))}
   for(const [id,key] of [['faculty-filter','Filter by faculty'],['level-filter','Filter by level']])document.getElementById(id)?.setAttribute('aria-label',translate(key));
-  document.querySelectorAll('footer a,footer button,.tree>h1,.tree-label,.folders-faculty small,.study-path>p,.study-path>h2,.tree .ee-link,.tree h2,.container>h1,.container>p,.container .eyebrow,.crumbs a,.crumbs span,.filters option,.course-modes label,#reset-courses,#results .path,#results .empty,#skip-outline,.lesson button,.lesson h2').forEach(el=>{
+  document.querySelectorAll('footer a,footer button,.tree>h1,.tree-label,.folders-faculty small,.study-path>p,.study-path>h2,.tree .ee-link,.tree h2,.pagehead h1,.pagehead p,.container>.ee-link,.split>.box>h2,.module>span:last-child,.outline .eyebrow,.container .eyebrow,.crumbs a,.crumbs span,.filters option,.course-modes label,#reset-courses,#results .path,#results .empty,#skip-outline,.lesson button,.lesson h2').forEach(el=>{
    for(const node of el.childNodes){
     if(node.nodeType!==3||!node.data.trim())continue;
     const prev=original.get(node),s=prev?.shown===node.data?prev.source:node.data.trim();
