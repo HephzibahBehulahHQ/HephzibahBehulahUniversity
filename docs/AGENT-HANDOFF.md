@@ -1,5 +1,11 @@
 # University handoff
 
+## codex/hbu-faculty-film-library · Five collections
+
+[Video library](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/films) · proposal/cinema.js, campus.js, pilot.css and campus.html. Each faculty links to #/films/{faculty ID}. Open a module, lesson, in-page scene or the existing faculty playlist. Both Evangelist films now appear together. The original six-film frame map stays in the all-films view. Preserve its image coordinates and original order. No YouTube changes or unreleased films.
+
+Run scripts/check-classroom-links.cjs against the campus root. The branch passed 320 and 1440 widths, five collections, ten watch and module links, 160 scene controls, keyboard scene playback for each faculty, return navigation, English caption references and duration checks. Check the deployed a168d6d assets with the same script. These checks cover campus links, not remote YouTube availability. #239 passed the live client test with synthetic certificate responses after Pages run 50678907896.
+
 ## codex/hbu-verification-record · EE101 file check
 
 [Check an EE101 record](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/verify) · proposal/account.js, proposal/campus.html, docs/EE101-CERTIFICATES.md and scripts/check-certificates.cjs. The public checker reads an existing verification text record locally. Use this code copies the code to the manual field. Check status requests current status. No name or grade is included. No issuance, policy change, account or real credential was used.

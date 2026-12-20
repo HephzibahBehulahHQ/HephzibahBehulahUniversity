@@ -281,6 +281,7 @@ function facultyHome(f){
       ${first?'<a class="ee-link" href="#/course/'+first.id+'">Study '+first.id+' · '+esc(first.title)+' →</a>':''}
     </div>
     ${film?'<a class="faculty-film" href="#/lesson/'+film.id.split('-')[0]+'/'+film.id+'"><img src="assets/'+(film.key==='divider'?'EE101':film.key)+'.png" alt=""><span>▶ '+esc(film.title)+'</span></a>':''}</div>
+    ${film?`<a class="ee-link" href="#/films/${f.id}">Watch ${esc(f.brand)} films and explore scenes →</a>`:""}
     <h2>Departments and programmes</h2>
     <p>Choose a department to see both courses, entry requirements and modules.</p>
     ${f.departments.map((d,i)=>`<details class="faculty-path" ${i===0?'open':''}><summary><span>0${i+1}</span> ${esc(d.name)}</summary>
@@ -400,7 +401,13 @@ else if(type==='dashboard'){html=crumbs([['My study space']])+heading('MY STUDY 
 <a class="card" href="#/practice/EE101"><h2>Sensor circuit challenge</h2><p>Connect all four modules and download your feedback.</p></a><a class="card" href="#/lesson/EE101/EE101-M2-L3"><h2>Electrical lab</h2><p>Predict a voltage, compare readings and record evidence.</p></a>
 <a class="card" href="#/lesson/EE101/EE101-M2-L4"><h2>Open module 2 work</h2><p>Open your saved voltage divider file. For another module, use Open file in its lab or evidence tab.</p></a></div>
 <div id="study-home"></div><div class="box"><h2>Keep your work</h2><p>Download your lab record before closing or refreshing this tab. Active members can track all 16 Electrical Foundations lessons in Member files. Your notes and measurements stay on your device unless you choose to upload a file.</p><button id="dashboard-account">How saving works</button> <button data-member>Member files</button></div>`;}
-else if(type==='films'){html=crumbs([['Animated lessons']])+heading('THE SCREENING ROOM',window.stories.length+' stories across '+F.length+' faculties','Choose a film with English narration or follow a silent story with on-screen explanations. Each lesson includes a transcript and a practice question.')+gallery(true);}
+else if(type==='films'){
+  const faculty=F.find(f=>f.id===id);
+  if((id&&!faculty)||sub)return missing();
+  const trail=faculty?[['Animated lessons','#/films'],[faculty.brand]]:[['Animated lessons']];
+  html=crumbs(trail)+heading('THE SCREENING ROOM',faculty?faculty.brand+' films':window.stories.length+' stories across '+F.length+' faculties',
+    'Watch a film here or on YouTube. Open its lesson for the transcript and practice, or choose a module to study the full topic.')+gallery(true,faculty);
+}
 else if(type==='library'){html='<a class="ee-link" href="#/films">Watch animated lessons →</a>'+crumbs([['Library']])+heading('KNOWLEDGE COMMONS','Read. Watch. Investigate.','The University library connects subjects and sources to its primary YouTube video classroom.')+`<div class="grid"><a class="card" href="#/catalogue"><h2>Subject collections</h2><p>Browse the course catalogue by faculty or subject.</p></a><a class="card" href="https://www.youtube.com/@HephzibahBehulahUniversityHQ" target="_blank" rel="noopener"><h2>YouTube learning channel →</h2><p>Explore all five Hephzibah Behulah University faculty playlists.</p></a><a class="card" href="#/lesson/EE101/EE101-M2-L1"><h2>Electrical Foundations</h2><p>Watch the lesson and follow the calculations in the lab.</p></a></div>`;}
 else if(type==='research'){html=crumbs([['Research & projects']])+heading('RESEARCH & PROJECTS','Build your portfolio','Use these questions to organise your research and document your work.')+`<div class="grid">${[
 ['01 · Question','What can you investigate with the time and materials available? Set a clear boundary for the project.'],
