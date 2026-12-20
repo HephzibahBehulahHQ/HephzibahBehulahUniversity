@@ -209,6 +209,37 @@ async function verifyCanvas(){
         if(!same(mark,crop(28,818,452,46))||!same(brand,crop(36,46,170,62)))throw Error('Branding changed at '+c.number);
         if(c.text&&!crop(50,710,405,69).some((v,i)=>i%4===0&&v>205))throw Error('No visible captions at '+c.number);
       }
+      // Compare only the actual lettering, immediately before and after the arm is painted.
+      // Sample all beats twice a second and every frame during the high reaches.
+      const reaching=new Set([26,27,30,31,32,39,40,41,48,69,71]);
+      const fill=ctx.fillText.bind(ctx);
+      let before,box,frames=0;
+      ctx.fillText=(value,x,y,width)=>{
+        fill(value,x,y,width);
+        if(y!==551||x<=300)return;
+        const span=Math.min(width,ctx.measureText(value).width);
+        box=[Math.floor(2*x-span),1078,Math.ceil(2*span),48];
+        before=ctx.getImageData(...box).data;
+      };
+      for(let i=0;i<f.duration*f.fps;i++){
+        const number=1+Math.floor(i/(f.beat*f.fps));
+        if(i%15&&!reaching.has(number))continue;
+        before=null;
+        f.drawFrame(ctx,i/f.fps,logo);
+        if(!before)throw Error('Missing desk readout at frame '+i);
+        const after=ctx.getImageData(...box).data;
+        let letters=0;
+        for(let j=0;j<before.length;j+=4){
+          if(before[j]<=150)continue;
+          letters++;
+          if(before[j]!==after[j]||before[j+1]!==after[j+1]||before[j+2]!==after[j+2])
+            throw Error('Obscured readout at cue '+number+', frame '+i);
+        }
+        if(!letters)throw Error('Blank readout at frame '+i);
+        frames++;
+      }
+      if(frames!==2260)throw Error('Readout coverage '+frames);
+      ctx.fillText=fill;
       f.drawFrame(ctx,359.99,logo);
       f.drawFrame(ctx,.25,logo);
       const proof=crop(42,185,420,277);
@@ -216,7 +247,7 @@ async function verifyCanvas(){
       f.drawFrame(ctx,.25,logo);
       if(!same(proof,crop(42,185,420,277)))throw Error('Seek changed the opening proof');
     },logoBytes.toString('base64'));
-    return 'PO105-M4-L1 · Chromium canvas samples across all 72 beats passed';
+    return 'PO105-M4-L1 · Chromium canvas and 2,260 readout checks across 72 beats passed';
   }finally{await browser.close()}
 }
 module.exports={verifyPublicClaimsFilm,verifyCanvas};

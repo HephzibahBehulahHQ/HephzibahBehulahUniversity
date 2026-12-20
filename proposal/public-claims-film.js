@@ -285,7 +285,11 @@
         case 39:case 40:return [241,489];
         case 41:return [241,489-43*smooth(t/1.1)];
         case 48:return [239,475+47*smooth(t/2.6)];
-        case 69:if(t>1.3)return [295-56*smooth((t-1.3)/.6),596-112*smooth((t-1.3)/.6)-38*smooth((t-1.9)/1.4)];break;
+        case 69:
+          // Clear the display horizontally before lifting the proof.
+          if(t>1.3)return [295-56*smooth((t-1.3)/.33),
+            596-112*smooth((t-1.48)/.42)-38*smooth((t-1.9)/1.4)];
+          break;
         case 71:return [229,481+12*Math.sin(2*Math.PI*t/1.5)];
       }
       return null;
@@ -533,7 +537,9 @@
       rect(221,506,248,157,'#142d40',14);
       rect(228,512,234,143,'#25465a',11);
       rect(236,521,218,58,deep,8);
-      txt(readout(),345,551,21,gold,203);
+      // Reserve a gutter for the sleeve for the whole gesture, including the silent hold.
+      const reaching=Boolean(action())||n===31||n===32||n===69;
+      txt(readout(),reaching?355:345,551,21,gold,reaching?180:203);
       const mode=n<8?'PRESS':n<23?'HOLD':n<=33?'COUNT':n<=48?'SHARE':n<58?'CHECK':n<69?'EDIT':'PRINT';
       tag(mode,377,619,131,n>=69?mint:ink,n>=69?ink:paper,18);
       const [x,y]=lever();
