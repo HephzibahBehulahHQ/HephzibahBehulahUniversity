@@ -139,7 +139,10 @@ function drawFrame(g,seconds,ep,logo){
      label(hiddenReceipt?'?':'12:00',0,-11,33,ink);
      label(hiddenReceipt?'RECEIPT':'SALES',0,35,28,'#9b3e31')});
    if(i===7){
-     let k=move(2.5,4.7);box(810,492,310,61,'#205270',12);label('SCORE LATER',965,532,26);
+     // The rotating receipt reaches y=534. Leave room above the caption band at y=608.
+     const badgeY=youtube?542:492;
+     let k=move(2.5,4.7);box(810,badgeY,310,youtube?58:61,'#205270',12);
+     label('SCORE LATER',965,badgeY+(youtube?38:40),26);
      if(k>0)card(887-161*k,329,218,122,'08:00','Orders',ice);
      line([[523,408],[528+65*move(.3,1.4),278]],gold,10)
    }
