@@ -53,6 +53,15 @@ window.EVFourth = (() => {
     ['How does the dialogue frame the parable?', ['Jesus ends by naming the injured man’s hometown', 'The question moves from identifying a neighbour to recognising neighbourly action', 'The lawyer gives a reason for each traveller’s choice'], 1, 'Read the lawyer’s question in verse 29 beside Jesus’ question and the response in verses 36–37.'],
     ['What makes a comparison fair?', ['Give each reading evidence and a limit before explaining a preference', 'Require all readers to feel the same surprise', 'Count how many words appear in each title'], 0, 'A reasoned choice addresses the strongest detail in the alternative reading.']
   ];
+  const repairs = [
+    [practice[2][0], 'Luke 10:31 describes the priest seeing the man and passing on the other side. The verse leaves his reason unstated.'],
+    [practice[3][0], 'Luke 10:33 describes a Samaritan who comes to the man and feels compassion. The verse gives no home village.']
+  ];
+  const rewrite = '<fieldset id="ev4-repair" hidden><legend>Rewrite one claim · Optional and unscored</legend>' +
+    '<p>Select a claim. Replace the unsupported detail with a paraphrase of one numbered verse. Say what the verse leaves open. You can compare your revision with an example after checking the categories.</p>' +
+    '<label>Claim to revise<select name="ev4-claim" style="display:block;width:100%;max-width:100%;box-sizing:border-box;font:inherit">' +
+    '<option value="0">Claim 3 · The priest</option><option value="1">Claim 4 · The village</option></select></label>' +
+    '<label>Your revision and verse reference<textarea name="ev4-rewrite" rows="4" maxlength="800"></textarea></label></fieldset>';
   const evidence = 'Write a short passage study. Name the edition and literary form. Compare two titles with a verse for each. Check a context passage, explain your preferred reading and state a limit. Revise one phrase and explain the change.';
   function layout(i) {
     if (i === 1) return opening();
@@ -70,7 +79,7 @@ window.EVFourth = (() => {
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="ev4-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
         '</fieldset>').join('') +
-      (test ? '<label>' + evidence + '<textarea name="ev4-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
+      (test ? '<label>' + evidence + '<textarea name="ev4-note" required rows="6" maxlength="1800"></textarea></label>' : rewrite) +
       '<button type="submit">' + (test ? 'Check my evidence' : 'Check my categories') + '</button></form>' +
       '<section class="ai-form" id="ev4-feedback" aria-live="polite"></section></div>';
   }
@@ -91,7 +100,17 @@ window.EVFourth = (() => {
     const form = document.getElementById('ev4-study');
     if (!form) return;
     const output = document.getElementById('ev4-feedback');
-    const note = form.querySelector('textarea');
+    const note = form.querySelector('[name="ev4-note"]');
+    const revision = form.querySelector('[name="ev4-rewrite"]');
+    const claim = form.querySelector('[name="ev4-claim"]');
+    const drafts = ['', ''];
+    let selected = 0;
+    if (claim) claim.onchange = () => {
+      drafts[selected] = revision.value;
+      selected = Number(claim.value);
+      revision.value = drafts[selected];
+      clear();
+    };
     const items = note ? assessment : practice;
     function clear() {
       if (note) note.setCustomValidity('');
@@ -113,7 +132,7 @@ window.EVFourth = (() => {
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
       const rubric = note ? 'Your note is unscored. Check your study for an edition, genre, two readings with verse references, context, a justified decision, a limit and a revision.' :
-        'Choose one unsupported claim. Rewrite it so a reader can check it against one numbered verse.';
+        'Use the optional rewrite above to revise one unsupported claim. Add a verse reference and check again to see an example. Both drafts stay here through retries and appear in your download when filled in.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="ev4-save">Download my record</button> <button type="button" id="ev4-retry">Try again</button>';
       output.querySelector('h2').textContent = heading;
       const list = output.querySelector('ol');
@@ -122,10 +141,26 @@ window.EVFourth = (() => {
         li.textContent = record;
         list.append(li);
       }
-      output.querySelector('p').textContent = rubric;
+      const evidenceLines = [];
+      if (revision) {
+        revision.closest('fieldset').hidden = false;
+        drafts[selected] = revision.value;
+        for (const [i,draft] of drafts.entries()) {
+          if (!draft.trim()) continue;
+          evidenceLines.push('Unscored rewrite · ' + repairs[i][0], 'My revision · ' + draft.trim(), 'Compare · ' + repairs[i][1]);
+        }
+      }
+      output.querySelector('p').textContent = evidenceLines.length ?
+        'Check each rewrite against the numbered verse. Did you remove the unsupported detail? Edit your draft and check again to revise.' : rubric;
+      for (const text of evidenceLines) {
+        const p = document.createElement('p');
+        p.textContent = text;
+        p.style.overflowWrap = 'anywhere';
+        output.insertBefore(p, output.querySelector('#ev4-save'));
+      }
       output.querySelector('#ev4-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
-        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
+        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, output.querySelector('p').textContent, ...evidenceLines,
         ...(note ? ['Unscored passage study', note.value.trim()] : [])
       ]);
       output.querySelector('#ev4-retry').onclick = () => {
