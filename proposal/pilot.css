@@ -57,7 +57,7 @@
 .hero p{margin-bottom:18px}
 .hero .pillars{margin-top:14px}
 .hero .doors{margin-top:12px}
-.film-nav,.doors a:last-child{font-weight:bold;color:var(--gold)}
+header nav a[aria-current],.doors a:last-child{font-weight:bold;color:var(--gold)}
 .film-home{width:min(1340px,94%);margin:0 auto 50px}
 .container .film-home{width:100%}
 .film-heading,.screen-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

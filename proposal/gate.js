@@ -32,7 +32,16 @@ window.Gate=(()=>{
  function common(){
  document.documentElement.lang=lang;
  document.body.classList.toggle('light',theme==='light'||theme==='system'&&matchMedia('(prefers-color-scheme:light)').matches);
- const nav=document.querySelectorAll('body>header nav a');nav.forEach((a,i)=>a.textContent=(i===2?'▶ ':'')+tx(35+i));
+ const nav=document.querySelectorAll('body>header nav a');
+ const page=location.hash.replace(/^#\/?/,'').split('/')[0];
+ const section=['faculty','department'].includes(page)?'faculties':
+   ['course','module','lesson','workshop','assessment','assignment','practice'].includes(page)?'catalogue':
+   ['welcome','campus-life'].includes(page)?'films':page;
+ nav.forEach((a,i)=>{
+   a.textContent=(i===2?'▶ ':'')+tx(35+i);
+   if(a.hash==='#/'+section)a.setAttribute('aria-current',section===page?'page':'location');
+   else a.removeAttribute('aria-current');
+ });
  for(const [sel,i] of [['#search',40],['.tools a',41],['#theme',13]]){const el=document.querySelector(sel);el.title=tx(i);el.setAttribute('aria-label',tx(i))}
  }
  const setTheme=v=>{theme=v;save('theme',v);common()};
