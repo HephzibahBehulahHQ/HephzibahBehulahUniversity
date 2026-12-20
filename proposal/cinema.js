@@ -93,6 +93,8 @@ function gallery(full=false) {
     <div class="ee-actions">${[0,72,112].map((time,i)=>`<button data-play="loop" data-start="${time}">${clockLabel(time)} · ${['The mystery','Predict','Reverse the puzzle'][i]}</button>`).join('')}</div>
     <p>Series and parallel · Compare two circuits</p>
     <div class="ee-actions">${[0,48,104].map((time,i)=>`<button data-play="paths" data-start="${time}">${clockLabel(time)} · ${['Series','Parallel','Open a branch'][i]}</button>`).join('')}</div>
+    <p>Measurement · Is 3.32 V close enough?</p>
+    <div class="ee-actions">${[0,48,88].map((time,i)=>`<button data-play="meter" data-start="${time}">${clockLabel(time)} · ${['Reference','Combine terms','Second reading'][i]}</button>`).join('')}</div>
     <p>Open any lesson above for the timed transcript and practice activity.</p>
     <a class="ee-link" href="https://www.youtube.com/@hephzibahbehulah">Hephzibah Behulah on YouTube ↗</a></section>`:''}
   </section>`;

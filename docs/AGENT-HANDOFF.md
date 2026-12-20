@@ -1,5 +1,17 @@
 # University handoff
 
+Work pauses at the owner's request after the EE101 measurement release. Resume only on a new owner instruction. The seven-stage goal remains open.
+
+[EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/EE101) now pairs each module with a 128-second film, totalling 8 min 32 sec. The 12-hour study estimate over 1–2 weeks includes reading, practice and labs. The course has 16 lessons, four sets of notes, four three-question practice assessments with feedback, the AdigunSimulator workshop and a sensor challenge. Practice does not confer credit.
+
+[Module 4](EE101-METER.md) is fourth in the signed-out Elektroniker playlist. See [the nine public videos and five playlists](YOUTUBE-PUBLISHING.md). Use one playlist per faculty and keep department, course and lesson navigation on campus. The [preceding deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50621261040) is the fallback. Check Pages runs and the measurement PR for deployment evidence.
+
+Keep student records within hephzibah_university in the existing HQ project. Private practice was tested with synthetic records. Owner sign-in with a personal code remains unverified. Keep enrolment closed pending end-to-end testing. Formal grading, faculty review, certificates and wider course approval remain open.
+
+## Earlier release notes
+
+These entries record prior milestones. Current scope, counts and pause instructions above supersede earlier next steps.
+
 The series-parallel-classroom branch pairs EE101-M3-L1 with [the third Elektroniker film](https://www.youtube.com/watch?v=rGiY4_yXwAE). Open the signed-out playlist and verify M1 → M2 → M3. The trace data and timed text are in stories.js. Regenerate through render.html with renderer.js. Use pathsPoster in scripts/paths-poster.js for the cover. YouTube uses an actual animation frame while custom cover uploads are limited. The course now has 6 min 24 sec of films. Module 4 needs a measurement story. Preserve notes, assessments and the two-way Studio workshop. Academic approval remains separate.
 
 The ee101-course-path branch pairs [EE101-M1-L1](https://www.youtube.com/watch?v=ht_SuM5eBMA) with the campus. Signed-out playlist order confirmed M1 then M2. A frame was chosen from the animation after Studio rejected custom art due to the advanced-feature limit. Use [the owner register](FACULTY-PRODUCTS.md) for all future workshops. Module-study.js adds notes, practice assessments and a product workshop. Run the exported function in check-course.cjs against an isolated campus page and check-divider-bridge.cjs for an actual R2 edit in Studio, download and reopen. Keep practice results separate from grades. Formal moderation and private graded assessment remain open.

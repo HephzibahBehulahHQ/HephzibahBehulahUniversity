@@ -257,6 +257,92 @@ window.stories = [
     ]
   },
   {
+    "key": "meter",
+    "brand": "Elektroniker",
+    "id": "EE101-M4-L1",
+    "title": "Is 3.32 V close enough?",
+    "theme": "Measurement",
+    "accent": "#68e0d4",
+    "credit": "Virtual meter · illustrative specification",
+    "source": "The manufacturer-style limits in this example are fictional. The reference is treated as exact. For background, see NIST on Type B evaluation.",
+    "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-4-type-b-evaluation-standard-uncertainty",
+    "goal": "Use a meter specification to check whether a reading agrees with a reference.",
+    "prompt": "At 4.00 V, with a 0.01 V display step and a limit of ±(0.5% of the reading + 2 counts), what is the error magnitude?",
+    "choices": [
+      "0.02 V",
+      "0.04 V",
+      "0.20 V"
+    ],
+    "correct": 1,
+    "reason": "Half a percent of 4.00 V gives 0.02 V. Two counts add another 0.02 V.",
+    "scenes": [
+      [
+        "A suspicious reading",
+        "Your calculation predicts 10/3 volts. The meter shows 3.32 V. Is the difference enough to reject this result?"
+      ],
+      [
+        "Set the reference",
+        "We will treat 10/3 V as exact in this virtual experiment. It is just over 3.33 V. Keep the fraction for the final comparison."
+      ],
+      [
+        "Watch the last digit",
+        "One step on this display is 0.01 V. That is its resolution. A small display step alone cannot tell you the largest possible error."
+      ],
+      [
+        "Read the fine print",
+        "Our fictional meter gives a limit of plus or minus 0.5 percent of the displayed reading plus two counts. We need both terms."
+      ],
+      [
+        "First, the percentage",
+        "Convert 0.5 percent to 0.005. Multiply by the displayed 3.32 V, not by the reference. The first contribution is 0.0166 V."
+      ],
+      [
+        "Now count two steps",
+        "Each count is one step in the last displayed digit. Two counts on this meter add 0.02 V to the error limit."
+      ],
+      [
+        "Combine the terms",
+        "Add 0.0166 V and 0.02 V. The error magnitude is 0.0366 V. We use that distance on both sides of 3.32 V."
+      ],
+      [
+        "Find the lower end",
+        "Start at 3.32 V. Move left by 0.0366 V. The lower end is 3.2834 V. Keep all four decimal places for the comparison."
+      ],
+      [
+        "Find the upper end",
+        "From the displayed value, move right by the same amount. The upper end is 3.3566 V."
+      ],
+      [
+        "Where is the reference?",
+        "The exact reference falls inside the interval. This reading agrees with the model under the stated assumptions."
+      ],
+      [
+        "What did we prove?",
+        "Agreement is not a guarantee of accuracy. A meter could repeat the same reading and still have a systematic bias."
+      ],
+      [
+        "A second reading",
+        "Now the display reads 3.20 V. The resolution stays the same. Which part of the limit do we need to calculate again?"
+      ],
+      [
+        "Update the percentage",
+        "The percentage term now gives 0.016 V. Add the same 0.02 V for two counts. The new distance is 0.036 V."
+      ],
+      [
+        "Try the comparison",
+        "Subtract and add 0.036 V. The interval runs from 3.164 V to 3.236 V. Is 10/3 V inside it?"
+      ],
+      [
+        "Outside the interval",
+        "The reference exceeds 3.236 V. The second reading disagrees with our model. Check the assumptions before blaming the meter."
+      ],
+      [
+        "Your next measurement",
+        "Try a 4.00 V reading using the same display step and specification. Find both contributions, then check your answer in the lesson."
+      ]
+    ]
+  },
+  {
     "key": "fees",
     "brand": "Trading",
     "id": "TR102-M3-L1",
