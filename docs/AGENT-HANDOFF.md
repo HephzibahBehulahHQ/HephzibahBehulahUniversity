@@ -1,5 +1,9 @@
 # University handoff
 
+## Trading · codex/trading-fees-liquidity
+
+TR102 module 3 links the existing film to the bakery exercise in proposal/trading.js. Run scripts/check-trading.cjs with CAMPUS_BASE_URL pointing at the campus root. Playwright passed at 320 and 1440 before release. Check the PR for production evidence. Both split plans work on time and neither works if the receipt comes late. Preserve integer cents and the whole-euro input rule. No marks sent to accounts. Other TR102 modules still need teaching material and academic review. Keep five public faculty playlists. The two duplicate private EE101 and Electrical Foundations playlists were removed after confirming the shared divider film in Elektroniker.
+
 ## EE101 verification · codex/ee101-certificate-register
 
 Read [certificate verification](EE101-CERTIFICATES.md) for the authority boundary, source paths and rollback tests. No production policy or credential was created. Member files in proposal/account.js and the public #/verify page in campus.js share a status vocabulary. The footer in campus.html and pilot.css wraps at phone widths. Test the public route, updated scripts/check-routes.cjs and simulated scripts/check-certificates.cjs after deployment. Both 320 and 1440 widths passed before release. Owner-approved standards, real-account acceptance, staff permissions and recovery checks are still required. Do not issue awards from the practice or review screens.
