@@ -8,7 +8,7 @@
 
 Owner-supplied destinations:
 
-- Channel: https://www.youtube.com/@HephzibahBehulahUniversity
+- Channel: https://www.youtube.com/@HephzibahBehulahUniversityHQ
 - Personal LinkedIn: https://www.linkedin.com/in/isaacoluwoleadigun/
 - Main website: https://hephzibahbehulah.com/
 
