@@ -1,5 +1,13 @@
 # University handoff
 
+## Hosted checklist check and interactive transcripts · 20 December 2026
+
+Two consenting active test members completed email sign-in sequentially on the #225 campus in the same tab. A saved only EE101-M1-L1, reloaded and signed out. B initially had no progress and saved only EE101-M1-L2. Reload preserved only that selection. Both summaries showed one studied lesson, no certificate and restricted assignment access. Sign-out restored an empty guest view. A restricted aggregate confirmed two distinct records with the expected selections at revision 1 and zero enrolments. The two test marks remain. This checks ordinary sign-in, save, reload and switching. It does not cover simultaneous sessions, every authorisation policy, enrolled work or award issuance. Keep all personal details and codes out of this repository.
+
+#226 opens the checklist from a member summary with a fresh read. Its direct shortcut passed synthetic testing separately. #227 extends the bakery fee exercise to unequal payments. #228 asks readers to compare Luke 10:28 and 37. Both lesson suites passed at two widths.
+
+Use verifyTranscriptNavigation(page, base, lessons) from scripts/check-transcript-navigation.cjs with lessons from check-classroom-links.cjs. The preview verified all 16 labels on each lesson and the welcome film at 320 and 1440 px, with 66 keyboard jumps to paused video. The welcome timeline differs from the lessons. No media or account settings were changed.
+
 ## PO105 · public claims · 20 December 2026
 
 #223 brings the count and share decision to the first notebook. May 36/60 and June 45/90 imply 25% growth in the count and a decline of ten percentage points in the share. The rota's effect is not established by those two observations. Preview passed the four lessons, retries and unchanged notebook export at 320 and 1440 px. Use scripts/check-public-claims.cjs. The six-minute companion film remains private until its reviews are complete.
