@@ -158,6 +158,44 @@ const videoIds = {
   "EV104-M1-L1": "yHa4u9hYN3k"
 };
 // The divider lesson has its own player. Both layouts keep their original watch link.
+function enableTranscriptNavigation(root) {
+  const film=root.querySelector('video[controls]');
+  if(!film)return;
+  const labels=[...root.querySelectorAll('details.ee-details p > b:first-child, .read > p > strong:first-child')];
+  const cues=labels.filter(label=>/^\d{1,2}:[0-5]\d(?:\s|$)/.test(label.textContent));
+  if(!cues.length)return;
+  const intro=document.createElement('p');
+  intro.textContent='Choose a time to pause the film at that scene. Press play to continue.';
+  cues[0].parentElement.before(intro);
+  const buttons=cues.map(label=>{
+    const time=label.textContent.match(/^\d{1,2}:[0-5]\d/)[0];
+    const [minutes,seconds]=time.split(':').map(Number);
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='ee-link transcript-seek';
+    button.style.cssText='max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;min-height:44px;min-width:48px';
+    button.setAttribute('aria-label','Go to '+label.textContent);
+    label.replaceWith(button);
+    button.append(label);
+    button.onclick=()=>{
+      film.pause();
+      film.currentTime=minutes*60+seconds;
+      film.focus({preventScroll:true});
+      film.scrollIntoView({block:'center',behavior:'instant'});
+    };
+    return button;
+  });
+  const status=document.createElement('p');
+  status.setAttribute('role','status');
+  intro.after(status);
+  function unavailable(){
+    status.textContent='The film could not load. You can still read the transcript below.';
+    for(const button of buttons)button.disabled=true;
+  }
+  film.addEventListener('error',unavailable);
+  if(film.error)unavailable();
+}
+
 function addLessonPlaylist(lessonId,faculty) {
   const video=videoIds[lessonId], list=facultyPlaylists[faculty.id];
   if(!video||!list)return;
@@ -401,6 +439,7 @@ if(type==='lesson')units[sub?.split('-L')[0]]?.mount();
 if(document.querySelector('#review')) attachReview(window.stories.find(e=>e.id===sub));
 const target=app.querySelector('.tree .branch:last-of-type .lesson-feature')||[...app.querySelectorAll('.tree .branch')].pop();
 if(target && innerWidth<=840)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+if(type==='lesson'||type==='welcome')enableTranscriptNavigation(app);
 if(type==='lesson'){
   addLessonPlaylist(sub,find(id).f);
   const title=app.querySelector('.lesson h1');

@@ -68,6 +68,7 @@
     panel.innerHTML='<h3 tabindex="-1">EE101 · My progress summary</h3>'+
       '<p id="summary-status" role="status" aria-atomic="true"></p>'+
       '<button id="summary-refresh" aria-describedby="summary-status">Refresh summary</button> <button id="summary-back">Back to files</button>'+
+      '<button type="button" id="summary-checklist" aria-describedby="summary-study">Open My study progress</button>'+
       '<p>These are separate private records. Study, practice and submissions do not establish eligibility for a certificate. Enrolment is closed.</p>'+
       '<h4>Study checklist</h4><p id="summary-study"></p>'+
       '<h4>Loaded divider assignment</h4><p id="summary-attempt"></p>'+
@@ -75,8 +76,37 @@
       '<h4>Course certificate</h4><p id="summary-award"></p>';
     el('summary-back').onclick=()=>{stage='files';show();cloud()};
     el('summary-refresh').onclick=loadSummary;
+    el('summary-checklist').onclick=openChecklistFromSummary;
     panel.querySelector('h3').focus();dialog.scrollTop=0;
     loadSummary();
+  }
+  async function openChecklistFromSummary(){
+    const button=el('summary-checklist');
+    if(request||stage!=='summary'||!dialog.open||!token||button!==this)return;
+    if(Date.now()>=expiresAt){dialog.close();return}
+    if(!navigator.onLine){
+      note('Offline. Reconnect to open your saved checklist.');
+      el('summary-status').scrollIntoView({block:'nearest'});
+      return;
+    }
+    await run(async(post,current)=>{
+      note('Opening your saved checklist…');
+      // Read the latest revision through the normal checklist path. Never send
+      // checklist selections or a revision when opening the editor.
+      await checklist(async(path,body)=>{
+        const response=await post(path,body);
+        if(!current()||stage!=='summary'||!dialog.open||!button.isConnected)return null;
+        if(Date.now()>=expiresAt){dialog.close();return null}
+        return response;
+      });
+      if(current()&&stage==='progress'&&dialog.open){
+        const heading=panel.querySelector('h3');
+        heading.tabIndex=-1;
+        heading.focus();
+        dialog.scrollTop=0;
+      }
+    });
+    if(button.isConnected&&dialog.open&&stage==='summary')el('summary-status').scrollIntoView({block:'nearest'});
   }
   async function loadSummary(){
     if(request||stage!=='summary'||!dialog.open)return;
