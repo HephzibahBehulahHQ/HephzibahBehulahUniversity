@@ -4,6 +4,8 @@ These instructions apply throughout `HephzibahBehulahHQ/HephzibahBehulahUniversi
 Read them at the start of every task. Preserve the owner's current instructions.
 When an older proposal or timing example conflicts with the owner's video requirements below, follow these requirements and update the outdated reference.
 
+Read the [active master goal](docs/MASTER-GOAL.md) before selecting work. The initial pilot is only the first release.
+
 ## Flagship delivery order
 
 Work through these milestones in order. A downstream prototype is evidence for its own features only. Keep earlier gaps visible. Merge verified increments and check the actual public URL under the owner's release instruction. Preserve the owner's repository visibility setting. Publish only student-facing assets. Do not treat website deployment as permission to upload to YouTube, start enrolment or award qualifications.

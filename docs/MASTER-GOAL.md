@@ -1,0 +1,23 @@
+# University master goal · active
+
+Deliver and operate the entire University, from first visit through verified learning, teaching operations and responsible publication across all five faculties. The first EE101 pilot is an intermediate milestone. Completing a PR, a demonstration, a video or a deployment never closes the master goal by itself.
+
+## Release ledger
+
+- [Public entrance](https://hephzibahbehulahuniversity.hephzibahbehulah.com/) and [animated lessons](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/films). [Pilot release](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50608730284) passed live checks for six players, transcripts, timed captions, EE101 practice and record restoration.
+- [Main channel](https://www.youtube.com/@hephzibahbehulah) carries the University link. The [Electrical Foundations playlist](https://www.youtube.com/playlist?list=PLB6_IXtGCqgk) was created in Studio with a return link to the EE101 lab. It starts empty. No public episode ID has yet been confirmed.
+- The owner made the repository public. Build the student-facing files separately. Keep personal records, operational secrets, licensed private materials and review notes with personal details out of Git.
+
+## Completion gates
+
+1. **Entrance and campus.** Verify the HTTPS root, phone and keyboard navigation, motion controls, five faculties, searchable curriculum, player, transcripts, source references and fallback access. Test every public route after changes. Maintain a usable path from home to a lesson and back.
+2. **Infrastructure and accounts.** Provision approved hosting, University-owned identity and storage, mail, recovery, rate limits, privacy and retention controls. Follow the [account contract](ACCOUNT-AND-LEARNING-RECORDS.md). Test registration, fresh login, recovery, sign-out, separate enrolment, two-user isolation, roles and backup restoration. Rehearse outage recovery before taking real records.
+3. **YouTube classroom.** Use the existing main channel, mapped faculty and course playlists, verified watch IDs and public return links. Complete subject, rights and accessibility review. Test captions, minimum 120 seconds, animation, both marks, signed-out playback, fallback and correction procedures. No private learner data belongs on YouTube. Keep production targets separate from verified releases.
+4. **Electrical Foundations.** Complete all four EE101 modules and 16 lessons with outcomes, source checks, original animated demonstrations, worked solutions, accessible exercises, feedback, evidence and reviewer sign-off. Pilot one complete journey from entry to completion and export. Track remaining drafts explicitly.
+5. **Product laboratories.** Verify launches and return paths, accessible alternatives, saved editable projects, evidence receipts, attribution and safe simulations. Confirm ownership and reopen after a fresh login. An external link alone does not establish integration.
+6. **Assessment and certification.** Test versioned submissions, marking rubrics, moderation, revision, appeals, progress, completion requirements and audit logs. Require authorised approval, minimal public disclosure, independent verification and revocation for any permitted certificate. No unsupported degree, accreditation or professional claims.
+7. **Full operation.** Expand sequentially across Elektroniker, Trading, AI, Evangelist and Politics. Track each of 25 departments, 50 initial course designs, 200 modules and 800 lesson briefs individually. Review instructor capacity, policies, library rights, research ethics, accessibility, learner support, incident response and formal approvals. Open only reviewed offerings. Measure outcomes with consent and resolve pilot defects before scaling.
+
+## How to continue
+
+Read [AGENTS.md](../AGENTS.md) and [the handoff](AGENT-HANDOFF.md). Choose the earliest unmet gate. Record exact dependencies and make independent progress where possible. Work in a scoped branch. Test, merge, publish the allowlisted build to gh-pages, verify live results and record release evidence in the PR. Keep a last known good release for rollback. Update this ledger and the handoff on material changes. The master goal remains active until the full sequence is proven. Only the owner can change scope.

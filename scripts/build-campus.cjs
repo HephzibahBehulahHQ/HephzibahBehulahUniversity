@@ -1,6 +1,6 @@
 // Only student-facing pilot assets belong in the static site.
 function campusFiles(html, js) {
-  const assets = ['campus.css','pilot.css','curriculum-data.js','stories.js','ee101.js','cinema.js','assets/hb-official.jpg'];
+  const assets = ['campus.css','pilot.css','curriculum-data.js','stories.js','ee101.js','cinema.js','assets/hb-official.jpg','assets/pilot-frames.jpg'];
   for (const key of ['divider','fees','leakage','neighbour','square','family']) {
     for(const extension of ['mp4','jpg','vtt']) assets.push('films/'+key+'.'+extension);
   }

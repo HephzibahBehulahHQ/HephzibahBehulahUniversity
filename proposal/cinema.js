@@ -70,3 +70,55 @@ function entrance() {
     </svg>
   </div>`;
 }
+
+function gallery(full=false) {
+  const tiles=window.stories.map(e=>`<article class="film-tile">
+    <button class="watch-film" data-play="${e.key}" aria-label="Play ${e.title}">
+      <img src="films/${e.key}.jpg" alt="" width="540" height="960">
+      <span>▶ Play · 2:08</span>
+    </button>
+    <div class="film-copy"><small>${e.brand} · ${e.id.split('-')[0]}</small>
+    <h3>${e.title}</h3>
+    <a class="ee-link" href="${lessonLink(e)}">Open lesson →</a></div>
+  </article>`).join('');
+  return `<section class="film-home" aria-label="Watch six animated lessons">
+    <div class="film-heading"><h2>Watch the lessons</h2>
+      <a class="ee-link" href="${full?'#/':'#/films'}">${full?'Campus home':'All scenes & transcripts'} →</a>
+    </div>
+    <div class="film-wall">${tiles}</div>
+    ${full?`<section class="film-scenes"><h2>Jump to a scene</h2>
+    <p>Pick a frame to watch from the opening, middle or final challenge. Each column follows one lesson.</p>
+    <div class="film-map"><img src="assets/pilot-frames.jpg" width="960" height="852" alt="Six lessons shown in three rows">
+    ${[0,65,120].map(time=>window.stories.map(e=>`<button data-play="${e.key}" data-start="${time}" aria-label="${e.title} at ${clockLabel(time)}"><span>▶ ${clockLabel(time)}</span></button>`).join('')).join('')}</div>
+    <p>Open any lesson above for the timed transcript and practice activity.</p>
+    <a class="ee-link" href="https://www.youtube.com/@hephzibahbehulah">Hephzibah Behulah on YouTube ↗</a></section>`:''}
+  </section>`;
+}
+const screenDialog=document.createElement('dialog');
+screenDialog.className='screen-dialog';
+screenDialog.setAttribute('aria-labelledby','screen-title');
+document.body.append(screenDialog);
+function stopFilm(){
+  const video=screenDialog.querySelector('video');
+  if(video){video.pause();video.removeAttribute('src');video.load()}
+  screenDialog.replaceChildren();
+}
+screenDialog.addEventListener('close',stopFilm);
+window.addEventListener('hashchange',()=>{if(screenDialog.open)screenDialog.close()});
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-play]');
+  if(!button)return;
+  const e=window.stories.find(s=>s.key===button.dataset.play);
+  if(!e)return;
+  const start=Number(button.dataset.start||0);
+  screenDialog.innerHTML=`<div class="screen-bar"><strong id="screen-title">${e.title}</strong><button aria-label="Close video">✕</button></div>
+    <video src="films/${e.key}.mp4" controls playsinline aria-label="${e.title}">
+      <track kind="captions" label="English" srclang="en" src="films/${e.key}.vtt">
+    </video>
+    <a class="ee-link" href="${lessonLink(e)}">Read transcript & try the lesson →</a>`;
+  screenDialog.querySelector('button').onclick=()=>screenDialog.close();
+  screenDialog.showModal();
+  const video=screenDialog.querySelector('video');
+  if(start)video.currentTime=start;
+  video.play().catch(()=>{ /* Native controls remain available. */ });
+});
