@@ -1,6 +1,6 @@
 # University handoff
 
-Work pauses at the owner's request after the EE101 measurement release. Resume only on a new owner instruction. The seven-stage goal remains open.
+The owner resumed coordinated faculty work after the EE101 measurement release. Follow the [faculty register](FACULTY-TEAM.md) and [mandatory reference gate](ANIMATED-VIDEO-STYLE.md#mandatory-reference-gate). [PR 18](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/pull/18) records successful deployment and live checks. The seven-stage goal remains open.
 
 [EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/EE101) now pairs each module with a 128-second film, totalling 8 min 32 sec. The 12-hour study estimate over 1–2 weeks includes reading, practice and labs. The course has 16 lessons, four sets of notes, four three-question practice assessments with feedback, the AdigunSimulator workshop and a sensor challenge. Practice does not confer credit.
 
@@ -10,7 +10,7 @@ Keep student records within hephzibah_university in the existing HQ project. Pri
 
 ## Earlier release notes
 
-These entries record prior milestones. Current scope, counts and pause instructions above supersede earlier next steps.
+These entries record prior milestones. Current scope and counts above supersede earlier next steps.
 
 The series-parallel-classroom branch pairs EE101-M3-L1 with [the third Elektroniker film](https://www.youtube.com/watch?v=rGiY4_yXwAE). Open the signed-out playlist and verify M1 → M2 → M3. The trace data and timed text are in stories.js. Regenerate through render.html with renderer.js. Use pathsPoster in scripts/paths-poster.js for the cover. YouTube uses an actual animation frame while custom cover uploads are limited. The course now has 6 min 24 sec of films. Module 4 needs a measurement story. Preserve notes, assessments and the two-way Studio workshop. Academic approval remains separate.
 
