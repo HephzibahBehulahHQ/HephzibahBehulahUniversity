@@ -73,6 +73,17 @@ function openModule(env, course, i) {
       feedback: {}
     };
   });
+  const textarea = html.match(/<textarea id="simulation-limits"([^>]*)><\/textarea>/);
+  check(Boolean(textarea) === (i === 0), title + ' reflection scope');
+  let reflection;
+  if (textarea) {
+    const prompt = html.match(/<label for="simulation-limits">([^<]+)<\/label>/)?.[1];
+    const model = html.match(/<summary>Compare with one model response<\/summary><p>([^<]+)<\/p>/)?.[1];
+    check(!textarea[1].includes('required') && html.includes('Simulation limits · Optional, ungraded') &&
+      prompt?.includes('3 mA') && prompt.includes('physical equipment') &&
+      model?.startsWith('No.') && model.includes('temperature'), 'M1 optional limits and worked response');
+    reflection = { name: '', value: '', prompt, model };
+  }
   const button = { disabled: true };
   const score = { focus() { this.focused = true; } };
   const form = {
@@ -81,20 +92,22 @@ function openModule(env, course, i) {
     querySelector(s) {
       if (s === '#module-score') return score;
       if (s === '#report-module') return button;
+      if (s === '#simulation-limits') return reflection;
       return fields[Number(s.match(/^\[data-result="(\d)"\]$/)[1])].feedback;
     }
   };
   env.use(form);
   app.mount(i);
-  return { fields, score, button, form };
+  return { fields, score, button, form, reflection };
 }
 
 function checkAssessments(course) {
   const env = fixture('module-study.js');
   const snapshots = [];
+  const explanation = 'The model fixes temperature.\nA simulated 3 mA < 4 mA does not establish safety.';
   let reports = 0;
   for (const [i, mod] of course.modules.entries()) {
-    const { fields, score, button, form } = openModule(env, course, i);
+    const { fields, score, button, form, reflection } = openModule(env, course, i);
     check(mod.id === 'EE101-M' + (i + 1) && mod.lessons.length === 4, 'Catalogue order');
     check(fields.every(f => f.value === '-1') && !score.textContent && button.disabled,
       mod.id + ' should start independently');
@@ -127,6 +140,16 @@ function checkAssessments(course) {
         report.push([f.prompt, 'Your answer · ' + selections[j], 'Correct answer · ' + correct,
           rendered.slice(lead.length)].join('\n'));
       });
+      if (reflection) {
+        const before = score.textContent;
+        reflection.value = trial % 2 ? '' : explanation;
+        reflection.oninput();
+        form.onchange({ target: reflection });
+        check(score.textContent === before && !button.disabled, prefix + ' ungraded edit changed score');
+        report.push('Simulation limits · Optional, ungraded', reflection.prompt,
+          'Your explanation · ' + (reflection.value || 'No response provided.'),
+          'Model response · ' + reflection.model);
+      }
       button.onclick();
       const saved = env.downloads.pop();
       check(saved.name === mod.id + '-feedback.txt' && saved.text === report.join('\n\n'),
@@ -143,12 +166,14 @@ function checkAssessments(course) {
   }
   for (let i = 3; i >= 0; i--) {
     const page = openModule(env, course, i);
+    if (i === 0) check(page.reflection.value === explanation, 'M1 reflection lost on revisit');
     check(page.fields.map(f => f.value).join() === snapshots[i][0] &&
       page.score.textContent === snapshots[i][1] && !page.button.disabled, 'Revisit module ' + (i + 1));
   }
   const fresh = fixture('module-study.js');
   for (let i = 0; i < 4; i++) {
     const page = openModule(fresh, course, i);
+    if (i === 0) check(page.reflection.value === '', 'M1 reflection retained after refresh');
     check(page.fields.every(f => f.value === '-1') && page.button.disabled &&
       !page.score.textContent, 'Fresh script should forget module ' + (i + 1));
   }
@@ -236,7 +261,7 @@ async function verifyEE101AssessmentCoverage() {
   const reports = checkAssessments(course);
   const invalid = await checkDraft();
   return 'EE101 offline · ' + reports + ' response combinations and report bodies, ' +
-    'module isolation and fresh start, draft and receipt reopening, ' + invalid +
+    'ungraded reflection, module isolation and fresh start, draft and receipt reopening, ' + invalid +
     ' rejected files, cancellation and pending import passed';
 }
 
