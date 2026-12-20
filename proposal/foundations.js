@@ -14,7 +14,7 @@
       rule:'I (mA) = V (V) ÷ R (kΩ)',
       boundary:'Use only the on-screen model. Its source holds a fixed voltage, its wires have zero resistance and its resistor stays at a constant temperature. These assumptions cannot tell you whether physical equipment is safe.',
       caseTitle:'A 6 V source and a 2 kΩ resistor',
-      work:['Write both quantities in base units. 2 kΩ equals 2,000 Ω.','Divide 6 V by 2,000 Ω to get 0.003 A. Multiply by 1,000 to convert to 3 mA.','Check by multiplication. 0.003 A × 2,000 Ω gives the original 6 V.','Change the resistance to 4 kΩ. The source still supplies 6 V and the loop draws 1.5 mA.'],
+      work:['Convert kilohms to ohms. 2 kΩ equals 2,000 Ω.','Divide 6 V by 2,000 Ω to get 0.003 A. Multiply by 1,000 to convert to 3 mA.','Check by multiplication. 0.003 A × 2,000 Ω gives the original 6 V.','Change the resistance to 4 kΩ. The source still supplies 6 V and the loop draws 1.5 mA.'],
       mistake:'Writing 3 A instead of 3 mA makes the current a thousand times too large. A 3 A current through 2,000 Ω would require 6,000 V in this model.',
       prompt:'Keep the source at 6 V. Test 2 kΩ, then 4 kΩ. Predict each current before calculating.',
       fields:[['Source (V)',6,0,24],['Resistance (kΩ)',2,0.1,100]],
@@ -178,7 +178,7 @@
       if(n!==3)return;
       byId('exp-add').disabled=true;byId('exp-result').textContent='';
       const values=inputs();
-      byId('exp-diagram').innerHTML=valid(m,values)?diagram(m,values):'';
+      byId('exp-diagram').innerHTML=valid(m,values)?(m===4?'Predict the lower bound to reveal the interval.':diagram(m,values)):'';
     }
     function inputs(){return u.fields.map((_,i)=>i===3?Number(byId('exp-3').value):byId('exp-'+i).valueAsNumber)}
     if(n===4){
@@ -197,6 +197,7 @@
       const values=inputs(),prediction=byId('guess').valueAsNumber;
       const out=byId('exp-result');
       if(!valid(m,values)||!Number.isFinite(prediction)){out.textContent='Check your inputs.';return}
+      if(m===4)byId('exp-diagram').innerHTML=diagram(m,values);
       const solved=u.solve(values);
       out.textContent=u.prediction+' = '+number(solved.value)+' · '+solved.detail+' · Absolute prediction error '+number(Math.abs(prediction-solved.value))+' '+u.unit;
       pending={values,prediction};
