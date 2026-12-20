@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the share rise? · PO105 newsroom</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;background:#07172a;color:#fff4dc;font:17px/1.5 system-ui;padding:1.2rem}main{display:grid;grid-template-columns:minmax(0,365px) 1fr;gap:2rem}canvas,video{width:100%;border:1px solid #53677d;border-radius:12px}button,a,select{border:1px solid #8cc9bd;border-radius:6px;display:inline-block;font:inherit;color:#acece2;background:#102840;padding:.45rem .7rem;margin:4px 0;max-width:100%}button:disabled{opacity:.5}button:enabled{cursor:pointer}h1{line-height:1.1}output{display:block;color:#ffdf92}p{margin:.7rem 0}article{min-width:0}progress{width:100%}pre{white-space:pre-wrap;font:inherit}audio{max-width:100%}@media(max-width:680px){main{grid-template-columns:1fr;gap:0}canvas,video{max-width:250px;display:block;margin:auto} [hidden]{display:none!important}}
+</style>
+<main><section><canvas width="1080" height="1920" aria-label="Newsroom animation frame"></canvas><video hidden controls playsinline></video></section>
+<article>
+<p>HBU · PO105-M4-L1 · Production review</p>
+<h1>Did the share rise?</h1>
+<label for="cue">Inspect a five-second scene</label><br>
+<select id="cue"></select>
+<button id="play" disabled>Replay scene</button>
+<p id="words"></p>
+<p>Generate the synthetic English teacher track on a separate production origin. This downloads Kokoro and audio tools. Keep this page open while it works.</p>
+<button id="speak" disabled>Generate narration</button>
+<button id="stop" disabled>Stop after this line</button>
+<progress id="progress" max="66" value="0" aria-label="Narrated scenes"></progress>
+<output id="message" aria-live="polite">Loading the University logo…</output>
+<button id="render" disabled>Render narrated review copy</button>
+<p id="files"></p>
+<p>Listen to the complete export. Verify spoken figures, action timing, both reference scenes, captions and the student task before clearing either release.</p>
+<details><summary>Teacher transcript</summary><pre id="text"></pre></details>
+</article></main>
+<script src="renderer.js"></script><script src="narration.js"></script>
+<script src="public-claims-film.js"></script><script src="newsroom.js"></script></html>
