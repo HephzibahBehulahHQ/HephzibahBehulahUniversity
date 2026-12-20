@@ -79,6 +79,8 @@ window.TRInflation = (() => {
     ["Which conclusion fits one town stall receipt?",["It measures national inflation","It describes all consumers","It documents one basket at those prices"],2,"A broader claim needs representative prices and spending weights."]
   ];
   const evidence = 'Write a basket note. Cite the case, state the quantities and comparison period, calculate the basket rate and convert €210 into original euros. Try a different allowance and explain one limitation.';
+  const extension = "A second household originally spends €20 on two loaves at €2 and €16 of other items. Only bread rises to €2.50. Compare its basket rate and the effect of a 5% allowance rise with the original household. Explain why a single average can hide this difference.";
+  const solution = "The second basket rises to €21, or 5%. A 5% allowance increase preserves its buying power. The first basket rises 10%, leaving a real decrease of about 4.55%. The same bread price change has a different effect because the original bread shares are 20% and 40%. Neither basket measures a whole population.";
   function layout(i) {
     if (i === 1) return opening();
     if (i === 2) return worked();
@@ -90,7 +92,8 @@ window.TRInflation = (() => {
       'Use a basket costing €20 then €22, with a base index of 100. Round final amounts to two decimal places when needed.';
     return '<h1>' + title + '</h1><div class="read"><p>' + prompt + '</p>' +
       '<details class="ai-day"><summary>Consult the three sources</summary><ul>' + sources.map((_,k)=>'<li>'+source(k)+'</li>').join('') + '</ul></details>' +
-      '<p>Only choices are scored. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
+      (test ? '<h2>Whose basket loses more?</h2><p>' + extension + '</p><p>Include your reasoning in the written response. Compare it with the worked answer after checking.</p>' : '') +
+      '<p>Only choices are scored. Each valid check counts as one attempt on this page. Leaving resets the count. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
       '<form class="ai-form" id="tri-study" data-lesson="' + i + '" autocomplete="off">' +
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="tri-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
@@ -125,6 +128,8 @@ window.TRInflation = (() => {
     const output = document.getElementById('tri-feedback');
     const note = form.querySelector('textarea');
     const items = note ? assessment : practice;
+    let attempts = 0;
+    let previous = null;
     function clear() {
       if (note) note.setCustomValidity('');
       output.replaceChildren();
@@ -144,21 +149,24 @@ window.TRInflation = (() => {
           (correct ? 'Correct. ' : 'Review. Best answer — ' + options[key] + '. ') + why;
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
+      attempts += 1;
+      const progress = 'Attempt ' + attempts + (previous === null ? '' : ' · Previous score ' + previous + '/' + items.length);
+      previous = score;
       const rubric = note ? 'Your note is unscored. Check weights, price ratio, comparison year, units, rounding and the scope of the conclusion.' :
         'Recheck the comparison using an unchanged allowance. Explain why the loss differs from the percentage price rise.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="tri-save">Download my record</button> <button type="button" id="tri-retry">Try again</button>';
-      output.querySelector('h2').textContent = heading;
+      output.querySelector('h2').textContent = heading + ' · ' + progress;
       const list = output.querySelector('ol');
       for (const record of records) {
         const li = document.createElement('li');
         li.textContent = record;
         list.append(li);
       }
-      output.querySelector('p').textContent = rubric;
+      output.querySelector('p').textContent = rubric + (note ? ' Worked answer. ' + solution : '');
       output.querySelector('#tri-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
-        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored basket note', note.value.trim()] : [])
+        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
+        ...(note ? [evidence, extension, 'Worked answer', solution, 'Unscored basket note', note.value.trim()] : [])
       ]);
       output.querySelector('#tri-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });

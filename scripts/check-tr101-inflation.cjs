@@ -23,7 +23,8 @@ async function verifyTRInflation(t) {
     for await (const chunk of stream) content += chunk;
     check(content.includes('European Central Bank · Inflation') && content.includes('No credit') &&
       content.includes('TR101-M3-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
-    if(name==='assessment') check(content.includes('The basket rose from €20 to €22. At original prices €210 is worth €190.91.') && content.includes('Unscored basket note'), 'Record evidence');
+    check(content.includes('Attempt 2') && content.includes('Previous score '+(name==='assessment'?'4/5':'5/6')), 'Attempt record');
+    if(name==='assessment') check(content.includes('Worked answer') && content.includes('The basket rose from €20 to €22. At original prices €210 is worth €190.91.') && content.includes('Unscored basket note'), 'Record evidence');
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
@@ -45,7 +46,7 @@ async function verifyTRInflation(t) {
     check(!await feedback(),'Incomplete classification');
     await fill([1,1,2,1,0,2]);
     await submit();
-    check((await feedback()).includes('5/6') && (await feedback()).includes('Divide the change'),'Practice explanation');
+    check((await feedback()).includes('5/6') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Divide the change'),'Practice explanation');
     await fit();
     await pick(1,0);
     check(!await feedback(),'Stale practice');
@@ -60,7 +61,7 @@ async function verifyTRInflation(t) {
     const note='The basket rose from €20 to €22. At original prices €210 is worth €190.91.';
     await t.fill('#tri-study textarea',note);
     await submit();
-    check((await feedback()).includes('4/5') && (await feedback()).includes('An index'),'Assessment explanation');
+    check((await feedback()).includes('4/5') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('An index'),'Assessment explanation');
     await fit();
     await t.click('#tri-retry');
     check(!await feedback() && await t.locator('#tri-study input:checked').count()===0,'Clear choices');
