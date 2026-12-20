@@ -216,3 +216,11 @@ footer>div a{display:inline-flex;align-items:center;min-height:32px}
 .hbu-index summary{cursor:pointer;font-weight:600;line-height:1.55}
 .hbu-index .ee-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:.75rem 0}
 .hbu-index button{white-space:normal;overflow-wrap:anywhere;text-align:left;min-height:44px}
+
+.study-path{margin:1rem 0 1.6rem}
+.study-path>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.path-unit{border:1px solid var(--line);border-radius:1rem;padding:1rem;overflow-wrap:anywhere;min-width:0}
+.path-unit>small{color:var(--cyan);font-weight:700}
+.path-unit .read{margin:0;padding:0}
+.path-unit h2{font-size:1.28rem;line-height:1.24;margin:.5rem 0}
+.path-unit .ee-link,.box .read a{display:block;margin:.45rem 0}

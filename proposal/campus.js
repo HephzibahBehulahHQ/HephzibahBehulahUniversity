@@ -1,3 +1,34 @@
+const units={
+  'AI103-M1':window.AIIntro,
+  'AI103-M2':window.AISecond,
+  'AI103-M3':window.AIThird,
+  'AI103-M4':window.AIEvaluation,
+  'EV101-M1':window.EVFirst,
+  'EV101-M2':window.EVSecond,
+  'EV101-M3':window.NeighbourStudy,
+  'EV104-M1':window.ListeningStudy,
+  'TR102-M1':window.BudgetStudy,
+  'TR102-M2':window.DiversityStudy,
+  'TR102-M3':window.TradingFees,
+  'TR102-M4':window.TradingFourth
+};
+function studyPath(course){
+  const ready=course.modules.filter(m=>units[m.id]);
+  if(!ready.length)return '';
+  return '<section class="study-path"><h2>Self-paced study</h2><p>'+ready.length+' of '+course.modules.length+' modules have lessons, practice and a self-check. Download your work before leaving each activity. Self-checks carry no credit.</p><div>'+ready.map(m=>'<div class="path-unit"><small>'+m.id+'</small>'+units[m.id].start+'</div>').join('')+'</div></section>';
+}
+function unitAfter(course,m,l){
+  const unit=units[m.id];
+  if(!unit)return '';
+  const i=m.lessons.indexOf(l)+1,next=course.modules[course.modules.indexOf(m)+1];
+  let out=unit.after(i);
+  if(i===m.lessons.length&&next&&units[next.id])out+='<p><a class="ee-link" href="#/lesson/'+course.id+'/'+next.lessons[0].id+'">Next module · '+esc(next.title)+' →</a></p>';
+  if(i===m.lessons.length&&!next&&course.modules.every(n=>units[n.id])){
+    const focus=course.id==='AI103'?'Define the decision time. Compare your rule with a baseline on unseen days. Identify a field that could leak the answer.':'Reconcile your ledger. Compare shared and independent risks. Explain how the timing of a payment affects cash and identify the evidence you would keep for a dispute.';
+    out+='<section class="read"><h2>Assemble your course portfolio</h2><p>Keep one example from each module in a private folder. '+focus+'</p><p>Write a short summary naming your sources, method, numerical results and one limitation. Recheck a result after changing one assumption. Use fictional records only. This independent exercise is ungraded.</p></section>';
+  }
+  return out;
+}
 // The catalogue defines every parent and the order of every lesson.
 const facultyPlaylists = {
   "elektroniker": "PLUc1XOGylmBg",
@@ -63,7 +94,7 @@ function treeView(f,d,c){
     <a class="ee-link" href="#/module/${c.id}/${m.id}">Module activities →</a>
     ${c.id==='EE101'?'<a class="ee-link" href="'+ModuleStudy.route(m)+'">Module assessment →</a>':''}
     </details>`).join(''):'';
-  const lessons=c?level('04 · Inside '+esc(c.id)+' · Lessons and videos grouped by module',(c.id==='EE101'?courseStart(c):c.id==='TR102'?TradingFees.start:c.id==='AI103'?AIEvaluation.start:'')+courseMedia(c)+modules+(c.id==='EE101'?'<a class="cta" href="#/practice/EE101">Test your skills · Sensor circuit →</a>':'')):'';
+  const lessons=c?level('04 · Inside '+esc(c.id)+' · Lessons and videos grouped by module',(c.id==='EE101'?courseStart(c):studyPath(c))+courseMedia(c)+modules+(c.id==='EE101'?'<a class="cta" href="#/practice/EE101">Test your skills · Sensor circuit →</a>':'')):'';
   const courses=d?level('03 · Inside '+esc(d.name)+' · Courses',folderRow(d.courses,'course',c?.id,true)+lessons):'';
   const departments=f?level('02 · Inside '+esc(f.brand)+' · Departments',folderRow(f.departments,'department',d?.id,!d)+courses):'';
   return `<section class="tree"><h1>Five faculties. One home for each lesson.</h1>
@@ -84,6 +115,7 @@ function studyKind(id){
   if(window.stories.some(e=>e.id===id))return 'Video & transcript';
   if(id.startsWith('AI103-M4-'))return ['','','Worked case','Prediction lab','Module assessment'][Number(id.slice(-1))];
   if(id.startsWith('TR102-M3-'))return ['','','Worked case','Interactive till','Module assessment'][Number(id.slice(-1))];
+  if(units[id.split('-L')[0]])return ['','Lesson notes','Worked case','Guided practice','Module assessment'][Number(id.slice(-1))];
   if(id.startsWith('EE101-M'))return ['','Explanation','Worked case','Interactive lab','Evidence record'][Number(id.slice(-1))];
   return 'Study outline';
 }
@@ -102,8 +134,8 @@ else if(type==='faculty'){const f=F.find(x=>x.id===id);if(!f)return missing();ht
 else if(type==='department'){const x=all.find(x=>x.d.id===id);if(!x)return missing();html=treeView(x.f,x.d);}
 else if(type==='catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','A path for every curiosity.','Browse 50 course outlines across 25 departments. Look for courses with video lessons.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Try circuits, scripture, policy…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><p class="muted" id="results-count"></p><div id="results" class="grid"></div>`;}
 else if(type==='course'){const x=find(id);if(!x)return missing();html=treeView(x.f,x.d,x.c);}
-else if(type==='module'){const x=find(id),m=x?.c.modules.find(v=>v.id===sub);if(!m)return missing();html=crumbs([[x.f.brand,route('faculty/'+x.f.id)],[x.c.id,route('course/'+id)],[m.id]])+heading(m.id,m.title,m.outcome)+`<div class="split"><div class="box"><h2>Lessons and activities</h2>${m.lessons.map((l,i)=>`<a class="module" href="${route('lesson/'+id+'/'+l.id)}"><b>0${i+1}</b><span style="flex:1;color:var(--text)">${esc(l.title)}<br><small class="muted">${studyKind(l.id)}</small></span><span>Open →</span></a>`).join('')}</div><aside class="box"><h2>Study activity</h2><p class="muted">${m.hours} learner hours</p><p class="muted">${esc(m.activity)}</p>${id==='EE101'?ModuleStudy.notes(m,x.c.modules.indexOf(m))+'<a class="cta" href="'+ModuleStudy.route(m)+'">Module assessment →</a>':''}</aside></div>`;}
-else if(type==='lesson'){const x=find(id),m=x?.c.modules.find(v=>v.lessons.some(l=>l.id===sub)),l=m?.lessons.find(v=>v.id===sub);if(!l)return missing();const story=window.stories.find(e=>e.id===sub);html=`<button id="skip-outline" class="skip-outline">Skip to lesson</button><section class="study"><aside class="outline"><a href="${route('course/'+id)}">← ${esc(x.c.title)}</a><div class="eyebrow">COURSE OUTLINE</div>${x.c.modules.map(mod=>`<strong>${esc(mod.title)}</strong>${mod.lessons.map(lesson=>`<a href="${route('lesson/'+id+'/'+lesson.id)}">${esc(lesson.title)}</a>`).join('')}`).join('')}</aside><article class="lesson"><div><div class="path"><a href="#/faculty/${x.f.id}">${esc(x.f.brand)}</a> / <a href="#/department/${x.d.id}">${esc(x.d.name)}</a> / <a href="#/course/${id}">${id}</a> / <a href="#/module/${id}/${m.id}">${m.id}</a></div>${id==='EE101'&&m.id==='EE101-M2'?EE101.layout(m.lessons.indexOf(l)):id==='EE101'?ElectricalFoundations.layout(x.c.modules.indexOf(m)+1,m.lessons.indexOf(l)+1):m.id==='AI103-M4'&&!story?AIEvaluation.layout(Number(sub.slice(-1))):m.id==='TR102-M3'&&!story?TradingFees.layout(Number(sub.slice(-1))):story?filmLesson(story):`<h1>${esc(l.title)}</h1><div class="read"><h2>Study outline</h2><p>${esc(m.outcome)}</p><h3>Independent activity</h3><p>${esc(m.activity)}</p><h3>In your notebook</h3><p>${['Define the main terms in your own words. Cite the source you used and give an example.','Choose an example. Show each step and explain how you checked the result.','Change one assumption in your example. Predict what will change, then compare your prediction with the result.','Collect your work and sources. Identify one limitation and describe how you would address it.'][m.lessons.indexOf(l)]}</p><a class="ee-link" href="#/research">Organise your project evidence →</a></div>`}${facultyPractice(sub)}${m.id==="AI103-M4"?AIEvaluation.after(Number(sub.slice(-1))):""}${m.id==="TR102-M3"?TradingFees.after(Number(sub.slice(-1))):""}<a class="cta" href="${route('module/'+id+'/'+m.id)}">Back to module →</a></div></article></section>`;}
+else if(type==='module'){const x=find(id),m=x?.c.modules.find(v=>v.id===sub);if(!m)return missing();html=crumbs([[x.f.brand,route('faculty/'+x.f.id)],[x.c.id,route('course/'+id)],[m.id]])+heading(m.id,m.title,m.outcome)+`<div class="split"><div class="box"><h2>Lessons and activities</h2>${m.lessons.map((l,i)=>`<a class="module" href="${route('lesson/'+id+'/'+l.id)}"><b>0${i+1}</b><span style="flex:1;color:var(--text)">${esc(l.title)}<br><small class="muted">${studyKind(l.id)}</small></span><span>Open →</span></a>`).join('')}</div><aside class="box"><h2>Study activity</h2>${units[m.id]?units[m.id].start:''}<p class="muted">Estimated study time · ${m.hours} hours</p><p class="muted">${esc(m.activity)}</p>${id==='EE101'?ModuleStudy.notes(m,x.c.modules.indexOf(m))+'<a class="cta" href="'+ModuleStudy.route(m)+'">Module assessment →</a>':''}</aside></div>`;}
+else if(type==='lesson'){const x=find(id),m=x?.c.modules.find(v=>v.lessons.some(l=>l.id===sub)),l=m?.lessons.find(v=>v.id===sub);if(!l)return missing();const story=window.stories.find(e=>e.id===sub);html=`<button id="skip-outline" class="skip-outline">Skip to lesson</button><section class="study"><aside class="outline"><a href="${route('course/'+id)}">← ${esc(x.c.title)}</a><div class="eyebrow">COURSE OUTLINE</div>${x.c.modules.map(mod=>`<strong>${esc(mod.title)}</strong>${mod.lessons.map(lesson=>`<a href="${route('lesson/'+id+'/'+lesson.id)}">${esc(lesson.title)}</a>`).join('')}`).join('')}</aside><article class="lesson"><div><div class="path"><a href="#/faculty/${x.f.id}">${esc(x.f.brand)}</a> / <a href="#/department/${x.d.id}">${esc(x.d.name)}</a> / <a href="#/course/${id}">${id}</a> / <a href="#/module/${id}/${m.id}">${m.id}</a></div>${id==='EE101'&&m.id==='EE101-M2'?EE101.layout(m.lessons.indexOf(l)):id==='EE101'?ElectricalFoundations.layout(x.c.modules.indexOf(m)+1,m.lessons.indexOf(l)+1):units[m.id]&&!story?units[m.id].layout(m.lessons.indexOf(l)+1):story?filmLesson(story):`<h1>${esc(l.title)}</h1><div class="read"><h2>Study outline</h2><p>${esc(m.outcome)}</p><h3>Independent activity</h3><p>${esc(m.activity)}</p><h3>In your notebook</h3><p>${['Define the main terms in your own words. Cite the source you used and give an example.','Choose an example. Show each step and explain how you checked the result.','Change one assumption in your example. Predict what will change, then compare your prediction with the result.','Collect your work and sources. Identify one limitation and describe how you would address it.'][m.lessons.indexOf(l)]}</p><a class="ee-link" href="#/research">Organise your project evidence →</a></div>`}${facultyPractice(sub)}${unitAfter(x.c,m,l)}<a class="cta" href="${route('module/'+id+'/'+m.id)}">Back to module →</a></div></article></section>`;}
 else if(type==='workshop'&&id==='EE101')html=ModuleStudy.workshop();
 else if(type==='assessment'&&id==='EE101'){
  const c=find(id).c,i=c.modules.findIndex(m=>m.id===sub);
@@ -149,8 +181,7 @@ if(type==='verify')CertificateCheck.mount();
 if(type==='lesson'&&id==='EE101'&&/^EE101-M2-L[1-4]$/.test(sub)) EE101.mount(Number(sub.slice(-1))-1);
 if(type==='lesson'&&id==='EE101'&&/^EE101-M[134]-L[1-4]$/.test(sub)) ElectricalFoundations.mount(Number(sub.split('-')[1].slice(1)),Number(sub.slice(-1)));
 if(type==='dashboard'||(id==='EE101' && (type==='course'||type==='lesson'))) EEStudyPlan.mount();
-if(type==='lesson'&&sub?.startsWith('TR102-M3-')) TradingFees.mount();
-if(type==='lesson'&&sub?.startsWith('AI103-M4-')) AIEvaluation.mount();
+if(type==='lesson')units[sub?.split('-L')[0]]?.mount();
 if(document.querySelector('#review')) attachReview(window.stories.find(e=>e.id===sub));
 const target=app.querySelector('.tree .branch:last-of-type .lesson-feature')||[...app.querySelectorAll('.tree .branch')].pop();
 if(target && innerWidth<=840)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
