@@ -12,7 +12,7 @@ window.AIIntro = (() => {
     <p>The count already displayed at 08:00 can be an input. Record the 09:00 count later to check the prediction. Giving the system that later reading at 08:00 would give away the answer.</p>
     <h2>When would a prediction help?</h2>
     <p>A missed empty station may leave riders waiting. A false alarm can waste a van trip. Compare your forecasts with a simple rule such as always predicting bikes will remain. Count both kinds of mistake on fresh mornings before deciding whether a more complex approach is useful.</p>
-    <p>Try saying the question aloud with “by nine” instead of “at nine”. If the last bike leaves at 08:25 and another returns at 08:55, which question gets a Yes?</p></div>`;
+    <p>Here “empty by nine” means empty at any time from 08:00 through 09:00. “Empty at nine” asks only about 09:00. If the last bike leaves at 08:25 and another returns at 08:55, which question gets a Yes? Two snapshots could miss an empty period between checks.</p></div>`;
 
   const worked = `<h1>One morning, two different answers</h1><div class="read">${setting}
     <h2>Follow the bikes</h2><p>At 08:00 the station has three bikes. Two riders leave at 08:10 and a third leaves at 08:25. A bike returns at 08:55. These are all the movements before 09:00.</p>
