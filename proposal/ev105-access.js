@@ -62,12 +62,12 @@ window.EVAccess = (() => {
   }
 
   const practice = [
-    ["A muted viewer needs the sound cue at the moment it occurs.",["Timed captions","Spoken visual description","Descriptive transcript"],0,"A synchronised cue supplies the bell timing."],
+    ["A reader needs a searchable version of the sounds and actions.",["Timed captions","Spoken visual description","Descriptive transcript"],2,"A descriptive text version can be searched and reviewed independently."],
     ["An audio-only listener needs the silent card change.",["Timed captions","Spoken visual description","Descriptive transcript"],1,"Spoken description carries the visual instruction into the audio."],
-    ["A reader needs the full sequence without opening the player.",["Timed captions","Spoken visual description","Descriptive transcript"],2,"The transcript should include visual and sound information in order."],
     ["A muted viewer needs to distinguish the leader and group during playback.",["Timed captions","Spoken visual description","Descriptive transcript"],0,"Timed speaker labels can preserve the distinction."],
     ["A listener cannot see the final reference on screen.",["Timed captions","Spoken visual description","Descriptive transcript"],1,"Read the necessary visual reference aloud."],
-    ["A reader needs a searchable version of the sounds and actions.",["Timed captions","Spoken visual description","Descriptive transcript"],2,"A descriptive text version can be searched and reviewed independently."]
+    ["A muted viewer needs the sound cue at the moment it occurs.",["Timed captions","Spoken visual description","Descriptive transcript"],0,"A synchronised cue supplies the bell timing."],
+    ["A reader needs the full sequence without opening the player.",["Timed captions","Spoken visual description","Descriptive transcript"],2,"The transcript should include visual and sound information in order."]
   ];
   const assessment = [
     ["Why preserve the bell?",["It controls the response","All background noise is equally important","It replaces every spoken line"],0,"The timing instruction depends on this sound."],

@@ -42,7 +42,7 @@ async function verifyEVAccess(t) {
     await go('Sort the evidence',3);
     await submit();
     check(!await feedback(),'Incomplete classification');
-    await fill([0,2,2,0,1,2]);
+    await fill([2,2,0,1,0,2]);
     await submit();
     check((await feedback()).includes('5/6') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Spoken description carries'),'Practice explanation');
     await fit();

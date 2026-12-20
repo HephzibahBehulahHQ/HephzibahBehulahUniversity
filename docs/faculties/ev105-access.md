@@ -6,7 +6,7 @@ Branch codex/ev105-access from f7680565246ef4aebb87003f5067eb123e566b4d. The cat
 
 A fictional service recording uses a bell, a silent direction card and two speakers. Rebuild the sequence so its meaning survives when sound or picture is unavailable. The classroom case and editorial arguments are original. Distinguish source, interpretation and application. Never grade personal convictions or imply ecclesial approval.
 
-L3 key A B C A B C. L4 key A B C A B. Each valid check advances the page-local counter. Exports include prior score where available. Navigation resets the count.
+L3 key C B A B A C. L4 key A B C A B. Each valid check advances the page-local counter. Exports include prior score where available. Navigation resets the count.
 
 ## Transfer and review
 
