@@ -1,7 +1,14 @@
 var duration=132;
 const clamp=x=>Math.min(1,Math.max(0,x));
 const smooth=x=>clamp(x)**2*(3-2*clamp(x));
+// Opt in only for a separate YouTube review master. Preserve the campus timing by default.
+function youtubeWelcome(episode){
+ if(episode.key!=='welcome'||episode.starts.join()!=='0,8,16,24,32,42,51,59,67,75,83,91,99,107,115,124')
+   throw Error('Review reveal timing against the new voice cues first');
+ return {...episode,cut:'youtube-predictions'};
+}
 function drawFrame(g,seconds,ep,logo){
+ const youtube=ep.cut==='youtube-predictions';
  const i=ep.starts.findLastIndex(t=>t<=seconds), t=seconds-ep.starts[i],d=ep.lengths[i],u=t/d;
  const move=(a,b)=>smooth((t-a)/(b-a)),lerp=(x,y,k)=>x+(y-x)*k;
  const {PI,sin,cos}=Math,navy='#08142b',milk='#fff5dc',gold='#ffd36d',ice='#80f4ec',rose='#ff8e72',ink='#10182e';
@@ -86,7 +93,10 @@ function drawFrame(g,seconds,ep,logo){
      else{for(let k=0;k<5;k++)local(390+k*127,530,move(.4+k*.45,1.2+k*.45),0,()=>{disc(0,0,45,ink);label(['⚡','📈','🤖','✝️','🏛️'][k],0,16,43)})}
    }
  }else if(i===2||i===3||i===14){
-   const branched=i===3||i===14, closed=i===2?t<5.4:i===3?t>2.7&&t<5.2:t>4&&t<6;
+   // Keep the shared circuit visible for the spoken answer before changing its topology.
+   const sharedAnswer=youtube&&i===3&&t<1.6;
+   const branched=(i===3&&!sharedAnswer)||i===14;
+   const closed=i===2?(youtube||t<5.4):i===3?(youtube?seconds>26.7&&seconds<29.2:t>2.7&&t<5.2):t>4&&t<6;
    const switchX=540, top=267;
    label(branched?'Independent branches':'One shared path',640,169,50,milk);
    box(311,212,850,361,'#09162cef',29);
@@ -102,14 +112,15 @@ function drawFrame(g,seconds,ep,logo){
    line([[switchX,top],[switchX+92,top-(closed?0:42)]],gold,8);
    bulb(850,top,closed);if(!branched)bulb(850,509,closed);
    for(let k=0;k<7;k++){let x=660+((t*83+k*61)%410);if(Math.abs(x-850)>55){if(closed)disc(x,top,6,milk);if(branched)disc(x,398,6,milk)}}
-   label(i===14?'AdigunSimulator  •  EE101':closed?'Switch closed':'Switch open',730,554,26,milk);
+   label(i===14?'AdigunSimulator  •  EE101':closed?'Switch closed':'Switch open',youtube&&!branched?640:730,554,26,milk);
    let approach=i===2?move(2,5.3):i===14?move(1,3.8):move(0,2.4);
+   if(youtube&&i===3)approach=1-move(1.1,1.9)+move(1.9,2.7);
    if(approach>.85)line([[370,260],[539,267]],gold,4);pip(165+122*approach,411-95*approach,1-.23*approach,closed?0:branched?2:1,approach,-approach*.16);
  }else if(i===4||i===5){
    label('The €180 flour order',640,174,49,milk);
    const split=i===5?move(1.7,3.2):0;
    for(let j of [-1,1]){if(j===1&&split<.01)continue;let x=642+j*104*split;box(x-91,212,182,98,milk,7);label(split>.01?'€90':'€180',x,278,41,ink)}
-   const price=i===5||t>5.3;
+   const price=i===5||(!youtube&&t>5.3);
    card(490,429,344,154,'Blue · €2 per payment',price?split>.01?'€4.00':'€2.00':'?',ice);
    card(882,429,344,154,'Green · 2%',price?'€3.60':'?',gold);
    if(i===5){const x=490+392*move(4.2,6);star(x,533,21,gold);coin(x,339+sin(t*3)*6,.8)}
@@ -123,7 +134,10 @@ function drawFrame(g,seconds,ep,logo){
    box(393,249,121,176,'#226871',14);label('08:00',454,315,32);label('GATE',454,362,25);
    if(i===6){label('4 / 4',900,285,70,gold);for(let j=0;j<4;j++)star(761+j*65,327,16*move(1+j*.35,2+j*.35),gold)}
    const y=i===6?342:342+121*move(1,2.6);
-   local(x,y,1,i===7?.1*sin(t*3):0,()=>{box(-93,-62,186,124,milk,8);label('12:00',0,-11,33,ink);label('SALES',0,35,28,'#9b3e31')});
+   const hiddenReceipt=youtube&&i===6;
+   local(x,y,1,i===7?.1*sin(t*3):0,()=>{box(-93,-62,186,124,milk,8);
+     label(hiddenReceipt?'?':'12:00',0,-11,33,ink);
+     label(hiddenReceipt?'RECEIPT':'SALES',0,35,28,'#9b3e31')});
    if(i===7){
      let k=move(2.5,4.7);box(810,492,310,61,'#205270',12);label('SCORE LATER',965,532,26);
      if(k>0)card(887-161*k,329,218,122,'08:00','Orders',ice);
@@ -170,7 +184,9 @@ function drawFrame(g,seconds,ep,logo){
    pip(233+j*274,242+sin(j)*35,.6,2,1)
  }
  // A diagonal wipe between locations runs behind the persistent branding.
- for(const k of [1-u,u])if(k*d<.32){
+ // Keep Pip's hand and the lamps visible through the exact switch action at 00:24.
+ const continuousSwitch=youtube&&(i===2||i===3)&&Math.abs(seconds-24)<.33;
+ for(const k of [1-u,u])if(!continuousSwitch&&k*d<.32){
    const f=1-k*d/.32;line([[0,720],[0,720-900*f],[1280,720-790*f],[1280,720]],'#06162d',0,true);
  }
  box(0,0,1280,112,grad(0,0,0,112,'#041022ee','#04102200'));
