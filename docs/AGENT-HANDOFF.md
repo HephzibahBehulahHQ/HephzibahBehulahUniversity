@@ -1,5 +1,11 @@
 # University handoff
 
+## EE101 checklist · codex/ee101-study-checklist
+
+The course, My Study Space and each lesson now share a tab-only checklist. Download to a device before leaving. Open checklist imports the exact current text format, including member downloads, into this tab only. It never writes to the member record. Opening member files requires clearing the separate marks before sign-in. These self-reports do not prove completion, enrolment or a grade. Actual private account isolation and formal assessment remain separate acceptance checks.
+
+Changed proposal/study-plan.js, campus.js, pilot.css, campus.html and the build allowlist. Run scripts/check-study-plan.cjs against the campus root using CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM. Tested 16 lessons at 320 and 1440 pixels, text round trip, bad files, reset confirmation, challenge link and member boundary with synthetic marks. The first dashboard check exposed an empty container and the panel now mounts inside it. Recheck Pages and record results in the PR. Continue with private account verification and evidence review. Do not copy real student records into tests.
+
 ## Narrated film release
 
 Branch codex/pip-zuri-narrated adds the [first narrated cartoon](EE101-RIBBONS.md). Current total is ten films, five for EE101 (10 min 40 sec). Existing nine films unchanged. This supersedes older counts. The production record covers source files and voice, captions, artwork, rights, checks and Studio limits. Recheck scripts/check-pilot.cjs and scripts/check-course.cjs against Pages. Verify audio on both platforms. Record results in the PR. Continue independent faculty review and private account testing. Keep enrolment and certification closed until verified.
