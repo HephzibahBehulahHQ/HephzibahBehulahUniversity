@@ -1,5 +1,13 @@
 # University handoff
 
+## Classroom links and module feedback · 20 December 2026
+
+#204 pairs each of the ten classroom watch links with its faculty playlist. Signed-out YouTube Shorts and the ordered playlists yielded the same ten IDs (5 Electrical, 1 Trading, 1 AI, 2 Evangelist, 1 Politics). The channel summary said eight. Recheck individual IDs before considering another upload.
+
+#205 adds a dated fictional stall ledger and price index to TR101 M4. #206 keeps checked EE101 responses and optional correction notes in the tab until refresh, with a learner-controlled text download. #207 asks AI103 learners to compare warning reliability with accuracy after sellouts become less common. The AI checks passed four lessons and 63 cost comparisons per width at two widths. Include scripts/check-ai-evaluation.cjs in deployment verification. No change to member records or academic credit. Before release, Edge passed the ten pairs, four Trading lessons at two widths, four Electrical assessments, eight feedback downloads and the workshop. Repeat scripts/check-classroom-links.cjs, check-tr101-indicators.cjs and check-course.cjs against the published assets.
+
+Film review notes now include the coordinator's timestamped comparisons. Keep the two films private pending the remaining approvals.
+
 ## EE101 device drafts and report revision
 
 #202 adds unscored report revision. On the same fresh campus page run scripts/check-ee101-portfolio-journey.cjs then scripts/check-ee101-report-revision.cjs. Run scripts/check-ee101-collect.cjs separately with synthetic responses and all live account requests blocked. Candidate checks covered both records, partial, missing, invalid and unavailable records, closing during a delayed read, membership expiry, sign-out and manual file selection. The hosted member journey remains untested. No new database or cloud write operation is part of this release.
