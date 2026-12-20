@@ -24,11 +24,11 @@ window.DiversityStudy = (() => {
     '<button>Compare deliveries</button> <button type="reset">Restore original case</button></form><section id="div-results" class="ai-form"></section></div>';
   const scenario='Two school kiosks each lose €30 if their supplies arrive late. Each kiosk has a 20% chance of delay. Compare a shared truck that serves both together with two trucks whose delays are independent.';
   const questions=[
-    ['What is the chance both kiosks lose stock with one shared truck?',['4%','20%','40%'],1,'The same late truck affects both. Count the single delay event once.'],
-    ['With independent trucks, how often do both lose stock?',['4%','10%','20%'],0,'Multiply 0.20 by 0.20 to get 0.04, or 4%.'],
-    ['With independent trucks, what is the chance of at least one loss?',['32%','40%','36%'],2,'Both arrive on time with probability 0.80 × 0.80 = 0.64. Subtract from 1. Adding 20% twice would count the 4% overlap twice.'],
-    ['Which expected daily losses fit the two arrangements?',['€6 shared and €12 independent','€12 in both','€12 shared and €2.40 independent'],1,'Each kiosk contributes 0.20 × €30 = €6 to the average. Add both. Counting only the double loss misses days when just one delivery is late.'],
-    ['Both trucks must cross the same bridge. Which conclusion follows?',['Check shared closures before assuming independence.','The chance of both late must be 4%.','Both trucks must always arrive together.'],0,'A closure can delay both. Without more evidence we cannot assign a new joint probability.']
+    ['What is the chance both kiosks lose stock with one shared truck?',['4%','40%','20%'],2,'The same late truck affects both. Count the single delay event once.'],
+    ['With independent trucks, how often do both lose stock?',['10%','4%','20%'],1,'Multiply 0.20 by 0.20 to get 0.04, or 4%.'],
+    ['With independent trucks, what is the chance of at least one loss?',['36%','40%','32%'],0,'Both arrive on time with probability 0.80 × 0.80 = 0.64. Subtract from 1. Adding 20% twice would count the 4% overlap twice.'],
+    ['Which expected daily losses fit the two arrangements?',['€12 in both','€6 shared and €12 independent','€12 shared and €2.40 independent'],0,'Each kiosk contributes 0.20 × €30 = €6 to the average. Add both. Counting only the double loss misses days when just one delivery is late.'],
+    ['Both trucks must cross the same bridge. Which conclusion follows?',['Both trucks must always arrive together.','The chance of both late must be 4%.','Check shared closures before assuming independence.'],2,'A closure can delay both. Without more evidence we cannot assign a new joint probability.']
   ];
   const assessment='<h1>What could delay both kiosks?</h1><div class="read"><p>'+scenario+'</p>'+rule+
     '<p>Use only the fictional case. This self-check awards no credit. Download your text record for personal review before leaving.</p><form class="ai-form" id="div-test">'+
