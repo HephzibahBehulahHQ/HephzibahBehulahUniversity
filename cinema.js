@@ -86,10 +86,12 @@ function gallery(full=false) {
     </div>
     <div class="film-wall">${tiles}</div>
     ${full?`<section class="film-scenes"><h2>Jump to a scene</h2>
-    <p>Pick a frame to watch from the opening, middle or final challenge. The grid shows the original six films.</p>
+    <div class="hbu-index"><p>Choose a lesson and play any chapter. Times are minutes and seconds.</p>
+    ${window.stories.map(e=>`<details data-film="${e.key}"><summary>${e.brand} · ${e.title}</summary><div class="ee-actions">${e.scenes.map(([name],i)=>`<button data-play="${e.key}" data-start="${8*i}">${clockLabel(i*8)} · ${name}</button>`).join('')}</div></details>`).join('')}
+    </div><h2>Explore by frame</h2><p>Pick a frame to watch from the opening, middle or final challenge. The grid shows the original six films.</p>
     <div class="film-map"><img src="assets/pilot-frames.jpg" width="960" height="852" alt="Six lessons shown in three rows">
     ${[0,65,120].map(time=>window.stories.filter(e=>['divider','fees','leakage','neighbour','square','family'].includes(e.key)).map(e=>`<button data-play="${e.key}" data-start="${time}" aria-label="${e.title} at ${clockLabel(time)}"><span>▶ ${clockLabel(time)}</span></button>`).join('')).join('')}</div>
-    <p>New · Where did half the current go?</p>
+    <p>Where did half the current go?</p>
     <div class="ee-actions">${[0,72,112].map((time,i)=>`<button data-play="loop" data-start="${time}">${clockLabel(time)} · ${['The mystery','Predict','Reverse the puzzle'][i]}</button>`).join('')}</div>
     <p>Series and parallel · Compare two circuits</p>
     <div class="ee-actions">${[0,48,104].map((time,i)=>`<button data-play="paths" data-start="${time}">${clockLabel(time)} · ${['Series','Parallel','Open a branch'][i]}</button>`).join('')}</div>
