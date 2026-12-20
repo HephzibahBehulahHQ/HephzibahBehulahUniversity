@@ -1,5 +1,9 @@
 # University handoff
 
+## Faculty study paths · codex/faculty-study-paths
+
+Integrated modules from #37–45 and #47 in campus.js, campus.html, pilot.css and scripts/build-campus.cjs. Updated trading.js and ai-evaluation.js with timing, unit and portfolio requirements. Scripts/check-faculty-paths.cjs checks 48 lessons, links and portfolios. Run against CAMPUS_BASE_URL alongside each module suite. AI103 and TR102 have four authored self-study modules each. EV101 has M1 to M3 and EV104 has M1. Independent course checks led to more precise examples and revised answer ordering. Test suites passed in browser at 320 and 1440 before deployment. Check PR for public results. Remaining academic review, film production and member acceptance are separate. The two-gate redesign is still awaiting owner review and is excluded from this release.
+
 ## HBU entrance · codex/hbu-entrance-chapters
 
 The signed-out channel Home now displays only University films. The institutional manager has accepted. Keep access records private. The campus header uses the same avatar in proposal/assets/HBU-logo.png, allowlisted by scripts/build-campus.cjs. The motto and direct channel link are in campus.js. Campus HTML loads the new styles and cinema.js chapter controls. Set CAMPUS_BASE_URL to the campus root and run scripts/check-entrance.cjs. Pre-release Playwright confirmed the avatar, motto, live count, 160 mappings, keyboard seek and close. See PR for public results. Existing films have sixteen eight-second scenes. When longer films arrive, read actual cue times before extending the chapter index. Continue academic reviews and real account checks.
