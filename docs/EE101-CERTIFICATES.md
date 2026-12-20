@@ -4,6 +4,15 @@
 
 The register is installed without any policy, enrolment or award. Keep issuance closed. A verification record confirms a course code's current status. It cannot prove who is presenting it. Do not claim a degree, accreditation or professional entitlement. A practice score, a submission receipt, a checklist or a released mark alone cannot trigger issuance.
 
+## Checking a shared record
+
+1. Open the public checker from the University campus. Use a code the holder chose to share. Never send a password, email sign-in code or coursework.
+2. Enter the code manually or expand **Use a downloaded verification record**. Select the original EE101-verification.txt on your device. Check the printed date and last six characters. Use **Cancel** to keep your current entry.
+3. **Use this code** fills the field. **Check status** sends the code to the register. A readable file and its printed date do not establish validity. Check the live result even if the holder downloaded the record recently.
+4. Only a valid result confirms the current course completion code. If held, wait for review. A revoked code no longer confirms completion. Check unknown codes with the holder. An unavailable register gives no decision. Choose **Clear** when finished. Downloaded files remain on the device.
+
+The file reader accepts the original seven-line EE101 record with LF or CRLF line breaks and an optional final newline. The maximum size is 2 KiB. It checks the structure locally, including the fixed University URL. It never follows a link from a file or uploads the document.
+
 ## Authority and release controls
 
 The owner must first approve the course standards, pass requirement, other completion evidence, issuer, consent and sharing terms, appeals process, retention, support and recovery procedures. Keep decisions and real references in private records. Use a new policy version for changed rules. The database owner records the approved decision reference and threshold, with activation separate and disabled by default. Never use the test thresholds as actual policy.

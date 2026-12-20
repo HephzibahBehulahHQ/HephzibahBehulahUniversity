@@ -1,7 +1,7 @@
 async function verifyCertificates(t){
   const assert=(ok,what)=>{if(!ok)throw Error(what)};
   const code='11111111-2222-4333-8444-555555555555';
-  let state='unknown',calls=0;
+  let state='unknown',calls=0,record='';
   const q=s=>t.locator(s);
   await t.route('https://*.supabase.co/**',async route=>{
     const url=new URL(route.request().url());let json={status:'empty'};
@@ -44,14 +44,43 @@ async function verifyCertificates(t){
       const d=t.waitForEvent('download');await q('#award-record button').click();
       const stream=await (await d).createReadStream();const chunks=[];for await(const chunk of stream)chunks.push(chunk);
       const content=Buffer.concat(chunks).toString('utf8');
+      record=content;
       assert(content.includes(code)&&content.includes('#/verify')&&!content.includes('example.invalid'),'verification record');
     }
     await q('#award-back').click();
   }
   await t.keyboard.press('Escape');
   await t.waitForFunction(()=>!document.querySelector('#member section').textContent);
+  await q('#record-open summary').press('Enter');
+  const choose=async text=>q('#record-file').setInputFiles({name:'EE101-verification.txt',mimeType:'text/plain',buffer:Buffer.from(text)});
+  const before=calls;
+  await field.fill('unfinished');
+  for(const bad of [record.replace('EE101','EE102'),record.replace('2026-01-02','2026-02-31'),record+' extra',record.replace(code,'invalid'),'x'.repeat(2049)]){
+    await choose(bad);
+    await t.waitForFunction(()=>document.querySelector('#record-info').textContent.includes('not recognised'));
+    assert(await q('#record-use').isHidden()&&await field.inputValue()==='unfinished'&&calls===before,'reject invalid file');
+  }
+  await choose(record);await q('#record-cancel').press('Enter');
+  assert(await field.inputValue()==='unfinished'&&!await q('#record-info').textContent(),'cancel');
+  await choose(record);await q('#record-use').waitFor();
+  await field.fill(code);assert(await q('#record-use').isHidden(),'discard on edit');
+  await choose(record);await q('#record-use').waitFor();await field.press('Enter');
+  assert(calls===before&&await q('#record-use').evaluate(e=>e===document.activeElement),'pending preview');
+  await q('#certificate-check button[type=reset]').click();
+  assert(!await field.inputValue()&&await q('#record-use').isHidden(),'reset preview');
+  await choose(record.replaceAll('\n','\r\n')+'\r\n');await q('#record-use').waitFor();
+  assert((await q('#record-info').innerText()).includes('Status unchecked')&&!await field.inputValue(),'preview only');
+  for(const width of [320,1440]){
+    await t.setViewportSize({width,height:800});
+    assert(await t.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'preview layout '+width);
+  }
+  await q('#record-use').press('Enter');
+  assert(await field.inputValue()===code&&calls===before,'local only');
+  state='revoked';await field.press('Enter');
+  await t.waitForFunction(()=>document.querySelector('#certificate-check output').textContent.startsWith('Revoked'));
+  assert(calls===before+1&&!t.url().includes(code),'fresh register lookup');
   await t.unroute('https://*.supabase.co/**');
-  return 'Simulated valid, held, revoked, unknown, offline, member record, reset and two widths passed';
+  return 'Local record round trip, rejection, fresh revocation, simulated valid, held, revoked, unknown, offline, member record, reset and two widths passed';
 }
 const {chromium}=require('playwright-core');
 (async()=>{
