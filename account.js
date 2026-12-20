@@ -26,7 +26,7 @@
   function show(){
     note('');
     if(stage==='email'){
-      panel.innerHTML='<p>For active University members only. Registration is closed. Use your existing email to access private Electrical Foundations files. You can study and download lab work without signing in.</p><form><label>Email address<input id="address" type="email" autocomplete="email" maxlength="254" required></label><button id="send">Send sign-in code</button></form>';
+      panel.innerHTML='<p>For active University members only. Registration is closed. Use your existing email to access private Electrical Foundations files and study progress. You can study and download lab work without signing in.</p><form><label>Email address<input id="address" type="email" autocomplete="email" maxlength="254" required></label><button id="send">Send sign-in code</button></form>';
       el('address').value=address;
       panel.querySelector('form').onsubmit=e=>{e.preventDefault();address=el('address').value.trim();sendCode()};
     }else if(stage==='code'){
@@ -36,8 +36,9 @@
       el('send').onclick=sendCode;
       panel.querySelector('form').onsubmit=e=>{e.preventDefault();verify(el('otp').value)};
     }else{
-      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
+      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
       panel.querySelector('strong').textContent=address;
+      el('progress').onclick=()=>{if(!el('local')?.files.length || confirm('Leave the selected file on this device without uploading it?'))run(send=>checklist(send))};
       el('module').value=module;
       el('module').onchange=()=>{module=el('module').value;revision=record=null;el('copy').replaceChildren();note('')};
       el('read').onclick=()=>cloud();
@@ -48,6 +49,7 @@
   }
 
   function end(){
+    changed=false;
     generation++;
     request?.abort();request=null;
     clearTimeout(expiry);clearInterval(timer);
@@ -60,7 +62,7 @@
   }
   async function run(work){
     if(request)return;
-    if(!navigator.onLine){note('Offline. Keep your downloaded file and try again when connected.');return}
+    if(!navigator.onLine){note(stage==='progress'?'Offline. Keep this window open until you can save.':'Offline. Keep your downloaded file and try again when connected.');return}
     const id=generation;
     request=new AbortController();
     const active=request;
@@ -84,7 +86,7 @@
         return {code:response.status,ok:response.ok,data};
       },()=>id===generation && !active.signal.aborted);
     }catch{
-      if(id===generation)note(stage==='files'?'Request unconfirmed. Keep your file and check the cloud copy before retrying.':'Request unconfirmed. Check your connection and your email.');
+      if(id===generation)note(stage==='progress'?'Progress unconfirmed. Review before retrying.':stage==='files'?'Request unconfirmed. Keep your file and check the cloud copy before retrying.':'Request unconfirmed. Check your connection and your email.');
     }finally{
       clearTimeout(timeout);
       if(id===generation){
@@ -94,6 +96,80 @@
       }
     }
   }
+  let changed=false;
+  const leave=()=>!changed || confirm('Leave without saving your study checklist?');
+  dialog.addEventListener('cancel',e=>{if(!leave())e.preventDefault()});
+  dialog.querySelector('form').addEventListener('submit',e=>{if(!leave())e.preventDefault()});
+  window.addEventListener('beforeunload',e=>{if(changed){e.preventDefault();e.returnValue=true}});
+
+  async function checklist(post,update){
+    const res=await post('/functions/v1/hephzibah-university-practice',
+      {action:'progress',course:'EE101',...update});
+    if(!res)return;
+    if(!res.ok){
+      if(res.code===401||res.code===403){
+        end();show();note('Sign in again to check your saved progress.');return;
+      }
+      note(res.code===409?'Progress changed elsewhere. Review your selections before reloading.':
+        'Progress unconfirmed. Keep this window open and check your connection.');
+      return;
+    }
+    const data=res.data;
+    const empty=data.status==='empty';
+    if(!empty && (data.status!=='ok'||!Array.isArray(data.reviewed)||!Number.isSafeInteger(data.revision)))throw Error();
+    const version=empty?0:data.revision;
+    const checked=new Set(empty?[]:data.reviewed);
+    const course=window.HB_CURRICULUM.faculties.flatMap(f=>f.departments).flatMap(d=>d.courses).find(c=>c.id==='EE101');
+    stage='progress';changed=false;
+    panel.innerHTML='<h3>Electrical Foundations</h3><p>Tick lessons you have studied. Your checklist is private to your account. These marks carry no academic credit.</p><strong id="total"></strong><progress max="16" aria-labelledby="total"></progress><div id="modules"></div><button id="save-progress">Save progress</button> <button id="reload-progress">Reload</button> <button id="files">Back to files</button>';
+    const boxes=[];
+    const selected=()=>boxes.filter(b=>b.checked).map(b=>b.value);
+    const refresh=()=>{
+      const values=selected();
+      changed=values.length!==checked.size||values.some(id=>!checked.has(id));
+      el('total').textContent=values.length+' of 16 lessons studied';
+      panel.querySelector('progress').value=values.length;
+      const resume=panel.querySelector('a');
+      if(resume)resume.hidden=changed;
+      note(changed?'Unsaved changes. Choose Save progress.':empty?'No progress saved yet.':
+        'Progress saved '+new Date(data.savedAt).toLocaleString()+' · revision '+version);
+    };
+    course.modules.forEach((m,i)=>{
+      const group=document.createElement('details');
+      const heading=document.createElement('summary');
+      heading.textContent=(i+1)+' · '+m.title;
+      group.append(heading);
+      m.lessons.forEach((lesson,j)=>{
+        const label=document.createElement('label');
+        const box=document.createElement('input');
+        box.type='checkbox';box.value=lesson.id;box.checked=checked.has(lesson.id);
+        box.onchange=refresh;
+        boxes.push(box);
+        label.append(box,(j+1)+' · '+lesson.title);
+        group.append(label);
+      });
+      el('modules').append(group);
+    });
+    const next=boxes.find(b=>!b.checked);
+    if(next){
+      next.closest('details').open=true;
+      const link=document.createElement('a');
+      link.className='ee-link';link.href='#/lesson/EE101/'+next.value;
+      link.textContent='Resume at '+next.value+' and sign out →';
+      link.onclick=e=>{if(!leave()||request){e.preventDefault();return}dialog.close()};
+      el('modules').after(link,document.createElement('br'));
+    }
+    el('save-progress').onclick=()=>{
+      if(!changed){refresh();return}
+      run(send=>checklist(send,{revision:version,reviewed:selected()}));
+    };
+    el('reload-progress').onclick=()=>{if(leave())run(send=>checklist(send))};
+    el('files').onclick=()=>{if(leave()){changed=false;stage='files';show();cloud()}};
+    refresh();
+    panel.querySelector('summary').focus();
+    dialog.scrollTop=0;
+  }
+
   function sendCode(){
     if(next>Date.now())return;
     run(async post=>{
