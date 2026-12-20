@@ -1,8 +1,10 @@
 # PO105-M4-L1 · Did the share rise?
 
-**Production script and English caption plan · Draft 1 · Hold both releases**
+**Narrated review export · Hold both releases**
 
-No animation, narration, timed caption file, thumbnail or media export exists for this plan. No reviewer has signed off. These timings are targets. The release coordinator owns review, channel verification and any future release.
+On 20 December 2026 the Codex coordinator checked a private render from the #174 renderer at bd60c46d0ece5097f704a21f393b0c28e1e8b208. The review files are PO105-M4-L1-narrated-review.mp4, PO105-M4-L1-review.vtt and PO105-M4-L1-transcript.txt. Use only that narrated version for this record. The MP4 has 102,132,976 bytes and SHA-256 `0CE52C1AFDB3E42D74E4F48301102F6E63F027FCB102E2C736F8F02F4BABF06D`.
+
+The picture runs for 360 seconds at 1080 × 1920, 30 fps, 10,800 frames. With mono AAC at 24 kHz the file measures 360.021 seconds. Decoded signal checks detected speech energy in all 66 narrated intervals and quiet in all six thinking pauses. Peak amplitude was 0.850. The synthetic English teacher uses Kokoro-82M af_heart. Cue 12 received peak control. Cues 30 and 67 were regenerated to fit without cutting words. The measurements do not establish intelligibility. A complete human listen and sign-off remain open.
 
 ## Teaching brief
 
@@ -122,14 +124,14 @@ The following text and table are the non-motion version for the lesson. At produ
 - The [UK Office for Statistics Regulation, Regulatory guidance on intelligent transparency, updated September 2023](https://osr.statisticsauthority.gov.uk/wp-content/uploads/sites/3/2022/02/regulatory_guidance_intelligent_transparency_updated_Sept_2023.pdf), especially pages 4–6, informs the source and context check. Contains public sector information adapted under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). No real council statistics or legal deadlines are asserted. Keep the story politically neutral.
 - Retain the editable artwork, timing data, voice source, mix, English VTT, transcript, static alternative, original cover and encoded master under this lesson ID. These are future deliverables. Record versions and rights for each including fonts, artwork, logo and voice. No private reference files, audio, likenesses or copied reference artwork belong in the repository.
 
-## Mandatory visual review · pending
+## Mandatory visual review · sampled frames
 
-Use the [reference and character gate](../ANIMATED-VIDEO-STYLE.md#mandatory-reference-gate). The following are production intentions, **not observations of a finished export**. The private examples inform motion only. Their sound was not assessed for this plan.
+Use the [reference and character gate](../ANIMATED-VIDEO-STYLE.md#mandatory-reference-gate). The final column records Codex observations from the decoded review copy on 20 December 2026. A replacement export needs fresh review. The private examples inform motion only. Their sound was not assessed for this plan.
 
 | Required reference | Pass condition | Planned comparison | Final export timestamps, observed action and learner inference |
 | --- | --- | --- | --- |
-| WhatsApp rectifier clip · `WhatsApp Video 2026-12-19 at 6.46.07 PM.mp4` | A visible change of state redirects the action. The learner can follow the cause and its consequence through the scene. | The reference changes routes near 00:09 and 00:17. At 02:40–02:55 Tola opens the total track. At 03:20–03:35 the share falls even as the count grows. | Pending |
-| Buck converter clip · `example.mp4` | An expressive cartoon character moves with the process and reacts to a meaningful result. Emoji-style expressions support the learning objective. | The reference traveller moves near 00:05–00:10 and output changes near 00:15. At 02:25–02:40 Tola fits the baseline, grins and arrests her stamp. At 05:40–05:45 she releases the corrected proof. | Pending |
+| WhatsApp rectifier clip · `WhatsApp Video 2026-12-19 at 6.46.07 PM.mp4` | A visible change of state redirects the action. The learner can follow the cause and its consequence through the scene. | The reference changes routes near 00:09 and 00:17. At 02:40–02:55 Tola opens the total track. At 03:20–03:35 the share falls even as the count grows. | At 03:17 the June result is covered. From 03:20.3 to 03:23.5 the pointer lifts the cover and five cells out of ten fill. At 03:58 the two tracks compare growth in replies (+25%) and enquiries (+50%). A learner can explain why 45/90 is a smaller share than 36/60. |
+| Buck converter clip · `example.mp4` | An expressive cartoon character moves with the process and reacts to a meaningful result. Emoji-style expressions support the learning objective. | The reference traveller moves near 00:05–00:10 and output changes near 00:15. At 02:25–02:40 Tola fits the baseline, grins and arrests her stamp. At 05:40–05:45 she releases the corrected proof. | At 02:22 the choices 36 and 45 are neutral. At 02:33 Tola stamps the 25% increase as a count. At 05:40.1–05:44.6 Tola moves the lever to PRINT and lifts the corrected proof. The change in share is visible while the effect of the rota remains unknown. |
 
 Record reviewer, review date, exact export filename and revision, measured runtime, and observed goal, mechanism change, reaction and learner reveal. Planned goal 00:00–00:15, prediction 03:10–03:20, answer 03:20–03:35, writing task 04:45–05:05 and model correction 05:05–05:20. Recheck both rows on every revised export. A missing or failed row holds both releases.
 
@@ -165,4 +167,4 @@ Record reviewer, review date, exact export filename and revision, measured runti
 | Access | Retimed English caption file tested against sound, transcript, static option, contrast, keyboard and motion controls, no autoplay |
 | Publication | Coordinator only after approval. Verify lesson ID, intended adult audience, English, channel, playlist and order. Register one matching lesson. Check both destinations signed out after processing, including sound, captions, return link, thumbnail and fallback. Record actual watch and campus URLs and any gap. Run classroom-link and public-faculty checks alongside manual playback. |
 
-Draft 1 records the script and caption targets only. All evidence fields above remain open. No media or release status changes are part of this document.
+This review covers production evidence only. Keep the lesson and channel unchanged pending the checks above.

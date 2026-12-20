@@ -1,7 +1,11 @@
 # University master goal · active
 ## EE101 portfolio · codex/hbu-portfolio-route
 
-[Build a portfolio on this device](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/portfolio/EE101) brings together divider trials, a matching editable circuit, meter readings and a written report. Save a draft before leaving. The reviewer preview recalculates results. No account submission, grading or certificate issuance. See [the file contract](EE101-PORTFOLIO.md).
+[Build a portfolio on this device](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/portfolio/EE101) brings together divider trials, a matching editable circuit, meter readings and a written report. Save a draft before leaving. The reviewer preview recalculates results. No account submission, grading or certificate issuance. The guest Studio edit, device download and lab reopen passed in #176. See [the file contract](EE101-PORTFOLIO.md).
+
+## Production review
+
+[PO105-M4-L1](faculties/po105-public-claims-film.md) has a six-minute narrated review export. EV104-M2-L1 has a 168-second renderer. Both remain outside the public video count.
 
 ## EE101 checklist recovery and AI103 evidence · codex/hbu-checklist-and-first-calls
 
