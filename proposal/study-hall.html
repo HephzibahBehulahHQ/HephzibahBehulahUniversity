@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study hall · EV104 production</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;background:#07172a;color:#fff4dc;font:17px/1.5 system-ui;padding:1.2rem}main{display:grid;grid-template-columns:minmax(0,365px) 1fr;gap:2rem}canvas,video{width:100%;border:1px solid #53677d;border-radius:12px}button,a,select{border:1px solid #8cc9bd;border-radius:6px;display:inline-block;font:inherit;color:#acece2;background:#102840;padding:.45rem .7rem;margin:4px 0;max-width:100%}button:disabled{opacity:.5}button:enabled{cursor:pointer}h1{line-height:1.1}output{display:block;color:#ffdf92}p{margin:.7rem 0}article{min-width:0}progress{width:100%}pre{white-space:pre-wrap;font:inherit}audio,input{max-width:100%}input{display:block;color:inherit;padding:.45rem 0}article{overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:680px){main{grid-template-columns:1fr;gap:0}canvas,video{max-width:250px;display:block;margin:auto} [hidden]{display:none!important}}
+</style>
+<main><section><canvas width="1080" height="1920" aria-label="Mina’s study hall animation frame"></canvas><video hidden controls playsinline></video></section>
+<article>
+<p>HBU · EV104-M2-L1 · Production review</p>
+<h1>Would another chair help?</h1>
+<label for="cue">Inspect a four-second cue</label><br>
+<select id="cue"></select>
+<button id="play" disabled>Replay scene</button>
+<p id="words"></p>
+<p>42 cues · 02:48 · English. Keep this review on a separate secure production origin. Takes last until you reload or leave.</p>
+<label for="take">Replace this cue with a licensed teacher recording</label>
+<input id="take" type="file" accept=".wav,audio/wav" disabled>
+<p>Use mono 24 kHz, 16-bit PCM WAV up to 3.8 seconds. Leave time to think after questions. Replay each take to check the words and timing.</p>
+<p>Or generate missing cues with the synthetic Kokoro af_heart voice. Generation downloads the voice model. Rendering downloads media tools. No audio files are uploaded by this page.</p>
+<button id="speak" disabled>Generate narration</button>
+<button id="stop" disabled>Stop after this line</button>
+<progress id="progress" max="42" value="0" aria-label="Narrated scenes"></progress>
+<output id="message" aria-live="polite">Loading the University logo…</output>
+<button id="render" disabled>Render narrated review copy</button>
+<p id="files"></p><p id="review"></p>
+<p>Review only. Listen to the complete export and disclose any synthetic voice. Verify spoken figures, action timing, both reference scenes, captions and the student task before clearing either release.</p>
+<details><summary>Teacher transcript</summary><pre id="text"></pre></details>
+</article></main>
+<script src="renderer.js"></script><script src="narration.js"></script>
+<script src="study-hall-film.js"></script><script src="study-hall.js"></script></html>
