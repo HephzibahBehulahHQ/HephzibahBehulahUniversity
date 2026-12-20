@@ -84,12 +84,23 @@ function openModule(env, course, i) {
       model?.startsWith('No.') && model.includes('temperature'), 'M1 optional limits and worked response');
     reflection = { name: '', value: '', prompt, model };
   }
+  const review = { hidden: true };
+  const corrections = fields.map((f,j) => {
+    check(html.includes('id="correction-row-'+j+'" hidden') &&
+      html.includes('for="correction-'+j+'"') && html.includes('aria-describedby="correction-pair-'+j+'"') &&
+      !html.match(new RegExp('<textarea [^>]+id="correction-'+j+'"[^>]*>'))[0].includes('required'),
+      title + ' optional labelled correction ' + j);
+    return { row: {hidden:true}, pair: {}, field: {name:'', value:''} };
+  });
   const button = { disabled: true };
   const score = { focus() { this.focused = true; } };
   const form = {
     selector: '#module-check',
     elements: { namedItem(name) { return fields.find(f => f.name === name); } },
     querySelector(s) {
+      if (s === '#quiz-review') return review;
+      const match = s.match(/^#correction-(?:(pair|row)-)?([0-2])$/);
+      if (match) return corrections[match[2]][match[1] || 'field'];
       if (s === '#module-score') return score;
       if (s === '#report-module') return button;
       if (s === '#simulation-limits') return reflection;
@@ -98,7 +109,7 @@ function openModule(env, course, i) {
   };
   env.use(form);
   app.mount(i);
-  return { fields, score, button, form, reflection };
+  return { fields, score, button, form, reflection, review, corrections };
 }
 
 function checkAssessments(course) {
@@ -107,10 +118,13 @@ function checkAssessments(course) {
   const explanation = 'The model fixes temperature.\nA simulated 3 mA < 4 mA does not establish safety.';
   let reports = 0;
   for (const [i, mod] of course.modules.entries()) {
-    const { fields, score, button, form, reflection } = openModule(env, course, i);
+    const { fields, score, button, form, reflection, review, corrections } = openModule(env, course, i);
     check(mod.id === 'EE101-M' + (i + 1) && mod.lessons.length === 4, 'Catalogue order');
     check(fields.every(f => f.value === '-1') && !score.textContent && button.disabled,
       mod.id + ' should start independently');
+    const history = [];
+    const pairs = [];
+    const firstWrong = [];
     const histogram = [0, 0, 0, 0];
     for (let trial = 0; trial < 27; trial++) {
       const prefix = mod.id + ' combination ' + trial;
@@ -119,7 +133,7 @@ function checkAssessments(course) {
         if (f.value !== String(k)) {
           f.value = String(k);
           form.onchange({ target: f });
-          check(button.disabled && !score.textContent && fields.every(x => !x.feedback.textContent),
+          check(button.disabled && review.hidden && !score.textContent && fields.every(x => !x.feedback.textContent),
             prefix + ' stale score, report or explanation');
         }
         return f.choices[k].label;
@@ -150,6 +164,24 @@ function checkAssessments(course) {
           'Your explanation · ' + (reflection.value || 'No response provided.'),
           'Model response · ' + reflection.model);
       }
+      history.push('Attempt '+(trial+1)+' · '+selections.join(' | '));
+      report.push('Checked attempts · Questions 1, 2 and 3', ...history);
+      corrections.forEach(({row,pair,field},j)=>{
+        if (selections[j] !== expected[i][j]) firstWrong[j] ??= 'Attempt '+(trial+1)+' · '+selections[j];
+        else if (firstWrong[j]) pairs[j] ??= firstWrong[j]+' → Attempt '+(trial+1)+' · '+expected[i][j];
+        check(row.hidden===!pairs[j], prefix+' unexpected correction '+j);
+        if (!pairs[j]) return;
+        check(pair.textContent===pairs[j],prefix+' first error or retry lost '+j);
+        if (trial>12 && !field.value) {
+          field.value = mod.id+' · '+j+' <my reasoning>\nRecheck units.';
+          field.oninput();
+          form.onchange({target:field});
+        }
+        check(score.textContent===report[1]&&!button.disabled,prefix+' correction changed score');
+        report.push('Question '+(j+1)+' correction · Optional, ungraded',pairs[j],
+          'My reasoning · '+(field.value||'No response provided.'));
+      });
+      check(review.hidden===!pairs.some(Boolean),prefix+' review visibility');
       button.onclick();
       const saved = env.downloads.pop();
       check(saved.name === mod.id + '-feedback.txt' && saved.text === report.join('\n\n'),
@@ -157,6 +189,19 @@ function checkAssessments(course) {
       reports++;
     }
     check(histogram.join() === '8,12,6,1', mod.id + ' score distribution');
+    // A choice that was correct initially can still be missed and corrected later.
+    fields.forEach((f,j)=>{
+      f.value=String(f.choices.findIndex(x=>x.label===expected[i][j]));
+      form.onchange({target:f});
+    });
+    form.onsubmit(submit);
+    corrections.forEach(({row,field},j)=>{
+      check(!row.hidden,mod.id+' missing eventual correction '+j);
+      if (!field.value) {
+        field.value=mod.id+' · '+j+' revised';
+        field.oninput();
+      }
+    });
     // End each module on a different response pattern to detect shared state.
     const f = fields[i % 3];
     f.value = String(i % 2);
@@ -166,6 +211,8 @@ function checkAssessments(course) {
   }
   for (let i = 3; i >= 0; i--) {
     const page = openModule(env, course, i);
+    check(page.corrections.every(({field},j)=>field.value.startsWith('EE101-M'+(i+1)+' · '+j+' ')),
+      'Corrections lost on revisit '+i);
     if (i === 0) check(page.reflection.value === explanation, 'M1 reflection lost on revisit');
     check(page.fields.map(f => f.value).join() === snapshots[i][0] &&
       page.score.textContent === snapshots[i][1] && !page.button.disabled, 'Revisit module ' + (i + 1));
@@ -173,6 +220,7 @@ function checkAssessments(course) {
   const fresh = fixture('module-study.js');
   for (let i = 0; i < 4; i++) {
     const page = openModule(fresh, course, i);
+    check(page.review.hidden && page.corrections.every(({field})=>field.value===''), 'Fresh corrections '+i);
     if (i === 0) check(page.reflection.value === '', 'M1 reflection retained after refresh');
     check(page.fields.every(f => f.value === '-1') && page.button.disabled &&
       !page.score.textContent, 'Fresh script should forget module ' + (i + 1));
@@ -261,7 +309,7 @@ async function verifyEE101AssessmentCoverage() {
   const reports = checkAssessments(course);
   const invalid = await checkDraft();
   return 'EE101 offline · ' + reports + ' response combinations and report bodies, ' +
-    'ungraded reflection, module isolation and fresh start, draft and receipt reopening, ' + invalid +
+    'attempt history, corrections, ungraded reflection, module isolation and fresh start, draft and receipt reopening, ' + invalid +
     ' rejected files, cancellation and pending import passed';
 }
 
