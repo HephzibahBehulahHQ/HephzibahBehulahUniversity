@@ -23,7 +23,6 @@ function filmLesson(e) {
         <h2>${e.goal}</h2>
         <p>${e.source}</p>
         ${e.url?'<a class="ee-link" target="_blank" rel="noopener noreferrer" href="'+e.url+'">Read the primary source ↗</a>':''}
-        <p>Campus preview · Subject review pending</p>
         <a class="ee-link" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@hephzibahbehulah">YouTube classroom ↗</a>
       </div>
     </div>

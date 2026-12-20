@@ -77,7 +77,6 @@
         <div class="ee-formula">Vout = Vin × R₂ / (R₁ + R₂)</div>
         <p>Here, 2 kΩ out of 3 kΩ gives two thirds of 5 V, or <strong>3.33 V</strong>. Equal resistors would split it evenly.</p>
         <a class="ee-link" href="${channel}" target="_blank" rel="noopener noreferrer">Visit Hephzibah Behulah on YouTube ↗</a>
-        <small>Campus preview · This short plays here. No channel upload is claimed.</small>
       </div>
     </div>
     <details class="ee-details"><summary>Read the timed transcript</summary>
@@ -158,11 +157,11 @@
   function files() {
     return `<section class="ee-panel">
       <h2>Keep your practice record</h2>
-      <p>The draft stays in this tab while you move between lessons. Reloading or closing clears it. Download a JSON file to continue later. It contains readings and notes in plain text. Leave personal information out.</p>
+      <p>Your work stays in this tab while you move between lessons. Reloading or closing clears it. Download a JSON file to continue later. It contains readings and notes in plain text. Leave personal information out.</p>
       <div class="ee-actions">
-        <button id="ee-download">Download draft</button>
-        <label class="ee-import">Open draft<input id="ee-file" type="file" accept=".json,application/json"></label>
-        <button id="ee-clear">Clear tab draft</button>
+        <button id="ee-download">Download file</button>
+        <label class="ee-import">Open file<input id="ee-file" type="file" accept=".json,application/json"></label>
+        <button id="ee-clear">Clear unsaved work</button>
       </div>
       <p id="file-status" role="status"></p>
     </section>`;
@@ -179,9 +178,8 @@
       <div class="ee-tabs" role="group" aria-label="Module 2 lessons">
         ${steps.map((s,k)=>`<a href="${url(k)}" ${i===k?'aria-current="step"':''}>0${k+1} · ${s}</a>`).join('')}
       </div>
-      <div class="eyebrow">EE101 / MODULE 02 · PRACTICE PREVIEW</div>
+      <div class="eyebrow">EE101 / MODULE 02</div>
       <h1>${titles[i]}</h1>
-      <p class="ee-disclaimer">Subject review pending · No enrolment or academic credit</p>
       ${content[i]()}
       ${i>1?files():''}
       <div class="ee-actions ee-next">
@@ -210,7 +208,7 @@
       remove.onclick = () => {
         draft.readings.splice(i,1);
         refreshLog();
-        byId('file-status').textContent = 'Trial removed from this draft.';
+        byId('file-status').textContent = 'Trial removed from this record.';
       };
       item.append(text,remove);
       readings.append(item);
@@ -259,7 +257,7 @@
       if (!canReplace()) return;
       draft=blank();
       restore();
-      status.textContent='Tab draft cleared. Previously downloaded files are unchanged.';
+      status.textContent='Tab record cleared. Previously downloaded files are unchanged.';
     };
     byId('ee-download').onclick=()=>{
       download();
@@ -277,7 +275,7 @@
         restore();
         status.textContent='Practice file opened. Results recalculated from inputs.';
       } catch {
-        status.textContent='Could not open this file. Select an EE101 module 2 practice JSON file under 64 KB. Your draft is unchanged.';
+        status.textContent='Could not open this file. Select an EE101 module 2 practice JSON file under 64 KB. Your work is unchanged.';
       }
     };
   }
@@ -348,7 +346,7 @@
       pending=null;
       byId('capture').disabled=true;
       refreshLog();
-      byId('capture-status').textContent='Trial '+draft.readings.length+' added to your tab draft.';
+      byId('capture-status').textContent='Trial '+draft.readings.length+' added to your tab record.';
     };
   }
 
