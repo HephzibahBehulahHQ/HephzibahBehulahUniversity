@@ -187,7 +187,7 @@
       const count=trial?5:final?7:n===37||n===25||n===26?0:8;
       const second=n===21&&t>=2||n>=22&&n<=24;
       const reveal=n===21&&t<2||n>=28&&n<=30||n===41;
-      tag(trial?'IMAGINED TRIAL':n===37?'ORIGINAL LAYOUT':final?'IF  /  YOUR TURN':n<=24?'IF  /  PAPER MODEL':'IF  /  PROPOSED MOVE',254,210,310,teal);
+      tag(second?'IF  /  SEPARATE ARRIVALS':trial?'IMAGINED TRIAL':n===37?'ORIGINAL LAYOUT':final?'IF  /  YOUR TURN':n<=24?'IF  /  PAPER MODEL':'IF  /  PROPOSED MOVE',254,210,310,teal);
       const base=cap===4?120:87,step=cap===4?89:57;
       for(let i=0;i<cap;i++){
         const x=base+i*step;
@@ -202,15 +202,22 @@
         txt(j,x,y+1,17,ink,26);
       };
       if(second){
-        // Wave A has finished before wave B takes the same four places.
+        // Reset the model before replaying the eight requests with different timing.
+        // Leave all four chairs visibly empty for 15 frames between groups.
         const elapsed=seconds-82;
-        const b=smooth((elapsed-1.6)/1.5);
-        for(let i=0;i<4;i++){
-          const x=base+i*step;
-          if(elapsed<1.6)ticket(x,278+77*smooth(elapsed/1.5),i+1);
-          ticket(x,405-127*b,i+5);
+        if(elapsed<.5){
+          center('Reset the room',423,20,teal);
+        }else if(elapsed<2.5){
+          const y=278+105*(1-smooth((elapsed-.5)/.65)+smooth((elapsed-1.65)/.85));
+          for(let i=0;i<4;i++)ticket(base+i*step,y,i+1);
+          center(elapsed<1.65?'First four arrive':'First four leave',423,20,teal);
+        }else if(elapsed<3){
+          center('All four seats free',423,20,teal);
+        }else{
+          const y=383-105*smooth((elapsed-3)/1.1);
+          for(let i=0;i<4;i++)ticket(base+i*step,y,i+5);
+          center(elapsed<4.1?'Next four arrive':'Two separate waves',423,20,teal);
         }
-        center(elapsed<1.6?'First four finish':'Two separate waves',445,18,teal);
         return;
       }
       const start=n<=21?80:n<=30?108:final?160:120;
@@ -265,7 +272,7 @@
       rect(42,655,425,26,'#bc6740',10);
       rect(229,502,240,153,'#f2d6a5',14);
       rect(236,509,226,137,paper,10);
-      txt(n<=6?'MINA’S QUESTION':n<=18?'EVIDENCE':n<31?'MODEL':n<37?'TRIAL':'DECISION',349,536,17,teal,200);
+      txt(n<=6?'MINA’S QUESTION':n<=18?'EVIDENCE':n===21&&t>=2?'PREVIOUS RUSH':n<31?'MODEL':n<37?'TRIAL':'DECISION',349,536,17,teal,200);
       line([[251,553],[448,553]],'#d9b786',2);
       txt(cue.display,stamp?360:349,580,22,ink,stamp?185:207);
       if(ask){

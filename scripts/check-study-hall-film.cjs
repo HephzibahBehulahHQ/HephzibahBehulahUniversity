@@ -67,6 +67,17 @@ async function verifyStudyHallFilm(){
     check(marks.text.includes(label),'visible question or answer '+number);
     if([20,27,40].includes(number))check(!marks.text.some(s=>/^\d+ would wait$/.test(s)),'early answer');
   }
+  // Read the numbers actually painted in the model. The same eight requests
+  // must disappear between scenarios, then arrive in two disjoint groups.
+  for(let frame=81*f.fps+24;frame<96*f.fps;frame++){
+    f.drawFrame(ctx,frame/f.fps,logo);
+    const tickets=marks.text.filter(s=>/^[1-8]$/.test(s)).join('');
+    const offset=frame-82*f.fps;
+    const expected=offset<0?'12345678':offset<15?'':offset<75?'1234':offset<90?'':'5678';
+    check(tickets===expected,'Ticket reset at frame '+frame+' expected ['+expected+'] got ['+tickets+']');
+    if(offset>=0)check(marks.text.includes('IF  /  SEPARATE ARRIVALS'),'Scenario label '+frame);
+    if(offset>=0&&offset<60)check(marks.text.includes('PREVIOUS RUSH'),'Old result needs context');
+  }
   // Exercise every frame and its caption using a simulated codec. This does not inspect decoded pixels.
   let frames=0,closed=0,progress=0,packed=false;
   root.VideoFrame=class {
@@ -150,6 +161,15 @@ async function verifyCanvas(){
         if(same(first,crop(45,481,170,193)))throw Error('Character frozen at '+c.number);
         if(!same(mark,crop(28,818,452,46))||!same(brand,crop(36,46,170,62)))throw Error('Branding changed at '+c.number);
         if(c.text&&!crop(50,710,405,69).some((v,i)=>i%4===0&&v>205))throw Error('No visible captions at '+c.number);
+      }
+      // Both resets must show the bare chairs, including after a backward seek.
+      const seats=time=>{f.drawFrame(ctx,time,logo);return crop(62,243,382,160)};
+      const empty=seats(82.25);
+      for(const time of [81.95,83.4,86.5]){
+        if(same(empty,seats(time)))throw Error('Missing tickets at '+time);
+      }
+      for(const time of [84.5,84.75,85-1/30,82]){
+        if(!same(empty,seats(time)))throw Error('Seats not cleared at '+time);
       }
       f.drawFrame(ctx,167.99,logo);
       f.drawFrame(ctx,.25,logo);
