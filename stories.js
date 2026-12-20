@@ -343,6 +343,110 @@ window.stories = [
     ]
   },
   {
+    "key": "ribbons",
+    "brand": "Elektroniker",
+    "id": "EE101-M4-L2",
+    "title": "Can both meters be right?",
+    "theme": "Measurement limits",
+    "accent": "#63f6da",
+    "goal": "Use two error limits to test whether readings could describe one steady voltage.",
+    "source": "Original worked case using fictional DC meters with 0.01 V display steps. The stated limits are assumptions for this exercise.",
+    "url": "",
+    "credit": "Two meters · one steady voltage?",
+    "prompt": "One interval ends at 4.040 V and another begins at 4.0595 V. How much separates them?",
+    "choices": [
+      "0.0195 V",
+      "0.1000 V",
+      "0.0405 V"
+    ],
+    "correct": 0,
+    "reason": "Subtract the nearest endpoints. The gap is 4.0595 V minus 4.0400 V, or 0.0195 V.",
+    "scenes": [
+      [
+        "One wire, two answers",
+        "Pip reads 4.00 V. Zuri reads 4.10 V. Both are looking at the same steady voltage. Can both readings fit?"
+      ],
+      [
+        "Give them some room",
+        "A display rounds to steps. Our fictional meters allow a total error of half a percent of the reading plus two counts."
+      ],
+      [
+        "Count the clicks",
+        "Each count is one step of 0.01 V. Watch Pip take two steps. The count term alone adds 0.02 V to the limit."
+      ],
+      [
+        "Pip does the maths",
+        "Half a percent is 0.005. Multiply by 4.00 V to get 0.020 V. Add the count term. Pip gets 0.040 V."
+      ],
+      [
+        "Roll out the ribbon",
+        "Pip stretches a ribbon 0.040 V in each direction. Every point from 3.960 V to 4.040 V fits this first reading."
+      ],
+      [
+        "Now Zuri’s turn",
+        "Zuri reads 4.10 V. Same display step, different percentage term. Half a percent of 4.10 V is 0.0205 V."
+      ],
+      [
+        "A little more reach",
+        "Add 0.020 V for two counts. Zuri gets 0.0405 V on each side. Keep that last digit for the comparison."
+      ],
+      [
+        "Will the ends meet?",
+        "Predict before Zuri unrolls the ribbon. Can both meters point to a single voltage that fits both limits?"
+      ],
+      [
+        "Look at the left edge",
+        "Subtract 0.0405 V from 4.10 V. Zuri reaches down to 4.0595 V. Pip can only reach up to 4.0400 V."
+      ],
+      [
+        "Mind the gap!",
+        "There is a gap of 0.0195 V. No single steady voltage fits both readings under these assumptions."
+      ],
+      [
+        "Who made a mistake?",
+        "We cannot tell. Check whether the voltage stayed steady and whether the assumed limits apply. The gap alone cannot identify a faulty meter."
+      ],
+      [
+        "Move one flag",
+        "In a new trial Pip still reads 4.00 V. Zuri now reads 4.05 V. What happens to the gap?"
+      ],
+      [
+        "Recalculate the reach",
+        "Multiply 4.05 V by 0.005. Add 0.020 V. Zuri’s new limit is 0.04025 V. Will the ribbons overlap?"
+      ],
+      [
+        "Together at last",
+        "Zuri reaches down to 4.00975 V. Pip reaches up to 4.040 V. The glowing strip marks the values they share."
+      ],
+      [
+        "Choose a meeting point",
+        "Try 4.02 V. It is 0.02 V from Pip and 0.03 V from Zuri. Both distances fit, so this value is possible."
+      ],
+      [
+        "Possible or proven?",
+        "An overlap gives possible values. It cannot prove the true voltage. Your turn. How wide is the gap in the first trial?"
+      ]
+    ],
+    "narration": [
+      "Pip reads four volts. Zuri reads four point one volts. Can both be right? Let's find out!",
+      "Imagine each meter gets a little wiggle room. Half a percent of its reading, plus two counts.",
+      "Watch Pip! One step, then another. Each count is a hundredth of a volt. That's two hundredths altogether.",
+      "Half a percent of four volts is two hundredths. Add another two hundredths. Pip gets four hundredths of a volt.",
+      "Pip rolls out a ribbon, from three point nine six to four point zero four volts. Anywhere here fits.",
+      "Your turn, Zuri! Half a percent of four point one comes to zero point zero two zero five volts.",
+      "Add two counts, and Zuri can reach zero point zero four zero five volts each way.",
+      "Make a prediction. Will those ribbons meet? If they do, both readings could fit one steady voltage.",
+      "Look closely. Zuri reaches four point zero five nine five. Pip stops at four point zero four.",
+      "There's a gap! Nineteen and a half millivolts. No single voltage fits both readings.",
+      "Does that mean Zuri's broken? We can't tell. Was the voltage steady? Did we use the right limits?",
+      "Let's try again. Pip still reads four volts. Zuri now reads four point zero five. Will that close the gap?",
+      "Multiply by half a percent, then add two counts. That's forty point two five millivolts each way.",
+      "They meet! From four point zero zero nine seven five up to four point zero four volts, both readings fit.",
+      "Try four point zero two volts. That's two hundredths from Pip and three hundredths from Zuri. It fits!",
+      "Possible, yes. Proven? No. Now go back to the first trial. Can you calculate the gap in volts?"
+    ]
+  },
+  {
     "key": "fees",
     "brand": "Trading",
     "id": "TR102-M3-L1",
