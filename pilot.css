@@ -113,3 +113,16 @@
 .faculty-video{margin:18px 0}
 @media(max-width:1050px){.tree .folder{flex-direction:column;justify-content:center;text-align:center;padding:11px 6px;font-size:14px}.branch{padding-left:12px;margin-left:6px}.folder-row{gap:7px}}
 @media(max-width:740px){.folder-row{grid-template-columns:repeat(2,minmax(0,1fr))}.folder-row:not(.folders-course) .folder:last-child{grid-column:1/-1;min-height:60px;flex-direction:row}.branch{padding-left:7px;margin-left:2px}.tree .folder small{font-size:12px}.tree-label,.lesson-feature b{font-size:11px}.lesson-feature{display:block;padding:10px}.lesson-feature>button{width:100%;margin-bottom:12px}.lesson-feature a{margin:5px 10px 0 0}.lesson-feature h2{font-size:24px}.lesson-row{align-items:flex-start;flex-direction:column}.tree summary.module{white-space:normal}}
+
+#member{box-sizing:border-box;width:min(94vw,460px);max-height:92dvh;overflow:auto;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,4vw,25px);overflow-wrap:anywhere}
+#member::backdrop{background:#020a13d9}
+#member>form{float:right}
+#member h2{margin:.25rem 0 1rem}
+#member section{padding:0;min-height:0}
+#member p{font-size:.95rem;line-height:1.45;margin:.8rem 0}
+#member label,#member output{display:block;font-weight:600;margin:.6rem 0}
+#member input,#member select{display:block;box-sizing:border-box;width:100%;margin:.35rem 0;padding:.65rem;background:var(--bg);color:var(--text);border:1px solid currentColor;border-radius:8px;font:inherit}
+#member button,[data-member]{font:inherit;padding:.6rem .85rem;margin:.2rem 0;border-radius:12px;background:#95e6d6;color:#092637;border:1px solid transparent;cursor:pointer}
+#member button:disabled{opacity:.6;cursor:wait}
+#member button+button{margin-inline-start:.35rem}
+#member :focus-visible{outline:3px solid #d89929;outline-offset:2px}

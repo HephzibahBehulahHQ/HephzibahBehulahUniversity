@@ -88,7 +88,7 @@ else if(type==='dashboard'){html=crumbs([['My study space']])+heading('MY STUDY 
 <a class="card" href="#/films"><h2>Watch a lesson</h2><p>Choose an animation or jump to a specific scene.</p></a>
 <a class="card" href="#/lesson/EE101/EE101-M2-L3"><h2>Electrical lab</h2><p>Predict a voltage, compare readings and record evidence.</p></a>
 <a class="card" href="#/lesson/EE101/EE101-M2-L4"><h2>Open module 2 work</h2><p>Open your saved voltage divider file. For another module, use Open file in its lab or evidence tab.</p></a></div>
-<div class="box"><h2>Keep your work</h2><p>Download your record before closing or refreshing this tab. Your notes and measurements stay on your device.</p><button id="dashboard-account">How saving works</button></div>`;}
+<div class="box"><h2>Keep your work</h2><p>Download your record before closing or refreshing this tab. Your notes and measurements stay on your device unless you choose to upload a file.</p><button id="dashboard-account">How saving works</button> <button data-member>Member files</button></div>`;}
 else if(type==='films'){html=crumbs([['Animated lessons']])+heading('THE SCREENING ROOM','Six stories, five faculties','Silent animations with on-screen explanations, transcripts and practice questions.')+gallery(true);}
 else if(type==='library'){html='<a class="ee-link" href="#/films">Watch the six animated lessons →</a>'+crumbs([['Library']])+heading('KNOWLEDGE COMMONS','Read. Watch. Investigate.','The University library connects subjects and sources to its primary YouTube video classroom.')+`<div class="grid"><a class="card" href="#/catalogue"><h2>Subject collections</h2><p>Browse the course catalogue by faculty or subject.</p></a><a class="card" href="https://www.youtube.com/@hephzibahbehulah" target="_blank" rel="noopener"><h2>YouTube learning channel →</h2><p>Visit the Hephzibah Behulah channel for videos and broadcasts.</p></a><a class="card" href="#/lesson/EE101/EE101-M2-L1"><h2>Electrical Foundations</h2><p>Watch the lesson and follow the calculations in the lab.</p></a></div>`;}
 else if(type==='research'){html=crumbs([['Research & projects']])+heading('RESEARCH & PROJECTS','Build your portfolio','Use these questions to organise your research and document your work.')+`<div class="grid">${[
@@ -119,7 +119,7 @@ function missing(){app.innerHTML='<section class="container"><h1>That page was n
 
 const modal=document.querySelector('#modal');
 function account(){
-  document.querySelector('#modal-content').innerHTML='<h2 id="saving-title">Save your lab work</h2><p>In the EE101 lab, choose Download file to keep your notes and readings on your device. Save before refreshing or closing the tab.</p><p>To continue later, open the Evidence tab and select Open file. Choose your saved JSON file.</p><a class="cta" href="#/lesson/EE101/EE101-M2-L4">Open evidence →</a>';
+  document.querySelector('#modal-content').innerHTML='<h2 id="saving-title">Save your lab work</h2><p>In the EE101 lab, choose Download file to keep your notes and readings on your device. Save before refreshing or closing the tab.</p><p>To continue later, open the Evidence tab and select Open file. Choose your saved JSON file. Active members can also open Member files in My study space to save or download a private cloud copy.</p><a class="cta" href="#/lesson/EE101/EE101-M2-L4">Open evidence →</a>';
   modal.querySelector('a').onclick=()=>modal.close();
   modal.showModal();
 }
