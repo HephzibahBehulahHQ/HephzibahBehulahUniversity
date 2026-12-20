@@ -1,5 +1,11 @@
 # University handoff
 
+## Assignment revision and trailer · 20 December 2026
+
+#222 fixes the latest receipt's View feedback and appeals action. A preview element previously hid the function opening the review. The learner can download answers and reasoning from that exact attempt as a private editable draft. The review and appeal history stay separate. Use scripts/check-ee101-editable-attempt.cjs with synthetic replies for the older attempt, staff exclusion, appeal guard, reopening and unchanged original. The preview and 33 member checks passed. No backend or academic policy changes.
+
+Pages run 50673685761 verified the #220 student release. The EE101 summary and switch tests used simulated replies on production assets. The new M3 predictions passed with the existing draft and calculations. See production/welcome for the revised, private trailer. No film files ship with this change.
+
 ## Keyboard recovery and member feedback · 20 December 2026
 
 #218 places loading status and retry controls at the start of the summary and returns the focused control to view. Test at 320 × 568. With real account requests blocked, the preview passed delayed responses, keyboard focus after retry, timeout and reconnect, 33 member checks and a switch between two synthetic accounts. Screen reader speech and hosted member switching remain unverified.
