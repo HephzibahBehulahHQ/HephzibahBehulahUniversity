@@ -1,4 +1,20 @@
 const units={
+  'AI202-M1':window.AI202M1,
+  'AI202-M2':window.AI202M2,
+  'AI202-M3':window.AI202M3,
+  'AI202-M4':window.AI202M4,
+  'EE203-M1':window.EE203M1,
+  'EE203-M2':window.EE203M2,
+  'EE203-M3':window.EE203M3,
+  'EE203-M4':window.EE203M4,
+  'TR203-M1':window.TR203M1,
+  'TR203-M2':window.TR203M2,
+  'TR203-M3':window.TR203M3,
+  'TR203-M4':window.TR203M4,
+  'EV203-M1':window.EV203M1,
+  'EV203-M2':window.EV203M2,
+  'EV203-M3':window.EV203M3,
+  'EV203-M4':window.EV203M4,
   'EE202-M1':window.EE202M1,
   'EE202-M2':window.EE202M2,
   'EE202-M3':window.EE202M3,
@@ -154,6 +170,10 @@ function unitAfter(course,m,l){
       return out;
     }
     const briefs={
+      EV203:'Build a critical timeline. Pair each entry with evidence and commentary on authorship, audience and the limits of interpretation.',
+      AI202:'Submit a reproducible archive report with two SQLite queries. Explain the sampling frame, interval assumptions, adjusted comparison and sensitivity to a trial threshold. Document what the observations cannot establish.',
+      EE203:'Assemble the state diagram, two contrasting traces, uncertainty analysis and verification cases. Identify the limits of an animation model.',
+      TR203:'Build a delivery plan with a process map, dependency schedule, quality checks, risk owners and a retrospective. Trace revisions to evidence.',
       EE202:'Compile a drawing register, component schedule, revised panel layout and verification notes. Trace each revision to a requirement and state what remains unverified outside the virtual exercise.',
       TR201:'Build an economic evidence brief. Define your market and assumptions, quantify the effect of an externality or policy change and compare your conclusion under a second scenario. Separate the model result from observed evidence.',
       EV202:'Prepare a comparative case analysis. Explain the context of each passage, contrast two readings and show how each affects a decision. Acknowledge one unresolved objection and revise your recommendation.',
