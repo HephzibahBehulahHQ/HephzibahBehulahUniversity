@@ -37,6 +37,11 @@ window.DevelopmentStudy = (() => {
     answers.map((a,k)=>'<label><input type="radio" name="dev-'+name+'" value="'+k+'" required> '+a+'</label>').join('')+'</fieldset>';
   const privacy = '<p>Independent practice carries no credit. Entries clear when you leave. Download your text record first and reopen it in a text editor. It stays on your device. Leave personal details out.</p>';
 
+  const task = 'Use the 2031 population shares with the 2030 district rates. From the 2030 observed rate, calculate the change in composition first and the change in district rates second. Compare this with the order in the worked case and explain any difference.';
+  const extension = '<section class="ai-day" id="dev-extension"><h2>Reverse the calculation</h2>'+
+    '<p>'+task+'</p><p>Keep your response in your own notes. The answers file includes this task and your brief.</p>'+
+    '<details><summary>Check your independent work</summary><p>The hypothetical rate is 0.5 × 90% + 0.5 × 50% = 70%. Changing the weights first moves 82% to 70%, a loss of 12 percentage points. Updating the rates then adds six points to reach 76%. Both orders give a six-point decline. The contribution assigned to each step changes because the weights applied to district gains differ. State which year supplies the weights.</p></details></section>';
+
   function layout(i) {
     if (i===1) return reading;
     if (i===2) return worked;
@@ -47,7 +52,7 @@ window.DevelopmentStudy = (() => {
     if (i===4) return '<h1>Development indicators · Evidence check</h1><div class="read">'+notice+reference+privacy+
       '<form class="ai-form" id="dev-quiz">'+quiz.map(([q,a],j)=>choices('q'+j,(j+1)+'. '+q,a)).join('')+
       '<label>Write an indicator brief. Cite the case and metadata. Define the denominator, reconcile the observed and fixed-weight trends, explain the reversal and request evidence for a missing dimension.<textarea maxlength="1800" rows="6" required></textarea></label>'+
-      '<button>Check my answers</button></form><section class="ai-form" id="dev-feedback" aria-live="polite"></section></div>';
+      '<button>Check my answers</button></form><section class="ai-form" id="dev-feedback" aria-live="polite"></section>'+extension+'</div>';
     return '';
   }
 
@@ -71,7 +76,7 @@ window.DevelopmentStudy = (() => {
     const record = ['Hephzibah Behulah University · PO204-M2 · Development indicators · Independent practice only',title,
       'Bright Valley, fictional · Hill 720/800 then 460/500. Lake 100/200 then 300/500.',
       'UN Statistics Division, SDG indicator 7.1.1 metadata, March 2026, PDF · '+source,...lines,guidance];
-    if (note) record.push('Unscored brief',note);
+    if (note) record.push('Unscored brief',note,'Independent work',task);
     add('button','Download text record').onclick = () => {
       const a = document.createElement('a');
       a.download = 'PO204-M2-'+file+'.txt';
