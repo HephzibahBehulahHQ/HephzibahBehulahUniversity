@@ -7,6 +7,7 @@ const facultyPlaylists = {
   "politics": "PLJXofMz1ncQI"
 };
 const videoIds = {
+  "EE101-M1-L1": "ht_SuM5eBMA",
   "EE101-M2-L1": "BcO4qiDTLN4",
   "TR102-M3-L1": "FLeCxrv9_OQ",
   "AI103-M4-L1": "XpkxsOne2Ao",
@@ -38,14 +39,27 @@ function courseMedia(c){
     </article>`;
   })).join('');
 }
+function courseStart(c){
+ const films=window.stories.filter(e=>e.id.startsWith(c.id+'-'));
+ const seconds=films.reduce((t,e)=>t+e.scenes.length*8,0);
+ return `<section class="ee-panel course-start"><div class="eyebrow">EE101 · SELF-PACED STUDY</div>
+ <h2>DC Circuits and Evidence</h2>
+ <p>Predict a meter reading, build a divider in AdigunSimulator and decide how much confidence to place in a measurement.</p>
+ <div class="meta"><span>${c.hours} study hours</span><span>${c.suggestedWeeks.join('–')} weeks suggested</span><span>${films.length} films · ${Math.floor(seconds/60)} min ${seconds%60} sec</span></div>
+ <p>16 lessons · 4 module assessments · 1 sensor challenge</p>
+ <a class="cta" href="#/lesson/EE101/EE101-M1-L1">Start course →</a>
+ <a class="ee-link" href="#/workshop/EE101">Learn AdigunSimulator →</a>
+ </section>`;
+}
 function treeView(f,d,c){
   const level=(label,content)=>'<div class="branch"><div class="tree-label">'+label+'</div>'+content+'</div>';
   const modules=c?c.modules.map((m,i)=>`<details class="topic-group" ${m.lessons.some(l=>window.stories.some(e=>e.id===l.id))?'open':''}>
     <summary class="module">0${i+1} · ${esc(m.title)}</summary>
     ${m.lessons.map((l,j)=>`<a class="lesson-row" href="#/lesson/${c.id}/${l.id}"><span>0${j+1} · ${esc(l.title)}</span><small>${studyKind(l.id)} →</small></a>`).join('')}
     <a class="ee-link" href="#/module/${c.id}/${m.id}">Module activities →</a>
+    ${c.id==='EE101'?'<a class="ee-link" href="'+ModuleStudy.route(m)+'">Module assessment →</a>':''}
     </details>`).join(''):'';
-  const lessons=c?level('04 · Inside '+esc(c.id)+' · Lessons and videos grouped by module',courseMedia(c)+modules+(c.id==='EE101'?'<a class="cta" href="#/practice/EE101">Test your skills · Sensor circuit →</a>':'')):'';
+  const lessons=c?level('04 · Inside '+esc(c.id)+' · Lessons and videos grouped by module',(c.id==='EE101'?courseStart(c):'')+courseMedia(c)+modules+(c.id==='EE101'?'<a class="cta" href="#/practice/EE101">Test your skills · Sensor circuit →</a>':'')):'';
   const courses=d?level('03 · Inside '+esc(d.name)+' · Courses',folderRow(d.courses,'course',c?.id,true)+lessons):'';
   const departments=f?level('02 · Inside '+esc(f.brand)+' · Departments',folderRow(f.departments,'department',d?.id,!d)+courses):'';
   return `<section class="tree"><h1>Five faculties. One home for each lesson.</h1>
@@ -53,7 +67,7 @@ function treeView(f,d,c){
     ${departments}
     ${f?'<a class="ee-link faculty-video" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list='+facultyPlaylists[f.id]+'">'+esc(f.brand)+' on YouTube ↗</a>':''}
     ${c?`<details class="box"><summary>${esc(c.id)} · ${esc(c.title)} · Course information</summary>
-      <p>${c.hours} hours · ${esc(c.level)} · Suggested duration ${c.suggestedWeeks.join('–')} weeks</p>
+      <p>${c.hours} study hours · ${esc(c.level)} · Suggested duration ${c.suggestedWeeks.join('–')} weeks</p>
       <p>Prerequisites · ${c.prerequisites.map(esc).join(', ')}</p>
       <h2>Learning outcomes</h2><ul>${c.outcomes.map(o=>'<li>'+esc(o)+'</li>').join('')}</ul>
       <h2>Portfolio and assessment</h2><p>${esc(c.portfolio)}</p><p>${esc(c.assessment.review)}</p>
@@ -74,7 +88,7 @@ const all=F.flatMap(f=>f.departments.flatMap(d=>d.courses.map(c=>({f,d,c}))));
 const find=id=>all.find(x=>x.c.id===id);
 function crumbs(items){return '<div class="crumbs"><a href="#/">Campus</a>'+items.map(([t,h])=>' / '+(h?`<a href="${h}">${esc(t)}</a>`:esc(t))).join('')+'</div>'}
 function heading(k,t,p,status=''){return `<div class="pagehead"><div><div class="eyebrow">${esc(k)}</div><h1>${esc(t)}</h1><p>${esc(p)}</p></div>${status?'<span class="status">'+esc(status)+'</span>':''}</div>`}
-function courseCard({f,d,c}){return `<a class="card" href="${route('course/'+c.id)}"><small>${f.icon} ${f.brand} / ${c.id}</small><span class="arrow">→</span><h2>${esc(c.title)}</h2><p>${esc(d.name)}</p><div class="meta"><span>${c.level}</span><span>${c.hours} hours</span><span>4 modules</span></div><p class="path">${window.stories.some(e=>e.id.startsWith(c.id+'-'))?'Includes video lesson':'Course outline'} →</p></a>`}
+function courseCard({f,d,c}){return `<a class="card" href="${route('course/'+c.id)}"><small>${f.icon} ${f.brand} / ${c.id}</small><span class="arrow">→</span><h2>${esc(c.title)}</h2><p>${esc(d.name)}</p><div class="meta"><span>${c.level}</span><span>${c.hours} hours</span><span>4 modules</span></div><p class="path">${c.id==='EE101'?'Start self-paced course':window.stories.some(e=>e.id.startsWith(c.id+'-'))?'Includes video lesson':'Course outline'} →</p></a>`}
 function render(){const [type,id,sub]=location.hash.replace(/^#\/?/,'').split('/');let html='';
 if(!type){html=`<section class="hero">${entrance()}<div class="eyebrow">HEPHZIBAH BEHULAH UNIVERSITY</div><h1>Learn it. Build it.<br><em>Prove it.</em></h1><p>From the circuit to the community.<br>A campus for practical knowledge and thoughtful discovery.</p><a class="cta" href="#/faculties">Enter the campus <span>→</span></a><div class="doors"><a href="#/lesson/EE101/EE101-M2-L1">Try the EE101 lab →</a><a href="#/films">▶ Watch all 6 videos</a></div></section><div class="container">${treeView()}</div>`;}
 else if(type==='faculties'){html=treeView();}
@@ -82,8 +96,14 @@ else if(type==='faculty'){const f=F.find(x=>x.id===id);if(!f)return missing();ht
 else if(type==='department'){const x=all.find(x=>x.d.id===id);if(!x)return missing();html=treeView(x.f,x.d);}
 else if(type==='catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','A path for every curiosity.','Browse 50 course outlines across 25 departments. Look for courses with video lessons.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Try circuits, scripture, policy…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><p class="muted" id="results-count"></p><div id="results" class="grid"></div>`;}
 else if(type==='course'){const x=find(id);if(!x)return missing();html=treeView(x.f,x.d,x.c);}
-else if(type==='module'){const x=find(id),m=x?.c.modules.find(v=>v.id===sub);if(!m)return missing();html=crumbs([[x.f.brand,route('faculty/'+x.f.id)],[x.c.id,route('course/'+id)],[m.id]])+heading(m.id,m.title,m.outcome)+`<div class="split"><div class="box"><h2>Lessons and activities</h2>${m.lessons.map((l,i)=>`<a class="module" href="${route('lesson/'+id+'/'+l.id)}"><b>0${i+1}</b><span style="flex:1;color:var(--text)">${esc(l.title)}<br><small class="muted">${studyKind(l.id)}</small></span><span>Open →</span></a>`).join('')}</div><aside class="box"><h2>Study activity</h2><p class="muted">${m.hours} learner hours</p><p class="muted">${esc(m.activity)}</p></aside></div>`;}
+else if(type==='module'){const x=find(id),m=x?.c.modules.find(v=>v.id===sub);if(!m)return missing();html=crumbs([[x.f.brand,route('faculty/'+x.f.id)],[x.c.id,route('course/'+id)],[m.id]])+heading(m.id,m.title,m.outcome)+`<div class="split"><div class="box"><h2>Lessons and activities</h2>${m.lessons.map((l,i)=>`<a class="module" href="${route('lesson/'+id+'/'+l.id)}"><b>0${i+1}</b><span style="flex:1;color:var(--text)">${esc(l.title)}<br><small class="muted">${studyKind(l.id)}</small></span><span>Open →</span></a>`).join('')}</div><aside class="box"><h2>Study activity</h2><p class="muted">${m.hours} learner hours</p><p class="muted">${esc(m.activity)}</p>${id==='EE101'?ModuleStudy.notes(m,x.c.modules.indexOf(m))+'<a class="cta" href="'+ModuleStudy.route(m)+'">Module assessment →</a>':''}</aside></div>`;}
 else if(type==='lesson'){const x=find(id),m=x?.c.modules.find(v=>v.lessons.some(l=>l.id===sub)),l=m?.lessons.find(v=>v.id===sub);if(!l)return missing();const story=window.stories.find(e=>e.id===sub);html=`<button id="skip-outline" class="skip-outline">Skip to lesson</button><section class="study"><aside class="outline"><a href="${route('course/'+id)}">← ${esc(x.c.title)}</a><div class="eyebrow">COURSE OUTLINE</div>${x.c.modules.map(mod=>`<strong>${esc(mod.title)}</strong>${mod.lessons.map(lesson=>`<a href="${route('lesson/'+id+'/'+lesson.id)}">${esc(lesson.title)}</a>`).join('')}`).join('')}</aside><article class="lesson"><div><div class="path"><a href="#/faculty/${x.f.id}">${esc(x.f.brand)}</a> / <a href="#/department/${x.d.id}">${esc(x.d.name)}</a> / <a href="#/course/${id}">${id}</a> / <a href="#/module/${id}/${m.id}">${m.id}</a></div>${id==='EE101'&&m.id==='EE101-M2'?EE101.layout(m.lessons.indexOf(l)):id==='EE101'?ElectricalFoundations.layout(x.c.modules.indexOf(m)+1,m.lessons.indexOf(l)+1):story?filmLesson(story):`<h1>${esc(l.title)}</h1><div class="read"><h2>Study outline</h2><p>${esc(m.outcome)}</p><h3>Independent activity</h3><p>${esc(m.activity)}</p><h3>In your notebook</h3><p>${['Define the main terms in your own words. Cite the source you used and give an example.','Choose an example. Show each step and explain how you checked the result.','Change one assumption in your example. Predict what will change, then compare your prediction with the result.','Collect your work and sources. Identify one limitation and describe how you would address it.'][m.lessons.indexOf(l)]}</p><a class="ee-link" href="#/research">Organise your project evidence →</a></div>`}<a class="cta" href="${route('module/'+id+'/'+m.id)}">Back to module →</a></div></article></section>`;}
+else if(type==='workshop'&&id==='EE101')html=ModuleStudy.workshop();
+else if(type==='assessment'&&id==='EE101'){
+ const c=find(id).c,i=c.modules.findIndex(m=>m.id===sub);
+ if(i<0)return missing();
+ html=ModuleStudy.assessment(c,i);
+}
 else if(type==='practice'&&id==='EE101')html=SensorPractice.layout();
 else if(type==='dashboard'){html=crumbs([['My study space']])+heading('MY STUDY SPACE','Continue learning','Open a lesson, run a calculation or pick up your saved work.')+`<div class="grid">
 <a class="card" href="#/films"><h2>Watch a lesson</h2><p>Choose an animation or jump to a specific scene.</p></a>
@@ -109,6 +129,12 @@ else return missing();
 app.innerHTML=(type==='lesson'||!type)?html:`<section class="container">${html}</section>`;
 document.title=(app.querySelector('h1')?.innerText.replace(/\s+/g,' ').trim()||'Campus')+' · Hephzibah Behulah University';
 if(type==='catalogue'){const filter=()=>{const q=document.querySelector('#query').value.toLowerCase(),f=document.querySelector('#faculty-filter').value,l=document.querySelector('#level-filter').value;const filtered=all.filter(x=>(!f||x.f.id===f)&&(!l||x.c.level===l)&&[x.c.title,x.d.name,x.c.id,...x.c.modules.map(m=>m.title)].join(' ').toLowerCase().includes(q));document.querySelector('#results').innerHTML=filtered.length?filtered.map(courseCard).join(''):'<p class="empty">No matching course outlines. Try another subject.</p>';document.querySelector('#results-count').textContent=filtered.length+' course outlines';};document.querySelector('#query').oninput=filter;document.querySelector('#faculty-filter').onchange=filter;document.querySelector('#level-filter').onchange=filter;filter();}
+if(type==='assessment'&&id==='EE101')ModuleStudy.mount(find(id).c.modules.findIndex(m=>m.id===sub));
+if(type==='workshop'&&id==='EE101')ModuleStudy.wireWorkshop();
+if(type==='lesson'&&id==='EE101'){
+ const c=find(id).c,i=c.modules.findIndex(m=>m.lessons.some(l=>l.id===sub));
+ app.querySelector('.lesson h1').insertAdjacentHTML('afterend',ModuleStudy.notes(c.modules[i],i));
+}
 if(type==='practice'&&id==='EE101')SensorPractice.mount();
 if(type==='lesson'&&id==='EE101'&&/^EE101-M2-L[1-4]$/.test(sub)) EE101.mount(Number(sub.slice(-1))-1);
 if(type==='lesson'&&id==='EE101'&&/^EE101-M[134]-L[1-4]$/.test(sub)) ElectricalFoundations.mount(Number(sub.split('-')[1].slice(1)),Number(sub.slice(-1)));

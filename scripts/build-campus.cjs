@@ -1,6 +1,6 @@
 // Only student-facing assets belong in the static site.
 function campusFiles(html, js) {
-  const assets = ['campus.css','account.js','sensor.js','pilot.css','curriculum-data.js','stories.js','ee101.js','foundations.js','cinema.js','assets/hb-official.jpg','assets/pilot-frames.jpg','assets/EE101.png'];
+  const assets = ['campus.css','account.js','module-study.js','sensor.js','pilot.css','curriculum-data.js','stories.js','ee101.js','foundations.js','cinema.js','assets/hb-official.jpg','assets/pilot-frames.jpg','assets/EE101.png'];
   for (const key of ['loop','divider','fees','leakage','neighbour','square','family']) {
     assets.push('assets/'+key+'.png');
     for(const extension of ['mp4','jpg','vtt']) assets.push('films/'+key+'.'+extension);

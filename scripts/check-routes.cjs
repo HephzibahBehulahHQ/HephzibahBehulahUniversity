@@ -1,7 +1,7 @@
 async function verifyRoutes(t,width){
  await t.setViewportSize({width,height:820});
  return t.evaluate(()=>{
- const routes=['','faculties','catalogue','dashboard','library','films','support','research','practice/EE101'];
+ const routes=['','faculties','catalogue','dashboard','library','films','support','research','practice/EE101','workshop/EE101'];
  for(const f of window.HB_CURRICULUM.faculties){
  routes.push('faculty/'+f.id);
  for(const d of f.departments){
@@ -9,6 +9,7 @@ async function verifyRoutes(t,width){
  for(const c of d.courses){
  routes.push('course/'+c.id);
  for(const m of c.modules){
+ if(c.id==='EE101')routes.push('assessment/EE101/'+m.id);
  routes.push('module/'+c.id+'/'+m.id);
  for(const l of m.lessons)routes.push('lesson/'+c.id+'/'+l.id)
  }}}}

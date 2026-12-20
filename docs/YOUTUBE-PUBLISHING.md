@@ -26,6 +26,7 @@ Treat personal playlists as out of scope. Never publish private saved videos to 
 
 | Faculty | Department | Lesson | Campus |
 | --- | --- | --- | --- |
+| Elektroniker | Electrical Foundations | EE101-M1-L1 | [Where did half the current go?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M1-L1) |
 | Elektroniker | Electrical Foundations | EE101-M2-L1 | [Why not 2.5 volts?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M2-L1) |
 | Trading | Finance & Responsible Trading | TR102-M3-L1 | [The fee you forgot](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR102/TR102-M3-L1) |
 | AI | Machine Learning | AI103-M4-L1 | [The model saw the answer](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/AI103/AI103-M4-L1) |
@@ -34,6 +35,8 @@ Treat personal playlists as out of scope. Never publish private saved videos to 
 | Evangelist | Ministry & Community Care | EV104-M1-L1 | [The eight-minute family meeting](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV104/EV104-M1-L1) |
 
 ## Verified public videos
+
+- [EE101-M1-L1](https://www.youtube.com/watch?v=ht_SuM5eBMA)
 
 - [EE101-M2-L1](https://www.youtube.com/watch?v=BcO4qiDTLN4)
 - [TR102-M3-L1](https://www.youtube.com/watch?v=FLeCxrv9_OQ)
