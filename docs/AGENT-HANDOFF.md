@@ -1,5 +1,11 @@
 # University handoff
 
+## Six self-study courses and two film pages · codex/hbu-course-release-90
+
+Entrance #84 deployed via Pages run 50644378587. Both / and /hbu played the background muted. Verified inactive brands on / and the five individual faculty destinations on /hbu at 1440 and 390. Keep both index documents in sync. The welcome page now has a captioned player alongside its transcript. Test scripts/check-campus-films.cjs and scripts/check-entrance.cjs against the built site.
+
+This release integrates 24 modules through #90. AI101, TR101, TR103, PO102, PO201 and PO202 each include 16 lessons, four module assessments, and course-specific portfolio prompts. Scripts/check-faculty-paths.cjs covers 192 lessons across 12 study paths plus the separate EE101 path outside this count. Ran each added module browser suite, both film pages, all faculty directories and 1,098 routes at 320 and 1440. Ran AI101 Python examples and the Bayesian comparison in Pyodide. See the integration PR for live results. The three film scripts #62, #87 and #88 are production material, not released videos. No formal enrolment or credentials enabled. Next batches start at #91. Subject review, course film production, channel publication and account work remain open.
+
 ## Academic entrance · codex/hbu-academic-entrance
 
 The fixed / entrance keeps faculty icons as text, both arrows lead to /hbu, and the five links there lead to dedicated faculty pages. Build with node scripts/build-campus.cjs and serve public-campus at the origin root. Check scripts/check-entrance.cjs, scripts/check-routes.cjs and scripts/check-faculty-homes.cjs. Keep #/welcome and #/campus-life separate. Includes the standalone welcome assets from #46 so avoid integrating them twice. The revised 132-second passing film uses Bayesian inference with a Python exercise. The earlier fractions version must not ship. Scope includes two website entrances only. No channel changes. Owner requested deployment. Verify both paths on the deployed host before declaring them public.
