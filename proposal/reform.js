@@ -37,6 +37,11 @@ window.ReformStudy = (() => {
     answers.map((a,k)=>'<label><input type="radio" name="refm-'+name+'" value="'+k+'" required> '+a+'</label>').join('')+'</fieldset>';
   const privacy = '<p>Independent practice carries no credit. Entries clear when you leave. Download your text record first and reopen it in a text editor. It stays on your device. Leave personal details out.</p>';
 
+  const task = 'Record the rotating-seat clause, the two stages of the tally and the priorities of two delegations. Compare annual rotation with a two-year term and written handover. Identify participation barriers, draft an objection, then show how you revised an offer. Give a fallback if talks stall. Define how you would measure whether regional proposals receive consideration.';
+  const extension = '<section class="ai-day" id="refm-extension"><h2>Portfolio · Source-based diplomatic case study and negotiation reflection</h2>'+
+    '<p>'+task+'</p><p>Keep your response in your own notes. The answers file includes this task and your brief.</p>'+
+    '<details><summary>Check your independent work</summary><p>A small region might ask for travel support before accepting longer terms. Explain the cost and identify whose consent you need. If the committee considers six of eight proposals, report 6 ÷ 8 = 75% and investigate the two exclusions. With no submissions the rate is undefined. Ask whether a barrier prevented participation. Keep the vote and ratification records distinct from this implementation measure.</p></details></section>';
+
   function layout(i) {
     if (i===1) return reading;
     if (i===2) return worked;
@@ -44,10 +49,10 @@ window.ReformStudy = (() => {
       '<p>Apply only the Delta Forum rule. Classify the status reached by each proposal at the stated point in time.</p>'+privacy+
       '<form class="ai-form" id="refm-lab">'+claims.map(([q],j)=>choices('claim'+j,(j+1)+'. '+q,labels)).join('')+
       '<button>Check my evidence</button></form><section class="ai-form" id="refm-results" aria-live="polite"></section></div>';
-    if (i===4) return '<h1>Institutional reform · Evidence check</h1><div class="read">'+notice+reference+privacy+
+    if (i===4) return '<h1>Institutional reform · Evidence check</h1><div class="read">'+notice+'<p><strong>Assessment record</strong> · 23 members voted yes. There are 24 ratifications, including three of the four founders.</p>'+reference+privacy+
       '<form class="ai-form" id="refm-quiz">'+quiz.map(([q,a],j)=>choices('q'+j,(j+1)+'. '+q,a)).join('')+
-      '<label>Write a diplomatic case study and negotiation reflection. Cite Article 108 and the fictional rule, calculate the threshold, diagnose a stalled proposal, offer a design concession and explain how you would evaluate participation.<textarea maxlength="1800" rows="6" required></textarea></label>'+
-      '<button>Check my answers</button></form><section class="ai-form" id="refm-feedback" aria-live="polite"></section></div>';
+      '<label>Write a diplomatic case study and negotiation reflection. Cite Article 108 and the fictional rule, calculate the threshold, diagnose why this proposal has stalled, offer a design concession and explain how you would evaluate participation.<textarea maxlength="1800" rows="6" required></textarea></label>'+
+      '<button>Check my answers</button></form><section class="ai-form" id="refm-feedback" aria-live="polite"></section>'+extension+'</div>';
     return '';
   }
 
@@ -69,9 +74,9 @@ window.ReformStudy = (() => {
     lines.forEach(line=>add('p',line));
     add('p',guidance);
     const record = ['Hephzibah Behulah University · PO204-M4 · Institutional reform · Independent practice only',title,
-      'Delta Forum, fictional 2030 · 31 members. Two thirds for each stage and all four founders required at ratification.',
+      'Delta Forum, fictional 2030 · 31 members. Two thirds for each stage and all four founders required at ratification.'+(note?' Vote 23 yes. Ratifications 24 including three founders.':''),
       'United Nations Charter, Article 108, UN Repertory · '+source,...lines,guidance];
-    if (note) record.push('Unscored brief',note);
+    if (note) record.push('Unscored brief',note,'Independent work',task);
     add('button','Download text record').onclick = () => {
       const a = document.createElement('a');
       a.download = 'PO204-M4-'+file+'.txt';
