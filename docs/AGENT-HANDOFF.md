@@ -1,5 +1,11 @@
 # University handoff
 
+## EE101 checklist recovery and AI103 evidence · codex/hbu-checklist-and-first-calls
+
+EE101 students can import their downloaded checklist in My study progress, preview new lessons and keep existing marks. Add lessons changes the selection locally. Save progress submits the selection. AI103-M4-L3 records the initial predictions separately from practice after the answers appear. Neither exercise awards credit.
+
+#155 and #157 change proposal/ai-evaluation.js, account.js and study-plan.js. Release all three with both versioned campus entry points. Playwright ran scripts/check-member.cjs with simulated account responses (cancel, offline, conflict, save, resume and stale reads), scripts/check-study-plan.cjs and scripts/check-ai-evaluation.cjs at phone and desktop sizes. The AI check now expects UniversityHQ in the Library. Repeat after Pages publishes. Real member round-trip, academic review and certificate issuance remain pending.
+
 ## Public classroom checks · codex/hbu-public-faculties
 
 Pages 50658617478 published #153. Desktop and phone checks restored two readings and a note across the EE101 workshop tabs. The TR102-M1 ledger and both downloads passed. The University Home now displays five faculty playlists in catalogue order. Signed-out checks matched all ten public lesson IDs. Use scripts/check-public-faculties.cjs alongside scripts/check-classroom-links.cjs as described in docs/YOUTUBE-PUBLISHING.md. Missing, reversed, duplicated and substituted records failed comparison as expected. Keep owner-only access and never use a personal channel for releases. Check later films and uncoded items separately.
