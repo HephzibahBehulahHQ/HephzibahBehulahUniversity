@@ -35,6 +35,10 @@ Codex coordinator exported HBU-Welcome-YouTube-review.mp4 from #216 (38,441,685 
 
 The coordinator sampled the three revised reveals. An independent Codex review checked 48 decoded samples and listened through the narration in sections. Both lamps were on at 23.97 s and dark at 24.02 s, with the lower branch lit by 25.62 s. The payment answer followed 41.65 s and the receipt remained masked at 58.4 s. Review the overlap between SCORE LATER and SALES at 62–65.6 s and listen for pronunciation of proper names. Human approvals remain open. No upload. The original campus master remains in place.
 
+### Updated private export · supersedes the first review cut
+
+#221 moves the score label clear of the sales receipt in the YouTube cut only. Use HBU-Welcome-YouTube-v2.mp4 (38,438,052 bytes, SHA-256 119b8a180fcc371dc380c877393d2038c35a9321bbbd499b49bc1b0b5bd58496). Duration 132.011 s. The coordinator checked the decoded 64 s scene and the three reveals, 3,960 frame timestamps, the same two identity regions, and the unchanged payload digest across 3,095 original AAC packets. The campus master stays in place. Check names with the owner and complete human review before upload. Keep this film separate from the five playlists.
+
 ## Sources and next step
 
 The lamp example uses an ideal source and branches as in EE101. The two fictional fee offers are from TR102. AI103 separates prediction inputs from future observations. EV101 paraphrases Luke 10:29–37. PO101 introduces selected roles in German federal legislation, not the complete process. See the [Bundestag overview](https://www.bundestag.de/en/parliament/function/legislation). Faculty reviewers advised on fee arithmetic, the decision-time example and the Samaritan sequence. Full academic approval remains open. Ask which question the visitor wants to test, then follow the faculty route. No credentials or admission claims.
