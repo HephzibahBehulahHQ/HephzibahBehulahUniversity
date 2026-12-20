@@ -1,6 +1,6 @@
 # Pip and Zuri · EE101-M4-L2
 
-[Campus](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M4-L2) · [YouTube](https://www.youtube.com/watch?v=wDhk50Or8pk) · [Elektroniker](https://www.youtube.com/playlist?list=PLUc1XOGylmBg)
+[Campus](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M4-L2) · [YouTube](https://www.youtube.com/watch?v=Ykqe205TCK0) · [Elektroniker](https://www.youtube.com/playlist?list=PLD_6dskYLKwI)
 
 Beginning DC circuit students compare two fictional error limits. The maths follows the [meter exercise](EE101-METER.md). The first gap is 4.0595 − 4.0400 = 0.0195 V. The second intersection spans 4.00975–4.040 V. The question asks learners to recover the first gap in volts.
 

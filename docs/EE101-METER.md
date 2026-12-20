@@ -1,6 +1,6 @@
 # EE101 · Module 4 · Reading a meter
 
-[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M4-L1) · [YouTube](https://www.youtube.com/watch?v=nk1jOtYW2y8)
+[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M4-L1) · [YouTube](https://www.youtube.com/watch?v=qKt9MPqC8zc)
 
 For beginning circuit students. Compare a displayed voltage with an ideal 10/3 V reference. The invented meter specification is ±(0.5% of the reading + two counts), with 0.01 V per count. It describes an error limit, not a confidence interval. At 3.32 V the interval is 3.2834–3.3566 V. At 3.20 V it is 3.164–3.236 V. Only the first includes the reference. Repetition alone cannot rule out bias. The 4.00 V exercise gives 0.02 V + 0.02 V = 0.04 V.
 

@@ -2,7 +2,7 @@
 
 Hephzibah Behulah University · AI · Machine Learning · Machine Learning Foundations · Evaluation and leakage · **AI103-M4-L1**
 
-[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/AI103/AI103-M4-L1) · [The model saw the answer](https://www.youtube.com/watch?v=XpkxsOne2Ao) · [Timed text](../../proposal/films/leakage.vtt)
+[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/AI103/AI103-M4-L1) · [The model saw the answer](https://www.youtube.com/watch?v=k1e8-N1s51k) · [Timed text](../../proposal/films/leakage.vtt)
 
 ## A 12-minute activity for first-time learners
 

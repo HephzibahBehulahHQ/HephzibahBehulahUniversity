@@ -1,7 +1,7 @@
 # Trading · Can two receipts change the cheaper choice?
 
 **Hephzibah Behulah University · TR102 · Module 3 · Lesson 1**  
-[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR102/TR102-M3-L1) · [The fee you forgot on YouTube](https://www.youtube.com/watch?v=FLeCxrv9_OQ)
+[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR102/TR102-M3-L1) · [The fee you forgot on YouTube](https://www.youtube.com/watch?v=YPXaEjYZw4Q)
 
 Allow 12 minutes for this activity after the film. Bring paper or a text editor. You’ll multiply by a decimal and explain why the same purchase can favour different fee plans.
 
@@ -36,7 +36,7 @@ Keep both receipt sets and one sentence explaining what changed. A complete answ
 
 ## Production notes for a separate follow-up cartoon
 
-The existing film stays in place. The [film script](../../proposal/stories.js) supplies the fictional offers under `fees` / `TR102-M3-L1`. The [campus mapping](../../proposal/campus.js) connects that lesson to `FLeCxrv9_OQ`. The bakery activity above doubles as a non-motion teaching alternative.
+The existing film stays in place. The [film script](../../proposal/stories.js) supplies the fictional offers under `fees` / `TR102-M3-L1`. The [campus mapping](../../proposal/campus.js) connects that lesson to `YPXaEjYZw4Q`. The bakery activity above doubles as a non-motion teaching alternative.
 
 **Working title — Ari and the double stamp.** Target 2 min 16 sec. Draw an original flour-dusted baker with expressive eyebrows and a spring-loaded receipt stamp. Keep the flour sack, till and two labelled fee lanes in fixed positions. Use words and shapes alongside colour. Keep “Fictional fees” visible.
 
