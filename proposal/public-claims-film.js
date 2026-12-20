@@ -15,7 +15,7 @@
     ["Rowan Hall","Fictional council","Join her at Rowan Hall,","a fictional English council."],
     ["July 2026","Read Bulletin A","It’s July twenty twenty-six.","Here’s the claim she must check."],
     ["Underline the claim","The share?","“Our new rota raised","the share of booking enquiries"],
-    ["Print this headline?","Check the percentage","answered on time by","twenty-five percent.” Print it?"],
+    ["Print this headline?","Check the percentage","answered on time by twenty-five","percent.” Should we print it?"],
     ["Print or check?","Choose now"],
     ["Pause the press","Three checks","Tola puts the press on hold.","Let’s check three things."],
     ["What quantity?","Share of enquiries","First, what did they measure?","Circle the word “share”."],

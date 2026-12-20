@@ -30,7 +30,7 @@ Plan editable SVG artwork and a deterministic timeline on a 1080 × 1920 portrai
 
 ## Narration and planned captions
 
-The middle column is the exact teacher script and the draft English caption text. Each row is a five-second window, read from its start up to the next start. A dash means silent thinking time with no caption. The 66 spoken cues contain 625 words by whitespace count. Planned lines contain at most 40 characters and two lines per cue. The six pauses allow independent predictions. Let viewers pause longer to write. Speak “Tola” as “TOH-lah”, “rota” as “ROH-tuh”, “UK” as individual letters and each percentage as written. Leave space around “percentage points”.
+The middle column is the exact teacher script and the draft English caption text. Each row is a five-second window, read from its start up to the next start. A dash means silent thinking time with no caption. The 66 spoken cues contain 627 words by whitespace count. Planned lines contain at most 40 characters and two lines per cue. The six pauses allow independent predictions. Let viewers pause longer to write. Speak “Tola” as “TOH-lah”, “rota” as “ROH-tuh”, “UK” as individual letters and each percentage as written. Leave space around “percentage points”.
 
 Record a warm, clear, original or licensed voice. Use no music or sound effects in this cut. The teacher explains every essential visual change. Record the rights, consent and any voice model and preset. Disclose synthetic narration if used. Never imitate a real instructor. Retime the frames and captions to the recorded delivery before export. Split cues if needed, carry complete phrases across cuts and keep numerals in sync with the corresponding evidence. Leave silent holds free of stale captions.
 
@@ -41,7 +41,7 @@ Record a warm, clear, original or licensed voice. Use no music or sound effects 
 | 03 · 00:10–00:15 | Join her at Rowan Hall,<br>a fictional English council. | She unfolds a location card. Pin “Fictional · England” above the desk. |
 | 04 · 00:15–00:20 | It’s July twenty twenty-six.<br>Here’s the claim she must check. | She stops the clock to inspect Bulletin A in a teaching freeze. |
 | 05 · 00:20–00:25 | “Our new rota raised<br>the share of booking enquiries | Tola follows “Our new rota raised the share of booking enquiries” with a pencil. |
-| 06 · 00:25–00:30 | answered on time by<br>twenty-five percent.” Print it? | The second strip completes the exact quotation. She reaches for the lever. |
+| 06 · 00:25–00:30 | answered on time by twenty-five<br>percent.” Should we print it? | The second strip completes the exact quotation. She reaches for the lever. |
 | 07 · 00:30–00:35 | — | Hold “Print or check?” Tola’s hand hovers. Let the viewer decide. |
 | 08 · 00:35–00:40 | Tola puts the press on hold.<br>Let’s check three things. | She pulls HOLD. Three empty type slots swing into view. |
 | 09 · 00:40–00:45 | First, what did they measure?<br>Circle the word “share”. | She sets SHARE in slot one and underlines it twice. |
