@@ -29,6 +29,93 @@ window.Gate=(()=>{
  '<div class="hb-dock">'+icon('learn','⌁',2)+icon('film','▷',3)+icon('prefs','⚙',4)+icon('motion',paused?'▷':'Ⅱ',paused?6:5)+icon('info','ⓘ',7)+'</div>'+
  '<div class="hb-rail">'+icon('about','ⓘ',9)+external(links[0])+icon('contact','@',10)+icon('home','⌂',11)+links.slice(1).map(external).join('')+'</div>'+dialog+'</section>'
  }
+ const controls={
+ 'Five faculties. One home for each lesson.':['Fünf Fakultäten. Alle Lektionen an einem Ort.','Ẹ̀ka márùn-ún. Gbogbo ẹ̀kọ́ ní ibi kan.','Five faculties. All di lessons dey here.'],
+ 'Self-paced study':['Selbststudium','Kọ́ ní ìyára tirẹ','Learn as e suit you'],
+ 'Skip to lesson':['Zur Lektion springen','Lọ sí ẹ̀kọ́','Go straight to di lesson'],
+ 'Module activities →':['Modulaufgaben →','Àwọn iṣẹ́ abala →','See wetin to do for dis module →'],
+ 'Module assessment →':['Modultest →','Ìdánwò abala →','Test for dis module →'],
+ 'Learning outcomes':['Lernziele','Àwọn àfojúsùn ẹ̀kọ́','Wetin you go learn'],
+ 'Portfolio and assessment':['Portfolio und Bewertung','Àkójọpọ̀ iṣẹ́ àti àyẹ̀wò','Your work and how we go check am'],
+ 'Find a course':['Kurs finden','Wá kóòsì kan','Find one course'],
+ 'COURSE EXPLORER':['KURSSUCHE','ÌWÁDÌÍ KÓÒSÌ','FIND COURSE'],
+ 'Choose a course with self-study lessons to begin now, or explore the full catalogue.':['Wähle einen Kurs zum Selbststudium oder durchsuche alle Kurse.','Yan kóòsì tí o lè kọ́ fúnra rẹ tàbí wo gbogbo kóòsì.','Pick course wey you fit study by yourself or check all di courses.'],
+ 'All faculties':['Alle Fakultäten','Gbogbo ẹ̀ka','All di faculties'],
+ 'All levels':['Alle Stufen','Gbogbo ìpele','All di levels'],
+ 'Foundation':['Grundlagen','Ìpìlẹ̀','Basic'],
+ 'Applied':['Anwendung','Ìmúlò','Practical'],
+ 'Available for self-study':['Zum Selbststudium','Fún ẹ̀kọ́ ara ẹni','Wey you fit study by yourself'],
+ 'Includes video':['Mit Video','Pẹ̀lú fídíò','Wey get video'],
+ 'Clear filters':['Filter löschen','Pa àwọn àlẹ̀mọ́ rẹ́','Clear di filters'],
+ 'Start self-paced course →':['Kurs starten →','Bẹ̀rẹ̀ kóòsì →','Start di course →'],
+ 'Start self-paced study →':['Selbststudium starten →','Bẹ̀rẹ̀ ẹ̀kọ́ →','Start to learn →'],
+ 'Course outline →':['Kursübersicht →','Àkóónú kóòsì →','See wetin dey di course →'],
+ 'Watch a lesson →':['Lektion ansehen →','Wo ẹ̀kọ́ →','Watch lesson →'],
+ 'Member files':['Meine Dateien','Àwọn fáìlì mi','My files'],
+ 'Saving work':['Arbeit speichern','Fi iṣẹ́ pamọ́','Save your work'],
+ 'Verify certificate':['Zertifikat prüfen','Ṣàyẹ̀wò ìwé ẹ̀rí','Check certificate'],
+ 'Support':['Hilfe','Ìrànlọ́wọ́','Get help'],
+ 'Animations':['Animationen','Àwọn àwòrán alárìnká','Animations'],
+ 'Check answers':['Antworten prüfen','Ṣàyẹ̀wò ìdáhùn','Check your answers'],
+ 'Try again':['Erneut versuchen','Gbìyànjú lẹ́ẹ̀kan sí i','Try again'],
+ 'Download review':['Auswertung herunterladen','Gba àyẹ̀wò sílẹ̀','Download di review'],
+ 'Calculate':['Berechnen','Ṣe ìṣirò','Calculate'],
+ 'Assemble your course portfolio':['Kursportfolio zusammenstellen','Kó àwọn iṣẹ́ kóòsì rẹ jọ','Put your course work together'],
+ 'Search by course, module or lesson…':['Kurs, Modul oder Lektion suchen…','Wá kóòsì, abala tàbí ẹ̀kọ́…','Find course, module or lesson…'],
+ 'Filter by faculty':['Nach Fakultät filtern','Yan ẹ̀ka','Pick faculty'],
+ 'Filter by level':['Nach Stufe filtern','Yan ìpele','Pick level'],
+ 'No courses match these filters. Clear a filter or try a different search.':['Keine Treffer. Ändere die Filter oder die Suche.','A kò rí kóòsì. Yí àlẹ̀mọ́ tàbí ọ̀rọ̀ ìwá padà.','No course match. Change filter or try another search.']
+ };
+ const languages=Object.keys(words);
+ const original=new WeakMap();
+ function translate(s){
+  if(lang==='en')return s;
+  const pick=a=>a[languages.indexOf(lang)-1];
+  if(Object.hasOwn(controls,s))return pick(controls[s]);
+  const index=['Home','Faculties','Courses','Videos','Library','Research'].indexOf(s);
+  if(index>=0)return tx(34+index);
+  if(s==='01 · Faculties')return '01 · '+tx(35);
+  const count=s.match(/^(\d+) departments$/);
+  if(count)return count[1]+' '+pick(['Fachbereiche','abala','departments']);
+  const branch=s.match(/^(0[234]) · Inside (.+) · (.+)$/);
+  if(branch){
+   const tail=branch[1]==='02'?pick(['Fachbereiche','Àwọn abala','Departments']):branch[1]==='03'?tx(36):pick(['Lektionen und Videos nach Modul','Ẹ̀kọ́ àti fídíò ní abala kọ̀ọ̀kan','Lessons and videos for each module']);
+   return branch[1]+' · '+branch[2]+' · '+tail;
+  }
+  const modules=s.match(/^(\d+) of (\d+) modules have lessons,/);
+  if(modules)return modules[1]+'/'+modules[2]+' '+pick(['Module mit Lektionen, Übungen und Selbsttest. Speichere deine Arbeit vor dem Verlassen. Selbsttests geben keine Leistungspunkte.','abala ní ẹ̀kọ́, iṣẹ́ àti ìdánwò ara ẹni. Gba iṣẹ́ rẹ sílẹ̀ kí o tó jáde. Ìdánwò yìí kò fún ọ ní kírẹ́díìtì.','modules get lessons, practice and self-check. Download your work before you comot. Self-check no give credit.']);
+  return s;
+ }
+ function localize(){
+  const picker=document.getElementById('campus-language');
+  picker.value=lang;picker.title=tx(12);picker.setAttribute('aria-label',tx(12));
+  const motion=document.getElementById('motion');
+  motion.title=tx(document.body.classList.contains('paused')?6:5);motion.setAttribute('aria-label',motion.title);
+  const input=document.getElementById('query');
+  if(input){input.placeholder=translate('Search by course, module or lesson…');input.setAttribute('aria-label',tx(40))}
+  for(const [id,key] of [['faculty-filter','Filter by faculty'],['level-filter','Filter by level']])document.getElementById(id)?.setAttribute('aria-label',translate(key));
+  document.querySelectorAll('footer a,footer button,.tree>h1,.tree-label,.folders-faculty small,.study-path>p,.study-path>h2,.tree .ee-link,.tree h2,.container>h1,.container>p,.container .eyebrow,.crumbs a,.crumbs span,.filters option,.course-modes label,#reset-courses,#results .path,#results .empty,#skip-outline,.lesson button,.lesson h2').forEach(el=>{
+   for(const node of el.childNodes){
+    if(node.nodeType!==3||!node.data.trim())continue;
+    const prev=original.get(node),s=prev?.shown===node.data?prev.source:node.data.trim();
+    const label=translate(s);
+    if(label===node.data.trim())continue;
+    if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=s;
+    node.data=node.data.replace(node.data.trim(),label);
+    original.set(node,{source:s,shown:node.data});
+   }
+  });
+  const result=document.getElementById('results-count');
+  if(result&&result.dataset.total){
+   const {total,ready}=result.dataset;
+   result.textContent=total+' '+(lang==='en'?(total==='1'?'course':'courses'):tx(36))+' · '+ready+' '+translate('Available for self-study').toLowerCase();
+  }
+ }
+ function selectLanguage(value){
+  if(!languages.includes(value)||value===lang)return;
+  lang=value;save('language',lang);common();localize();
+  if(document.body.classList.contains('at-gate'))document.dispatchEvent(new Event('hbu-language'));
+ }
  function common(){
  document.documentElement.lang=lang;
  document.body.classList.toggle('light',theme==='light'||theme==='system'&&matchMedia('(prefers-color-scheme:light)').matches);
@@ -71,7 +158,7 @@ window.Gate=(()=>{
  function show(key,button){
   opener=button;let h=tx(9),s='';
   if(key==='prefs'){
-   h=tx(4);s=opt('language',12,Object.keys(words),langNames,lang)+opt('theme',13,['system','dark','light'],[tx(15),tx(16),tx(17)],theme)+opt('scene',14,scenes,[future(),tx(18),tx(19)],scene)+'<p>'+tx(22)+'</p>';
+   h=tx(4);s=(second?opt('language',12,Object.keys(words),langNames,lang):'')+opt('theme',13,['system','dark','light'],[tx(15),tx(16),tx(17)],theme)+opt('scene',14,scenes,[future(),tx(18),tx(19)],scene)+'<p>'+tx(22)+'</p>';
   }else if(key==='learn'||key==='home'){
    h=tx(key==='learn'?2:11);s='<p>'+tx(20)+'</p>'+localLink('/hbu',tx(0));
   }else if(key==='film'){
@@ -86,7 +173,7 @@ window.Gate=(()=>{
   if(key==='prefs'){
    panel.querySelector('#hb-theme').onchange=e=>setTheme(e.target.value);
    panel.querySelector('#hb-scene').onchange=e=>{scene=e.target.value;save(second?'campusScene':'entranceScene',scene);film.pause();film.removeAttribute('src');film.dataset.scene=scene;film.poster='assets/cinema/'+scene+(scene==='campus-life'?'.png':'.jpg');film.load()};
-   panel.querySelector('#hb-language').onchange=e=>{lang=e.target.value;save('language',lang);render();document.querySelector('[data-hb=prefs]').click();document.querySelector('#hb-language').focus()};
+   if(second)panel.querySelector('#hb-language').onchange=e=>{selectLanguage(e.target.value);show('prefs',opener);document.querySelector('#hb-language').focus()};
   }
  }
  close.onclick=()=>panel.close();panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}};
@@ -97,5 +184,5 @@ window.Gate=(()=>{
  sync()
  }
  function leave(){scope?.abort();film?.pause();film=null;document.querySelectorAll('#hb-panel video,#teaser').forEach(v=>v.pause())}
- return {layout,mount,leave,tx,icon,dialog,background,common,setTheme,sync,motion,isPaused:()=>paused};
+ return {localize,selectLanguage,layout,mount,leave,tx,icon,dialog,background,common,setTheme,sync,motion,isPaused:()=>paused};
 })();

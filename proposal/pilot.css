@@ -432,3 +432,11 @@ body.first-gate{height:100dvh;overflow:hidden;background:#06131b}
 .film-copy{overflow-wrap:anywhere}
 .film-module{display:block;color:var(--cyan);text-decoration:underline;text-underline-offset:3px;padding:5px 0}
 @media(max-width:480px){.film-faculties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.film-faculties a{padding:7px;gap:2px;font-size:12px}}
+
+header .tools .locale-globe{display:grid;place-items:center;position:relative;width:40px;height:40px;flex-shrink:0;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--text);cursor:pointer}
+header .locale-globe:is(:hover,:focus-within){outline:2px solid var(--gold);outline-offset:2px;color:var(--gold)}
+header #campus-language{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;min-width:0;font:16px system-ui}
+body:not(.first-gate) header nav{flex-wrap:wrap;row-gap:6px}
+@media(max-width:1100px){body:not(.first-gate) header .identity span{display:none}body:not(.first-gate) header nav{gap:9px;font-size:12px}}
+@media(max-width:840px){body:not(.first-gate) header .tools{gap:5px}body:not(.first-gate) header .tools>*{width:34px;height:34px;min-height:34px}body:not(.first-gate) header nav{font-size:11px}}
+@media(max-width:420px){body:not(.first-gate) header .identity img{width:34px;height:34px;object-fit:contain}body:not(.first-gate) header nav{gap:5px 9px}}
