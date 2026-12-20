@@ -78,11 +78,22 @@ window.NeedsStudy = (() => {
   ];
   const assessment = [
     ['What fraction of returned cards prioritised quiet?', ['8 of 20', '12 of 20', '8 of 12'], 2, 'Use the twelve returned cards as the denominator for a question about replies.'],
-    ['Seven requests arrive together after six places are approved. How many wait?', ['None', 'One', 'Three'], 1, 'Seven requests minus six places leaves one waiting.'],
+    ['Seven readers arrive together. All six approved seats are free and nobody is waiting. How many wait?', ['None', 'One', 'Three'], 1, 'Seven requests minus six free seats leaves one waiting. If a reader were still using one seat, only five would be free and two would wait.'],
     ['Why limit the finding to respondents?', ['Respondents may differ from people who skipped the card', 'The supervisor knows every preference', 'Eight missing replies mean eight objections'], 0, 'Respondents may differ from other visitors. People unable to attend are also absent.'],
     ['Which plan tests the proposal fairly?', ['Count new chairs only', 'Ask only visitors already seated', 'Compare unmet requests for both activities at matching times'], 2, 'Checking both groups helps reveal whether the change moved the problem.'],
     ['A trial displaces the other activity. What next?', ['Continue because the quiet seats are popular', 'Review the harm with the supervisor and try a different timetable on paper', 'Publish individual complaints'], 1, 'A reversible change allows revision. Keep people’s information private.']
   ];
+  const transfer = 'Compare two fictional Tuesdays at 18:00. On each evening five new readers and five different people seeking rehearsal space arrive. Nobody is already waiting. Each arrival needs one place in the chosen activity. These are separate records from the priority cards.';
+  const before = 'Before the change, two of four reading seats are occupied. All five rehearsal places are free.';
+  const during = 'In a supervised trial, three of six reading seats are occupied. Only three rehearsal places are available and all three are free.';
+  const task = 'For each evening, work out how many new requests each activity cannot meet immediately. Would you keep the trial layout? Test your reasoning again if only two reading seats were occupied during the trial. Explain one limit of the comparison.';
+  const example = [
+    'Before the change, four reading seats minus two in use leaves two free. Three of the five new readers wait. All five rehearsal requests are met.',
+    'During the trial, six reading seats minus three in use leaves three free. Two readers wait. Two rehearsal requests also go unmet. One fewer reader waits while two more people lack rehearsal access.',
+    'If only two reading seats were occupied during the trial, four would be free. One reader would wait and two rehearsal requests would still go unmet. That makes three unmet requests in total, the same count as before. The people affected and the activities they need have changed.',
+    'One defensible decision is to restore the previous layout and ask the supervisor to test a different timetable on paper. Compare both activities over more sessions. Matching the clock time does not hold occupancy constant or establish what caused the difference.'
+  ];
+  const comparison = '<fieldset id="evn-comparison"><legend>Who gains a place and who loses one?</legend><p>'+transfer+'</p><p>'+before+'</p><p>'+during+'</p><p>'+task+'</p><p>Include your reasoning in the unscored plan. Check your figures against a worked comparison after submitting.</p></fieldset>';
   const evidence = 'Draft a supervised service proposal using only the fictional hall records. Cite one count with its denominator, an available asset and a missing voice. Estimate a gap under a stated assumption. Name a trial, measure and reason to revise.';
   function layout(i) {
     if (i === 1) return opening();
@@ -100,7 +111,7 @@ window.NeedsStudy = (() => {
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="evn-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
         '</fieldset>').join('') +
-      (test ? '<label>' + evidence + '<textarea name="evn-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
+      (test ? comparison + '<label>' + evidence + '<textarea name="evn-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
       '<button type="submit">' + (test ? 'Check my evidence' : 'Check my categories') + '</button></form>' +
       '<section class="ai-form" id="evn-feedback" aria-live="polite"></section></div>';
   }
@@ -186,10 +197,24 @@ window.NeedsStudy = (() => {
         list.append(li);
       }
       output.querySelector('p').textContent = rubric;
+      if (note) {
+        const panel = document.createElement('details');
+        panel.className = 'ai-day';
+        panel.id = 'evn-worked-access';
+        const title = document.createElement('summary');
+        title.textContent = 'Compare both activities at 18:00';
+        panel.append(title);
+        for (const step of example) {
+          const p = document.createElement('p');
+          p.textContent = step;
+          panel.append(p);
+        }
+        output.insertBefore(panel, output.querySelector('#evn-save'));
+      }
       output.querySelector('#evn-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
         ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored service proposal', note.value.trim()] : [])
+        ...(note ? [evidence, transfer, before, during, task, 'Unscored service proposal', note.value.trim(), 'Worked comparison', ...example] : [])
       ]);
       output.querySelector('#evn-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });

@@ -23,6 +23,8 @@ async function verifyNeedsStudy(t) {
     for await (const chunk of stream) content += chunk;
     check(content.includes('Community Tool Box') && content.includes('No credit') &&
       content.includes('EV104-M2-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
+    if(name==='practice') check(!content.includes('Worked comparison'),'No assessment evidence in practice');
+    if(name==='assessment') check(['Compare two fictional Tuesdays','three of six reading seats','Worked comparison','One reader would wait','the same count as before'].every(x=>content.includes(x)), 'Transfer evidence');
     if(name==='assessment') check(content.includes('Eight of twelve replies requested quiet. Four places leave a gap of four if all eight come.') && content.includes('Unscored service proposal'), 'Record evidence');
   };
   for (const width of [320,1440]) {
@@ -68,6 +70,8 @@ async function verifyNeedsStudy(t) {
     check((await feedback()).includes('6/6'),'Practice revision');
     await save('practice');
     await go('Take the needs assessment',4);
+    check((await t.innerText('#evn-study')).includes('six approved seats are free'),'Distinguish free seats');
+    check((await t.innerText('#evn-comparison')).includes('three of six reading seats')&&!await t.locator('#evn-worked-access').count(),'Scenario before solution');
     await fill([2,1,1,2,1]);
     await t.fill('#evn-study textarea','   ');
     await submit();
@@ -77,12 +81,17 @@ async function verifyNeedsStudy(t) {
     await submit();
     check((await feedback()).includes('4/5') && (await feedback()).includes('Respondents may'),'Assessment explanation');
     await fit();
+    await t.locator('#evn-worked-access summary').press('Enter');
+    const explanation=await t.innerText('#evn-worked-access');
+    check(['Three of the five new readers wait','Two readers wait','Two rehearsal requests','One reader would wait','the same count as before','Matching the clock time'].every(x=>explanation.includes(x)),'Paired results and limits');
+    await fit();
     await t.click('#evn-retry');
     check(!await feedback() && await t.locator('#evn-study input:checked').count()===0,'Clear choices');
     check(await t.inputValue('#evn-study textarea')===note,'Keep service proposal');
     await fill([2,1,0,2,1]);
     await submit();
     check((await feedback()).includes('5/5') && (await feedback()).includes('unscored'),'Assessment retry');
+    check(!await t.locator('#evn-worked-access').evaluate(d=>d.open),'Reset worked comparison');
     await save('assessment');
     await t.fill('#evn-study textarea',note+' Revised.');
     check(!await feedback(),'Stale download after edit');
