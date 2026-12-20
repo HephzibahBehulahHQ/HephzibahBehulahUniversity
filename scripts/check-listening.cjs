@@ -23,7 +23,8 @@ async function verifyListening(t) {
     for await (const chunk of stream) content += chunk;
     check(content.includes('Fictional classroom practice') && content.includes('No credit') &&
       content.includes('EV104-M1-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'4/4'), 'Record metadata');
-    if(name==='assessment') check(content.includes('No photos. I can help for five minutes.') && content.includes('Unscored fictional reply'), 'Record evidence');
+    if(name==='practice') check(content.includes('Unscored listening check') && content.includes('Just the opening lines, right?') && content.includes('Then the others can start setting up.') && !content.includes('Fictional prompt. Jo'), 'Practice draft and source');
+    if(name==='assessment') check(content.includes('Fictional prompt. Jo') && !content.includes('Unscored listening check') && content.includes('No photos. I can help for five minutes.') && content.includes('Unscored fictional reply'), 'Record evidence');
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
@@ -39,11 +40,19 @@ async function verifyListening(t) {
     await go('Practise the club conversation',3);
     await submit();
     check(!await feedback(),'Incomplete dialogue');
+    const second=t.locator('#listen-study fieldset').nth(1);
+    check((await second.locator('legend').innerText()).includes('I need quiet for the opening lines.'),'Sam speaks before the choices');
+    const draft=second.locator('textarea');
     await fill([1,0,0,1]);
     await submit();
     check((await feedback()).includes('3/4') && (await feedback()).includes('smaller audience'),'Practice explanation');
     await fit();
-    await pick(2,2);
+    await draft.fill('Just the opening lines, right?');
+    check(!await feedback(),'Stale draft');
+    await submit();check((await feedback()).includes('3/4'),'Writing remains unscored');
+    await t.locator('#listen-retry').press('Enter');
+    check(await draft.inputValue()==='Just the opening lines, right?' && !await t.locator('#listen-study input:checked').count(),'Keep practice draft on retry');
+    await fill([1,0,2,1]);
     check(!await feedback(),'Stale practice');
     await submit();
     check((await feedback()).includes('4/4'),'Practice revision');
