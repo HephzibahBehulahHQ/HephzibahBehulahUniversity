@@ -22,7 +22,7 @@ window.AIEvaluation=(()=>{
  ];
  function layout(i){
    if(i===2)return worked();
-   if(i===3)return '<h1>Make the call at eight</h1><div class="read">'+setting+'<p>Try six new fictional days. Use the fixed cutoff of 12 for each call. Once you reveal noon sales, compare your calls with the fixed rule. Any later changes are practice on known outcomes.</p><form class="ai-form" id="calls">'+days.map(([n],j)=>choices('d'+j,'Day '+(j+1)+' · '+n+' preorders',['Rolls left','Sold out'])).join('')+'<button>Reveal noon sales</button></form><section id="noon" aria-live="polite"></section></div>';
+   if(i===3)return '<h1>Make the call at eight</h1><div class="read">'+setting+'<p>Try six new fictional days. Use the fixed cutoff of 12 for each call. Once you reveal noon sales, compare your calls with the fixed rule. Any later changes are practice on known outcomes. Your first calls stay in this exercise until you leave or reload. Download a text record before leaving. Returning to these same days cannot make them unseen again.</p><form class="ai-form" id="calls">'+days.map(([n],j)=>choices('d'+j,'Day '+(j+1)+' · '+n+' preorders',['Rolls left','Sold out'])).join('')+'<button>Reveal noon sales</button></form><section id="noon" aria-live="polite"></section></div>';
    return '<h1>Module assessment · Evaluation and leakage</h1><div class="read">'+setting+'<p>This self-check carries no credit. Your answers stay on this page until you leave. Save a text file before leaving to review your work in a text editor.</p><form class="ai-form" id="ai-test">'+quiz.map(([q,options],j)=>choices('q'+j,(j+1)+'. '+q,options)).join('')+'<label>Write a decision note. Name an available input, explain one field you excluded and describe how you would test a revised rule. Cite the fictional bakery records, report one numerical result and explain one limitation.<textarea maxlength="1800" rows="5" required></textarea></label><button>Check my reasoning</button></form><section id="ai-feedback" role="status"></section></div>';
  }
  function after(i){
@@ -45,16 +45,23 @@ window.AIEvaluation=(()=>{
    const calls=document.querySelector('#calls'),test=document.querySelector('#ai-test');
    if(calls){
      const result=document.querySelector('#noon');
+     let firstCalls,attempts=0;
      calls.oninput=()=>result.replaceChildren();
      calls.onsubmit=e=>{
        e.preventDefault();
        const mine=days.map((_,j)=>calls.elements['d'+j].value==='1');
-       result.innerHTML='<h2 tabindex="-1">The noon receipts</h2>'+days.map(([n,total],j)=>'<div class="ai-day"><strong>Day '+(j+1)+' · '+n+' preorders · '+total+' sold</strong><p>You predicted '+outcome(mine[j]).toLowerCase()+'. '+(mine[j]===(total===20)?'Correct.':mine[j]?'False alarm.':'Missed sellout.')+(mine[j]!==(n>=12)?' Check the cutoff. The rule predicts '+outcome(n>=12).toLowerCase()+'.':'')+'</p></div>').join('')+
-       '<h3>Your calls</h3><p>'+metrics(mine)+'</p><h3>Fixed rule · 12 or more</h3><p>'+metrics(days.map(([n])=>n>=12))+'</p><h3>Baseline · always rolls left</h3><p>'+metrics(days.map(()=>false))+'</p><h2>Change one assumption</h2><p>Which day changes if the cutoff rises to 13? Try it. Once you use these outcomes to choose a cutoff, reserve new days for the final test.</p><label>Explore a preorder cutoff <select>'+Array.from({length:21},(_,n)=>'<option '+(n===12?'selected':'')+'>'+n+'</option>').join('')+'</select></label><p id="explore" role="status"></p><button>Download practice record</button>';
+       if(!firstCalls)firstCalls=mine.slice();
+       const retry=++attempts>1;
+       const changed=mine.flatMap((call,i)=>call!==firstCalls[i]?[i+1]:[]);
+       const original='<h3>First calls on this page · 08:00</h3><p>'+firstCalls.map((call,i)=>'Day '+(i+1)+' · '+outcome(call)).join(' / ')+'</p><p>'+metrics(firstCalls)+'</p>';
+       const comparison=retry?'<h3>Practice after reveal · Attempt '+attempts+'</h3><p>'+metrics(mine)+'</p><p>Days changed since the first calls — '+(changed.join(', ')||'none')+'. You have already seen the noon totals. Even a perfect retry cannot establish how well you predict new days.</p>':'';
+       result.innerHTML='<h2 tabindex="-1">The noon receipts</h2>'+original+comparison+
+       '<p>At checkout the librarian cannot use actual return dates. At 08:00 the baker cannot use noon totals. Keep both outcomes for scoring. The first calls here describe this page visit only, even if you have practised these days before.</p><h3>Current calls by day</h3>'+days.map(([n,total],j)=>'<div class="ai-day"><strong>Day '+(j+1)+' · '+n+' preorders · '+total+' sold</strong><p>You predicted '+outcome(mine[j]).toLowerCase()+'. '+(mine[j]===(total===20)?'Correct.':mine[j]?'False alarm.':'Missed sellout.')+(mine[j]!==(n>=12)?' Check the cutoff. The rule predicts '+outcome(n>=12).toLowerCase()+'.':'')+'</p></div>').join('')+
+       '<h3>Fixed rule · 12 or more</h3><p>'+metrics(days.map(([n])=>n>=12))+'</p><h3>Baseline · always rolls left</h3><p>'+metrics(days.map(()=>false))+'</p><h2>Change one assumption</h2><p>Which day changes if the cutoff rises to 13? Try it. Once you use these outcomes to choose a cutoff, reserve new days for the final test.</p><label>Explore a preorder cutoff after reveal <select>'+Array.from({length:21},(_,n)=>'<option '+(n===12?'selected':'')+'>'+n+'</option>').join('')+'</select></label><p id="explore" role="status"></p><button>Download practice record</button>';
        const field=result.querySelector('select');
        field.onchange=()=>{
          const k=Number(field.value),changed=days.flatMap(([n],j)=>(n>=k)!==(n>=12)?[j+1]:[]);
-         result.querySelector('#explore').textContent='Cutoff '+k+' · '+metrics(days.map(([n])=>n>=k))+'. Days changed from 12 — '+(changed.join(', ')||'none')+'.';
+         result.querySelector('#explore').textContent='Exploration after reveal · Cutoff '+k+' · '+metrics(days.map(([n])=>n>=k))+'. Days changed from 12 — '+(changed.join(', ')||'none')+'.';
        };
        field.onchange();result.querySelector('h2').focus();
        result.querySelector('button').onclick=()=>download('practice','AI103 · Six-day practice · Sell 20 rolls by noon\n'+[...result.querySelectorAll('h2,h3,strong,p')].map(el=>el.textContent).join('\n'));
