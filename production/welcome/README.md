@@ -12,8 +12,22 @@ The original animated spark character Pip, town, diagrams, score and typography 
 
 | Reference | Export evidence | Result |
 | --- | --- | --- |
-| WhatsApp rectifier clip | 00:19 and 00:23 both lamps go dark when Pip opens the shared path. At 00:28 and 00:30 the separate branch stays lit as the other lamp goes dark. | Pass · Follow the change through the circuit. |
+| WhatsApp rectifier clip | At 00:19 both shared-path lamps are lit. By 00:23 both are dark. At 00:28 both parallel lamps are lit. At 00:30 the lower lamp stays lit while the upper goes dark. | Pass · Follow the change through the circuit. |
 | Buck converter clip | 00:19–00:30 Pip approaches the switch, raises a hand, reacts in surprise, then smiles when the second branch stays lit. 00:43–00:49 one invoice separates into two and Pip reacts to the fee change. | Pass · The moving cartoon responds to a measurable result. |
+
+## Separate YouTube review cut · pending render
+
+The deployed 132-second campus film and the default `renderShort(episode, logo)` retain the original timing. For the new review only, load the same `episode.json` and use `renderShort(youtubeWelcome(episode), logo)`. Supply the official artwork and the reviewed audio, with all 16 captions and starts unchanged. Keep this export separate. Do not upload or replace the campus copy during review.
+
+A second reviewer decoded the recorded master (Git blob above, 38,544,993 bytes). The shared switch opened at 00:21.4 during the question. At 00:24.5 the voice answers “Both go dark” while the lower branch is already lit. At 00:37.5 the amounts are on screen while the teacher asks which costs less. The editable source also labels the receipt with the answer before the question ends. The reference checks above concern the previous master only.
+
+| New cut | Source and browser canvas observations | Teaching check |
+| --- | --- | --- |
+| 00:16–00:32 | Both lamps stay lit at 00:23.9. At 00:24 the switch opens. At 00:24.5 Pip looks surprised and both lamps are dark. At 00:25.6 the connections change. Both lamps shine at 00:28. Only the lower shines at 00:30. | Predict before the lamps change. Follow the separate path with sound muted. |
+| 00:32–00:51 | Both prices remain hidden at 00:41.5. At 00:42.7 the charges are €2 and €3.60. At 00:47 two €90 invoices cost €4 versus €3.60. | Predict once, then identify why splitting reverses the cheaper choice. |
+| 00:51–01:07 | A question mark covers the receipt detail at 00:56. At 00:59.5 it reads 12:00 SALES. | Identify the future information and keep it for scoring. |
+
+Run `node production/welcome/check-youtube.cjs`. The timing check passed across 3,960 source frames and sampled the default campus behavior. Twelve browser canvas samples checked the action region only. These are pre-encode tests. Before publication, review the entire newly encoded film, record its hash, measure duration, verify both identity marks, phone readability and synchronized captions, and listen through the full mix. Recheck both animation references against the finished cut. Record any retakes, a reviewer and academic, accessibility and rights decisions. Confirm the intended public campus link, existing Studio drafts, channel trailer and subscriber spotlight separately.
 
 ## Sources and next step
 
