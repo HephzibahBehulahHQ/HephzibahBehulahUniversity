@@ -1,6 +1,12 @@
 # EV104-M2-L1 · Would another chair help?
 
-**Production script and English caption plan.** Original fiction for adult students in Evangelist, Ministry & Community Care, Communication and Community Service, Service needs assessment. Planned duration 02:48. No rendered film, audio, approved captions, upload or publication. The existing family film stays in place.
+**Production script and English caption plan.** Original fiction for adult students in Evangelist, Ministry & Community Care, Communication and Community Service, Service needs assessment. Private narrated review export 02:48. Captions and publication await sign-off. The existing family film stays in place.
+
+## Review export · 20 December 2026
+
+Codex rendered EV104-M2-L1-review.mp4 from #193 at 89d4c9a9dc2e377648257c65d9dfc3d18619cb47. The private file is 47,177,677 bytes, SHA-256 `A2E88BB8E21DE604FFE825F550399E37BF7D917AD116EE642380ACE45A176AC9`. Companion files are EV104-M2-L1-captions.vtt and EV104-M2-L1-transcript.txt. AI-generated landscape and portrait covers show Mina above the empty chair. Keep all review files outside the student build.
+
+The dedicated study-hall-film.js renderer uses 42 four-second scenes and 5,040 frames at 1080 × 1920, 30 fps. #192 separates the arrival scenarios. #193 shortened lines 6, 9, 11, 19, 23, 31, 35, 37 and 39 to fit complete takes. Kokoro-82M af_heart supplied synthetic English speech. The longest take lasts 3.775 s. The AVC picture lasts 168 s, the 24 kHz mono AAC track measures 168.021 s with padding and decoded peak amplitude is 0.8494. All 42 slots contained sound. A second Codex agent listened in seven consecutive windows and checked the full VTT. No material speech or timing issue was heard. Consider a longer thinking pause after the question at 01:44. Human listening and approval remain open.
 
 ## The decision
 
@@ -83,7 +89,7 @@ The University of Kansas Community Tool Box informs [assessment planning](https:
 
 | Required reference | Planned comparison | Observed export evidence |
 |---|---|---|
-| WhatsApp rectifier clip | At 01:12–01:36 the tickets follow one rush, then two waves. Holding seats fixed changes the queue from four to zero. | Pending |
-| Buck converter clip | At 02:00–02:24 Mina follows the rehearsal tickets, widens her eyes and stops the stamp as two people lose access. | Pending |
+| WhatsApp rectifier clip | At 01:12–01:36 the tickets follow one rush, then two waves. Holding seats fixed changes the queue from four to zero. | Codex inspected decoded samples. At 01:18 the learner predicts the queue. At 01:21 four must wait. At 01:22.1 the room resets. Tickets 1–4 sit at 01:23.5. Empty seats at 01:24.6 separate them from tickets 5–8 at 01:26.8. The same four seats serve both waves with zero waiting. At 01:34 the result is explicitly an estimate. |
+| Buck converter clip | At 02:00–02:24 Mina follows the rehearsal tickets, widens her eyes and stops the stamp as two people lose access. | At 02:06 Mina questions whether a spare seat means success. At 02:11 two rehearsal places are lost and she raises her hand with a startled expression. At 02:15 the stamp stops. A reader-only success measure misses displaced participants. Codex sampled the encoded file. |
 
 Record reviewer, exact export, observed goal, mechanism change, reaction, prediction and answer timestamps, inference, issues, corrections and recheck. Both rows require direct review against the owner references. Keep private recordings outside the repository. The [character, narration and reference gates](../ANIMATED-VIDEO-STYLE.md), subject, rights, accessibility, timing and distribution checks remain pending. No approval or release is implied.

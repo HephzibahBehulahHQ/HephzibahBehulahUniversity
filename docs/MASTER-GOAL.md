@@ -5,7 +5,7 @@
 
 ## Production review
 
-[PO105-M4-L1](faculties/po105-public-claims-film.md) has a six-minute narrated review export. EV104-M2-L1 has a 168-second renderer. Both remain outside the public video count.
+[PO105-M4-L1](faculties/po105-public-claims-film.md) has a six-minute narrated review export. [EV104-M2-L1](faculties/ev104-study-hall-film.md) has a 168-second narrated review export. Both remain outside the public video count.
 
 ## EE101 checklist recovery and AI103 evidence · codex/hbu-checklist-and-first-calls
 
