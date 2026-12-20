@@ -1,0 +1,124 @@
+window.TradingFourth = (() => {
+  const link=(i,label)=>'<a class="ee-link ai-link" href="#/lesson/TR102/TR102-M4-L'+i+'">'+label+' →</a>';
+  const start='<section class="read"><h2>Fraud and consumer protection</h2><p>A parcel is missing. A stranger offers a refund. Which facts belong to the purchase and which belong to the offer?</p>'+link(1,'Start module 4')+link(4,'Check your consumer reasoning')+'</section>';
+  const sources=[
+    ['Online Shopping','https://consumer.ftc.gov/articles/online-shopping','Keeping purchase records and checking delivery promises'],
+    ['Refund and Recovery Scams','https://consumer.ftc.gov/articles/refund-and-recovery-scams','Upfront charges, independent checks and reporting']
+  ];
+  const reading='<section class="read"><h2>U.S. Federal Trade Commission guidance</h2>'+sources.map(([title,url,topic])=>'<p><a class="ee-link" href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+' ↗</a><br>'+topic+'</p>').join('')+'</section>';
+  const scope='<p>Fictional U.S. classroom case. Use the supplied records only. No real contacts, payments, reports or personal details are needed. Procedures vary by location.</p>';
+  const intro='<h1>One missing parcel, two questions</h1><div class="read">'+scope+
+    '<p>Sam ordered a desk lamp for $48. The parcel has yet to arrive. An unexpected caller claims to represent a government office and promises a full refund in exchange for an $8 advance fee.</p>'+
+    '<h2>What happened to the lamp?</h2><p>A missing parcel tells us what Sam has received so far. It cannot establish why the parcel is missing. A shipping promise concerns when the seller will send an item. A delivery date concerns when it should arrive. Read the actual wording before drawing a conclusion.</p>'+
+    '<h2>What does the caller want?</h2><p>Fraud involves deception. A recovery scam uses a promise of help to obtain money or information. The FTC identifies an unsolicited demand for advance payment to recover money as a scam. Sam can reject that demand even while the original order remains unresolved.</p>'+
+    '<details class="ai-day"><summary>The caller knows the $48 price. Does that establish authority?</summary><p>No. Matching one detail leaves the caller’s identity unverified. The FTC describes checking a claimed government contact through a published number obtained independently. A number supplied by the caller cannot provide that independent check.</p></details>'+
+    '<p>For each statement, ask which record supports it and what remains unknown. Carry that distinction into the next case.</p></div>';
+  const worked='<h1>Build Sam’s timeline</h1><div class="read">'+scope+
+    '<ol><li>May 2. A receipt records a $48 lamp order. The seller promises to ship by May 6.</li><li>May 7. Sam has no parcel or dispatch update. The case includes no carrier record.</li><li>May 8. The caller demands $8 to release a promised refund. Sam declines. No refund appears in the supplied payment record.</li></ol>'+
+    '<h2>What can the record support?</h2><p>The receipt supports the amount and the shipping promise. Sam can document the missing update. Whether the seller dispatched by May 6 remains open. A dated carrier acceptance record could help answer that question.</p>'+
+    '<p>The FTC’s online shopping guide explains why it helps to keep the order confirmation, the seller’s promise, correspondence and payment record. Keep the unexpected offer separate so the timeline does not imply the seller made it.</p>'+
+    '<details class="ai-day"><summary>Did Sam spend $56?</summary><p>Only $48 went out. The $8 was requested and refused. Counting it as paid would overstate the outflow. A promised refund also gives no evidence that money came back.</p></details>'+
+    '<h2>Separate verification from reporting</h2><p>Looking up an agency’s public number independently can help check a contact. The FTC also lists ReportFraud.ftc.gov for reporting suspected recovery scams in the U.S. A report shares information with authorities. It does not establish a refund or settle the original order.</p></div>';
+  const practiceCase='A $36 poster order promises shipment by June 10. On June 12 the poster has not arrived. An unexpected caller claiming government authority demands $6 in advance to recover the price. The shopper declines.';
+  const update='New evidence. A carrier record for this order shows acceptance on June 9. There is no delivery confirmation.';
+  const cards=[
+    ['The receipt lists $36 for the poster.',0,'The order record gives the price.'],
+    ['The seller missed the June 10 shipping deadline.',1,'A missing delivery does not establish the dispatch date.'],
+    ['A caller wants $6 before releasing a refund.',2,'The demand matches the FTC warning about recovery fees. The demand itself is documented.'],
+    ['The seller arranged the call.',1,'Nothing links the caller to the seller.'],
+    ['The shopper declined the $6 demand.',0,'The case records the refusal. No extra payment occurred.']
+  ];
+  const categories=['Documented fact','Unproven conclusion','Recovery scam warning'];
+  const quizCase='A U.S. shopper paid $72 for a backpack. The receipt promised shipment by July 8. On July 10 the bag is missing. There is no dispatch record. An unexpected caller claiming to be a government agent guarantees a refund for $12 paid first. The shopper refuses. No refund is recorded.';
+  const questions=[
+    ['Which statement fits the timeline?',['The seller committed fraud.','The shipping date remains unverified.','The seller promised arrival by July 8.'],1,'July 8 concerns shipment. The record leaves actual dispatch and the reason for the delay open.'],
+    ['Which detail matches the FTC recovery scam warning?',['An advance fee for the promised refund','The price of the bag','A missing parcel alone'],0,'The unsolicited demand to pay first for recovery is the warning. It says nothing about who sold the bag.'],
+    ['Which source could independently verify the claimed agency contact?',['The caller’s own number','The price quoted by the caller','An agency number found independently in its official directory'],2,'Independent contact information separates the check from the caller’s claim.'],
+    ['What outflow does the case document?',['$84','$72','$60'],1,'Only $72 was paid. No $12 fee was paid and no refund was received in the record.'],
+    ['Which note would help a reviewer?',['Keep the receipt and dated messages. Mark dispatch unknown and record the caller separately.','Record a refund as soon as the call is reported.','Treat the seller and the caller as the same party.'],0,'The purchase records and the recovery demand support separate conclusions. Reporting cannot prove repayment.']
+  ];
+  function options(name,q,answers){
+    return '<fieldset><legend>'+q+'</legend>'+answers.map((answer,j)=>'<label><input type="radio" name="'+name+'" value="'+j+'" required> '+answer+'</label>').join('')+'</fieldset>';
+  }
+  const practice='<h1>Sort the poster case</h1><div class="read">'+scope+'<p>'+practiceCase+'</p>'+
+    '<p>Classify each statement using the first record only. Give a demand for an upfront recovery fee the warning label even when the demand is documented. Then open the new evidence and revise your conclusion.</p>'+
+    '<form class="ai-form" id="consumer-lab">'+cards.map(([q],i)=>options('card'+i,q,categories)).join('')+
+    '<button>Check the first record</button> <button type="reset">Clear selections</button></form>'+
+    '<section class="ai-form" id="consumer-reveal"></section><section class="ai-form" id="consumer-result"></section></div>';
+  const assessment='<h1>Review the backpack case</h1><div class="read">'+scope+'<p>'+quizCase+'</p>'+
+    '<p>Choose the best answer for each question. On paper write a two-sentence case note naming one source, a fact, a warning and an uncertainty. Keep it with your downloaded answers. Only the five choices are scored. This self-check awards no credit.</p>'+
+    '<form class="ai-form" id="consumer-test">'+questions.map(([q,answers],i)=>options('consumer'+i,q,answers)).join('')+'<button>Check my answers</button></form><section class="ai-form" id="consumer-feedback"></section></div>';
+  function layout(i){return [intro,worked,practice,assessment][i-1]}
+  function after(i){
+    return reading+'<div class="read">'+(i>2?'<p>Download your text record before leaving. It contains the supplied case, your choices, feedback and sources. Handwritten notes stay separate. Editing a choice clears its results.</p>':'')+
+      (i>1?link(i-1,'Previous consumer lesson'):'')+link(i===4?1:i+1,['Trace the lamp order','Sort the poster evidence','Take the backpack assessment','Revisit the missing parcel'][i-1])+'</div>';
+  }
+  function show(box,title,lines,file,extra=''){
+    const heading=document.createElement('h2');
+    heading.tabIndex=-1;
+    heading.textContent=title;
+    box.replaceChildren(heading);
+    for(const line of lines){
+      const p=document.createElement('p');
+      p.textContent=line;
+      box.append(p);
+    }
+    if(file){
+      const save=document.createElement('button');
+      save.textContent='Download '+file;
+      save.onclick=()=>{
+        const record=['Hephzibah Behulah University · TR102-M4 · Independent '+file,title,...lines,extra,...sources.map(([name,url])=>'FTC · '+name+' '+url)].join('\n\n');
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([record],{type:'text/plain;charset=utf-8'}));
+        a.download='TR102-M4-'+file+'.txt';
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      };
+      box.append(save);
+    }
+    heading.focus();
+  }
+  function grade(form,rows,prefix){
+    let score=0;
+    const lines=rows.map(([q,answers,key,why],i)=>{
+      const choice=Number(form.elements[prefix+i].value),ok=choice===key;
+      if(ok)score++;
+      return q+' You chose '+answers[choice]+'. '+(ok?'Correct. ':'Review. Answer — '+answers[key]+'. ')+why;
+    });
+    return {score,lines};
+  }
+  function mount(){
+    const lab=document.querySelector('#consumer-lab'),test=document.querySelector('#consumer-test');
+    if(lab){
+      const reveal=document.querySelector('#consumer-reveal'),box=document.querySelector('#consumer-result');
+      lab.onreset=lab.oninput=()=>{reveal.replaceChildren();box.replaceChildren()};
+      lab.onsubmit=e=>{
+        e.preventDefault();
+        box.replaceChildren();
+        const {score,lines}=grade(lab,cards.map(([q,key,why])=>[q,categories,key,why]),'card');
+        show(reveal,score+'/5 · First record',lines);
+        const revise=document.createElement('form');
+        const answers=['The poster was delivered on June 9.','The carrier accepted it before the deadline. Delivery remains unknown.','The caller is now verified.'];
+        revise.innerHTML='<p>'+update+'</p>'+options('revision','Which conclusion changes?',answers)+'<button>Check my revision</button>';
+        reveal.append(revise);
+        revise.oninput=()=>box.replaceChildren();
+        revise.onsubmit=event=>{
+          event.preventDefault();
+          const k=Number(revise.elements.revision.value);
+          show(box,k===1?'Revision correct':'Review the carrier record',[practiceCase,score+'/5 · First record',...lines,update,'Your revision — '+answers[k],
+            'Carrier acceptance supports timely shipment. It cannot establish arrival or give the caller authority. Change any selection to try again.'],'practice');
+        };
+      };
+    }
+    if(test){
+      const feedback=document.querySelector('#consumer-feedback');
+      test.oninput=()=>feedback.replaceChildren();
+      test.onsubmit=e=>{
+        e.preventDefault();
+        const {score,lines}=grade(test,questions,'consumer');
+        show(feedback,score+'/5 · Self-check',[quizCase,...lines,'Compare your paper note with this example. The receipt shows $72 and a shipping promise, while actual dispatch is unknown. The separate demand for $12 matches the FTC’s Refund and Recovery Scams warning. Change a choice and check again to retry.'],'answers');
+      };
+    }
+  }
+  return {start,layout,after,mount};
+})();
