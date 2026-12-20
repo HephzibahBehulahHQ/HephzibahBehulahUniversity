@@ -15,7 +15,7 @@ The original animated spark character Pip, town, diagrams, score and typography 
 | WhatsApp rectifier clip | At 00:19 both shared-path lamps are lit. By 00:23 both are dark. At 00:28 both parallel lamps are lit. At 00:30 the lower lamp stays lit while the upper goes dark. | Pass · Follow the change through the circuit. |
 | Buck converter clip | 00:19–00:30 Pip approaches the switch, raises a hand, reacts in surprise, then smiles when the second branch stays lit. 00:43–00:49 one invoice separates into two and Pip reacts to the fee change. | Pass · The moving cartoon responds to a measurable result. |
 
-## Separate YouTube review cut · pending render
+## Separate YouTube review cut · private export
 
 The deployed 132-second campus film and the default `renderShort(episode, logo)` retain the original timing. For the new review only, load the same `episode.json` and use `renderShort(youtubeWelcome(episode), logo)`. Supply the official artwork and the reviewed audio, with all 16 captions and starts unchanged. Keep this export separate. Do not upload or replace the campus copy during review.
 
@@ -28,6 +28,12 @@ A second reviewer decoded the recorded master (Git blob above, 38,544,993 bytes)
 | 00:51–01:07 | A question mark covers the receipt detail at 00:56. At 00:59.5 it reads 12:00 SALES. | Identify the future information and keep it for scoring. |
 
 Run `node production/welcome/check-youtube.cjs`. The timing check passed across 3,960 source frames and sampled the default campus behavior. Twelve browser canvas samples checked the action region only. These are pre-encode tests. Before publication, review the entire newly encoded film, record its hash, measure duration, verify both identity marks, phone readability and synchronized captions, and listen through the full mix. Recheck both animation references against the finished cut. Record any retakes, a reviewer and academic, accessibility and rights decisions. Confirm the intended public campus link, existing Studio drafts, channel trailer and subscriber spotlight separately.
+
+### Encoded review · 20 December 2026
+
+Codex coordinator exported HBU-Welcome-YouTube-review.mp4 from #216 (38,441,685 bytes, SHA-256 800973baf1d7edf87d6419462d579fab1c073915da1b1eedcfae6e80203eb11a). It runs 132.011 s at 1920 × 1080. All 3,960 decoded frames followed the 30 fps clock. Maximum mean red-channel deviations from frame one at 640 px width were 2.82 for the HB logo and 4.86 for the watermark. The 3,095 original AAC packets matched by payload digest. The local review player passed all 16 transcript seeks.
+
+The coordinator sampled the three revised reveals. An independent Codex review checked 48 decoded samples and listened through the narration in sections. Both lamps were on at 23.97 s and dark at 24.02 s, with the lower branch lit by 25.62 s. The payment answer followed 41.65 s and the receipt remained masked at 58.4 s. Review the overlap between SCORE LATER and SALES at 62–65.6 s and listen for pronunciation of proper names. Human approvals remain open. No upload. The original campus master remains in place.
 
 ## Sources and next step
 
