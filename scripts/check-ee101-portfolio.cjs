@@ -113,6 +113,20 @@ async function verify(){
     view().includes('[3.164, 3.236] V. Reference outside')&&view().includes('<plain text>'),'review calculations');
   const exportFile=save('pf-save'),draft=exportFile.data;
   check(exportFile.name==='EE101-portfolio-v1.json'&&!JSON.stringify(draft).includes('omitted'),'clean copy');
+  // A complete M2/M4 portfolio must survive selecting the optional M3 files.
+  const parallel={format:'hbu.ee101.m3.parallel/1',lesson:'EE101-M3-L3',method:'paper',
+    answers:['3.333','1.667','3','2','2','1'],note:'Separate trial'};
+  const loaded={...project,components:[...project.components,
+    {...project.components[2],instanceId:'resistor-branch-1',reference:'R3',value:'2 kΩ'}]};
+  for(const [slot,data] of [['project',loaded],['draft',parallel],['meter',parallel],
+    ['meter',{format:'hbu.ee101.experiment/1',module:3,trials:[],note:''}]]){
+    await load(slot,data);
+    check(el('status').textContent.includes('unchanged')&&JSON.stringify(snapshot())===JSON.stringify(draft),
+      'Module 3 file preserves portfolio in '+slot);
+  }
+  el('show').click();
+  check(view().includes('Trial 2 · matches project')&&view().includes('exact reference 10/3 V')&&
+    view().includes('3.32 V.')&&view().includes('3.20 V.'),'4 kΩ project keeps 2 kΩ meter reference');
   edit('Changed');
   check(el('preview').hidden&&!view(),'stale preview cleared');
   confirm(false);await load('draft',draft);check(snapshot().report==='Changed','cancelled replacement');
@@ -180,6 +194,14 @@ async function browser(page){
   check(await el('heading').evaluate(e=>e===document.activeElement),'keyboard preview');
   for(const width of [320,1440]){
     await page.setViewportSize({width,height:800});
+    const guide=el('parallel-guide');
+    const link=guide.locator('a[href="#/lesson/EE101/EE101-M3-L3"]');
+    check(await link.isVisible()&&await link.getAttribute('target')==='_blank'&&
+      (await guide.innerText()).includes('Download draft before leaving')&&
+      (await guide.innerText()).includes('EE101-M3-parallel.json'),'Module 3 return link '+width);
+    const filesGuide=await el('file-guide').innerText();
+    check(filesGuide.includes('unloaded Module 2')&&filesGuide.includes('EE101-M4.json')&&
+      filesGuide.includes('10/3 V')&&filesGuide.includes('4 kΩ'),'meter reference guide '+width);
     check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'width '+width);
   }
   const done=page.waitForEvent('download');
