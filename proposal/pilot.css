@@ -1,0 +1,53 @@
+.doors,.ee-tabs,.ee-actions,.ee-bars>div,.ee-legend,.ee-reading{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.doors{justify-content:center;margin:20px auto 0;color:var(--cyan);position:relative}
+.doors a,.ee-link{text-decoration:underline;text-underline-offset:4px;color:var(--cyan);display:inline-block;padding:8px 0}
+.pilot,.pilot>*{min-width:0;overflow-wrap:anywhere}
+.pilot{font-size:16px;line-height:1.6}
+.pilot h1{margin:12px 0}
+.pilot h2{font:500 clamp(23px,2.4vw,32px)/1.22 Georgia,serif}
+.pilot small,.ee-disclaimer,.ee-legend{color:var(--muted);display:block}
+.ee-tabs{gap:4px;margin:12px 0 24px}
+.ee-tabs a{padding:9px 10px;border-bottom:2px solid var(--line);font-size:13px}
+.ee-tabs [aria-current]{color:var(--gold);border-color:currentColor}
+.ee-intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,3vw,40px);align-items:center;margin:24px auto}
+.ee-intro video{width:100%;aspect-ratio:9/16;max-width:330px;justify-self:center;display:block;background:#091521;border:1px solid var(--line);border-radius:16px}
+.ee-panel,.ee-details,.ee-formula{background:var(--panel);border:1px solid var(--line);padding:clamp(14px,2vw,28px);border-radius:14px;margin:18px 0}
+.ee-formula{color:var(--gold);font:20px Georgia,serif}
+.ee-details summary,.ee-import,.pilot button,.quiz label{cursor:pointer}
+.ee-details b,.ee-details summary,.pilot output,.pilot legend{color:var(--gold)}
+.pilot output{display:block;margin:12px 0;font-weight:600}
+.ee-actions{margin-top:16px}
+.ee-next,.ee-bars>div,.ee-legend,.ee-reading{justify-content:space-between;display:flex}
+.ee-bars meter{display:block;width:100%;height:26px;margin:4px 0 20px}
+.ee-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pilot label{display:block;margin:14px 0}
+.pilot textarea,.pilot input[type=number]{background:var(--bg);color:var(--text);border:1px solid var(--muted);border-radius:7px;display:block;width:100%;font:inherit;padding:9px;margin:6px 0}
+.pilot input[type=radio]{width:18px;height:18px;vertical-align:middle}
+.pilot button,.ee-import{padding:10px 14px;min-height:44px;background:var(--panel);border:1px solid var(--cyan);border-radius:7px;color:var(--cyan);width:auto;height:auto;font-size:14px}
+.pilot button:disabled{opacity:.55;cursor:default}
+.pilot .ee-primary{background:var(--cyan);color:var(--bg);font-weight:bold}
+.ee-scale{height:12px;background:var(--gold);border-radius:12px;overflow:hidden}
+.ee-scale span{display:block;height:100%;background:var(--cyan)}
+.ee-legend{margin:5px 0 16px;font-size:14px}
+.ee-reading{border-bottom:1px solid var(--line);padding:12px 0}
+.ee-import{position:relative;overflow:hidden}
+.ee-import input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.ee-import:focus-within,:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.reel{margin-top:15px}
+@media(max-width:900px){.ee-intro,.ee-inputs{grid-template-columns:minmax(0,1fr)}.ee-intro video{max-width:280px}.ee-tabs a{flex:1 1 43%}.study{grid-template-columns:165px minmax(0,1fr)}}
+@media(max-width:600px){.study:has(.pilot){display:flex;flex-direction:column}.study:has(.pilot) .outline{order:2}.pilot .cta{white-space:normal}}
+
+.hero{isolation:isolate;padding:50px 18px}
+.hero .atrium{background:#071526;opacity:1}
+.atrium svg{width:100%;height:100%;position:absolute;inset:0;animation:approach 32s ease-in-out infinite alternate}
+.atrium:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,#031220f7 4%,#061724dc 30%,#06152455 71%),linear-gradient(#04122440,transparent 58%,#020d18eb)}
+.light .atrium:after{background:radial-gradient(ellipse,#f4fbfb 6%,#edf6f6ec 40%,#edf6f66b),linear-gradient(transparent 45%,#eef2f1)}
+.hero .pillars a{background:var(--panel)}
+.hero h1{text-shadow:0 6px 40px #10293640}
+.dust{animation:drift 12s ease-in-out infinite alternate}
+@keyframes approach{to{transform:scale(1.13)}}
+@keyframes drift{to{transform:translate(24px,-68px)}}
+.paused .atrium *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.atrium *{animation:none!important}}
+@media(max-width:650px){.atrium svg{width:150%;left:-25%}.hero .eyebrow{letter-spacing:1px}.doors{font-size:13px}}
+.hero .cta{justify-self:center;background:#e8c98c;color:#081522;border-color:#e8c98c;font-weight:600}.hero .cta:hover{background:#ffdf9d}.identity img{object-fit:contain}

@@ -1,5 +1,7 @@
 # YouTube Channel Ideas · Hephzibah Behulah
 
+> **Owner rule · 20 December 2026** · Every University video must teach through engaging animation, run at least 120 seconds and show both the official logo and a separate watermark throughout. This applies to every brand and format. Reference clip lengths do not set production targets. See [AGENTS.md](../AGENTS.md).
+
 ## The channel promise
 
 **Understand it. See it work. Try it yourself.** A useful educational channel across ⚡ Elektroniker | 📈 Trading | 🤖 AI | ✝️ Evangelist | 🏛️ Politics, connected to the proposed University by real learning objectives, not disconnected promotional clips.
@@ -30,8 +32,8 @@ Planning interpretation: **10 total per day**, covering every brand, rather than
 
 | Format | Target length, not a platform limit | Purpose | Production deliverables |
 |---|---|---|---|
-| Animated concept |30–60 seconds | One question, one demonstration, one takeaway | Vertical master, readable captions, clean opening frame, related full lesson link |
-| Brief animated explainer |60–90 seconds | Show a process in two or three states and explain one takeaway | Vertical master, readable diagram, captions, transcript, references and practice link |
+| Animated concept |At least 2 minutes | One question, one demonstration, one takeaway | Vertical master, readable captions, clean opening frame, related full lesson link |
+| Brief animated explainer |At least 2 minutes | Show a process in two or three states and explain one takeaway | Vertical master, readable diagram, captions, transcript, references and practice link |
 | Optional deeper lesson |4–8 minutes | Full native walkthrough or source-based discussion | Wide master, chapters, captions, transcript and real practice |
 | Optional later feature |12–25 minutes | Complete build, discussion or research showcase | Reviewed outline, credible contributors, evidence and publication consent |
 
@@ -74,7 +76,7 @@ Games remain Trading even where a clip teaches an engineering or AI concept. Epl
 
 ###01 · Elektroniker short: “Why not2.5volts?”
 
-Hook0–3s: “Five volts in. Why is the output3.33, not2.5?” Show the1kΩ/2kΩschematic. At3–20s write total3kΩand current1.67mA. At20–40s highlight the2kΩresistor and calculate its voltage. At40–55s: “Equal resistors split equally. These are unequal.” End with the related full lesson and the unloaded-model caveat. Use only a simulation; no live-mains instruction.
+0–16s · Predict the output for a 5 V source. 16–48s · Trace the path through 1 kΩ and 2 kΩ. 48–80s · Derive the current and voltage split. 80–104s · Compare the equal-resistance case. 104–128s · Change the lower resistor, test the prediction and name the unloaded-model assumption. Simulation only.
 
 ###02 · Trading short: “The fee you forgot”
 
@@ -94,7 +96,7 @@ Name a specific jurisdiction and publicly documented institution. Show one sourc
 
 ###06 · Elektroniker brief explainer: “See the 5 V divider”
 
-0–5s: show the question and labelled circuit; 5–20s: total resistance and current; 20–40s: animate the voltage drops; 40–60s: change R₂ and compare; 60–75s: explain the unloaded ideal model; 75–90s: recap and link the native practice. A longer real Simulator build is an optional companion. Check every unit, value and animation state.
+0–20s · Label the circuit. 20–50s · Calculate the current. 50–80s · Animate the voltage drops. 80–110s · Change R₂ and compare. 110–135s · Check the unloaded model, explain the limits and launch practice.
 
 ###07 · Trading brief explainer: “A budget you can explain”
 
@@ -114,7 +116,7 @@ Choose a jurisdiction and verified primary sources; draw the roles and checks; w
 
 ## Production system to sustain volume
 
-For illustration, five 45-second concepts plus five 75-second explainers equals 10 finished minutes/day, or 70 finished minutes/week. The actual briefs may be 30–90 seconds each. Longer lessons add separate workload. That excludes research, practical setup, recording, editing, caption correction and review. A single person may not sustainably deliver this from scratch. Pilot the workflow before committing publicly to permanent daily output.
+Ten two-minute lessons require at least 20 finished minutes per day or 140 per week. Longer lessons add separate workload. That excludes research, practical setup, recording, editing, caption correction and review. A single person may not sustainably deliver this from scratch. Pilot the workflow before committing publicly to permanent daily output.
 
 Create a buffer of rights-cleared, reviewed releases; batch by faculty and reusable set. A practical weekly pipeline:
 
