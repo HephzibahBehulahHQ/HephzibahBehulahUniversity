@@ -1,5 +1,12 @@
 # University handoff
 
+## codex/hbu-investigation-paths · Investigation and evidence
+
+#260 passed live at both widths on Pages run 50685908403. This release connects #261 EE203, #262 TR203, #263 AI202 and #264 EV203. Run node scripts/check-investigation-paths.cjs with Node 26, Playwright Core, PRODUCT_TEST_CHROMIUM and CAMPUS_BASE_URL. Check all 64 routes and 343 SQLite results. Confirm both public entries and count open paths after deployment.
+
+Self-study only. The control animation is a virtual exercise. AI202 uses fictional records and a separate independent audit scenario. Keep exports local. Academic and accessibility review, narrated films, formal assessment and credential issuance remain separate. No YouTube uploads in this batch.
+
+
 ## codex/hbu-applied-paths · Three additional self-study courses
 
 #251 is live on Pages run 50681946131. All 64 routes passed at both widths. The next group joins #256 EE202, #257 TR201 and #258 EV202. Check all 48 routes with node scripts/check-applied-paths.cjs using CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM. Run again against Pages and check the 50 catalogue cards. Expect 35 self-study paths. Keep EE202 exercise JSON separate from EE101 divider files. Native CAD compatibility is unverified. The optional TR201 document workshop leaves copying and saving under learner control. Keep the text alternative. Academic, rights and accessibility review remain open.
