@@ -2,7 +2,7 @@
 
 Ministry & Community Care · Communication and Community Service · Foundation
 
-[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV104/EV104-M1-L1) · [The eight-minute family meeting](https://www.youtube.com/watch?v=9rvDuTLEXh0) · [Evangelist playlist](https://www.youtube.com/playlist?list=PLPEMHlqVFLRg)
+[Campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV104/EV104-M1-L1) · [The eight-minute family meeting](https://www.youtube.com/watch?v=yHa4u9hYN3k) · [Evangelist playlist](https://www.youtube.com/playlist?list=PLJ9hLccyuX10)
 
 ## Outcome and sources
 

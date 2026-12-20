@@ -1,6 +1,6 @@
 # Evangelist · EV101 · Close reading
 
-The [curriculum](../../proposal/curriculum-data.js) places Close reading in **EV101-M3** of Reading the Bible in Context. EV101-M1 covers Canon and literary forms. Preserve [the existing lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV101/EV101-M3-L1), [film](https://www.youtube.com/watch?v=w-_U9UTQN1I) and [Evangelist playlist](https://www.youtube.com/playlist?list=PLPEMHlqVFLRg). No new media or channel changes.
+The [curriculum](../../proposal/curriculum-data.js) places Close reading in **EV101-M3** of Reading the Bible in Context. EV101-M1 covers Canon and literary forms. Preserve [the existing lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV101/EV101-M3-L1), [film](https://www.youtube.com/watch?v=3koYXuQ5_f4) and [Evangelist playlist](https://www.youtube.com/playlist?list=PLJ9hLccyuX10). No new media or channel changes.
 
 ## Teaching sequence
 
@@ -22,3 +22,7 @@ Only choices receive automatic formative feedback. The written note remains unsc
 Load [neighbour.js](../../proposal/neighbour.js) before campus.js. Place `NeighbourStudy.start` on the EV101 course page. For EV101-M3 use the existing film and faculty practice for lesson 1, `NeighbourStudy.layout(i)` for lessons 2–4 and `NeighbourStudy.after(i)` after each lesson. Pass a one-based numeric lesson index. Call `NeighbourStudy.mount()` after the DOM is populated. Existing pilot.css supplies the shared form and details styling.
 
 The standalone logic check exercised page links, four worked panels, partial and full scores, whitespace rejection, feedback invalidation, retry retention and plain text evidence in memory. Coordinator browser verification remains pending. With the integrated campus served locally and the repository's Playwright setup, run `node scripts/check-neighbour.cjs` or call `verifyNeighbour(t)` with the campus page. Verify the 320 and 1440 pixel routes, keyboard disclosure, both download contents, revisions, safe note handling and return to the original film. Check the original watch link, caption track, transcript, focus, contrast and mobile reading before release. Human subject review remains pending.
+
+## Loaded English captions
+
+Run `node scripts/check-ev101-captions.cjs` with CAMPUS_BASE_URL set to the campus entry page and PRODUCT_TEST_CHROMIUM set to the browser. The independent check loads the English track in hidden mode, compares each of 16 cues with its timestamp and campus transcript, checks the film duration and watch link, then restores the previous track mode. The check passed against the public campus player. Verify YouTube playback and captions separately through the [publishing map](../YOUTUBE-PUBLISHING.md).
