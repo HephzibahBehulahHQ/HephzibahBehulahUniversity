@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Imagine a future campus for H B U. Today, our university is online. This is a dream of what might come next.
+
+00:00:10.000 --> 00:00:18.000
+Can one match tell us who passes more reliably? Let's use Bayesian inference.
+
+00:00:18.000 --> 00:00:26.000
+Leo completed eight passes. Ada completed six. But they faced different numbers of attempts.
+
+00:00:26.000 --> 00:00:34.000
+We want each player's underlying success probability, not just their observed record.
+
+00:00:34.000 --> 00:00:42.000
+Model each pass as a Bernoulli trial. Assume independent attempts at a constant probability per player.
+
+00:00:42.000 --> 00:00:50.000
+Ada recorded six successes and two failures. Leo recorded eight successes and four failures.
+
+00:00:50.000 --> 00:00:58.000
+For a completed pass, multiply the likelihood by the player's success probability, p.
+
+00:00:58.000 --> 00:01:06.000
+For a miss, multiply by one minus p. Multiply these factors across attempts.
+
+00:01:06.000 --> 00:01:14.000
+Check the replay. Defenders and passing distance can change the odds. Our model simplifies reality.
+
+00:01:14.000 --> 00:01:22.000
+Choose independent uniform priors for both players. Each is a beta distribution with parameters one and one.
+
+00:01:22.000 --> 00:01:30.000
+Add successes to the first parameter and failures to the second. Ada's posterior is beta seven, three.
+
+00:01:30.000 --> 00:01:38.000
+Leo's posterior is beta nine, five. Notice how much the two probability densities overlap.
+
+00:01:38.000 --> 00:01:46.000
+What's the probability that Ada's true completion rate exceeds Leo's? Compare the entire distributions.
+
+00:01:46.000 --> 00:01:54.000
+At each possible Ada rate, weight her density by the probability that Leo's rate lies below it.
+
+00:01:54.000 --> 00:02:02.000
+Integrate from zero to one. The result is about sixty-three percent. That's modest evidence for Ada.
+
+00:02:02.000 --> 00:02:12.000
+How would your conclusion change if Ada attempted shorter passes? Design a model that accounts for distance and defensive pressure.
