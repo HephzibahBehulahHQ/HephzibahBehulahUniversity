@@ -478,6 +478,9 @@
   }
 
 const CertificateCheck=(()=>{
+  function recordText(date,code){
+    return ['Hephzibah Behulah University','EE101 · Electrical Foundations','Course completion verification record','Issued '+date,'Code '+code,'Check current status at https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/verify','This record does not verify the identity of the presenter.'].join('\n');
+  }
   const path='/functions/v1/hephzibah-university-certificate';
   const format=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
   const messages={
@@ -492,6 +495,16 @@ const CertificateCheck=(()=>{
       <form class="ee-panel" id="certificate-check" autocomplete="off">
       <h2>EE101 · Electrical Foundations</h2>
       <p>Use the verification code shared by the certificate holder. A submission receipt or email sign-in code will not work here.</p>
+      <details class="ee-details" id="record-open">
+        <summary>Use a downloaded verification record</summary>
+        <p>Choose the original EE101-verification.txt on this device. The file stays here. Its contents cannot confirm status. Only Check status sends the code to the register.</p>
+        <label class="ee-import">Choose a text record<input type="file" id="record-file" accept=".txt,text/plain"></label>
+        <p id="record-info" role="status"></p>
+        <div id="record-choice" hidden>
+          <button type="button" id="record-use">Use this code</button>
+          <button type="button" id="record-cancel">Cancel</button>
+        </div>
+      </details>
       <label for="verification-code">Certificate code</label>
       <input id="verification-code" required maxlength="40" autocapitalize="off" spellcheck="false" aria-describedby="code-format">
       <small id="code-format">Enter 36 characters including the four hyphens.</small>
@@ -504,13 +517,45 @@ const CertificateCheck=(()=>{
   }
   function mount(){
     const form=document.querySelector('#certificate-check');
-    const input=form.querySelector('input'),output=form.querySelector('output'),button=form.querySelector('[type=submit]');
+    const input=form.querySelector('#verification-code'),output=form.querySelector('output'),button=form.querySelector('[type=submit]');
+    const file=form.querySelector('#record-file'),choice=form.querySelector('#record-choice'),info=form.querySelector('#record-info');
+    let revision=0,pending='';
+    function discard(){
+      revision++;pending='';choice.hidden=true;info.textContent='';file.value='';
+    }
     let active;
     const clear=()=>{active?.abort();active=null;button.disabled=false;output.textContent=''};
-    form.onreset=()=>{clear();input.focus()};
-    input.oninput=clear;
+    form.onreset=()=>{clear();discard();input.focus()};
+    input.oninput=()=>{clear();discard()};
+    file.onchange=async()=>{
+      const selected=file.files[0];
+      clear();discard();
+      const token=revision;
+      try{
+        if(!selected||selected.size>2048||!/[.]txt$/i.test(selected.name))throw Error();
+        const text=(await selected.text()).replace(/\r\n/g,'\n').replace(/\n$/,'');
+        if(token!==revision||!form.isConnected)return;
+        const lines=text.split('\n'),date=lines[3]?.slice(7),code=lines[4]?.slice(5);
+        if(!format.test(code)||!/^\d{4}-\d\d-\d\d$/.test(date)||
+          new Date(date).toISOString().slice(0,10)!==date||text!==recordText(date,code))throw Error();
+        pending=code;
+        info.textContent='File preview · EE101 · Date printed '+date+' · Code ending '+code.slice(-6)+'. Status unchecked.';
+        choice.hidden=false;
+      }catch{
+        if(token===revision&&form.isConnected)info.textContent='File not recognised. Choose the original EE101 text record or enter the certificate code manually.';
+      }
+    };
+    form.querySelector('#record-cancel').onclick=()=>{discard();file.focus()};
+    form.querySelector('#record-use').onclick=()=>{
+      if(!pending)return;
+      input.value=pending;discard();clear();
+      output.textContent='Code loaded. Choose Check status to contact the register.';
+      input.focus();
+    };
     form.onsubmit=async e=>{
-      e.preventDefault();clear();const code=input.value.trim();
+      e.preventDefault();clear();
+      if(pending){info.textContent='Use this code or cancel the file preview before checking.';choice.querySelector('button').focus();return}
+      discard();const code=input.value.trim();
       if(!format.test(code)){output.textContent='Check the format. Enter the complete certificate code with hyphens.';input.focus();return}
       const controller=active=new AbortController();
       const timer=setTimeout(()=>controller.abort(),12000);
@@ -545,7 +590,7 @@ const CertificateCheck=(()=>{
         const help=document.createElement('p');help.textContent='Share this code only if you want someone to check its status. The file stays on this device after sign-out.';box.append(help);
         const download=document.createElement('button');download.textContent='Download verification record';
         download.onclick=()=>{
-          const text=['Hephzibah Behulah University','EE101 · Electrical Foundations','Course completion verification record','Issued '+date,'Code '+code,'Check current status at https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/verify','This record does not verify the identity of the presenter.'].join('\n');
+          const text=recordText(date,code);
           const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download='EE101-verification.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
           note('Download requested. Check your device.');
         };

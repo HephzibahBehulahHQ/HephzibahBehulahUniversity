@@ -1,5 +1,11 @@
 # University handoff
 
+## codex/hbu-verification-record · EE101 file check
+
+[Check an EE101 record](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/verify) · proposal/account.js, proposal/campus.html, docs/EE101-CERTIFICATES.md and scripts/check-certificates.cjs. The public checker reads an existing verification text record locally. Use this code copies the code to the manual field. Check status requests current status. No name or grade is included. No issuance, policy change, account or real credential was used.
+
+Run the certificate browser test described in the certificate guide. Branch Edge checks passed the exact synthetic member download, CRLF reopening, manual code, reset, invalid files, held, revoked, unknown and unavailable responses. Check the live 4c71f62 client using synthetic responses after deployment. Independent human recipient review remains open. #238 sensor drafts passed live download, reload, preview and restore checks after Pages run 50678493902.
+
 ## codex/hbu-resume-sensor · EE101 sensor practice
 
 [Why did the voltage drop?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/practice/EE101) · proposal/sensor.js, proposal/campus.html and scripts/check-sensor-draft.cjs. A learner can save unfinished answers and an optional explanation to EE101-sensor-draft.json. Select the file, check the answer count and confirm replacement. Recheck to regenerate feedback. The text report remains separate. No automatic server save, credit, import into an account or assignment.
