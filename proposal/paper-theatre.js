@@ -180,9 +180,9 @@ function movie(bible){
   c.restore()
  }
  function drawCover(c,logo){
-  c.save();c.fillStyle=navy;c.fillRect(0,0,1280,720);c.scale(1.13,1.13);c.translate(296,-237);drawFrame(c,5,logo,true);c.restore();
+  c.save();c.fillStyle=navy;c.fillRect(0,0,1280,720);c.scale(1.05,1.05);c.translate(340,-197);drawFrame(c,5,logo,true);c.restore();
   c.fillStyle=navy;c.fillRect(0,542,1280,178);c.fillStyle=gold;c.font='900 89px Segoe UI';c.textAlign='center';c.fillText(bible?'PSALM 1  /  FRIDAY?':'100% RIGHT?',640,661);
-  c.drawImage(logo,65,58,214,119);c.fillStyle=paper;c.font='800 52px Segoe UI';c.fillText(bible?'THE POEM':'AI AUDIT',171,291);c.fillText(bible?'A DATE?':'1 OF 1',1114,291)
+  c.drawImage(logo,46,65,257,92);c.fillStyle=paper;c.font='800 52px Segoe UI';c.fillText(bible?'THE POEM':'AI AUDIT',171,291);c.fillText(bible?'A DATE?':'1 OF 1',1114,291)
  }
  return Object.freeze({duration,id,drawFrame,drawCover})
 }
