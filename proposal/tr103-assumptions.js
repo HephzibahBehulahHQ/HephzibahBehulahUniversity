@@ -77,6 +77,26 @@ window.TRAssumptions = (() => {
     ["Which record makes the decision checkable?",["Only the final percentage","Version, rule, task counts, exceptions and decision","Only favourable comments"],1,"The reader needs to reconstruct both checks."],
     ["What should accompany a revised design?",["A named role, deadline and repeatable follow-up check","A promise of sales","A deleted original result"],0,"Keep earlier evidence and state who will check the change and when."]
   ];
+  const modelPrompt = 'Assume the revised message changes weekly support work. Use the fictional Module 3 service. Each paying shop buys one €10 bundle per week. Fixed costs stay at €48 for up to ten shops. The original variable cost was €4 per shop. Replace that cost with the selected total, including support. Assume no refunds or discounts.';
+  const challenge = 'Predict the highest variable cost that still covers all costs at ten shops. Compare €5.20 with €5.30, then try nine shops at €5. Explain which assumption fails and propose a separate test of paid demand. Include your conclusion in the delivery plan.';
+  const euros = cents => (cents<0?'−':'') + '€' + (Math.abs(cents)/100).toFixed(2);
+  const model = '<fieldset><legend>Would a clearer message cover its costs?</legend><p>'+modelPrompt+'</p><p>'+challenge+'</p>'+
+    '<label>Paying shops in one week <select id="tra-shops">'+[10,9,8,7,0].map(n=>'<option>'+n+'</option>').join('')+'</select></label>'+
+    '<label>Total variable cost per shop <select id="tra-unit">'+[400,500,520,530,600,1000,1100].map(n=>'<option value="'+n+'">'+euros(n)+'</option>').join('')+'</select></label>'+
+    '<p role="status" id="tra-model"></p><details class="ai-day"><summary>How to check the arithmetic</summary><p>Subtract unit cost from price. Multiply the contribution by paying shops and subtract €48 once. For positive contributions, divide €48 by the contribution and round up to a whole shop. Compare that threshold with capacity.</p></details>'+
+    '<a class="ee-link" href="#/lesson/TR103/TR103-M3-L2" target="_blank" rel="noopener">Review the Module 3 cost model ↗</a></fieldset>';
+  function sensitivity(units,cost) {
+    const contribution=1000-cost, result=units*contribution-4800;
+    const required=contribution>0?Math.ceil(4800/contribution):null;
+    const threshold=required===null?'No volume covers fixed costs at this contribution.':
+      'Minimum to cover costs under unchanged rates · '+required+' shops. '+
+      (required>10?'Beyond capacity. The current model stops at ten.':
+        units<required?'Within capacity, but the selected sales fall short.':
+        result===0?'Exactly break-even.':'The selected sales cover costs.');
+    return units+' paying shops at '+euros(cost)+' variable cost each. Contribution per shop '+euros(contribution)+
+      '. Weekly result '+euros(result)+'. '+threshold;
+  }
+  const modelAnswer = 'Ten shops must contribute €4.80 each to cover €48. The maximum unit cost at capacity is €10 − €4.80 = €5.20. At €5.30, ten shops lose €1 and the theoretical threshold is eleven, outside capacity. At €5, nine shops contribute €45 and lose €3. A tenth paying shop would cover costs. Version B tests comprehension. It supplies no count of paying shops. A separate fictional order log could compare paid bundles at €10 with the required count. Recheck support costs under that workload.';
   const evidence = 'Write a delivery plan for the fictional shop. Cite version A and B counts and the rule, name one change, assign a role and review date, and state what would stop the next step. Identify a separate business assumption still untested.';
   const extension = "Version B has eight correct decisions, one unnecessary wait and one abandonment. Suppose one of the eight correct records cannot be verified. Keep all ten started tasks in scope. Bound the correct rate and decide whether to advance.";
   const solution = "Seven verified successes give a lower bound of 70%. If the disputed task was correct, the upper bound is 80%. It might also hide a premature trip. Hold the decision, document the gap and recover or repeat the task under the agreed protocol. Dropping the disputed record would change the denominator.";
@@ -97,7 +117,7 @@ window.TRAssumptions = (() => {
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="tra-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
         '</fieldset>').join('') +
-      (test ? '<label>' + evidence + '<textarea name="tra-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
+      (test ? model + '<label>' + evidence + '<textarea name="tra-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
       '<button type="submit">' + (test ? 'Check my evidence' : 'Check my answers') + '</button></form>' +
       '<section class="ai-form" id="tra-feedback" aria-live="polite"></section></div>';
   }
@@ -127,6 +147,15 @@ window.TRAssumptions = (() => {
     const output = document.getElementById('tra-feedback');
     const note = form.querySelector('textarea');
     const items = note ? assessment : practice;
+    const estimate = document.getElementById('tra-model');
+    if (estimate) {
+      const shops=document.getElementById('tra-shops'),unit=document.getElementById('tra-unit');
+      shops.onchange=unit.onchange=()=>{
+        clear();
+        estimate.textContent=sensitivity(Number(shops.value),Number(unit.value));
+      };
+      shops.onchange();
+    }
     let attempts = 0;
     let previous = null;
     function clear() {
@@ -162,10 +191,15 @@ window.TRAssumptions = (() => {
         list.append(li);
       }
       output.querySelector('p').textContent = rubric + (note ? ' Worked answer. ' + solution : '');
+      if (note) {
+        const comparison=document.createElement('p');
+        comparison.textContent='Cost comparison. '+modelAnswer;
+        output.insertBefore(comparison,output.querySelector('#tra-save'));
+      }
       output.querySelector('#tra-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
         ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
-        ...(note ? [evidence, extension, 'Worked answer', solution, 'Unscored delivery plan', note.value.trim()] : [])
+        ...(note ? [evidence, extension, 'Worked answer', solution, modelPrompt, challenge, 'Selected scenario', estimate.textContent, modelAnswer, 'Unscored delivery plan', note.value.trim()] : [])
       ]);
       output.querySelector('#tra-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });
