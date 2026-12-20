@@ -70,25 +70,39 @@ function entrance() {
   </div>`;
 }
 
-function gallery(full=false) {
-  const tiles=window.stories.map(e=>`<article class="film-tile">
+function gallery(full=false,faculty=null) {
+  const groups=F.map(f=>({f,films:window.stories.filter(e=>e.brand===f.brand)}));
+  const films=groups.filter(g=>!faculty||g.f===faculty).flatMap(g=>g.films);
+  const tabs=[['','All films',window.stories.length],...groups.map(({f,films})=>[f.id,f.icon+' '+f.brand,films.length])];
+  const navigation=full?'<div class="film-faculties" role="navigation" aria-label="Films by faculty">'+tabs.map(([id,label,count])=>
+    `<a href="#/films${id?'/'+id:''}" ${(faculty?.id||'')===id?'aria-current="page"':''}>${esc(label)} <b>${count}</b></a>`).join('')+'</div>':'';
+  const context=e=>{
+    const [course,module,lesson]=e.id.split('-');
+    const {d}=find(course);
+    return `<small>${esc(e.brand)} · ${course}<br>${esc(d.name)}</small>
+      <h3>${esc(e.title)}</h3>
+      <a class="film-module" href="#/module/${course}/${course}-${module}">Module ${module.slice(1)} ↗</a><small>Lesson ${lesson.slice(1)} · </small>
+      <small>${e.narration?'English narration':'Silent · On-screen text'}</small>`;
+  };
+  const tiles=films.map(e=>`<article class="film-tile">
     <button class="watch-film" data-play="${e.key}" aria-label="Play ${e.title}">
       <img src="assets/${e.key}.png?v=6" alt="" width="540" height="960">
-      <span>▶ Play · 2:08</span>
+      <span>▶ Play · ${clockLabel(e.scenes.length*8)}</span>
     </button>
-    <div class="film-copy"><small>${e.brand} · ${e.id.split('-')[0]}</small>
-    <h3>${e.title}</h3>
+    <div class="film-copy">${context(e)}
     <a class="ee-link" href="${lessonLink(e)}">Open lesson →</a><br>${youtubeLesson(e)}</div>
   </article>`).join('');
   return `<section class="film-home" aria-label="Watch animated lessons">
-    <div class="film-heading"><h2>Watch the lessons</h2>
-      <a class="ee-link" href="${full?'#/':'#/films'}">${full?'Campus home':'All scenes & transcripts'} →</a>
+    ${navigation}
+    <div class="film-heading"><h2>${faculty?esc(faculty.brand)+' · '+clockLabel(films.reduce((n,e)=>n+e.scenes.length*8,0))+' total':'Watch the lessons'}</h2>
+      ${faculty?`<a class="ee-link" href="#/faculty/${faculty.id}">Explore ${esc(faculty.brand)} →</a>
+      <a class="ee-link" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list=${facultyPlaylists[faculty.id]}">${esc(faculty.brand)} playlist on YouTube ↗</a>`:`<a class="ee-link" href="${full?'#/':'#/films'}">${full?'Campus home':'All scenes & transcripts'} →</a>`}
     </div>
     <div class="film-wall">${tiles}</div>
     ${full?`<section class="film-scenes"><h2>Jump to a scene</h2>
     <div class="hbu-index"><p>Choose a lesson and play any chapter. Times are minutes and seconds.</p>
-    ${window.stories.map(e=>`<details data-film="${e.key}"><summary>${e.brand} · ${e.title}</summary><div class="ee-actions">${e.scenes.map(([name],i)=>`<button data-play="${e.key}" data-start="${8*i}">${clockLabel(i*8)} · ${name}</button>`).join('')}</div></details>`).join('')}
-    </div><h2>Explore by frame</h2><p>Pick a frame to watch from the opening, middle or final challenge. The grid shows the original six films.</p>
+    ${films.map(e=>`<details data-film="${e.key}"><summary>${e.brand} · ${e.title}</summary><div class="ee-actions">${e.scenes.map(([name],i)=>`<button data-play="${e.key}" data-start="${8*i}">${clockLabel(i*8)} · ${name}</button>`).join('')}</div></details>`).join('')}
+    </div>${faculty?'':`<h2>Explore by frame</h2><p>Pick a frame to watch from the opening, middle or final challenge. The grid shows the original six films.</p>
     <div class="film-map"><img src="assets/pilot-frames.jpg" width="960" height="852" alt="Six lessons shown in three rows">
     ${[0,65,120].map(time=>window.stories.filter(e=>['divider','fees','leakage','neighbour','square','family'].includes(e.key)).map(e=>`<button data-play="${e.key}" data-start="${time}" aria-label="${e.title} at ${clockLabel(time)}"><span>▶ ${clockLabel(time)}</span></button>`).join('')).join('')}</div>
     <p>Where did half the current go?</p>
@@ -97,7 +111,7 @@ function gallery(full=false) {
     <div class="ee-actions">${[0,48,104].map((time,i)=>`<button data-play="paths" data-start="${time}">${clockLabel(time)} · ${['Series','Parallel','Open a branch'][i]}</button>`).join('')}</div>
     <p>Measurement · Is 3.32 V close enough?</p>
     <div class="ee-actions">${[0,48,88].map((time,i)=>`<button data-play="meter" data-start="${time}">${clockLabel(time)} · ${['Reference','Combine terms','Second reading'][i]}</button>`).join('')}</div>
-    <p>Open any lesson above for the timed transcript and practice activity.</p>
+    <p>Open any lesson above for the timed transcript and practice activity.</p>`}
     <a class="ee-link" href="https://www.youtube.com/@HephzibahBehulahUniversityHQ">Hephzibah Behulah University on YouTube ↗</a></section>`:''}
   </section>`;
 }
