@@ -1,0 +1,39 @@
+async function verifyCourse(t){
+ const go=async path=>{await t.evaluate(path=>location.hash='#/'+path,path)};
+ const check=(v,m)=>{if(!v)throw Error(m)};
+ const step=s=>t.locator(s);
+ await go('course/EE101');
+ await step('.course-start').waitFor();
+ check((await step('.course-start').innerText()).includes('4 min 16 sec'),'runtime');
+ await step('.course-start .cta').click();
+ await step('.lesson h1').waitFor();
+ check(t.url().endsWith('M1-L1'),'start');
+ const keys=[[1,0,2],[2,0,1],[0,2,1],[1,2,0]];
+ for(let i=0;i<4;i++){
+  const m='EE101-M'+(i+1);
+  await go('lesson/EE101/'+m+'-L4');
+  await step('[data-notes="'+i+'"]').waitFor({state:'attached'});
+  await step('.course-notes summary').click();
+  let note=t.waitForEvent('download');await step('[data-notes]').click();
+  check((await note).suggestedFilename()===m+'-notes.txt','notes');
+  await step('.ee-next .cta').click();await step('#module-check').waitFor();
+  check(t.url().endsWith('/assessment/EE101/'+m),'route '+m);
+  const answer=(j,k)=>step('#module-check input[name=q'+j+'][value="'+k+'"]').check();
+  for(let j=0;j<3;j++)await answer(j,(keys[i][j]+1)%3);
+  await step('#module-check .ee-primary').click();
+  check((await step('#module-score').innerText()).startsWith('0 of 3'),'wrong');
+  for(let j=0;j<3;j++)await answer(j,keys[i][j]);
+  check(await step('#report-module').isDisabled(),'stale');
+  await step('#module-check .ee-primary').click();
+  check((await step('#module-score').innerText()).startsWith('3 of 3'),'right');
+  let file=t.waitForEvent('download');await step('#report-module').click();
+  check((await file).suggestedFilename()===m+'-feedback.txt','feedback');
+  await step('#module-check + .ee-actions .cta').click();
+  await t.waitForURL(u=>u.hash===(i===3?'#/practice/EE101':'#/lesson/EE101/EE101-M'+(i+2)+'-L1'));
+ }
+ await go('workshop/EE101');
+ await step('#drop').fill('4');await step('#current').fill('1');await step('#studio-check button').click();
+ check((await step('#studio-check output').innerText()).startsWith('Correct.'),'studio');
+ return '4 assessments, 24 answers, 8 downloads and workshop passed';
+}
+module.exports = verifyCourse;

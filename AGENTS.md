@@ -68,3 +68,12 @@ Use one public YouTube playlist per faculty. Publish each video once, in its fac
 - Preserve the full learning loop. Explain, demonstrate, let the learner practice, collect evidence, give feedback and support revision. A click, watch count or formative answer never awards credit.
 - Run relevant tests and report what actually ran. Check the five faculties, 25 departments, 50 course designs, 200 modules and 800 lesson briefs against the catalogue baseline. Test desktop and mobile, keyboard navigation, motion controls, captions, invalid inputs, numerical results and any save/reopen path. Verify all videos against the owner rules above.
 - Before handing off, update [AGENT-HANDOFF.md](docs/AGENT-HANDOFF.md) with the branch, changed files, reproducible checks, completed and pending work, evidence and next step. Do not hide failures or describe an unverified feature as live.
+
+## Linked teaching and product training
+
+- Release the website lesson and the corresponding YouTube content together. Verify the watch page, matching faculty playlist, playlist order, campus return URL, caption file and accessible campus notes before reporting the pair complete. Keep exactly five public faculty playlists. Record any temporary gap explicitly.
+- Give students an obvious course start and path through each module. Include teaching notes, questions with explanations, hands-on activity where applicable and an assessment at each module end. A YouTube-only programme still needs a campus index, study materials, accessible alternatives and checks.
+- Distinguish exact published video runtime, estimated study hours, suggested weeks or months and prerequisites. Support short and extended formats. Never pad a video to meet a programme duration.
+- For canvas, design, writing and other practical work, connect the matching owner product. Verify its true name, current controls, editable format, save/reopen and evidence return. Keep accounts separate. Offer an accessible alternative. Teach the products themselves through dedicated modules or courses where useful. AdigunEplanAI, AdigunElectPlan, Adigun Spice and AdigunSimulator are distinct. Verify actual product behaviour before writing instructions. Do not modify another repository as part of this integration.
+
+The owner assigns products to faculties as recorded in [the product register](docs/FACULTY-PRODUCTS.md). Preserve these assignments and names even where repository case differs. Do not infer reassignment from product names.

@@ -4,6 +4,8 @@ Deliver and operate the entire University, from first visit through verified lea
 
 ## Release ledger
 
+- The [EE101 course](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/EE101) provides four sets of notes, a direct start, four formative module assessments and a [guided AdigunSimulator workshop](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/workshop/EE101). Both EE101 films are in catalogue order in Elektroniker. Follow [faculty product assignments](FACULTY-PRODUCTS.md) and paired publishing rules in AGENTS.md.
+
 - [EE101 Module 1](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M1-L1) adds the seventh original campus film, synchronized captions, a text alternative and a current prediction exercise. [Production evidence](EE101-LOOP.md).
 
 - The member checklist tracks the 16 EE101 lessons separately from academic assessment. Hosted sign-in and two-account testing remain open. The [native divider deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50616931217) passed a live Studio file round trip and route rendering at 320 and 1440 pixels.

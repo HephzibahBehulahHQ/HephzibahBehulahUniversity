@@ -18,11 +18,17 @@ async function verifyBridge(t){
  await p.getByText('3.33333 V',{exact:true}).first().waitFor();
  const summary=await p.locator('body').innerText();
  if(!summary.includes('Warnings (0)')||!summary.includes('Errors (0)'))throw Error('wiring');
- await p.getByText('Simulation completed',{exact:true}).first().waitFor();await p.getByText('File',{exact:true}).first().click();let dl=p.waitForEvent('download',{timeout:6000});await p.getByText('Save as file…',{exact:true}).click();await p.getByText('Save to selected destination',{exact:true}).click();let saved=await dl;const body=await read(saved);const result=JSON.parse(body.toString());
+ await p.getByText('Simulation completed',{exact:true}).first().waitFor();await p.getByRole('button',{name:'R2 Resistor'}).click();await p.locator('#property-value').fill('4000 Ω');await p.locator('#property-value').press('Tab');await p.locator('#run-simulation').click();await p.getByText('Simulation completed',{exact:true}).first().waitFor();await p.getByText('4 V',{exact:true}).first().waitFor();await p.getByText('Simulation completed',{exact:true}).first().waitFor();await p.getByText('File',{exact:true}).first().click();let dl=p.waitForEvent('download',{timeout:6000});await p.getByText('Save as file…',{exact:true}).click();await p.getByText('Save to selected destination',{exact:true}).click();let saved=await dl;const body=await read(saved);const result=JSON.parse(body.toString());
  await put(t.locator('#native-file'),body);
  await t.getByText(/Loaded 5 V/).first().waitFor();
+ if(await t.locator('#r2').inputValue()!=='4000')throw Error('Studio edit lost');
+ await p.reload({waitUntil:'domcontentloaded'});
+ await put(p.locator('#import-file'),body);
+ await p.getByText('EE101 • Divider',{exact:true}).first().waitFor();
+ await p.locator('#run-simulation').click();
+ await p.getByText('4 V',{exact:true}).first().waitFor();
  if(!await t.locator('#native-save').isDisabled())throw Error('stale export');
- result.components.find(c=>c.reference==='R2').value='4 kΩ';
+ 
  await put(t.locator('#native-file'),Buffer.from(JSON.stringify(result)));
  await t.getByText(/4000 Ω/).first().waitFor();
  await t.locator('#prediction').fill('4');await t.locator('#calculate').click();

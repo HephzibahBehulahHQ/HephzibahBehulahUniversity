@@ -177,7 +177,7 @@
         <div class="ee-legend"><span></span><span></span></div>
       </div>
       ${guided ? '<button id="capture" disabled>Add reading to evidence</button><p id="capture-status" role="status"></p>' : ''}
-      <h3>Take your circuit into AdigunSimulator</h3>
+      <h3>Take your circuit into AdigunSimulator</h3><a class="ee-link" href="#/workshop/EE101">First time? Follow the AdigunSimulator workshop →</a>
       <ol><li>Calculate, then download your editable divider. The file contains circuit values and wiring only.</li>
       <li>In <a class="ee-link" href="${simulator}" target="_blank" rel="noopener noreferrer">AdigunSimulator ↗</a>, choose Open, select the project and run the calculation. Compare the lower resistor drop with Vout.</li>
       <li>Change R₂ in Properties. Run again, then choose File → Save as file. Return here and load the saved project to compare values.</li></ol>
@@ -243,7 +243,7 @@
       ${i>1?files():''}
       <div class="ee-actions ee-next">
         <a href="${i===0?'#/module/EE101/EE101-M2':url(i-1)}">← ${i===0?'Module':steps[i-1]}</a>
-        <a class="cta" href="${i===3?'#/lesson/EE101/EE101-M3-L1':url(i+1)}">${i===3?'Next module':steps[i+1]} →</a>
+        <a class="cta" href="${i===3?'#/assessment/EE101/EE101-M2':url(i+1)}">${i===3?'Module assessment':steps[i+1]} →</a>
       </div>
     </div>`;
   }
