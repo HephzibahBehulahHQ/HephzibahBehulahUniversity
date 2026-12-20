@@ -46,7 +46,7 @@ async function verifyMember(t){
  releaseRead();
  await wait('No cloud copy');
  await loc('#progress').click();await wait('No progress saved');
- if(await loc('#modules input').count()!==16)throw Error('lesson count');
+ if(await loc('#modules input').count()!==16||await loc('#open-portfolio').isVisible())throw Error('empty checklist handoff');
  await loc('#modules input').first().check();
  await wait('Unsaved changes');
  await wait('This window closes at');
@@ -122,9 +122,72 @@ async function verifyMember(t){
  await loc('#read').click();await wait('Cloud revision 1');
  await choose();mode='conflict';await loc('#upload').click();await wait('Cloud copy changed');
  await t.context().setOffline(true);await loc('#read').click();await wait('Offline.');await t.context().setOffline(false);
- await loc('#exit').click();
- await t.waitForFunction(()=>document.querySelector('#member section').childElementCount===0);
+ // Begin from 15 confirmed ticks. A file preview or an unsaved final tick cannot open the handoff.
+ const full=text.replaceAll('[ ]','[x]');
+ const fifteen=full.replace('[x] EE101-M4-L4','[ ] EE101-M4-L4');
+ const portfolio=loc('#open-portfolio');
+ mode='ok';
+ await loc('#progress').click();await wait('Progress saved');
+ await load(fifteen);await loc('#add-lessons').click();await loc('#save-progress').click();await wait('Progress saved');
+ if(await portfolio.isVisible()||await loc('a').getAttribute('href')!=='#/lesson/EE101/EE101-M4-L4')throw Error('15 lessons');
+ await load(full);await loc('#checklist-preview').waitFor();
+ if(await portfolio.isVisible())throw Error('unconfirmed preview');
+ await loc('#add-lessons').click();
+ if(await portfolio.isVisible())throw Error('unsaved final tick');
+ mode='conflict';await loc('#save-progress').click();await wait('Progress changed elsewhere');
+ if(await portfolio.isVisible())throw Error('conflicting final tick');
+ mode='ok';await loc('#reload-progress').click();await wait('Progress saved');
+ const last=loc('#modules input').last();
+ await last.check();await loc('#save-progress').click();await portfolio.waitFor();
+ if(progress.reviewed.length!==16)throw Error('unacknowledged progress');
+ await loc('#modules summary').last().click();
+ await last.uncheck();
+ if(await portfolio.isVisible())throw Error('unsaved removal');
+ mode='conflict';await loc('#save-progress').click();await wait('Progress changed elsewhere');
+ await last.check();
+ if(await portfolio.isVisible())throw Error('conflict hidden by restoring local ticks');
+ mode='ok';await loc('#reload-progress').click();await portfolio.waitFor();
+ await t.evaluate(()=>{
+  const original=window.EEStudyPlan.readChecklist;
+  window.EEStudyPlan.readChecklist=async file=>{
+   const parsed=await original(file);
+   await new Promise(resolve=>{window.finishFullImport=resolve});
+   window.EEStudyPlan.readChecklist=original;
+   return parsed;
+  };
+ });
+ await load(full);await t.waitForFunction(()=>typeof window.finishFullImport==='function');
+ if(await portfolio.isVisible())throw Error('pending import');
+ await t.evaluate(()=>{window.finishFullImport();delete window.finishFullImport});
+ await wait('No new lessons');await portfolio.waitFor();
+ for(const width of [320,1440]){
+  await t.setViewportSize({width,height:720});
+  if(!await t.locator('#member').evaluate(el=>el.scrollWidth<=el.clientWidth+1))throw Error('handoff overflow '+width);
+ }
+ const logout=t.waitForRequest(r=>new URL(r.url()).pathname==='/auth/v1/logout');
+ await portfolio.press('Enter');await logout;
+ await t.locator('#pf-draft').waitFor();
+ if(!await t.evaluate(()=>location.hash==='#/portfolio/EE101'&&!document.querySelector('#member').open&&
+   !document.querySelector('#member section').childElementCount&&document.querySelector('#pf-save').disabled&&
+   document.querySelector('#pf-report').value===''))throw Error('handoff retained private state');
+ const afterLogout=calls.length;
+ const draft={activity:'EE101-portfolio-v1',divider:null,project:null,meter:null,report:'Synthetic device-only note'};
+ await t.locator('#pf-draft').setInputFiles({name:'EE101-portfolio-v1.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(draft))});
+ await t.waitForFunction(()=>document.querySelector('#pf-report').value==='Synthetic device-only note');
+ if(calls.length!==afterLogout)throw Error('local draft sent a member request');
+ await t.evaluate(()=>location.hash='/dashboard');
+ await open.waitFor();
+ if(await t.locator('.study-plan progress').evaluate(el=>el.value)!==0)throw Error('member ticks entered guest checklist');
  if(!calls.includes('/auth/v1/logout'))throw Error('logout');
+ await t.reload();
+ progress=null;record=null;mode='ok';
+ await open.click();
+ await loc('#address').fill('second@example.invalid');
+ await loc('#send').click();await loc('#otp').fill('123456');await loc('form button').last().click();
+ await wait('No cloud copy');await loc('#progress').click();await wait('No progress saved');
+ if(await portfolio.isVisible()||await loc('#modules input:checked').count()||await t.locator('#pf-report').count())throw Error('second fixture retained previous state');
+ await loc('#files').click();await wait('No cloud copy');await loc('#exit').click();
+ await t.waitForFunction(()=>!document.querySelector('#member section').childElementCount);
  await t.reload();
  await open.click();mode='inactive';
  await loc('#address').fill('other@example.invalid');
