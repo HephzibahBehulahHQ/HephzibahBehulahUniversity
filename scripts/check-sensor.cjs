@@ -28,7 +28,8 @@ async function verifySensor(t){
   if(!worked.includes(part))throw Error('model '+part);
  }
  await form.locator('a').last().click();
- await t.locator('#app .pilot').waitFor();
+ await t.waitForURL(u=>u.hash==='#/lesson/EE101/EE101-M4-L2');
+ await t.locator('#app .lesson h1').waitFor();
  await t.goBack();
  if(await t.locator('#q3').inputValue()!=='0.02'||await field.inputValue()!==explanation)throw Error('restore');
  await t.locator('#q3').fill('0.0424');
@@ -56,6 +57,7 @@ async function verifySensor(t){
  if(await field.inputValue()!==explanation)throw Error('cancel reset');
  t.once('dialog',d=>d.accept());await form.locator('button[type=reset]').click();
  if(await field.inputValue()||!await model.isHidden()||await t.locator('#q0').inputValue()!==''||await t.locator('#report').isEnabled())throw Error('clear');
+ await field.fill(explanation);
  await t.reload();
  if(await field.inputValue()||!await model.isHidden())throw Error('fresh practice');
  return 'sensor 4/4, ungraded reasoning, two reports, assignment separation, reset and widths passed';
