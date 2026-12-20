@@ -1,5 +1,9 @@
 # University handoff
 
+## Active campus menu · codex/hbu-active-menu
+
+The header follows the route on each render. Use aria-current for the selected section. Run `node scripts/check-campus-menu.cjs` against CAMPUS_BASE_URL to check computed gold, history, nested routes and unselected views. Preview passed at 1440 and 390 pixels.
+
 ## Six self-study courses and two film pages · codex/hbu-course-release-90
 
 Entrance #84 deployed via Pages run 50644378587. Both / and /hbu played the background muted. Verified inactive brands on / and the five individual faculty destinations on /hbu at 1440 and 390. Keep both index documents in sync. The welcome page now has a captioned player alongside its transcript. Test scripts/check-campus-films.cjs and scripts/check-entrance.cjs against the built site.
