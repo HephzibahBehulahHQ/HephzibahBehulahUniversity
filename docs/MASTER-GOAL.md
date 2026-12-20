@@ -1,10 +1,10 @@
-# University master goal · paused
+# University master goal · active
 
 Deliver and operate the entire University, from first visit through verified learning, teaching operations and responsible publication across all five faculties. The first EE101 pilot is an intermediate milestone. Completing a PR, a demonstration, a video or a deployment never closes the master goal by itself.
 
 ## Current state
 
-Work pauses at the owner's request after the EE101 measurement release. Resume only on a new owner instruction. The seven-stage goal remains open.
+The owner resumed coordinated faculty work after the EE101 measurement release. Follow the [faculty register](FACULTY-TEAM.md) and [mandatory reference gate](ANIMATED-VIDEO-STYLE.md#mandatory-reference-gate). [PR 18](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/pull/18) records successful deployment and live checks. The seven-stage goal remains open.
 
 [EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/EE101) now pairs each module with a 128-second film, totalling 8 min 32 sec. The 12-hour study estimate over 1–2 weeks includes reading, practice and labs. The course has 16 lessons, four sets of notes, four three-question practice assessments with feedback, the AdigunSimulator workshop and a sensor challenge. Practice does not confer credit.
 

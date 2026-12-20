@@ -29,6 +29,10 @@ Use Hephzibah Behulah University consistently on the site and in YouTube metadat
 3. Preserve the catalogue IDs, existing owner work, accessible alternatives and multilingual Studio. Check existing tools, dependencies and caches before adding anything. Reuse the repository's package manager and lockfiles where present.
 4. Keep an accurate distinction between a design, a runnable pilot, an academically reviewed course and a published offering. Never claim credentials, accreditation, faculty appointments, live accounts, published videos or learner progress without evidence.
 
+## Faculty coordination
+
+Use one [faculty register](docs/FACULTY-TEAM.md) and one release coordinator. Assign exactly one faculty per active contributor. Claim a lesson ID before editing. Work from current main in an isolated branch and edit only your assigned files. Only the coordinator integrates shared code, merges approved work, deploys or publishes to YouTube. Keep each release tied to the same lesson ID on both destinations. Apply the mandatory reference gate to every unfinished and new video. Never duplicate, replace or reorder previously published films as part of this assignment.
+
 ## Owner rules for every University video · 20 December 2026
 
 - **Every video must be animated, educational and fun to watch.** Apply this across all five brands, every faculty, department, programme, course, module, lesson, demonstration, trailer and public video format. This includes short-form concepts, explainers and excerpts. A static slide deck, generic stock loop or footage with only a title animation does not satisfy this rule.
