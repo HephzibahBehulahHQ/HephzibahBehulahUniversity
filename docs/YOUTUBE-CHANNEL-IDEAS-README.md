@@ -18,7 +18,7 @@ No account access, channel analytics, upload capability or existing video invent
 
 The owner’s main channel carries **all planned University teaching-video series and public broadcasts** across the five faculties: short animated concepts, brief explanations, complete course lectures, native demonstrations, live tutorials/Q&A, public announcements and consented project/research presentations. It is the central teaching and communication channel, not merely an advertising mirror.
 
-Organise one main channel as faculty hubs → department playlists → ordered course playlists → module/lesson videos. A proposed lesson identity might be `Elektroniker / Electrical Foundations / EE101 / M2 / L1`, with a friendly public title and the formal IDs in metadata. Do not promise nested YouTube playlist functionality: faculty/department hierarchy is also maintained by the University’s own catalogue, linking separate actual playlists.
+Use one public YouTube playlist per faculty. Publish each video once, in its faculty playlist. Put department, course, module and lesson in the description and link back to its campus lesson. Do not create public playlists for lower levels. The campus owns that hierarchy. Follow [the publishing template](YOUTUBE-PUBLISHING.md).
 
 The daily ten-animation baseline is the discovery/microlearning stream, not the complete curriculum. Full lectures, tutorials and public messages also publish to YouTube as production capacity allows. The University website embeds or links the same teaching videos, with readable lesson text, accessible transcript, practice, real native lab launch, private submissions, tutor feedback and progress. A video view alone is not assessed mastery.
 
@@ -134,7 +134,7 @@ Staffing roles can overlap, but final review must not be a blind automated appro
 
 One recognisable HB brand, restrained gold/navy, faculty accent and short topic label. A thumbnail should make one useful promise; no fake lecturer, campus, client, certification or result. Use real native screens and genuine demonstrations. Cinematic wide shots introduce the topic but should not consume teaching time.
 
-Playlists: five faculty hubs; department collections; versioned course series in lesson order; practical-build series; research/project showcases; short concepts linked to corresponding brief explainers and optional deeper lessons. Display course identifiers in descriptions and metadata, not as noisy on-screen decoration. Proposed playlists are not claimed to exist.
+Keep the five faculty playlists in the order shown in the publishing template.
 
 Keep original English masters initially; German/Yorùbá/Pidgin subtitles or separate reviewed language editions follow actual reviewer capacity. Never label an unreviewed translation as approved course content. Preserve source rights and speaker consent for every edition.
 

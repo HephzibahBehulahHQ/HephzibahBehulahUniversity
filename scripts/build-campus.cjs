@@ -1,7 +1,8 @@
 // Only student-facing assets belong in the static site.
 function campusFiles(html, js) {
-  const assets = ['campus.css','pilot.css','curriculum-data.js','stories.js','ee101.js','cinema.js','assets/hb-official.jpg','assets/pilot-frames.jpg'];
+  const assets = ['campus.css','pilot.css','curriculum-data.js','stories.js','ee101.js','cinema.js','assets/hb-official.jpg','assets/pilot-frames.jpg','assets/EE101.png'];
   for (const key of ['divider','fees','leakage','neighbour','square','family']) {
+    assets.push('assets/'+key+'.png');
     for(const extension of ['mp4','jpg','vtt']) assets.push('films/'+key+'.'+extension);
   }
   const index = html.replace('../README.md','#/faculties').replace('>Plan</a>','>Faculties</a>')
