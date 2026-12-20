@@ -5,6 +5,14 @@
   const format = 'hbu.ee101.experiment/1';
   const url = (m,n) => '#/lesson/EE101/EE101-M'+m+'-L'+n;
   const number = x => Number(x.toPrecision(6)).toString();
+  const resultText = (m,value) => m===4 ? String(value) : number(value);
+  function meterBounds(reading){
+    // One 0.01 V display count is 1,000 units of 0.00001 V.
+    // In these units 0.5% contributes exactly 5 per count, plus 2,000 for two counts.
+    const counts=Math.round(reading*100);
+    const center=counts*1000,limit=counts*5+2000;
+    return {margin:limit/100000,lo:(center-limit)/100000,hi:(center+limit)/100000};
+  }
   const units = ['Current in mA','Total current in mA','Lower bound in V'];
   const content = {
     1:{
@@ -58,8 +66,8 @@
       fields:[['Meter reading (V)',3.32,0,24]],
       prediction:units[2],unit:'V',
       solve:([v])=>{
-        const margin=v*.005+.02,lo=v-margin,hi=v+margin;
-        return {value:lo,detail:'Limit ±'+number(margin)+' V · Upper bound '+number(hi)+' V · Reference 10/3 V '+(lo<=10/3 && hi>=10/3?'inside':'outside')+' the interval'};
+        const {margin,lo,hi}=meterBounds(v);
+        return {value:lo,detail:'Limit ±'+margin+' V · Upper bound '+hi+' V · Reference 10/3 V '+(lo<=10/3 && hi>=10/3?'inside':'outside')+' the interval'};
       },
       quiz:['At 2.00 V, what is the error limit under this specification?',['±0.03 V','±0.01 V','±0.02 V'],0,'0.5% of 2.00 V is 0.01 V. Two counts add 0.02 V, giving a total bound of ±0.03 V.'],
       report:'State the specification, calculate both intervals and compare them with 10/3 V. Explain why one consistent reading cannot establish accuracy.',
@@ -76,13 +84,13 @@
     const [source,a,b,p]=v;
     let art='';
     if(m===4){
-      const margin=source*.005+.02;
+      const {margin,lo,hi}=meterBounds(source);
       const x=180+Math.max(-144,Math.min(144,(10/3-source)*100/margin));
       art=`<path d="M25 92H335" stroke="currentColor"/><path d="M80 91H280" stroke="var(--cyan)" stroke-width="12"/>
       <path d="M${x} 60v54" stroke="var(--gold)" stroke-width="4"/>
       <text x="180" y="29">Meter ${source.toFixed(2)} V</text>
       <text x="180" y="53" fill="var(--gold)">Reference 10/3 V ${Math.abs(10/3-source)>1.44*margin?'(off scale)':''}</text>
-      <text x="80" y="139">${number(source-margin)} V</text><text x="280" y="139">${number(source+margin)} V</text>`;
+      <text x="80" y="139">${lo} V</text><text x="280" y="139">${hi} V</text>`;
     }else{
       const resistor=(x,r)=>`<path d="M${x} 22v31m0 54v31" stroke="currentColor"/><rect x="${x-12}" y="53" width="24" height="54" rx="4" fill="var(--cyan)"/><text x="${x+48}" y="84">${r} kΩ</text>`;
       art=`<path d="M46 63V22H${p?269:203}M46 97v41H${p?269:203}M26 63H66M34 97H58" stroke="currentColor" fill="none" stroke-width="2"/>
@@ -139,7 +147,7 @@
         const result=u.solve(values);
         const row=document.createElement('p');
         row.textContent='Trial '+(i+1)+' · '+values.map((v,j)=>j===3?(v?'Parallel':'Series'):u.fields[j][0]+' '+v).join(' · ')+
-          ' · Predicted '+prediction+' '+u.unit+' · Calculated '+number(result.value)+' '+u.unit+' · '+result.detail+' ';
+          ' · Predicted '+prediction+' '+u.unit+' · Calculated '+resultText(m,result.value)+' '+u.unit+' · '+result.detail+' ';
         const remove=document.createElement('button');
         remove.textContent='Remove';
         remove.setAttribute('aria-label','Remove trial '+(i+1));
@@ -200,7 +208,7 @@
       if(!valid(m,values)||!Number.isFinite(prediction)){out.textContent='Check your inputs.';return}
       if(m===4)byId('exp-diagram').innerHTML=diagram(m,values);
       const solved=u.solve(values);
-      out.textContent=u.prediction+' = '+number(solved.value)+' · '+solved.detail+' · Absolute prediction error '+number(Math.abs(prediction-solved.value))+' '+u.unit;
+      out.textContent=u.prediction+' = '+resultText(m,solved.value)+' · '+solved.detail+' · Absolute prediction error '+number(Math.abs(prediction-solved.value))+' '+u.unit;
       pending={values,prediction};
       byId('exp-add').disabled=false;
     };
