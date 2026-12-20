@@ -4,11 +4,11 @@ The design is inactive. Nothing here authorizes enrolment, submission, review as
 
 ## Repeat the synthetic journey
 
-Use a built University page, a disposable Playwright Chromium browser and the PGlite 0.3.14 constructor. From the repository root in an environment that already provides the test dependencies, pass those objects to the CommonJS helper.
+Use a built University page, a disposable Playwright Chromium browser and the PGlite 0.3.14 constructor. From the repository root in an environment that already provides the test dependencies, pass those objects to the helper from an ES module.
 
 ```js
-const check = require('./scripts/check-ee101-device-receipts.cjs')
-const { PGlite } = await import('@electric-sql/pglite')
+import check from './scripts/check-ee101-device-receipts.cjs'
+import { PGlite } from '@electric-sql/pglite'
 console.log(await check(browser, campusURL, PGlite))
 ```
 
