@@ -40,6 +40,31 @@ async function verifyParallel(page,base){
   assert.equal(data.labels.length,6);
   assert.match(data.labels[5],/R3 current \(mA\)/);
   assert.match(data.trials,/B uses R3 = 2 kΩ/);
+  // Direction practice is optional. The ordinary trials and draft already worked without it.
+  const prediction=i=>el('direction-'+i);
+  const predict=()=>el('direction-check').press('Enter');
+  const focus=async i=>assert(await prediction(i).evaluate(e=>e===document.activeElement));
+  await predict();
+  await check('direction-feedback','Choose a direction');
+  await focus(0);
+  for(let i=0;i<4;i++)await prediction(i).selectOption('same');
+  for(const [i,answer] of ['up','down','down','up'].entries()){
+    await predict();
+    await check('direction-feedback',i<2?'Step 1':'Step 2');
+    await focus(i);
+    await prediction(i).selectOption(answer);
+    assert.equal(await el('direction-feedback').innerText(),'');
+  }
+  await predict();
+  await check('direction-feedback','below the original 2.5 V');
+  await check('result','Both trials agree');
+  assert.deepEqual(JSON.parse((await download()).buffer.toString()),data);
+  await prediction(2).selectOption('up');
+  assert.equal(await el('direction-feedback').innerText(),'');
+  await predict();
+  await check('direction-feedback','Step 2');
+  await focus(2);
+  assert(await el('lab').evaluate(s=>s.scrollWidth<=s.clientWidth+1),'Prediction overflow');
   await el('method').selectOption('studio');
   const studioDraft=JSON.parse((await download()).buffer.toString());
   assert.equal(studioDraft.source,studioURL);
