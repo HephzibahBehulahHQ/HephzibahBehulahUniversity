@@ -29,6 +29,7 @@ Treat personal playlists as out of scope. Never publish private saved videos to 
 | Elektroniker | Electrical Foundations | EE101-M1-L1 | [Where did half the current go?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M1-L1) |
 | Elektroniker | Electrical Foundations | EE101-M2-L1 | [Why not 2.5 volts?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M2-L1) |
 | Elektroniker | Electrical Foundations | EE101-M3-L1 | [Series or parallel?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M3-L1) |
+| Elektroniker | Electrical Foundations | EE101-M4-L1 | [Is 3.32 V close enough?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M4-L1) |
 | Trading | Finance & Responsible Trading | TR102-M3-L1 | [The fee you forgot](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR102/TR102-M3-L1) |
 | AI | Machine Learning | AI103-M4-L1 | [The model saw the answer](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/AI103/AI103-M4-L1) |
 | Evangelist | Biblical Studies | EV101-M3-L1 | [Who acted as a neighbour?](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EV101/EV101-M3-L1) |
@@ -41,6 +42,7 @@ Treat personal playlists as out of scope. Never publish private saved videos to 
 
 - [EE101-M2-L1](https://www.youtube.com/watch?v=BcO4qiDTLN4)
 - [EE101-M3-L1](https://www.youtube.com/watch?v=rGiY4_yXwAE)
+- [EE101-M4-L1](https://www.youtube.com/watch?v=nk1jOtYW2y8)
 - [TR102-M3-L1](https://www.youtube.com/watch?v=FLeCxrv9_OQ)
 - [AI103-M4-L1](https://www.youtube.com/watch?v=XpkxsOne2Ao)
 - [EV101-M3-L1](https://www.youtube.com/watch?v=w-_U9UTQN1I)

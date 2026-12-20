@@ -316,7 +316,57 @@ function drawFrame(ctx, seconds, episode, logo) {
     label('Source current',58,677,14,muted,true);
     label(supply+' mA',450,677,15,paper,true,'right');
   }
-  const render = {paths,loop,divider:circuit, fees, leakage, neighbour, square, family};
+  function meter(){
+    const second=phase>=11&&phase<15;
+    const value=phase===15?4:second?3.2:3.32;
+    const margin=value*.005+.02;
+    const goldLine=phase===2?3.31+Math.min(2,Math.floor(elapsed/2))*.01:value;
+    const shown=goldLine.toFixed(2);
+    rect(77,253,352,165,'#edae53',26);rect(88,264,330,143,'#112439',21);
+    rect(108,281,290,83,'#bce3bf',14);
+    label(shown+' V',253,343,60,'#0e332e',true,'center');
+    dot(123,387,5+2*pulse,aqua);
+    center('DC    /    0.01 V per count',394,17,paper);
+    if(phase===2||phase===5)line([[253,353],[281,353]],'#be4430',4);
+    if(phase===15){
+      center('4.00 V × 0.005',476,26,gold);
+      center('+ 2 × 0.01 V',525,26,aqua);
+      center('How wide is each side?',617,22,paper);
+      return;
+    }
+    const scale=v=>58+(v-3.15)/.23*389;
+    const mid=scale(goldLine),ref=scale(10/3);
+    const interval=(phase>=7&&phase<=10)||phase>=13;
+    if(interval){
+      const lo=scale(value-margin),hi=scale(value+margin);
+      const left=phase===7||phase===13?mid+(lo-mid)*ease:lo;
+      const right=phase===7?mid:phase===8||phase===13?mid+(hi-mid)*ease:hi;
+      rect(left,491,right-left,36,'#48dcce55',3);
+      for(const x of [left,right])line([[x,485],[x,532]],aqua,3);
+    }
+    line([[58,510],[447,510]],muted,2);
+    for(let i=0;i<=23;i++){
+      const v=3.15+i/100,x=scale(v);
+      line([[x,510],[x,i%5===0?530:520]],paper,1);
+      if(i%5===0)label(v.toFixed(2),x,555,15,muted,true,'center');
+    }
+    if(phase<=1||phase===9||phase===10||phase===14){
+      line([[ref,455],[ref,532]],gold,3);
+      label('10/3 V',ref,449,17,gold,true,'center');
+    }
+    dot(mid,510,8+pulse*3,aqua);dot(mid,510,4,ink);
+    const lines=['Reading or reference?','10/3 V ≈ 3.33333 V','One step = 0.01 V','± (0.5% of reading + 2 counts)','3.32 × 0.005 = 0.0166 V','2 × 0.01 V = 0.02 V','0.0166 + 0.02 = 0.0366 V','3.32 − 0.0366 = 3.2834 V','3.32 + 0.0366 = 3.3566 V','Inside the interval','Repeatable ≠ unbiased','Which term changes?','0.016 + 0.02 = 0.036 V','3.164 V to 3.236 V','Outside the interval'];
+    center(lines[phase],609,23,phase===14?'#ffad94':paper);
+    center('Reading',659,17,aqua);
+    dot(201,653,5,aqua);
+    if(phase===4||phase===5||phase===6||phase===12){
+      const first=phase===5?0:312*.005*value/.04;
+      const last=phase===4?0:156;
+      rect(94,460,312,9,grey,3);
+      rect(94,460,first*ease,9,gold,3);rect(94+first*ease,460,last*ease,9,aqua,3);
+    }
+  }
+  const render = {meter,paths,loop,divider:circuit, fees, leakage, neighbour, square, family};
   render[episode.key]();
   paragraph(caption,42,714,419,21,28);
   // Burn in both marks on every frame, after all scene artwork.
@@ -346,7 +396,7 @@ async function renderShort(episode, logo) {
     error(e) { failure = e; }
   });
   encoder.configure({
-    codec:'avc1.420028', width, height, framerate:fps, bitrate:['paths','loop'].includes(episode.key)?1600000:540000,
+    codec:'avc1.420028', width, height, framerate:fps, bitrate:['meter','paths','loop'].includes(episode.key)?1600000:540000,
     hardwareAcceleration:'prefer-software',latencyMode:'realtime',avc:{format:'avc'}
   });
   for (let i=0; i<duration*fps; i++) {

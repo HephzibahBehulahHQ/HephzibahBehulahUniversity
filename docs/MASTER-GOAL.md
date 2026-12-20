@@ -1,8 +1,18 @@
-# University master goal · active
+# University master goal · paused
 
 Deliver and operate the entire University, from first visit through verified learning, teaching operations and responsible publication across all five faculties. The first EE101 pilot is an intermediate milestone. Completing a PR, a demonstration, a video or a deployment never closes the master goal by itself.
 
-## Release ledger
+## Current state
+
+Work pauses at the owner's request after the EE101 measurement release. Resume only on a new owner instruction. The seven-stage goal remains open.
+
+[EE101](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/course/EE101) now pairs each module with a 128-second film, totalling 8 min 32 sec. The 12-hour study estimate over 1–2 weeks includes reading, practice and labs. The course has 16 lessons, four sets of notes, four three-question practice assessments with feedback, the AdigunSimulator workshop and a sensor challenge. Practice does not confer credit.
+
+[Module 4](EE101-METER.md) is fourth in the signed-out Elektroniker playlist. See [the nine public videos and five playlists](YOUTUBE-PUBLISHING.md). Use one playlist per faculty and keep department, course and lesson navigation on campus. The [preceding deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50621261040) is the fallback. Check Pages runs and the measurement PR for deployment evidence.
+
+Keep student records within hephzibah_university in the existing HQ project. Private practice was tested with synthetic records. Owner sign-in with a personal code remains unverified. Keep enrolment closed pending end-to-end testing. Formal grading, faculty review, certificates and wider course approval remain open.
+
+## Earlier releases
 
 - [EE101-M3-L1](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M3-L1) adds the eighth campus film. The [public classroom](https://www.youtube.com/watch?v=rGiY4_yXwAE) carries the same lesson in position three under Elektroniker. Studio accepted the English timed captions. [Production record](EE101-PATHS.md).
 
@@ -33,4 +43,4 @@ Deliver and operate the entire University, from first visit through verified lea
 
 ## How to continue
 
-Read [AGENTS.md](../AGENTS.md) and [the handoff](AGENT-HANDOFF.md). Choose the earliest unmet gate. Record exact dependencies and make independent progress where possible. Work in a scoped branch. Test, merge, publish the allowlisted build to gh-pages, verify live results and record release evidence in the PR. Keep a last known good release for rollback. Update this ledger and the handoff on material changes. The master goal remains active until the full sequence is proven. Only the owner can change scope.
+Read [AGENTS.md](../AGENTS.md) and [the handoff](AGENT-HANDOFF.md). Choose the earliest unmet gate. Record exact dependencies and make independent progress where possible. Work in a scoped branch. Test, merge, publish the allowlisted build to gh-pages, verify live results and record release evidence in the PR. Keep a last known good release for rollback. Update this ledger and the handoff on material changes. Completion requires evidence for the full sequence. Only the owner can change scope.

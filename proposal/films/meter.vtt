@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Your calculation predicts 10/3 volts. The meter shows 3.32 V. Is the difference enough to reject this result?
+
+00:00:08.000 --> 00:00:16.000
+We will treat 10/3 V as exact in this virtual experiment. It is just over 3.33 V. Keep the fraction for the final comparison.
+
+00:00:16.000 --> 00:00:24.000
+One step on this display is 0.01 V. That is its resolution. A small display step alone cannot tell you the largest possible error.
+
+00:00:24.000 --> 00:00:32.000
+Our fictional meter gives a limit of plus or minus 0.5 percent of the displayed reading plus two counts. We need both terms.
+
+00:00:32.000 --> 00:00:40.000
+Convert 0.5 percent to 0.005. Multiply by the displayed 3.32 V, not by the reference. The first contribution is 0.0166 V.
+
+00:00:40.000 --> 00:00:48.000
+Each count is one step in the last displayed digit. Two counts on this meter add 0.02 V to the error limit.
+
+00:00:48.000 --> 00:00:56.000
+Add 0.0166 V and 0.02 V. The error magnitude is 0.0366 V. We use that distance on both sides of 3.32 V.
+
+00:00:56.000 --> 00:01:04.000
+Start at 3.32 V. Move left by 0.0366 V. The lower end is 3.2834 V. Keep all four decimal places for the comparison.
+
+00:01:04.000 --> 00:01:12.000
+From the displayed value, move right by the same amount. The upper end is 3.3566 V.
+
+00:01:12.000 --> 00:01:20.000
+The exact reference falls inside the interval. This reading agrees with the model under the stated assumptions.
+
+00:01:20.000 --> 00:01:28.000
+Agreement is not a guarantee of accuracy. A meter could repeat the same reading and still have a systematic bias.
+
+00:01:28.000 --> 00:01:36.000
+Now the display reads 3.20 V. The resolution stays the same. Which part of the limit do we need to calculate again?
+
+00:01:36.000 --> 00:01:44.000
+The percentage term now gives 0.016 V. Add the same 0.02 V for two counts. The new distance is 0.036 V.
+
+00:01:44.000 --> 00:01:52.000
+Subtract and add 0.036 V. The interval runs from 3.164 V to 3.236 V. Is 10/3 V inside it?
+
+00:01:52.000 --> 00:02:00.000
+The reference exceeds 3.236 V. The second reading disagrees with our model. Check the assumptions before blaming the meter.
+
+00:02:00.000 --> 00:02:08.000
+Try a 4.00 V reading using the same display step and specification. Find both contributions, then check your answer in the lesson.
