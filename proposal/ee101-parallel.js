@@ -14,6 +14,21 @@ window.EE101Parallel = (() => {
     return `<section class="read" id="parallel-lab" aria-labelledby="parallel-heading">
       <h2 id="parallel-heading">Optional lab · Can less current give more output voltage?</h2>
       <p>In this ideal DC simulation a 5 V source feeds R1 (1 kΩ). From its far end, the junction, R2 (1 kΩ) and R3 both return to 0 V. Only R2 and R3 are in parallel. Use the screen or the written method. No physical wiring is needed.</p>
+      <section class="ee-panel" aria-labelledby="parallel-direction-title">
+        <h3 id="parallel-direction-title">Before calculating · Which way will the readings move?</h3>
+        <p>Optional, ungraded practice. These choices stay outside your lab draft. Start with R3 disconnected. Two equal 1 kΩ resistors split 5 V equally, so the junction is at 2.5 V and the source supplies 2.5 mA.</p>
+        <p>First add R3 (1 kΩ) across R2. Then keep the branch connected and increase R3 to 2 kΩ. Compare each step with the circuit immediately before it. Keep the 5 V source, R1 and R2 fixed.</p>
+        ${['1 · Add R3','2 · Increase R3'].map((step,i)=>`<div class="ee-inputs">
+          ${['source current','junction voltage'].map((quantity,j)=>`<label>${step} · ${quantity}
+            <select id="parallel-direction-${2*i+j}">
+              <option value="">Choose a change</option><option value="up">Rises</option>
+              <option value="down">Falls</option><option value="same">Stays the same</option>
+            </select></label>`).join('')}
+        </div>`).join('')}
+        <button type="button" class="ee-primary" id="parallel-direction-check">Check my predictions</button>
+        <p id="parallel-direction-feedback" role="status"></p>
+      </section>
+      <h3>Record the two trials</h3>
       <p>Trial A uses R3 = 1 kΩ. In B change only R3 to 2 kΩ. Predict how the total current and junction voltage will change.</p>
       <label for="parallel-note">Prediction and explanation · Keep your first idea and add what you learned. Check that the branch currents add up.</label>
       <textarea id="parallel-note" rows="3" maxlength="900" style="width:100%;box-sizing:border-box"></textarea>
@@ -78,6 +93,30 @@ window.EE101Parallel = (() => {
   }
   function mount(){
     const el=id=>document.getElementById('parallel-'+id);
+    const predictions=[0,1,2,3].map(i=>el('direction-'+i));
+    const feedback=el('direction-feedback');
+    for(const choice of predictions)choice.onchange=()=>{feedback.textContent=''};
+    el('direction-check').onclick=()=>{
+      const missing=predictions.find(choice=>!choice.value);
+      if(missing){
+        feedback.textContent='Choose a direction for both quantities at each step.';
+        missing.focus();
+        return;
+      }
+      const wrong=['up','down','down','up'].findIndex((answer,i)=>predictions[i].value!==answer);
+      if(wrong!==-1){
+        const hints=[
+          'Adding a parallel path reduces the resistance below the junction. What happens to 5 V divided by a smaller total resistance?',
+          'More source current means a larger drop across R1. How much of the fixed 5 V remains for the junction?',
+          'Increasing R3 raises the resistance of the lower pair. Compare the total resistance with step 1 before dividing 5 V by it.',
+          'Less current flows through R1 than in step 1. Subtract its smaller voltage drop from 5 V.'
+        ];
+        feedback.textContent=(wrong<2?'Step 1':'Step 2')+' · '+hints[wrong]+' Try again.';
+        predictions[wrong].focus();
+        return;
+      }
+      feedback.textContent='Both changes agree. Adding R3 lowers the bottom resistance from 1 to 0.5 kΩ. Source current rises and the junction voltage falls. Increasing R3 raises the bottom resistance to 2/3 kΩ. Current falls and the junction voltage rises, but it stays below the original 2.5 V. Explain why the drop across R1 changes in each step.';
+    };
     const entries=fields.map((_,i)=>el(i));
     const note=el('note'),method=el('method'),status=el('status'),result=el('result');
     const capture=()=>({
