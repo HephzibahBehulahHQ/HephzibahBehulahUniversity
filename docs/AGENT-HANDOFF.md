@@ -1,5 +1,11 @@
 # University handoff
 
+## EE101 meter and TR102 till · codex/hbu-meter-till
+
+[Pages 50654735309](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50654735309) deployed #141. Live TR102-M2 passed at 320 and 1440 pixels including both downloads.
+
+#142 corrects proposal/foundations.js and #143 extends proposal/trading.js. The campus entry document requests both updated scripts. Node ran the meter checker against the submitted source in memory for all 2,401 readings, records and invalid inputs. Edge at 320 and 1440 verified the candidate EE101-M4-L3 calculation at 10.11 V (bounds 10.03945 and 10.18055 V), rejected a third decimal and passed the TR102-M3 browser suite with downloads. On Pages repeat the meter case and scripts/check-trading.cjs with CAMPUS_BASE_URL set to the site root. Keep the existing mapped films. Academic review and a dedicated film for the new exercise remain open.
+
 ## Classroom migration and Trading lab · codex/hbu-joint-risk-release
 
 [Pages 50654255138](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50654255138) deployed #140. All ten HQ lessons started playing signed out. The live classroom check passed for ten destinations, media durations, caption references and five playlists. Navigation passed at 390 and 1440 pixels. #137 merged the instructor evidence guide and its checker.
