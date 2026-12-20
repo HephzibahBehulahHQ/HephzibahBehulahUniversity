@@ -1,0 +1,7 @@
+# EE101-M3-L1 · Series and parallel networks
+
+For introductory circuit learners. Compare a 1 kΩ and 2 kΩ pair in series and parallel at a fixed ideal 6 V. The [campus lesson](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M3-L1) includes the complete text, teaching notes, animated film and practice. [Reading](https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel). The source is in proposal/stories.js and proposal/renderer.js. [English captions](../proposal/films/paths.vtt).
+
+- Independent technical arithmetic check confirmed 2 mA in series, 9 mA in parallel, 6 mA when the 2 kΩ path opens. The exercise asks for the total current in two parallel 2 kΩ paths at 6 V, or 6 mA.
+- Original silent animation, no third-party footage or audio. Corrected label placement at the first parallel branch before publication. Official owner logo and separate watermark burned into all frames. Inspected 16 decoded scenes and decoded 3840 frames at 1080 × 1920, 30 fps over 128 seconds. Logo and watermark region similarities remained above 0.994 and 0.997 respectively. A watermark colour deviation of 6.36 crossed the conservative diagnostic limit of 6. Inspected the worst frame at 3600 and confirmed the full text was readable.
+- [YouTube](https://www.youtube.com/watch?v=rGiY4_yXwAE) was verified signed out. Third film in the Elektroniker faculty playlist. General educational audience. Formal accessibility, academic and rights sign-off remain open.

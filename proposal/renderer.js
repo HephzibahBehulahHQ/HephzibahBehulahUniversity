@@ -270,7 +270,53 @@ function drawFrame(ctx, seconds, episode, logo) {
     center(message,608,24,phase===8?'#ffb299':paper);
     center(quiz?'Pause and predict':phase===8?'Wrong current for this source':'Ideal source · single resistor',637,16,muted);
   }
-  const render = {loop,divider:circuit, fees, leakage, neighbour, square, family};
+  function paths(){
+    const parallel=phase>=6,open=phase===14;
+    const top=292,bottom=565;
+    const wire=(points,color=aqua)=>line(points,color,3);
+    const move=(points,count,rate)=>{
+      for(let k=0;k<count;k++)pathMarker(points,(seconds*rate+k/count)%1,gold);
+    };
+    const zig=(x,y)=>[[x,y],...Array.from({length:6},(_,k)=>[x+(k%2?12:-12),y+7+k*10]),[x,y+64]];
+    const feed=[[91,385],[91,top],[229,top]],back=[[229,bottom],[91,bottom],[91,471]];
+    wire(feed);wire(back);
+    dot(91,428,43,ink);ctx.strokeStyle=paper;ctx.lineWidth=3;ctx.stroke();
+    for(const [s,y] of [['+',411],['6 V',436],['−',460]])label(s,91,y,20,paper,true,'center');
+    wire([[137,285],[147,292],[137,299]],gold);
+    const supply=parallel?(open?6:9):2;
+    move(feed,3,supply/30);move(back,3,supply/30);
+    if(!parallel){
+      const path=[[229,top],[285,top],...zig(285,334),...zig(285,453),[285,bottom],[229,bottom]];
+      wire(path);move(path,5,.11);
+      label('1 kΩ',317,374,21,paper,true);
+      label('2 kΩ',317,493,21,paper,true);
+      if(phase===5){label('2 V',224,374,21,gold,true,'right');label('4 V',224,493,21,gold,true,'right')}
+      if(phase===2||phase===4){label('2 mA',212,433,21,gold,true,'right');wire([[279,419],[285,429],[291,419]],gold)}
+    }else{
+      const first=[[229,top],...zig(229,397),[229,bottom]];
+      const second=[[229,top],[384,top],[384,342]];
+      const tail=[[384,373],...zig(384,397),[384,bottom],[229,bottom]];
+      wire(first);wire(second);wire(tail,open?grey:aqua);
+      wire([[384,342],[open?409:384,373]],open?gold:aqua);
+      for(const y of [342,373])dot(384,y,4,paper);
+      for(const y of [top,bottom])dot(229,y,6,paper);
+      move(first,4,.27);
+      if(!open)move([...second,...tail],7,.077);
+      label('1 kΩ',206,434,19,paper,true,'right');
+      label('2 kΩ',425,434,17,open?muted:paper,true,'center');
+      if(phase>=8){
+        label('6 mA',211,511,21,gold,true,'right');
+        label(phase===8?'? mA':open?'0 mA':'3 mA',364,511,21,gold,true,'right');
+      }
+      if(phase===7)center('6 V across each path',539,18,gold);
+    }
+    const tag=['A: 2 mA     B: 9 mA','Box A · series','One loop · one current','1 kΩ + 2 kΩ = 3 kΩ','6 V / 3 kΩ = 2 mA','2 V + 4 V = 6 V','Box B · parallel','Same voltage','6 V / 1 kΩ = 6 mA','6 V / 2 kΩ = 3 mA','6 mA + 3 mA = 9 mA','6 V / 9 mA ≈ 667 Ω','9 mA / 2 mA = 4.5','Open the right path?','Only 6 mA remains','Two paths · 9 mA'][phase];
+    center(tag,629,23,gold);
+    rect(58,649,392,9,grey);rect(58,649,392*supply/9,9,aqua);
+    label('Source current',58,677,14,muted,true);
+    label(supply+' mA',450,677,15,paper,true,'right');
+  }
+  const render = {paths,loop,divider:circuit, fees, leakage, neighbour, square, family};
   render[episode.key]();
   paragraph(caption,42,714,419,21,28);
   // Burn in both marks on every frame, after all scene artwork.
@@ -300,7 +346,7 @@ async function renderShort(episode, logo) {
     error(e) { failure = e; }
   });
   encoder.configure({
-    codec:'avc1.420028', width, height, framerate:fps, bitrate:episode.key==='loop'?1600000:540000,
+    codec:'avc1.420028', width, height, framerate:fps, bitrate:['paths','loop'].includes(episode.key)?1600000:540000,
     hardwareAcceleration:'prefer-software',latencyMode:'realtime',avc:{format:'avc'}
   });
   for (let i=0; i<duration*fps; i++) {
