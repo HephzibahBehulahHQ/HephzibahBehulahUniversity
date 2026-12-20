@@ -35,7 +35,7 @@
       ]
     }
   ];
-  const answers=units.map(()=>({picks:[null,null,null],checked:false}));
+  const answers=units.map(()=>({picks:[null,null,null],checked:false,attempts:[],corrections:[]}));
   const route=m=>'#/assessment/EE101/'+m.id;
   function notes(m,i){
     return '<details class="ee-panel course-notes"><summary>Study notes · '+m.title+'</summary><ol>'+
@@ -59,9 +59,9 @@
     return `<a class="ee-link" href="#/course/EE101">← Electrical Foundations</a>
       <div class="eyebrow">${m.id} · MODULE ASSESSMENT</div>
       <h1>${m.title}</h1>
-      <p>Answer all three questions for worked feedback. This practice score stays in this tab until you close or refresh it. It carries no academic credit.</p>
+      <p>Answer all three questions for worked feedback. Checked attempts and optional notes stay in this tab until you close or refresh it. Download feedback includes them. It carries no academic credit.</p>
       ${notes(m,i)}
-      <form id="module-check">${unit.questions.map(([prompt,options],j)=>`
+      <form id="module-check" autocomplete="off">${unit.questions.map(([prompt,options],j)=>`
         <fieldset class="ee-panel quiz"><legend>${j+1}. ${prompt}</legend>
         ${options.map((option,k)=>`<label><input type="radio" name="q${j}" value="${k}" ${state.picks[j]===k?'checked':''} required> ${option}</label>`).join('')}
         <p data-result="${j}"></p></fieldset>`).join('')}
@@ -74,6 +74,16 @@
         </section>`:''}
         <div class="ee-actions"><button class="ee-primary">Check answers</button><button type="button" id="report-module" disabled>Download feedback</button></div>
         <p id="module-score" role="status" tabindex="-1"></p>
+        <section id="quiz-review" class="ee-panel pilot" hidden>
+          <h2>Explain your corrections · Optional, ungraded</h2>
+          <p>Look back at the first time you corrected each question. What led you to the earlier answer? Use a calculation, unit or circuit principle to explain your change. Leave personal details out.</p>
+          ${unit.questions.map(([prompt],j)=>`
+            <div id="correction-row-${j}" hidden>
+              <label for="correction-${j}">${j+1}. ${prompt}</label>
+              <p id="correction-pair-${j}"></p>
+              <textarea rows="3" maxlength="800" id="correction-${j}" aria-describedby="correction-pair-${j}"></textarea>
+            </div>`).join('')}
+        </section>
       </form>
       <div class="ee-actions"><a class="ee-link" href="#/lesson/EE101/${m.id}-L3">Revisit lab</a>
       <a class="cta" href="${onward}">${i===3?'Sensor circuit challenge':'Start module '+(i+2)} →</a></div>`;
@@ -87,6 +97,15 @@
       field.value=state.reflection??'';
       field.oninput=()=>{state.reflection=field.value};
     }
+    const review=form.querySelector('#quiz-review');
+    const corrections=questions.map(([,options,correct],j)=>{
+      const row=form.querySelector('#correction-row-'+j);
+      const pair=form.querySelector('#correction-pair-'+j);
+      const field=form.querySelector('#correction-'+j);
+      field.value=state.corrections[j]??'';
+      field.oninput=()=>{state.corrections[j]=field.value};
+      return {row,pair,field,correct,options};
+    });
     function show(){
       let total=0;
       questions.forEach(([,options,correct,reason],j)=>{
@@ -96,6 +115,18 @@
           (right?'Correct. ':'Review this answer. ')+options[correct]+'. '+reason:'';
       });
       score.textContent=state.checked?total+' of 3 correct. '+(total===3?'Continue when ready.':'Read the explanations and try again.'):'';
+      let corrected=false;
+      corrections.forEach(({row,pair,correct,options},j)=>{
+        const first=state.attempts.findIndex(picks=>picks[j]!==correct);
+        const retry=first<0?-1:state.attempts.findIndex((picks,k)=>k>first&&picks[j]===correct);
+        row.hidden=!state.checked||retry<0;
+        if(row.hidden)return;
+        corrected=true;
+        pair.textContent='Attempt '+(first+1)+' · '+options[state.attempts[first][j]]+
+          ' → Attempt '+(retry+1)+' · '+options[correct];
+      });
+      review.hidden=!corrected;
+      if(corrected)score.textContent+=' You can explain your corrections below.';
       report.disabled=!state.checked;
     }
     form.onchange=e=>{
@@ -106,13 +137,19 @@
     form.onsubmit=e=>{
       e.preventDefault();
       state.picks=questions.map((_,j)=>Number(form.elements.namedItem('q'+j).value));
+      state.attempts.push(state.picks.slice());
       state.checked=true;show();score.focus();
     };
     report.onclick=()=>save('EE101-M'+(i+1)+'-feedback',['EE101 · Module '+(i+1)+' · Independent practice',score.textContent,
       ...questions.map(([q,options,correct,why],j)=>[q,'Your answer · '+options[state.picks[j]],'Correct answer · '+options[correct],why].join('\n')),
       ...(reflection?['Simulation limits · Optional, ungraded',reflection.prompt,
         'Your explanation · '+(state.reflection?.trim()||'No response provided.'),
-        'Model response · '+reflection.model]:[])]);
+        'Model response · '+reflection.model]:[]),
+      'Checked attempts · Questions 1, 2 and 3',
+      ...state.attempts.map((picks,k)=>'Attempt '+(k+1)+' · '+picks.map((p,j)=>questions[j][1][p]).join(' | ')),
+      ...corrections.flatMap(({row,pair,field},j)=>row.hidden?[]:[
+        'Question '+(j+1)+' correction · Optional, ungraded',pair.textContent,
+        'My reasoning · '+(field.value.trim()||'No response provided.')])]);
     show();
   }
   function workshop(){
