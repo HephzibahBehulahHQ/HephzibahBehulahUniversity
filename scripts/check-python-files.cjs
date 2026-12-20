@@ -46,6 +46,7 @@ async function verifyPythonFiles(t){
     await t.click('#py-files-lab [type=reset]');
     check(!await result()&&await t.inputValue('#py-files-lab [name=files0]')==='1','reset');
     await go('Take the files assessment',4);
+    check((await t.innerText('article')).includes('Apply the rule to a new case'),'transfer prompt');
     const pick=(i,k)=>t.locator('#py-files-test input[name=filesq'+i+']').nth(k).check();
     const grade=()=>t.click('#py-files-test button');
     const score=()=>t.innerText('#py-files-feedback');
@@ -54,8 +55,8 @@ async function verifyPythonFiles(t){
     await t.fill('#py-files-test textarea','Classroom trace using the supplied badge example.');await grade();
     check((await score()).includes('4/5')&&(await score()).includes("Review. Answer — The blank line"),'feedback');
     await pick(0,0);check(!await score(),'stale score');await grade();
-    check((await score()).includes('5/5'),'retry');await fit();
-    await save('#py-files-feedback button','answers',['5/5','Classroom trace','docs.python.org']);
+    check((await score()).includes('5/5')&&(await score()).includes('second must flag line 1'),'retry and transfer feedback');await fit();
+    await save('#py-files-feedback button','answers',['5/5','Classroom trace','docs.python.org','second must flag line 1']);
     await go('Revisit row checks',1);
   }
   return 'AI101-M4 · four lessons at 320 and 1440, keyboard, files trials, retries, source and records passed';
