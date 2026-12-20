@@ -1,5 +1,11 @@
 # University handoff
 
+## HBU channel and AI103 · codex/hbu-channel-ai-evaluation
+
+Official [YouTube classroom](https://www.youtube.com/@HephzibahBehulahUniversity) verified signed out with the motto, gold HB mark, five faculty playlists and campus link. Banner and avatar in docs/brand. Keep channel ID UC3J6RK3_enS5KpaUbfPXrUA stable. Check current permissions in Studio privately. Campus, cinema, EE101 and teaching docs use the new handle. The AI playlist opens XpkxsOne2Ao. Review clickable return links in Studio where account features allow.
+
+AI103 module 4 now has a prediction exercise and assessment in proposal/ai-evaluation.js, mounted through campus.html and campus.js with pilot.css. Build includes the new script. Run scripts/check-ai-evaluation.cjs with CAMPUS_BASE_URL at the campus root. Pre-release Playwright at 320 and 1440 passed. Independent review confirmed 4/6 vs 3/6 and a tie at 13. See PR for live results. The fixed rule is a classroom exercise. Further modules and formal review remain open.
+
 ## Trading · codex/trading-fees-liquidity
 
 TR102 module 3 links the existing film to the bakery exercise in proposal/trading.js. Run scripts/check-trading.cjs with CAMPUS_BASE_URL pointing at the campus root. Playwright passed at 320 and 1440 before release. Check the PR for production evidence. Both split plans work on time and neither works if the receipt comes late. Preserve integer cents and the whole-euro input rule. No marks sent to accounts. Other TR102 modules still need teaching material and academic review. Keep five public faculty playlists. The two duplicate private EE101 and Electrical Foundations playlists were removed after confirming the shared divider film in Elektroniker.

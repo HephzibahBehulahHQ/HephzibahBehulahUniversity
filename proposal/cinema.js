@@ -96,7 +96,7 @@ function gallery(full=false) {
     <p>Measurement · Is 3.32 V close enough?</p>
     <div class="ee-actions">${[0,48,88].map((time,i)=>`<button data-play="meter" data-start="${time}">${clockLabel(time)} · ${['Reference','Combine terms','Second reading'][i]}</button>`).join('')}</div>
     <p>Open any lesson above for the timed transcript and practice activity.</p>
-    <a class="ee-link" href="https://www.youtube.com/@hephzibahbehulah">Hephzibah Behulah on YouTube ↗</a></section>`:''}
+    <a class="ee-link" href="https://www.youtube.com/@HephzibahBehulahUniversity">Hephzibah Behulah University on YouTube ↗</a></section>`:''}
   </section>`;
 }
 const screenDialog=document.createElement('dialog');

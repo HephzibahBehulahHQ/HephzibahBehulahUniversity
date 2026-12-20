@@ -32,7 +32,7 @@ Keep student records within hephzibah_university in the existing HQ project. Pri
 - The [EE101 sensor challenge](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/practice/EE101) adds four practice questions, worked feedback, review links and a downloadable report. Keep independent practice distinct from marked submissions.
 
 - [Public entrance](https://hephzibahbehulahuniversity.hephzibahbehulah.com/) and [animated lessons](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/films). [Pilot release](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50608730284) passed live checks for six players, transcripts, timed captions, EE101 practice and record restoration.
-- [Main channel](https://www.youtube.com/@hephzibahbehulah) carries the University link. The [EE101 lesson](https://www.youtube.com/watch?v=BcO4qiDTLN4) is public in Elektroniker. All six campus films are published in five faculty playlists. See [the playlist rules](YOUTUBE-PUBLISHING.md).
+- [Main channel](https://www.youtube.com/@HephzibahBehulahUniversity) carries the University link. The [EE101 lesson](https://www.youtube.com/watch?v=BcO4qiDTLN4) is public in Elektroniker. Ten campus films are published in five faculty playlists. See [the playlist rules](YOUTUBE-PUBLISHING.md).
 - The owner made the repository public. Build the student-facing files separately. Keep personal records, operational secrets, licensed private materials and review notes with personal details out of Git.
 
 ## Completion gates

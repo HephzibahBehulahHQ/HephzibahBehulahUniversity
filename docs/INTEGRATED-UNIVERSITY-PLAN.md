@@ -82,7 +82,7 @@ Build subject collections by faculty/course; named editions, citation formats, l
 
 The owner's supplied channels are:
 
-- YouTube: https://www.youtube.com/@hephzibahbehulah
+- YouTube: https://www.youtube.com/@HephzibahBehulahUniversity
 - LinkedIn: https://www.linkedin.com/in/isaacoluwoleadigun/
 - Corporate website: https://hephzibahbehulah.com/
 
