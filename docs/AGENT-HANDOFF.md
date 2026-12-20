@@ -1,5 +1,7 @@
 # University handoff
 
+The [private practice service](UNIVERSITY-DATABASE.md) is deployed in HQ. Active membership and confirmed email are required. Student login, live account separation and end-to-end saving still require verification. No public registration or enrolment has opened.
+
 Public wording follows the student-facing language rule in AGENTS.md. Keep release status in the handoff and PRs. Verify the study space, the saving instructions and the lesson gallery after changes.
 
 Start with the active [master goal](MASTER-GOAL.md). The campus is live through gh-pages. The entrance has five folders. Follow a faculty, department and course to see its ordered modules and lessons. The Videos link retains all six films and the 18 scene shortcuts. The channel links back to campus. See [the publishing template](YOUTUBE-PUBLISHING.md).

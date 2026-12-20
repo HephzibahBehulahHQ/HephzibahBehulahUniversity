@@ -8,7 +8,7 @@ The two remote changes were recorded as `hephzibah_university_private_learning_r
 
 - Membership refers to a project identity. Only an active University membership tied to a non-anonymous identity satisfies the student read policy. A deleted identity loses the association. Retention and deletion of disconnected records need an approved process before collecting real data.
 - Enrolment is an independent per-course decision. The database does not grant enrolment based on successful login.
-- Practice records hold optional EE101 module files up to 64 KiB in expanded JSON. The future server must validate the exact file format, ownership, revision and canonical course before acknowledging a save.
+- Practice records hold optional EE101 module files up to 64 KiB in expanded JSON. The practice endpoint checks the file format and course, and the database enforces membership and revision checks.
 - Submissions carry separate attempt numbers and receipt IDs. The service role receives select and insert privileges for this table. It must check active enrolment and validate the submission before inserting. No marker, grading, certificate or approval workflow has been enabled.
 
 No anonymous table grants or direct learner writes. A privileged backend can bypass RLS. Keep privileged operations server-side, verify the current user and active membership on every request, and never trust a member ID supplied by the browser. The schema shares a Supabase project with other products. Its namespace alone does not provide isolation.
@@ -18,3 +18,11 @@ No anonymous table grants or direct learner writes. A privileged backend can byp
 [Transactional test](../database/check-university.sql) uses synthetic identities with deferred constraints, local authenticated role and rollback. Run the entire file in one transaction on a disposable test database. It exercises two active memberships, a suspended one, an unrelated identity and an anonymous identity across four tables. No real Auth accounts are created. The live checks passed 20 visibility cases and eight permission checks. Security and performance advisor output was filtered for this schema. Repeat after policy changes.
 
 Follow [the account contract](ACCOUNT-AND-LEARNING-RECORDS.md) for user-facing work. Registration, a fresh login challenge, actual mail delivery, recovery, account separation, durable write/reopen, deletion, backup restore and review with real test accounts are outstanding. Website practice downloads continue to work independently.
+
+## Private practice service
+
+Migration `hephzibah_university_versioned_practice` matches [practice-file.sql](../database/practice-file.sql). The [Edge Function](../supabase/functions/hephzibah-university-practice/index.js) authenticates each bearer with Auth /user before using the internal service key. Deploy with gateway verify_jwt disabled for the browser preflight and this explicit Auth check. The RPC is service-only and uses invoker rights. No browser member IDs are accepted as identity. No submissions, enrolment or member activation occur here.
+
+POST JSON to /functions/v1/hephzibah-university-practice from the public campus origin. Send action read and module EE101-M1 through EE101-M4. An empty record starts at revision zero. For action save include document and the previously read revision. On 409 preserve the tab copy and require review. After a timeout reread before retry. The response includes only canonical lab inputs, revision and savedAt. Keep the existing download path available.
+
+Run node scripts/check-practice.mjs and run database/check-practice.sql as a transaction in isolation. Deployment preflight returned 204 and unsigned read returned 401. Rollback checks passed on deployed SQL and advisors reported no findings for this schema. A signed-in end-to-end session is still outstanding.
