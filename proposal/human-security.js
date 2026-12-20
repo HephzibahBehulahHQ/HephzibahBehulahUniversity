@@ -3,7 +3,7 @@ window.HumanSecurityStudy = (() => {
   const start = '<section class="read"><h2>Human security</h2><p>A replacement market opens on time. Can the traders who need it still earn a living?</p>'+link(1,'Start module 1')+link(4,'Check your access brief')+'</section>';
   const source = 'https://mandates.un.org/mandate/A/RES/66/290?subject=Human+Security';
   const reference = '<p>Source · <a class="ee-link" href="'+source+'" target="_blank" rel="noopener noreferrer">UN General Assembly resolution 66/290 on human security (2012), paragraph 3, opens in a new tab</a>. The market and access figures are fictional. The categories below organise classroom analysis.</p>';
-  const notice = '<section class="ai-day"><h2>Fictional 2030 relocation · Sun Yard</h2><p>A council relocates its market for six weeks during repairs. All 80 registered traders are offered a stall. In a planning survey, 54 of 60 traders with carts and 8 of 20 traders using the shared van say they can reach the new site before opening. All registered traders answer. Unregistered workers are absent from this survey.</p></section>';
+  const notice = '<section class="ai-day"><h2>Fictional 2030 relocation · Sun Yard</h2><p>A council relocates its market for six weeks during repairs. All 80 registered traders are offered a stall. Each registered trader selects exactly one primary travel mode and answers yes or no to the question “Can you reach the new site before opening?” Of 60 cart users, 54 say yes. Of 20 shared van users, eight say yes. A no means the trader expects a travel barrier. Unregistered workers are absent from this survey.</p></section>';
   const reading = `<h1>Ask whose livelihood is at risk</h1><div class="read">
     <p>A council can deliver every promised stall and still leave a group of workers unable to trade. Human security directs attention to people’s survival, livelihoods and dignity. Start with what people can actually do in a particular setting.</p>
     <h2>Trace a possible chain of harm</h2>
@@ -37,6 +37,11 @@ window.HumanSecurityStudy = (() => {
     answers.map((a,k)=>'<label><input type="radio" name="hsec-'+name+'" value="'+k+'" required> '+a+'</label>').join('')+'</fieldset>';
   const privacy = '<p>Independent practice carries no credit. Entries clear when you leave. Download your text record first and reopen it in a text editor. It stays on your device. Leave personal details out.</p>';
 
+  const task = 'On the first day, 51 of the original 60 cart users and 14 of the original 20 van users arrive before opening. Calculate both rates, the combined rate and the group gap. Compare the gap with the survey and propose a way to test whether a new van service helped.';
+  const extension = '<section class="ai-day" id="hsec-extension"><h2>Compare expectations with arrivals</h2>'+
+    '<p>'+task+'</p><p>Keep your response in your own notes. The answers file includes this task and your brief.</p>'+
+    '<details><summary>Check your independent work</summary><p>Cart users reach 51 ÷ 60 = 85% and van users reach 14 ÷ 20 = 70%. Overall, 65 ÷ 80 = 81.25%. The observed gap is 15 percentage points. The 50-point survey gap measured expectations. To estimate a service effect, compare actual arrivals before and after the change with a comparable route whose service stayed the same. Check whether timetable or market changes affected the routes differently.</p></details></section>';
+
   function layout(i) {
     if (i===1) return reading;
     if (i===2) return worked;
@@ -47,7 +52,7 @@ window.HumanSecurityStudy = (() => {
     if (i===4) return '<h1>Human security · Evidence check</h1><div class="read">'+notice+reference+privacy+
       '<form class="ai-form" id="hsec-quiz">'+quiz.map(([q,a],j)=>choices('q'+j,(j+1)+'. '+q,a)).join('')+
       '<label>Write an access brief. Cite the case and resolution. Calculate group rates, trace a plausible livelihood risk, combine protection with decision power and name missing evidence and a follow-up check.<textarea maxlength="1800" rows="6" required></textarea></label>'+
-      '<button>Check my answers</button></form><section class="ai-form" id="hsec-feedback" aria-live="polite"></section></div>';
+      '<button>Check my answers</button></form><section class="ai-form" id="hsec-feedback" aria-live="polite"></section>'+extension+'</div>';
     return '';
   }
 
@@ -69,9 +74,9 @@ window.HumanSecurityStudy = (() => {
     lines.forEach(line=>add('p',line));
     add('p',guidance);
     const record = ['Hephzibah Behulah University · PO204-M1 · Human security · Independent practice only',title,
-      'Sun Yard, fictional 2030 · 54 of 60 cart users and 8 of 20 van users anticipate timely access.',
+      'Sun Yard, fictional 2030 · Each trader selects one primary mode and answers yes or no. 54 of 60 cart users and 8 of 20 van users anticipate timely access.',
       'UN General Assembly resolution 66/290 on human security (2012), paragraph 3 · '+source,...lines,guidance];
-    if (note) record.push('Unscored brief',note);
+    if (note) record.push('Unscored brief',note,'Independent work',task);
     add('button','Download text record').onclick = () => {
       const a = document.createElement('a');
       a.download = 'PO204-M1-'+file+'.txt';
