@@ -1,4 +1,20 @@
 const units={
+  'AI104-M1':window.AI104M1,
+  'AI104-M2':window.AI104M2,
+  'AI104-M3':window.AI104M3,
+  'AI104-M4':window.AI104M4,
+  'EE104-M1':window.EE104M1,
+  'EE104-M2':window.EE104M2,
+  'EE104-M3':window.EE104M3,
+  'EE104-M4':window.EE104M4,
+  'TR104-M1':window.TR104M1,
+  'TR104-M2':window.TR104M2,
+  'TR104-M3':window.TR104M3,
+  'TR104-M4':window.TR104M4,
+  'PO205-M1':window.PO205M1,
+  'PO205-M2':window.PO205M2,
+  'PO205-M3':window.PO205M3,
+  'PO205-M4':window.PO205M4,
   'EE105-M1':window.EE105M1,
   'EE105-M2':window.EE105M2,
   'EE105-M3':window.EE105M3,
@@ -125,6 +141,10 @@ function unitAfter(course,m,l){
       return out;
     }
     const briefs={
+      AI104:'Combine your East Library claim audit, revised instruction, four evaluation decisions and review plan. Cite the applicable record for each claim. Report coverage and grounded precision with denominators. Test a new exception and explain what must remain a human decision.',
+      EE104:'Reconstruct the campus energy balance from interval readings. Reconcile imports and exports, compare two demand profiles and show how uncertain readings affect your recommendation. Include units and assumptions.',
+      TR104:'Present the rules of your game, the outcomes of a playtest and the reasoning behind one revision. Compare predicted and observed results, identify who might be excluded and design a second test.',
+      PO205:'Build a civic evidence dossier. Document the import correction, reconstruct branch and overall rates, trace repeated claims to their source and write an accessible public correction with limits.',
       AI102:'Collect the R1 source rows, cleaning log, exported SQL and ordered results. Reconcile all six tickets and explain the effects of the missing time and unmapped desk. Compare the mean and median under two scenarios and recommend one follow-up check.',
       EE102:'Prepare an editable drawing for a fictional installation, a component schedule and an inspection rationale. Match each symbol to a unique reference. Reconcile load assumptions with the schedule, distinguish simulated protection results from field evidence and record any unresolved inspection exception. Include your revision history. Keep this exercise on screen.',
       AI201:'Submit a runnable offline application, input contract, version history and test evidence. Compare expected and actual outputs for valid, invalid and boundary inputs. Trace an integration failure to the interface and explain the limits of your tests.',
