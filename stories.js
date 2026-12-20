@@ -171,6 +171,92 @@ window.stories = [
     ]
   },
   {
+    "key": "paths",
+    "brand": "Elektroniker",
+    "id": "EE101-M3-L1",
+    "title": "Same parts, four and a half times the current?",
+    "theme": "Networks",
+    "accent": "#68e0d4",
+    "credit": "Ideal DC model · conventional current",
+    "source": "Series and parallel combinations of two ideal resistors.",
+    "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+    "goal": "Explain how the same two resistors can draw 2 mA or 9 mA from 6 V.",
+    "prompt": "Two 2 kΩ branches share a 6 V source. What current leaves the source?",
+    "choices": [
+      "1.5 mA",
+      "3 mA",
+      "6 mA"
+    ],
+    "correct": 2,
+    "reason": "Each branch draws 3 mA. The currents add to 6 mA.",
+    "scenes": [
+      [
+        "Two mystery boxes",
+        "Both boxes contain a 1 kΩ resistor and a 2 kΩ resistor. Both use 6 V. Box A draws 2 mA. Box B draws 9 mA. How?"
+      ],
+      [
+        "Open box A",
+        "Trace the gold markers from the positive terminal. They show conventional current. There is only one path back to the source."
+      ],
+      [
+        "The same current",
+        "Both resistors carry the full loop current. The first resistor transfers energy to heat. It does not take a bite out of the charge."
+      ],
+      [
+        "Add the resistances",
+        "The resistors are in series. Their resistances add to 3 kΩ. Divide the source voltage by the total resistance."
+      ],
+      [
+        "Check the first meter",
+        "Six volts divided by 3 kΩ gives 2 mA. Now use that current to find the voltage across each resistor."
+      ],
+      [
+        "Split the voltage",
+        "The first drop is 2 mA times 1 kΩ, or 2 V. The second is 4 V. Together they account for the full 6 V."
+      ],
+      [
+        "Open box B",
+        "Each resistor now connects between the same two nodes. Look for two paths from the top rail to the return."
+      ],
+      [
+        "What stays equal?",
+        "Both branches have the full 6 V across them. Different resistances can draw different currents at the same voltage."
+      ],
+      [
+        "Follow the first branch",
+        "Divide 6 V by 1 kΩ. The first branch carries 6 mA. Predict the current through the second branch."
+      ],
+      [
+        "Twice the resistance",
+        "The second branch has 2 kΩ. It carries 3 mA, half the current in the first branch. The two paths meet again."
+      ],
+      [
+        "Count at the junction",
+        "Add the branch currents. The source supplies 6 mA plus 3 mA, or 9 mA. Both mystery meters were right."
+      ],
+      [
+        "One equivalent resistor",
+        "Divide the source voltage by the total current. Six volts divided by 9 mA gives about 0.667 kΩ. That is less than either branch."
+      ],
+      [
+        "A quick sanity check",
+        "Putting a second path in parallel lowers the equivalent resistance. Here the source current rises from 2 mA to 9 mA when we rewire the pair."
+      ],
+      [
+        "Your turn",
+        "Imagine the 2 kΩ branch opens. The source stays at 6 V. Does all current stop? Predict what the source meter will read."
+      ],
+      [
+        "A path survives",
+        "The open branch carries no current. The 1 kΩ branch still has 6 V across it, so the source now supplies 6 mA."
+      ],
+      [
+        "Back to the lab",
+        "Reconnect the second branch and the total returns to 9 mA. Try the same parts in series and parallel in the lab. Explain both readings."
+      ]
+    ]
+  },
+  {
     "key": "fees",
     "brand": "Trading",
     "id": "TR102-M3-L1",
