@@ -62,6 +62,16 @@ window.ReferralStudy = (() => {
     ['Which handover is checkable?', ['Someone will probably call', 'Assume the visitor attended', 'Coordinator checks the reply by Thursday noon and updates the visitor at the desk'], 2, 'The role, time and route for the update are clear.'],
     ['Thursday is full and Friday is offered. What next?', ['Discuss the alternative with the visitor before changing the request', 'Commit the visitor to Friday immediately', 'Record Thursday as confirmed'], 0, 'The alternative may fail the stated timing constraint. Recheck the plan together.']
   ];
+  const initial = 'For the written plan, return to Wednesday before the hub replies. An adult visitor wants to practise using a mouse with a tutor on Thursday afternoon and has no device at home. They agreed to one introduction. The coordinator sent the request and promised a desk update by Thursday noon.';
+  const update = 'Alternative Thursday reply for this exercise. At 2 pm the hub has six free computers and two one-to-one tutors. One tutor is already assigned. Two new requests for help at that time include this visitor’s. The hub acknowledges both requests but has assigned neither. It also offers self-service computers.';
+  const correction = 'At the noon desk update the visitor says, “I need someone beside me. Please keep this request open, but don’t send my details anywhere else.”';
+  const revise = 'Write a revised handover. Check your understanding with the visitor. How many new requests can receive simultaneous support? What remains unknown about this booking? Name a responsible role, next check, deadline and fallback within the visitor’s limits. Explain what you changed and why.';
+  const comparison = [
+    'Two tutors minus one already assigned leaves one available. Two new requests compete for one supported place. One request would go unmet at that time. The six free computers cannot tell us which visitor will get help.',
+    'One possible reply is “Have I understood that you want a tutor alongside you and only this hub may continue with the request?” Keep the referral pending. An acknowledgement gives no evidence of a booking, attendance or learning.',
+    'A possible revision keeps the existing request open. Ask whether a desk update at 1 pm works. With the supervisor, have the coordinator check this hub for a named confirmation of the supported slot by then. If there is no confirmation, explain the uncertainty and offer to check another Thursday with the visitor before changing anything. Do not send details elsewhere.',
+    'The volunteer cannot allocate a tutor. This exercise concerns a voluntary adult introduction. Keep the separate safeguarding responsibilities studied in Module 3 distinct from this desk process.'
+  ];
   const evidence = 'Draft a supervised team proposal using the fictional case. Cite one source, explain the need and permission boundary, assign a role and deadline, record the current status and propose a fallback. Explain when to revise it.';
   function layout(i) {
     if (i === 1) return opening();
@@ -79,9 +89,13 @@ window.ReferralStudy = (() => {
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="evr-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
         '</fieldset>').join('') +
-      (test ? '<label>' + evidence + '<textarea name="evr-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
+      (test ? '<p>' + initial + '</p><label>' + evidence + '<textarea name="evr-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
       '<button type="submit">' + (test ? 'Check my evidence' : 'Check my categories') + '</button></form>' +
-      '<section class="ai-form" id="evr-feedback" aria-live="polite"></section></div>';
+      '<section class="ai-form" id="evr-feedback" aria-live="polite"></section>' +
+      (test ? '<section id="evr-revision" hidden><h2>Revise the handover after feedback</h2><p>'+update+'</p><p>'+correction+'</p>'+
+        '<form id="evr-change" class="ai-form" autocomplete="off"><label>'+revise+'<textarea required maxlength="1800" rows="6"></textarea></label>'+
+        '<p>Use fictional details only. Compare your revision to save both drafts together. Neither draft is scored. Leaving clears both drafts.</p>'+
+        '<button>Compare my revision</button></form><section id="evr-comparison" class="ai-form" aria-live="polite"></section></section>' : '')+'</div>';
   }
   function after(i) {
     const next = ['','Trace the handover','Sort the service updates','Take the referral assessment','Return to the welcome desk'];
@@ -102,7 +116,14 @@ window.ReferralStudy = (() => {
     const output = document.getElementById('evr-feedback');
     const note = form.querySelector('textarea');
     const items = note ? assessment : practice;
+    const revision = document.getElementById('evr-revision');
+    const changed = document.getElementById('evr-change');
+    const review = document.getElementById('evr-comparison');
     function clear() {
+      if (revision) {
+        revision.hidden = true;
+        review.replaceChildren();
+      }
       if (note) note.setCustomValidity('');
       output.replaceChildren();
     }
@@ -132,11 +153,39 @@ window.ReferralStudy = (() => {
         list.append(li);
       }
       output.querySelector('p').textContent = rubric;
-      output.querySelector('#evr-save').onclick = () => save(note ? 'assessment' : 'practice', [
+      const recordLines = [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
         ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored team proposal', note.value.trim()] : [])
-      ]);
+        ...(note ? [initial, evidence, 'Unscored team proposal', note.value.trim()] : [])
+      ];
+      const firstSave=output.querySelector('#evr-save');
+      firstSave.onclick = () => save(note ? 'assessment' : 'practice', recordLines);
+      if (revision) {
+        firstSave.textContent='Download first check';
+        revision.hidden=false;
+        const draft=changed.querySelector('textarea');
+        draft.setCustomValidity('');
+        changed.oninput=()=>{draft.setCustomValidity('');review.replaceChildren()};
+        changed.onsubmit=e=>{
+          e.preventDefault();
+          const answer=draft.value.trim();
+          if (!answer || answer===note.value.trim()) {
+            draft.setCustomValidity('Explain a change in response to the Thursday update.');
+            draft.reportValidity();
+            return;
+          }
+          review.innerHTML='<h3 tabindex="-1">Check your revised plan</h3><div></div><button type="button">Download both drafts</button>';
+          for (const step of comparison) {
+            const p=document.createElement('p');
+            p.textContent=step;
+            review.querySelector('div').append(p);
+          }
+          review.querySelector('button').onclick=()=>save('handover',[
+            ...recordLines, update, correction, revise, 'Unscored revision', answer, 'Worked comparison', ...comparison
+          ]);
+          review.querySelector('h3').focus();
+        };
+      }
       output.querySelector('#evr-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });
         clear();
