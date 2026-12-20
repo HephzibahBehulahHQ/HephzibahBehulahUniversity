@@ -1,5 +1,13 @@
 # University handoff
 
+## Keyboard recovery and member feedback · 20 December 2026
+
+#218 places loading status and retry controls at the start of the summary and returns the focused control to view. Test at 320 × 568. With real account requests blocked, the preview passed delayed responses, keyboard focus after retry, timeout and reconnect, 33 member checks and a switch between two synthetic accounts. Screen reader speech and hosted member switching remain unverified.
+
+#219 adds an ungraded prediction before the two loaded-divider trials. Distinguish adding a parallel path from raising the resistance of that path. The preview passed hints, retry, keyboard controls and unchanged draft recovery.
+
+Pages 50673091957 served #217. Live portfolio checks passed opening, report preservation, keyboard preview, reload, downloads, invalid records and the new M3 link in a separate tab. Use the 2 kΩ trial to interpret both meter readings even if the editable file is set to 4 kΩ.
+
 ## Portfolio file guidance and account switching · 20 December 2026
 
 Pages 50672770034 served #213. Live checks passed the four EV104 M2 lessons, optional parallel lab on phones and desktops, the guest Studio round trip and rejection of three unrelated models. Member checks on the live frontend used intercepted responses. The summary, 33 member checks and study-plan recovery passed. The #215 test verified a delayed response from A did not overwrite B after sign-out and refresh. Run scripts/check-ee101-member-switch.cjs in a disposable context. Hosted verification still requires independent consenting test members.
