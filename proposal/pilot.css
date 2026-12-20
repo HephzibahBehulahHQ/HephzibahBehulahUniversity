@@ -126,3 +126,7 @@
 #member button:disabled{opacity:.6;cursor:wait}
 #member button+button{margin-inline-start:.35rem}
 #member :focus-visible{outline:3px solid #d89929;outline-offset:2px}
+
+#assessment input{display:block;width:min(100%,14rem);box-sizing:border-box;font:inherit;color:var(--text);background:var(--bg);border:1px solid currentColor;border-radius:8px;padding:.7rem;margin:1rem 0}
+#assessment button:disabled{opacity:.55}
+#score{font-weight:bold;font-size:1.1rem}

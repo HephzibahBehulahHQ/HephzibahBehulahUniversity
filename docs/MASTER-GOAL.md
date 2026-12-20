@@ -4,6 +4,9 @@ Deliver and operate the entire University, from first visit through verified lea
 
 ## Release ledger
 
+- [Member files deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50615850335) passed the hosted fixture checks for private file selection, conflict handling, offline use, sign-out and inactive member denial. See [University data boundary](UNIVERSITY-DATABASE.md). Keep live delivery and cross-account checks separate from fixture results.
+- The [EE101 sensor challenge](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/practice/EE101) adds four practice questions, worked feedback, review links and a downloadable report. Keep independent practice distinct from marked submissions.
+
 - [Public entrance](https://hephzibahbehulahuniversity.hephzibahbehulah.com/) and [animated lessons](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/films). [Pilot release](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50608730284) passed live checks for six players, transcripts, timed captions, EE101 practice and record restoration.
 - [Main channel](https://www.youtube.com/@hephzibahbehulah) carries the University link. The [EE101 lesson](https://www.youtube.com/watch?v=BcO4qiDTLN4) is public in Elektroniker. All six campus films are published in five faculty playlists. See [the playlist rules](YOUTUBE-PUBLISHING.md).
 - The owner made the repository public. Build the student-facing files separately. Keep personal records, operational secrets, licensed private materials and review notes with personal details out of Git.
