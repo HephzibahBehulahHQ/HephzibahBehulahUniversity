@@ -366,7 +366,72 @@ function drawFrame(ctx, seconds, episode, logo) {
       rect(94,460,first*ease,9,gold,3);rect(94+first*ease,460,last*ease,9,aqua,3);
     }
   }
-  const render = {meter,paths,loop,divider:circuit, fees, leakage, neighbour, square, family};
+  function ribbons(){
+    const coral='#ff8d78', mint='#53f6d2', blush='#fc6680', white='#f4ffff', deep='#061621';
+    const ramp=(a,b)=>{const u=Math.max(0,Math.min(1,(elapsed-a)/(b-a)));return u*u*(3-2*u)};
+    const travel=phase<11?0:phase===11?ramp(1,5):phase===15?1-ramp(0,2):1;
+    const px=v=>247+(v-4.05)*1820;
+    const A=px(4),B=px(4.10-.05*travel);
+    const reach=phase<4?0:phase===4?ramp(1,5):1;
+    const stretch=phase<8?0:phase===8?ramp(.6,4.4):phase<11?1:phase===11?1-ramp(0,1):phase===12?ramp(6,8):phase===13||phase===14?1:phase===15?1:0;
+    const lo=B-1820*(.0405-.00025*travel)*stretch, hi=A+1820*.04*reach;
+    const hop=Math.sin(seconds*4);
+    const shocked=phase===9||phase===10;
+    const happy=phase===13||phase===14;
+    const nameTag=(x,y,text,color,w)=>{rect(x-w/2,y-19,w,31,deep,13);label(text,x,y+3,17,color,true,'center',w-8)};
+    function bot(x,y,c,name,value,flip){
+      const look=flip?-1:1, excited=shocked||happy, bob=hop*3*look;
+      ctx.save();ctx.translate(x,y+bob);ctx.rotate((excited?.06:.025)*Math.sin(seconds*3)*look);
+      const stroke=(pts,clr,w)=>line(pts,clr,w);
+      for(const k of [-1,1]){
+        const wave=excited||phase===7||phase===15||phase===0;
+        const h=wave?-33+11*hop:18+4*hop;
+        stroke([[k*42,8],[k*58,10],[k*66,h]],c,9);dot(k*66,h,9,white);
+        stroke([[k*20,42],[k*22,55-bob]],grey,10);rect(k*22-12,49-bob,24,12,c,6);
+      }
+      stroke([[0,-46],[6*hop,-65]],grey,5);dot(6*hop,-66,10,c+'44');dot(6*hop,-66,6,c);
+      rect(-48,-54,96,103,c,22);rect(-43,-50,86,8,'#ffffff55',5);rect(-42,-39,84,53,deep,17);
+      for(const k of [-1,1]){
+        let xx=k*18;
+        if(happy)stroke([[xx-7,-11],[xx,-19],[xx+7,-11]],white,4);
+        else if((seconds+(flip?1.5:0))%3.1<.14)stroke([[xx-6,-15],[xx+6,-15]],white,3);
+        else {dot(xx,-17,shocked?11:9,white);dot(xx+look*2,-16,shocked?4:6,deep);dot(xx+look*2-2,-19,2,white)}
+        dot(k*30,0,4,blush);
+      }
+      if(shocked||phase===7)dot(0,0,6,white);
+      else {ctx.beginPath();ctx.arc(0,-3,happy?10:7,0,Math.PI);ctx.strokeStyle=white;ctx.lineWidth=3;ctx.stroke();if(happy)ctx.fillStyle=blush;if(happy)ctx.fill()}
+      label(value,0,38,19,ink,true,'center',81);ctx.restore();
+      nameTag(x,y-92,name,c,72);
+    }
+    const p=phase===2?Math.min(2,Math.floor(elapsed/2.1)):0;
+    const bx=350-52*travel;
+    bot(135+18*p,363,mint,'PIP','4.00 V',false);
+    bot(bx,363,coral,'ZURI',travel>=.5?'4.05 V':'4.10 V',true);
+    if(phase===7||phase===9||phase===10||phase===15)label(shocked?'!':'?',244,326+6*hop,46,gold,true,'center');
+    if(happy)for(let i=0;i<8;i++){const u=(seconds*.45+i*.213)%1;label('✦',64+i*52,428-180*u,12+u*7,i%2?gold:mint,true)}
+    if(phase===2)for(let i=1;i<=2;i++)dot(135+i*18,438,6,i<=p?mint:grey);
+    if(phase>2){
+      line([[135,430],[A,475]],mint,2);line([[bx,430],[B,510]],coral,2);
+    }
+    rect(43,459,412,109,deep,17);
+    for(let i=-5;i<=15;i++){
+      const x=px(4+i*.01);line([[x,520],[x,i%5?526:534]],muted,1);
+      if(i%5===0)label((4+i*.01).toFixed(2),x,554,14,muted,true,'center');
+    }
+    const tape=(x,l,r,y,c)=>{line([[l,y],[r,y]],c,13);for(let z of [l,r])line([[z,y-9],[z,y+9]],white,2);dot(x,y,9,c);dot(x,y,4,ink)};
+    tape(A,A-(hi-A),hi,477,mint);tape(B,lo,B+B-lo,505,coral);
+    if(shocked||phase===8&&elapsed>4.5||phase===15&&elapsed>2){
+      rect(hi,465,lo-hi,53,'#ff577d55',2);line([[hi,488],[lo,488]],gold,3);
+    }
+    if(happy){rect(lo,465,hi-lo,54,'#ffe69266',2);if(phase===14){let x=px(4.02);line([[x,446],[x,523]],gold,3);dot(x,446,6,gold)}}
+    const notes=[
+      ['Same voltage?','Compare the readings'],['± (0.5% × reading + 2 counts)','Display step   0.01 V'],[p+' × 0.01 V', ['Ready…','0.01 V','0.02 V'][p]],
+      ['0.005 × 4.00 V = 0.020 V','0.020 + 0.020 = 0.040 V'],['4.00 V ± 0.040 V','3.960 V   to   4.040 V'],['0.005 × 4.10 V','0.0205 V'],['0.0205 V + 0.020 V','± 0.0405 V'],['Will they meet?',String(Math.max(1,8-Math.floor(elapsed)))],
+      ['4.10 − 0.0405 = 4.0595 V','Pip stops at 4.0400 V'],['4.0595 − 4.0400','Gap   0.0195 V'],['Check the assumptions','Steady input?  Correct limits?'],['Trial 2','Zuri moves to 4.05 V'],['0.005 × 4.05 + 0.020','± 0.04025 V'],['Shared interval','4.00975 V   to   4.040 V'],['4.02 V fits both','0.020 ≤ 0.040    •    0.030 ≤ 0.04025'],['First trial','4.0595 V − 4.0400 V = ?']
+    ][phase];
+    center(notes[0],607,23,paper);center(notes[1],647,24,gold);
+  }
+  const render = {ribbons,meter,paths,loop,divider:circuit, fees, leakage, neighbour, square, family};
   render[episode.key]();
   paragraph(caption,42,714,419,21,28);
   // Burn in both marks on every frame, after all scene artwork.
@@ -396,7 +461,7 @@ async function renderShort(episode, logo) {
     error(e) { failure = e; }
   });
   encoder.configure({
-    codec:'avc1.420028', width, height, framerate:fps, bitrate:['meter','paths','loop'].includes(episode.key)?1600000:540000,
+    codec:'avc1.420028', width, height, framerate:fps, bitrate:['ribbons','meter','paths','loop'].includes(episode.key)?1600000:540000,
     hardwareAcceleration:'prefer-software',latencyMode:'realtime',avc:{format:'avc'}
   });
   for (let i=0; i<duration*fps; i++) {

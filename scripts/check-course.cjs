@@ -4,7 +4,7 @@ async function verifyCourse(t){
  const step=s=>t.locator(s);
  await go('course/EE101');
  await step('.course-start').waitFor();
- check((await step('.course-start').innerText()).includes('8 min 32 sec'),'runtime');
+ check((await step('.course-start').innerText()).includes('10 min 40 sec'),'runtime');
  await step('.course-start .cta').click();
  await step('.lesson h1').waitFor();
  check(t.url().endsWith('M1-L1'),'start');
