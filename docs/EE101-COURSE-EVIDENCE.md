@@ -28,6 +28,8 @@ Use the lesson ID in `#/lesson/EE101/{lesson ID}`. The [foundation lessons](../p
 
 ### EE101-M3 · Series and parallel networks
 
+[Optional loaded-divider extension](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M3-L3) follows the 6 V switching exercise. Begin a separate 5 V circuit. For three 1 kΩ resistors with R2 and R3 in parallel, the lower resistance is 500 Ω. Source current is 10/3 mA and output is 5/3 V. With only R3 changed to 2 kΩ, the lower resistance rises to 2/3 kΩ. Source current falls to 3 mA and the output rises to 2 V. Branch currents of 2 and 1 mA sum to 3 mA. The smaller drop across R1 accounts for the higher junction voltage. Compare on paper or with the Studio example. Save this optional draft separately from the Module 2 project and Module 3 record.
+
 | Lesson | Classroom title | Evidence to examine | A useful check |
 | --- | --- | --- | --- |
 | EE101-M3-L1 | One path or two? | Label shared current in series and shared voltage across parallel branches. | Trace the paths between the same two nodes. |
