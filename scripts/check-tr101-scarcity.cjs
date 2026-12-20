@@ -23,7 +23,8 @@ async function verifyTRScarcity(t) {
     for await (const chunk of stream) content += chunk;
     check(content.includes('St. Louis Fed · Opportunity cost') && content.includes('No credit') &&
       content.includes('TR101-M1-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
-    if(name==='assessment') check(content.includes('Bread gives €30 and rolls give €24. Bread leads by €6.') && content.includes('Unscored decision note'), 'Record evidence');
+    check(content.includes('Attempt 2') && content.includes('Previous score '+(name==='assessment'?'4/5':'5/6')), 'Attempt record');
+    if(name==='assessment') check(content.includes('Worked answer') && content.includes('Bread gives €30 and rolls give €24. Bread leads by €6.') && content.includes('Unscored decision note'), 'Record evidence');
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
@@ -45,7 +46,7 @@ async function verifyTRScarcity(t) {
     check(!await feedback(),'Incomplete classification');
     await fill([1,1,2,0,1,2]);
     await submit();
-    check((await feedback()).includes('5/6') && (await feedback()).includes('Only one'),'Practice explanation');
+    check((await feedback()).includes('5/6') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Only one'),'Practice explanation');
     await fit();
     await pick(1,0);
     check(!await feedback(),'Stale practice');
@@ -60,7 +61,7 @@ async function verifyTRScarcity(t) {
     const note='Bread gives €30 and rolls give €24. Bread leads by €6.';
     await t.fill('#trs-study textarea',note);
     await submit();
-    check((await feedback()).includes('4/5') && (await feedback()).includes('Subtract the next'),'Assessment explanation');
+    check((await feedback()).includes('4/5') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Subtract the next'),'Assessment explanation');
     await fit();
     await t.click('#trs-retry');
     check(!await feedback() && await t.locator('#trs-study input:checked').count()===0,'Clear choices');

@@ -22,7 +22,7 @@ window.TRScarcity = (() => {
 
   function opening() {
     return '<h1>The last oven slot</h1><div class="read" id="trs-open">' +
-      '<p>At a town market, Jo has one oven slot before closing. Each order takes the full hour. All three are confirmed if accepted. There is no second oven and no later slot. An idle oven earns zero.</p><h2>Compare like with like</h2><ul><li>Bread brings €42 and uses €12 of ingredients.</li><li>Rolls bring €35 and use €11.</li><li>Cakes bring €46 and use €28.</li></ul><p>Jo wants the highest contribution towards common costs. Subtract the ingredients used only for that order. Assume every other cost and the time required are identical. These contributions do not measure total profit.</p><p>Scarcity means the available resource cannot serve every use. The opportunity cost of an order is the value of the best feasible alternative Jo gives up. Rank the alternatives after setting aside the chosen job.</p><details class="ai-day"><summary>If Jo takes bread, what is lost?</summary><p>Rolls contribute €24. Cakes contribute €18. Rolls are the best remaining option. Adding both amounts would assume two hours were available.</p></details>' +
+      '<p>At a town market, Jo has one oven slot before closing. Each order takes the full hour. Each order is available once and confirmed if accepted. There is no second oven and no later slot. An idle oven earns zero.</p><h2>Compare like with like</h2><ul><li>Bread brings €42 and uses €12 of ingredients.</li><li>Rolls bring €35 and use €11.</li><li>Cakes bring €46 and use €28.</li></ul><p>Jo wants the highest contribution towards common costs. Subtract the ingredients used only for that order. Assume every other cost and the time required are identical. These contributions do not measure total profit.</p><p>Scarcity means the available resource cannot serve every use. The opportunity cost of an order is the value of the best feasible alternative Jo gives up. Rank the alternatives after setting aside the chosen job.</p><details class="ai-day"><summary>If Jo takes bread, what is lost?</summary><p>Rolls contribute €24. Cakes contribute €18. Rolls are the best remaining option. Adding both amounts would assume two hours were available.</p></details>' +
       '<h2>Reading desk</h2><ul>' + sources.map((_,k)=>'<li>'+source(k)+'</li>').join('') +
       '</ul><p>The sources explain the method. All figures here are fictional classroom data. This exercise offers no personal financial advice.</p></div>';
   }
@@ -79,6 +79,8 @@ window.TRScarcity = (() => {
     ["What limits this comparison?",["It assumes equal time and comparable other costs","The highest receipt always wins","A tie removes scarcity"],0,"Unequal durations could change which combinations are feasible."]
   ];
   const evidence = 'Write a decision note for Jo. Cite the case, compare two net contributions, distinguish the opportunity cost and advantage, then change one ingredient cost and explain your revision.';
+  const extension = "Return to the original contributions of €30, €24 and €18. Each order is available once. One more hour costs €21, with no other changes. Decide whether to buy it. State the highest fee you would pay and repeat the decision if bread ingredients rise to €28.";
+  const solution = "With one hour choose bread for €30. Two hours allow bread and rolls for €54 before the fee. The extra hour adds €24, so paying €21 improves the result by €3. At €24 the team is indifferent. When bread contributes €14, choose rolls first and cakes second. That extra hour adds only €18. Paying €21 would reduce the result by €3. The value of capacity depends on the next feasible use.";
   function layout(i) {
     if (i === 1) return opening();
     if (i === 2) return worked();
@@ -90,7 +92,8 @@ window.TRScarcity = (() => {
       'Use the original €12 bread cost unless a question changes it. Each job takes the only slot.';
     return '<h1>' + title + '</h1><div class="read"><p>' + prompt + '</p>' +
       '<details class="ai-day"><summary>Consult the three sources</summary><ul>' + sources.map((_,k)=>'<li>'+source(k)+'</li>').join('') + '</ul></details>' +
-      '<p>Only choices are scored. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
+      (test ? '<h2>What is a second hour worth?</h2><p>' + extension + '</p><p>Include your reasoning in the written response. Compare it with the worked answer after checking.</p>' : '') +
+      '<p>Only choices are scored. Each valid check counts as one attempt on this page. Leaving resets the count. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
       '<form class="ai-form" id="trs-study" data-lesson="' + i + '" autocomplete="off">' +
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="trs-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
@@ -125,6 +128,8 @@ window.TRScarcity = (() => {
     const output = document.getElementById('trs-feedback');
     const note = form.querySelector('textarea');
     const items = note ? assessment : practice;
+    let attempts = 0;
+    let previous = null;
     function clear() {
       if (note) note.setCustomValidity('');
       output.replaceChildren();
@@ -144,21 +149,24 @@ window.TRScarcity = (() => {
           (correct ? 'Correct. ' : 'Review. Best answer — ' + options[key] + '. ') + why;
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
+      attempts += 1;
+      const progress = 'Attempt ' + attempts + (previous === null ? '' : ' · Previous score ' + previous + '/' + items.length);
+      previous = score;
       const rubric = note ? 'Your note is unscored. Check the figures, units, next best feasible job, difference and revised assumption.' :
         'Recalculate the opportunity cost of rolls once bread ingredients reach €28.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="trs-save">Download my record</button> <button type="button" id="trs-retry">Try again</button>';
-      output.querySelector('h2').textContent = heading;
+      output.querySelector('h2').textContent = heading + ' · ' + progress;
       const list = output.querySelector('ol');
       for (const record of records) {
         const li = document.createElement('li');
         li.textContent = record;
         list.append(li);
       }
-      output.querySelector('p').textContent = rubric;
+      output.querySelector('p').textContent = rubric + (note ? ' Worked answer. ' + solution : '');
       output.querySelector('#trs-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
-        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored decision note', note.value.trim()] : [])
+        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
+        ...(note ? [evidence, extension, 'Worked answer', solution, 'Unscored decision note', note.value.trim()] : [])
       ]);
       output.querySelector('#trs-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });

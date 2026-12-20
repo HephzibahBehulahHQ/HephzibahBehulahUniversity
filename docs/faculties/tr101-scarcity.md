@@ -23,3 +23,11 @@ Jo tries to slide three cartoon trays into one slot. A raised eyebrow follows th
 Load [the study](../../proposal/tr101-scarcity.js) before campus.js. Allowlist the file in the build. Register `TR101-M1` with `window.TRScarcity`. Reuse the standard start, layout, after and mount calls. Extend path coverage and update AGENT-HANDOFF.md at integration.
 
 In-memory tests passed for navigation, disclosures, partial and full scores, whitespace validation, stale results, retry and text evidence. Run `node scripts/check-tr101-scarcity.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM or call `verifyTRScarcity(t)`. Browser tests, mobile and keyboard review, accessibility and independent subject review remain pending. Exports are private text records for a text editor. No import, server submission, live service or credit.
+
+## Transfer and review
+
+Return to the original contributions of €30, €24 and €18. Each order is available once. One more hour costs €21, with no other changes. Decide whether to buy it. State the highest fee you would pay and repeat the decision if bread ingredients rise to €28.
+
+With one hour choose bread for €30. Two hours allow bread and rolls for €54 before the fee. The extra hour adds €24, so paying €21 improves the result by €3. At €24 the team is indifferent. When bread contributes €14, choose rolls first and cakes second. That extra hour adds only €18. Paying €21 would reduce the result by €3. The value of capacity depends on the next feasible use.
+
+Ask for a justified revision and a limitation. Each valid check increments a page-local attempt count. Downloads include the previous score where available and the current feedback. Navigation clears the count. The written response stays ungraded.
