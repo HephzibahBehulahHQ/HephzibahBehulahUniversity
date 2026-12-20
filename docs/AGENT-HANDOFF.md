@@ -1,5 +1,14 @@
 # University handoff
 
+## codex/hbu-evidence-paths · AI104, EE104, TR104 and PO205
+
+The preceding #245 release passed live on Pages run 50680784752. This increment connects 16 modules through campus.html, campus.js and the build asset list. The four scripts stay independent. The catalogue shows a self-study start only when all four modules are present. Check both campus entries, then compare the catalogue and course links.
+
+Run node scripts/check-evidence-paths.cjs with playwright-core available, PRODUCT_TEST_CHROMIUM pointing at Chromium and CAMPUS_BASE_URL set to a served campus root. It checks all 64 lesson routes at 320 and 1440 pixels, module links, portfolios and the eight AI104 forms including text downloads and retries. The other three courses include teaching notes in docs/faculties. Check the Pages run for the release commit and repeat on the live site.
+
+AI104 uses a fictional April timetable. In module 3 the four decisions are supported answer, bad answer, justified refusal and unnecessary refusal. Coverage is 2/4 and grounded precision is 1/2. Keep the student score distinct from the example system score. Review the transfer tasks and keyboard feedback with instructors and learners before formal use. No personal records are requested. Subject, accessibility and rights sign-off remain open. No new films, graded records, enrolment or certificate issuance in this release.
+
+
 ## codex/hbu-four-course-paths · Four self-study paths
 
 #241 AI102 passed live at both widths, including all five SQL results against SQLite on run 50680320271. #242 EV201, #243 EE105 and #244 TR105 add modules and faculty notes. The integration connects all 12 new module IDs, static assets and course paths through proposal/campus.js, proposal/campus.html and scripts/build-campus.cjs. TR105 uses the same direct guest Studio workflow as TR103. A desktop guest round trip preserved fictional dispatch text and bold formatting, then allowed a revision. The plain-text alternative is complete. Native mobile DOCX editing remains unverified.
