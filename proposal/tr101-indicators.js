@@ -70,12 +70,22 @@ window.TRIndicators = (() => {
     ["Which share stays constant?",["Employment as a share of the population","Labour force participation","Unemployment rate"],0,"Seventy-two of one hundred are employed in both snapshots."],
     ["Which claim exceeds the evidence?",["The labour force shrank","Participation fell","Five specific people stopped searching because of the weather"],2,"Totals cannot identify individual transitions or explain motives."]
   ];
+  const stall = [
+    'A stall owner says, “Revenue rose, so demand must have grown.” Check the claim using these two fictional records. Each month covers 20 trading days at the same stall.',
+    'A · Bread stall ledger, 31 May 2026. April sales were 100 identical loaves at $2 each. May sales were 90 at $2.40 each.',
+    'B · Town basket bulletin, 2 June 2026. A fixed basket of household goods has a price index of 100 in April 2026 and 108 in May 2026. Use it to compare what the receipts can buy.',
+    'For questions 6 and 7, calculate receipts each month. Convert May receipts to April dollars by multiplying by the April index divided by the May index. Sketch price against quantity and ask whether the two points identify a change in demand.'
+  ];
+  const transfer = 'For your TR101 portfolio, cite records A and B with their dates. Rewrite the stall headline using the changes in units sold, nominal receipts and buying power. Give a rival explanation and one observation that could help distinguish it. What if the May index were revised to 110?';
+  const comparison = 'Model revision. Bread stall ledger (31 May 2026) shows 10% fewer loaves sold and 8% higher receipts. Town basket bulletin (2 June 2026) implies unchanged buying power. Higher flour costs could reduce supply and move sales along a stable demand curve. Check dated supplier invoices and compare quantities customers request at the same price under comparable conditions. Two sales totals cannot isolate demand. At index 110, $216 × 100 ÷ 110 ≈ $196.36 in April dollars, down about 1.82% from $200.';
   const assessment = [
     ["Another town has 90 employed and 10 unemployed among 125 people. What is the unemployment rate?",["8%","80%","10%"],2,"Divide ten by the labour force of one hundred."],
     ["What is participation for the same town with 100 in the labour force out of 125?",["80%","90%","100%"],0,"Divide one hundred by one hundred and twenty-five."],
     ["Two months each show 90 employed in a population of 125. What follows?",["Nobody changed jobs","Employment share stayed at 72%","No employers hired anyone"],1,"Both totals produce 90 ÷ 125 = 72%. Individual changes are unknown."],
     ["Which comparison is best for checking a short-term trend?",["Different age groups with different coverage","One adjusted month and one unadjusted month","A longer series with consistent coverage and adjustment"],2,"Changes in coverage or seasonal treatment can distort a comparison."],
-    ["What would support a claim about why people left the labour force?",["Additional evidence about transitions and reasons","The unemployment rate alone","The town population alone"],0,"A reason requires evidence beyond the aggregate counts."]
+    ["What would support a claim about why people left the labour force?",["Additional evidence about transitions and reasons","The unemployment rate alone","The town population alone"],0,"A reason requires evidence beyond the aggregate counts."],
+    ["How did the stall’s receipts change from April to May at the published index?",["Nominal and real receipts both rose 8%","Nominal receipts rose 8% and real receipts stayed level","Real receipts fell 10% because the stall sold fewer loaves"],1,"April receipts were $200 and May receipts were $216. The $16 increase is 8% of $200. At index 108, $216 × 100 ÷ 108 = $200 in April dollars. The 10% drop measures loaves sold."],
+    ["Which conclusion about bread demand is defensible?",["A supply contraction could explain a movement along unchanged demand","Higher receipts establish an outward demand shift","Fewer loaves sold establish an inward demand shift"],0,"A higher price and fewer sales fit a movement along an unchanged downward-sloping demand curve. Demand could also have shifted alongside supply. Comparing sales at different prices cannot establish what buyers would request at a common price."]
   ];
   const evidence = 'Write a market brief for the newsletter. Cite the case and a method source. Label the period, population and adjustment. Calculate both unemployment and participation rates, check employment, revise the headline and state a limit.';
   const extension = "Use the same 100 people in both snapshots. In one scenario five unemployed people leave the labour force. Construct another route to the May totals in which five unemployed people find jobs. Name the evidence needed to tell the routes apart.";
@@ -94,17 +104,18 @@ window.TRIndicators = (() => {
       (test ? '<h2>Can the same totals hide different movements?</h2><p>' + extension + '</p><p>Include your reasoning in the written response. Compare it with the worked answer after checking.</p>' : '') +
       '<p>Only choices are scored. Each valid check counts as one attempt on this page. Leaving resets the count. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
       '<form class="ai-form" id="trd-study" data-lesson="' + i + '" autocomplete="off">' +
-      items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
+      items.map(([q,options],j) => (test && j === 5 ? '<section aria-labelledby="trd-stall"><h2 id="trd-stall">Check the stall headline</h2>' + stall.map(line=>'<p>'+line+'</p>').join('') + '</section>' : '') +
+        '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="trd-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
         '</fieldset>').join('') +
-      (test ? '<label>' + evidence + '<textarea name="trd-note" required rows="6" maxlength="1800"></textarea></label>' : '') +
+      (test ? '<label>' + evidence + ' ' + transfer + '<textarea name="trd-note" required rows="6" maxlength="2600"></textarea></label>' : '') +
       '<button type="submit">' + (test ? 'Check my evidence' : 'Check my answers') + '</button></form>' +
       '<section class="ai-form" id="trd-feedback" aria-live="polite"></section></div>';
   }
   function after(i) {
     const next = ['','Audit the headline','Check the indicators','Take the indicators assessment','Return to the report'];
     return '<div class="read">' + (i===1 ? '' : link(i-1,'Previous lesson')) +
-      link(i===4 ? 1 : i+1, next[i]) + '</div>';
+      link(i===4 ? 1 : i+1, next[i]) + (i===4 ? '<a class="ee-link ai-link" href="#/course/TR101">Review the course portfolio →</a>' : '') + '</div>';
   }
   function save(name, lines) {
     const a = document.createElement('a');
@@ -162,10 +173,15 @@ window.TRIndicators = (() => {
         list.append(li);
       }
       output.querySelector('p').textContent = rubric + (note ? ' Worked answer. ' + solution : '');
+      if (note) {
+        const example = document.createElement('p');
+        example.textContent = comparison;
+        output.querySelector('p').after(example);
+      }
       output.querySelector('#trd-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
-        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
-        ...(note ? [evidence, extension, 'Worked answer', solution, 'Unscored market brief', note.value.trim()] : [])
+        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...(note ? stall : []), ...records, rubric,
+        ...(note ? [evidence, extension, transfer, 'Worked answer', solution, comparison, 'Unscored market brief', note.value.trim()] : [])
       ]);
       output.querySelector('#trd-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });
