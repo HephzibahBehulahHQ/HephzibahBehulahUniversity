@@ -6,7 +6,7 @@ async function verifyPilot(page) {
   };
   const lookup = s=>page.locator(s);
   const films=await page.evaluate(()=>window.stories);
-  check(films.length===6,'Expected six pilots');
+  check(films.length===7,'Expected seven films');
   for(const e of films){
     await page.evaluate(id=>location.hash='#/lesson/'+id.split('-')[0]+'/'+id,e.id);
     await page.waitForFunction(k=>document.querySelector('video source')?.src.endsWith('/'+k+'.mp4') && document.querySelector('video').readyState>=1,e.key);
@@ -71,7 +71,7 @@ async function verifyPilot(page) {
       check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width+' '+i);
     }
   }
-  return 'Six films, captions, feedback, practice file round trip, invalid data and responsive layouts passed';
+  return 'Seven films, captions, feedback, practice file round trip, invalid data and responsive layouts passed';
 }
 const {chromium}=require('playwright-core');
 (async()=>{

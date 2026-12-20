@@ -4,6 +4,8 @@ Deliver and operate the entire University, from first visit through verified lea
 
 ## Release ledger
 
+- [EE101 Module 1](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M1-L1) adds the seventh original campus film, synchronized captions, a text alternative and a current prediction exercise. [Production evidence](EE101-LOOP.md).
+
 - The member checklist tracks the 16 EE101 lessons separately from academic assessment. Hosted sign-in and two-account testing remain open. The [native divider deployment](https://github.com/HephzibahBehulahHQ/HephzibahBehulahUniversity/actions/runs/50616931217) passed a live Studio file round trip and route rendering at 320 and 1440 pixels.
 
 - [EE101 module 2](https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE101/EE101-M2-L3) exchanges editable native projects with AdigunSimulator through local files. The 5 V, 1 kΩ and 2 kΩ case passed Studio validation and produced 3.33333 V. Reimport of the Studio download, a modified 4 kΩ value and rejection of altered wiring were checked. No cross-product login or automatic account transfer.

@@ -1,5 +1,91 @@
 window.stories = [
   {
+    "key": "loop",
+    "brand": "Elektroniker",
+    "id": "EE101-M1-L1",
+    "title": "Where did half the current go?",
+    "theme": "Electricity",
+    "accent": "#68e0d4",
+    "credit": "Ideal DC model · conventional current",
+    "source": "Ohm’s law for an ideal source and an ohmic resistor.",
+    "url": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law",
+    "goal": "Predict which meter changes when resistance doubles at a fixed voltage.",
+    "prompt": "At 6 V, which resistor draws 2 mA?",
+    "choices": [
+      "1 kΩ",
+      "3 kΩ",
+      "12 kΩ"
+    ],
+    "correct": 1,
+    "reason": "Divide 6 V by 0.002 A to get 3,000 Ω, or 3 kΩ.",
+    "scenes": [
+      [
+        "A meter mystery",
+        "The display read 3 mA. Now it reads 1.5 mA. The source still says 6 V. What changed inside this virtual circuit?"
+      ],
+      [
+        "Rewind the experiment",
+        "Start with an ideal 6 V source and a 2 kΩ resistor. Follow the gold markers around the single closed path."
+      ],
+      [
+        "Which way around?",
+        "The markers show conventional current. Outside the source, it goes from the positive terminal through the resistor to the negative terminal."
+      ],
+      [
+        "Two different questions",
+        "Voltage tells us the energy difference per unit charge. Current tells us how much charge passes a point each second."
+      ],
+      [
+        "Meet the meter",
+        "The ammeter sits in the loop. It reads the same current on either side of the resistor in steady state."
+      ],
+      [
+        "Count the zeros",
+        "The k in kΩ means a thousand. Two kilohms equals 2,000 ohms. Keep the units when you divide."
+      ],
+      [
+        "Find the current",
+        "Use Ohm’s law. Divide 6 volts by 2,000 ohms. The meter should read 0.003 amperes."
+      ],
+      [
+        "A tiny letter matters",
+        "One ampere equals 1,000 milliamperes. So 0.003 A and 3 mA describe exactly the same current."
+      ],
+      [
+        "Catch the wrong unit",
+        "A claim of 3 A would require 6,000 V across this resistor. Our source supplies just 6 V. The missing m matters."
+      ],
+      [
+        "Your prediction",
+        "Keep the source at 6 V. Replace the 2 kΩ resistor with 4 kΩ. Will the current double, halve or stay the same?"
+      ],
+      [
+        "Watch the meter",
+        "Six volts divided by 4,000 ohms gives 0.0015 A. That is 1.5 mA. The current has halved."
+      ],
+      [
+        "No charge vanished",
+        "Fewer coulombs pass each point per second. The resistor transfers energy to heat. It does not use up charge."
+      ],
+      [
+        "Check the voltage",
+        "Multiply 0.0015 A by 4,000 Ω. The result is 6 V. The voltage across this single resistor stayed constant."
+      ],
+      [
+        "A second surprise",
+        "Power equals voltage times current. At 6 V, the change from 3 mA to 1.5 mA cuts the power from 18 mW to 9 mW."
+      ],
+      [
+        "Reverse the puzzle",
+        "Keep the 4 kΩ resistor. What source voltage would restore 3 mA? Multiply the target current by the resistance."
+      ],
+      [
+        "Back to 3 mA",
+        "The answer is 12 V. Doubling both voltage and resistance restores the original current. Try another pair in the virtual lab."
+      ]
+    ]
+  },
+  {
     "key": "divider",
     "brand": "Elektroniker",
     "id": "EE101-M2-L1",

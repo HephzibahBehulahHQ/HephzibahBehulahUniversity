@@ -233,7 +233,44 @@ function drawFrame(ctx, seconds, episode, logo) {
     pathMarker(turn?[[176,322],[326,322]]:[[326,322],[176,322]],(elapsed%4)/4,turn?aqua:gold);
     center(phase<4?'One shared table':phase<7?'Space for the test':phase<9?'Quiet to rehearse':phase<12?'Quiet now • space later':'Check the agreement',628,23);
   }
-  const render = {divider:circuit, fees, leakage, neighbour, square, family};
+  function loop(){
+    const changed=phase>=10 || phase===0;
+    const volts=phase===15?12:6, resistance=changed?4:2;
+    const current=volts/resistance;
+    const quiz=phase===9 || phase===14;
+    const track=[[105,364],[105,282],[370,282],[370,352]];
+    for(let i=0;i<8;i++)track.push([370+(i%2?14:-14),360+i*10]);
+    track.push([370,438],[370,512],[105,512],[105,444]);
+    line(track,grey,9);line(track,aqua,3);
+    const step=seconds*(current/12);
+    for(let i=0;i<9;i++)pathMarker(track,(step+i/9)%1,gold);
+    line([[161,273],[175,282],[161,291]],gold,4);
+    line([[211,503],[197,512],[211,521]],gold,4);
+    dot(105,404,40,ink);ctx.strokeStyle=paper;ctx.lineWidth=3;ctx.stroke();
+    label('+',105,388,18,aqua,true,'center');
+    label(phase===14?'? V':volts+' V',105,412,21,paper,true,'center');
+    label('−',105,434,18,paper,true,'center');
+    label(resistance+' kΩ',405,404,20,accent,true);
+    if(phase===11||phase===13){
+      for(let i=0;i<3;i++){
+        const w=(seconds*.65+i/3)%1;
+        line([[330,410-w*75],[325,400-w*75],[333,390-w*75]],'rgba(255,176,83,'+(1-w)+')',3);
+      }
+    }
+    const below=phase===4&&elapsed>4;
+    dot(260,below?512:282,27,ink);ctx.strokeStyle=gold;ctx.lineWidth=3;ctx.stroke();
+    label('A',260,below?520:290,22,gold,true,'center');
+    rect(160,333,155,128,'#05121d',18);
+    label('CURRENT',237,361,14,muted,true,'center');
+    const dial=phase===10?3-1.5*ease:phase===15?1.5+1.5*ease:current;
+    label(quiz?'? mA':phase===6?'0.003 A':(dial===Math.floor(dial)?dial:dial.toFixed(1))+' mA',237,409,30,gold,true,'center');
+    rect(177,429,120,8,grey,4);rect(177,429,120*dial/3,8,gold,4);
+    const message=['3 mA   →   1.5 mA','6 V   •   2 kΩ','+   →   R   →   −','V = J/C     •     A = C/s','Same loop, same reading','2 kΩ = 2,000 Ω','I = V / R','0.003 A = 3 mA','3 A × 2,000 Ω = 6,000 V','2 kΩ   →   4 kΩ','6 V / 4 kΩ = 1.5 mA','1.5 mC each second','1.5 mA × 4 kΩ = 6 V','18 mW   →   9 mW','3 mA × 4 kΩ = ?','12 V / 4 kΩ = 3 mA'][phase];
+    rect(46,567,414,88,'#102d40',15);
+    center(message,608,24,phase===8?'#ffb299':paper);
+    center(quiz?'Pause and predict':phase===8?'Wrong current for this source':'Ideal source · single resistor',637,16,muted);
+  }
+  const render = {loop,divider:circuit, fees, leakage, neighbour, square, family};
   render[episode.key]();
   paragraph(caption,42,714,419,21,28);
   // Burn in both marks on every frame, after all scene artwork.
@@ -263,7 +300,7 @@ async function renderShort(episode, logo) {
     error(e) { failure = e; }
   });
   encoder.configure({
-    codec:'avc1.420028', width, height, framerate:fps, bitrate:540000,
+    codec:'avc1.420028', width, height, framerate:fps, bitrate:episode.key==='loop'?1600000:540000,
     hardwareAcceleration:'prefer-software',latencyMode:'realtime',avc:{format:'avc'}
   });
   for (let i=0; i<duration*fps; i++) {

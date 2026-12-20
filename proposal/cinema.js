@@ -80,15 +80,17 @@ function gallery(full=false) {
     <h3>${e.title}</h3>
     <a class="ee-link" href="${lessonLink(e)}">Open lesson →</a><br>${youtubeLesson(e)}</div>
   </article>`).join('');
-  return `<section class="film-home" aria-label="Watch six animated lessons">
+  return `<section class="film-home" aria-label="Watch animated lessons">
     <div class="film-heading"><h2>Watch the lessons</h2>
       <a class="ee-link" href="${full?'#/':'#/films'}">${full?'Campus home':'All scenes & transcripts'} →</a>
     </div>
     <div class="film-wall">${tiles}</div>
     ${full?`<section class="film-scenes"><h2>Jump to a scene</h2>
-    <p>Pick a frame to watch from the opening, middle or final challenge. Each column follows one lesson.</p>
+    <p>Pick a frame to watch from the opening, middle or final challenge. The grid shows the original six films.</p>
     <div class="film-map"><img src="assets/pilot-frames.jpg" width="960" height="852" alt="Six lessons shown in three rows">
-    ${[0,65,120].map(time=>window.stories.map(e=>`<button data-play="${e.key}" data-start="${time}" aria-label="${e.title} at ${clockLabel(time)}"><span>▶ ${clockLabel(time)}</span></button>`).join('')).join('')}</div>
+    ${[0,65,120].map(time=>window.stories.filter(e=>['divider','fees','leakage','neighbour','square','family'].includes(e.key)).map(e=>`<button data-play="${e.key}" data-start="${time}" aria-label="${e.title} at ${clockLabel(time)}"><span>▶ ${clockLabel(time)}</span></button>`).join('')).join('')}</div>
+    <p>New · Where did half the current go?</p>
+    <div class="ee-actions">${[0,72,112].map((time,i)=>`<button data-play="loop" data-start="${time}">${clockLabel(time)} · ${['The mystery','Predict','Reverse the puzzle'][i]}</button>`).join('')}</div>
     <p>Open any lesson above for the timed transcript and practice activity.</p>
     <a class="ee-link" href="https://www.youtube.com/@hephzibahbehulah">Hephzibah Behulah on YouTube ↗</a></section>`:''}
   </section>`;

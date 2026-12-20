@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+The display read 3 mA. Now it reads 1.5 mA. The source still says 6 V. What changed inside this virtual circuit?
+
+00:00:08.000 --> 00:00:16.000
+Start with an ideal 6 V source and a 2 kΩ resistor. Follow the gold markers around the single closed path.
+
+00:00:16.000 --> 00:00:24.000
+The markers show conventional current. Outside the source, it goes from the positive terminal through the resistor to the negative terminal.
+
+00:00:24.000 --> 00:00:32.000
+Voltage tells us the energy difference per unit charge. Current tells us how much charge passes a point each second.
+
+00:00:32.000 --> 00:00:40.000
+The ammeter sits in the loop. It reads the same current on either side of the resistor in steady state.
+
+00:00:40.000 --> 00:00:48.000
+The k in kΩ means a thousand. Two kilohms equals 2,000 ohms. Keep the units when you divide.
+
+00:00:48.000 --> 00:00:56.000
+Use Ohm’s law. Divide 6 volts by 2,000 ohms. The meter should read 0.003 amperes.
+
+00:00:56.000 --> 00:01:04.000
+One ampere equals 1,000 milliamperes. So 0.003 A and 3 mA describe exactly the same current.
+
+00:01:04.000 --> 00:01:12.000
+A claim of 3 A would require 6,000 V across this resistor. Our source supplies just 6 V. The missing m matters.
+
+00:01:12.000 --> 00:01:20.000
+Keep the source at 6 V. Replace the 2 kΩ resistor with 4 kΩ. Will the current double, halve or stay the same?
+
+00:01:20.000 --> 00:01:28.000
+Six volts divided by 4,000 ohms gives 0.0015 A. That is 1.5 mA. The current has halved.
+
+00:01:28.000 --> 00:01:36.000
+Fewer coulombs pass each point per second. The resistor transfers energy to heat. It does not use up charge.
+
+00:01:36.000 --> 00:01:44.000
+Multiply 0.0015 A by 4,000 Ω. The result is 6 V. The voltage across this single resistor stayed constant.
+
+00:01:44.000 --> 00:01:52.000
+Power equals voltage times current. At 6 V, the change from 3 mA to 1.5 mA cuts the power from 18 mW to 9 mW.
+
+00:01:52.000 --> 00:02:00.000
+Keep the 4 kΩ resistor. What source voltage would restore 3 mA? Multiply the target current by the resistance.
+
+00:02:00.000 --> 00:02:08.000
+The answer is 12 V. Doubling both voltage and resistance restores the original current. Try another pair in the virtual lab.
