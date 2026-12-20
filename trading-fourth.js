@@ -37,6 +37,12 @@ window.TradingFourth = (() => {
     ['What outflow does the case document?',['$84','$60','$72'],2,'Only $72 was paid. No $12 fee was paid and no refund was received in the record.'],
     ['Which note would help a reviewer?',['Record a refund as soon as the call is reported.','Keep the receipt and dated messages. Mark dispatch unknown and record the caller separately.','Treat the seller and the caller as the same party.'],1,'The purchase records and the recovery demand support separate conclusions. Reporting cannot prove repayment.']
   ];
+  const followup='July 11 update. After paying for the bag, the shopper has $18 left. At 09:00 the shop dashboard shows a $72 refund marked pending. An email repeats that same dashboard entry, reference R7. A $30 bill falls due at noon. At 16:00 the payment ledger shows one $72 credit from the shop, reference R7. Assume no borrowing, no other movements and an unpaid bill settled as soon as funds allow.';
+  const review=[
+    ['What do the two morning messages establish?',['Two independent refunds','One pending entry repeated by the same source','A verified government caller'],1,'Both messages come from the same record. As in the shared delay case in module 2, one event can produce two observations. Only the ledger shows when the credit posted.'],
+    ['What happens to cash at noon and after settlement?',['The bill is covered at noon and $60 remains.','The noon gap is $12 and $132 remains.','The noon gap is $12 and $60 remains.'],2,'Only $18 is available against $30 at noon. The bill waits. At 16:00, $18 + $72 − $30 leaves $60. Counting R7 twice adds a fictitious $72. The $12 gap is unrelated to the refused fee.'],
+    ['If R7 had posted at 11:00 instead, what would change?',['The deadline would be met and $60 would remain.','The caller would be verified.','The shopper would have $72 more at closing.'],0,'With $90 before noon, the shopper could pay on time. As in module 3, timing changes the shortfall even when closing cash is unchanged. The credit does not establish a connection to the caller.']
+  ];
   function options(name,q,answers){
     return '<fieldset><legend>'+q+'</legend>'+answers.map((answer,j)=>'<label><input type="radio" name="'+name+'" value="'+j+'" required> '+answer+'</label>').join('')+'</fieldset>';
   }
@@ -46,11 +52,11 @@ window.TradingFourth = (() => {
     '<button>Check the first record</button> <button type="reset">Clear selections</button></form>'+
     '<section class="ai-form" id="consumer-reveal"></section><section class="ai-form" id="consumer-result"></section></div>';
   const assessment='<h1>Review the backpack case</h1><div class="read">'+scope+'<p>'+quizCase+'</p>'+
-    '<p>Choose the best answer for each question. On paper write a two-sentence case note naming one source, a fact, a warning and an uncertainty. Keep it with your downloaded answers. Only the five choices are scored. This self-check awards no credit.</p>'+
-    '<form class="ai-form" id="consumer-test">'+questions.map(([q,answers],i)=>options('consumer'+i,q,answers)).join('')+'<button>Check my answers</button></form><section class="ai-form" id="consumer-feedback"></section></div>';
+    '<p>Choose the best answer for each question. On paper write a two-sentence case note naming one source, a fact, a warning and an uncertainty. Keep it with your downloaded answers. The first five choices give a self-check score. Then review a new ledger entry in a separate three-question exercise. Neither awards credit.</p>'+
+    '<form class="ai-form" id="consumer-test">'+questions.map(([q,answers],i)=>options('consumer'+i,q,answers)).join('')+'<button>Check my answers</button></form><section class="ai-form" id="consumer-feedback"></section><section id="consumer-next"></section><section class="ai-form" id="consumer-review"></section></div>';
   function layout(i){return [intro,worked,practice,assessment][i-1]}
   function after(i){
-    return reading+'<div class="read">'+(i>2?'<p>Download your text record before leaving. It contains the supplied case, your choices, feedback and sources. Handwritten notes stay separate. Editing a choice clears its results.</p>':'')+
+    return reading+'<div class="read">'+(i>2?'<p>Download your text record before leaving. It contains the supplied case, your choices, feedback and sources. Handwritten notes stay separate. Editing a choice clears its results and any later exercise. Reopen downloads in a text editor. Attempts stay on this page only.</p>':'')+
       (i>1?link(i-1,'Previous consumer lesson'):'')+link(i===4?1:i+1,['Trace the lamp order','Sort the poster evidence','Take the backpack assessment','Revisit the missing parcel'][i-1])+'</div>';
   }
   function show(box,title,lines,file,extra=''){
@@ -112,11 +118,24 @@ window.TradingFourth = (() => {
     }
     if(test){
       const feedback=document.querySelector('#consumer-feedback');
-      test.oninput=()=>feedback.replaceChildren();
+      const next=document.querySelector('#consumer-next'),result=document.querySelector('#consumer-review');
+      let attempts=0,revisions=0;
+      test.oninput=()=>{feedback.replaceChildren();next.replaceChildren();result.replaceChildren()};
       test.onsubmit=e=>{
         e.preventDefault();
         const {score,lines}=grade(test,questions,'consumer');
-        show(feedback,score+'/5 · Self-check',[quizCase,...lines,'Compare your paper note with this example. The receipt shows $72 and a shipping promise, while actual dispatch is unknown. The separate demand for $12 matches the FTC’s Refund and Recovery Scams warning. Change a choice and check again to retry.'],'answers');
+        test.oninput();
+        const original=score+'/5 · Self-check · Attempt '+(++attempts);
+        show(feedback,original,[quizCase,...lines,'Compare your paper note with this example. The receipt shows $72 and a shipping promise, while actual dispatch is unknown. The separate demand for $12 matches the FTC’s Refund and Recovery Scams warning. Change a choice and check again to retry.'],'answers');
+        next.innerHTML='<h2>Reconcile the new record</h2><p>'+followup+'</p><p>Keep the original answers as a record of July 10. On paper, trace what is available at each deadline. Explain which document changes your conclusion and what remains unknown about the caller.</p><form class="ai-form" id="consumer-update">'+review.map(([q,answers],i)=>options('update'+i,q,answers)).join('')+'<button>Check the ledger</button></form>';
+        const form=next.querySelector('form');
+        form.oninput=()=>result.replaceChildren();
+        form.onsubmit=event=>{
+          event.preventDefault();
+          const checked=grade(form,review,'update');
+          show(result,checked.score+'/3 · Ledger review · Attempt '+(++revisions),[quizCase,original,...lines,followup,...checked.lines,
+            'Compare your note. The dated R7 credit changes the refund record. Keep the two notices alongside that entry so a reviewer can trace the duplication. Dispatch and the caller’s authority remain unverified. Edit a ledger choice to retry.'],'ledger');
+        };
       };
     }
   }
