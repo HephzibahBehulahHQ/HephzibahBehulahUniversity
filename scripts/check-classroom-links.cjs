@@ -98,12 +98,52 @@ async function verifyClassroom(page,base) {
   return lessons.length+' lesson watch and playlist pairs, media durations and caption references, '+Object.keys(lists).length+' playlists and HBU channel passed';
 }
 
-module.exports={verifyClassroom,lessons,lists,channel};
+async function verifyFilmLibrary(p,home){
+ const q=s=>p.locator(s),ok=(x,m)=>{if(!x)throw Error(m)};
+ await p.goto(home+'#/films',{waitUntil:'domcontentloaded'});
+ await q('.film-faculties').waitFor();
+ const all=Object.keys(lists).flatMap(f=>lessons.filter(e=>e[2]===f));
+ const keys=()=>q('.film-tile [data-play]').evaluateAll(xs=>xs.map(e=>e.dataset.play).join(','));
+ ok(await keys()===all.map(e=>e[0]).join(','),'film order '+await keys());
+ ok(await q('.film-map button').count()===18,'frame map');
+ for(const width of [320,1440]){
+ await p.setViewportSize({width,height:820});
+ for(const [f,id] of Object.entries(lists)){
+   const films=all.filter(e=>e[2]===f);
+   await q('.film-faculties a[href="#/films/'+f+'"]').press('Enter');
+   await q('.film-faculties a[aria-current][href="#/films/'+f+'"]').waitFor();
+   ok(await keys()===films.map(e=>e[0]).join(','),f+' order');
+   ok(await q('.film-scenes details').count()===films.length && !await q('.film-map').count(),f+' chapters');
+   ok(await q('.film-heading a[href="https://www.youtube.com/playlist?list='+id+'"]').isVisible(),f+' playlist');
+   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&[...document.querySelectorAll('.film-faculties a,.film-copy')].every(e=>e.scrollWidth<=e.clientWidth+1)),f+' layout '+width);
+   for(const [key,lesson,,video] of films){
+     const [c,m]=lesson.split('-'),tile=q('.film-tile').filter({has:q('[data-play="'+key+'"]')});
+     for(const href of ['#/lesson/'+c+'/'+lesson,'#/module/'+c+'/'+c+'-'+m,'https://www.youtube.com/watch?v='+video])ok(await tile.locator('a[href="'+href+'"]').count()===1,lesson+' '+href);
+     ok(await q('details[data-film="'+key+'"] button').count()===16,key+' scenes');
+   }
+   await q('.film-scenes summary').first().press('Enter');
+   await q('.film-scenes details[open] [data-start="8"]').press('Enter');
+   await q('.screen-dialog video').waitFor();
+   await p.waitForFunction(()=>document.querySelector('.screen-dialog video')?.currentTime>=7.9);
+   await p.keyboard.press('Escape');await q('.screen-dialog').waitFor({state:'hidden'});
+   await q('.film-heading a[href="#/faculty/'+f+'"]').click();
+   await q('.faculty-home a[href="#/films/'+f+'"]').click();
+   await q('.film-faculties a[aria-current][href="#/films/'+f+'"]').waitFor();
+ }
+ await q('.film-faculties a[href="#/films"]').click();await q('.film-map').waitFor();
+ }
+ return 'Five film collections, ten module and lesson pairs, playlist order, 160 scene controls, keyboard playback and faculty round trips at 320 and 1440 passed';
+}
+module.exports={verifyFilmLibrary,verifyClassroom,lessons,lists,channel};
 if(require.main===module){
  const {chromium}=require('playwright-core');
  (async()=>{
  const b=await chromium.launch({executablePath:process.env.PRODUCT_TEST_CHROMIUM||'/usr/bin/chromium'});
- try{console.log(await verifyClassroom(await b.newPage(),process.env.CAMPUS_BASE_URL||'http://127.0.0.1:4511/'))}
+ try{
+   const page=await b.newPage(),home=new URL('/',process.env.CAMPUS_BASE_URL||'http://127.0.0.1:4511/').href;
+   console.log(await verifyFilmLibrary(page,home));
+   console.log(await verifyClassroom(page,home));
+ }
  finally{await b.close()}
  })().catch(e=>{console.error(e);process.exitCode=1})
 }
