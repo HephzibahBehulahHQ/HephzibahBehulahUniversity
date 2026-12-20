@@ -67,10 +67,10 @@ async function verifyPublicClaimsFilm(){
     const slot=f.narration[i];
     check(slot.cue===i+1&&slot.text===c.text&&slot.start===i*5+.1&&slot.limit===4.8,'voice slot '+i);
   }
-  check(!blocks.length&&f.transcript.trim().split(/\s+/).length===625,'transcript');
+  check(!blocks.length&&f.transcript.trim().split(/\s+/).length===627,'transcript');
   check(f.transcript.replace(/\s+/g,' ')===f.cues.filter(c=>c.text).map(c=>c.text).join(' '),'transcript order');
   check(lesson.includes('May had 60 enquiries and 36 timely replies')&&lesson.includes('June had 90 enquiries and 45 timely replies'),'ledger');
-  check(lesson.includes((f.cues[4].text+' '+f.cues[5].text).split(' Print it?')[0].replace('twenty-five percent','25%')),'bulletin');
+  check(lesson.includes((f.cues[4].text+' '+f.cues[5].text).split(' Should we print it?')[0].replace('twenty-five percent','25%')),'bulletin');
   check(f.cues[30].display.includes(100*(45-36)/36+'%'),'count growth');
   check(f.cues[45].display.includes(100*(90-60)/60+'%'),'volume growth');
   check(f.cues[42].display==='−'+(36/60*100-45/90*100)+' percentage points','share change');
