@@ -11,6 +11,7 @@ async function verifyStudyPlan(t) {
   await t.setViewportSize({width:320,height:780});
   await go(course);
   await count(0);
+  assert(!await q('.study-portfolio a').isVisible(),'No handoff at zero');
   await t.locator('.course-start .cta').click();
   await q('[type=checkbox]').check();
   await count(1);
@@ -41,6 +42,14 @@ async function verifyStudyPlan(t) {
   t.once('dialog',d=>d.accept());await upload(text.replaceAll('[ ]','[x]'));
   await t.waitForFunction(()=>document.querySelector('.study-plan progress').value===16);
   assert((await q('.study-next').getAttribute('href'))==='#/practice/EE101','Sensor challenge');
+  assert(await q('.study-portfolio a').isVisible(),'Portfolio link at 16');
+  await q('[type=checkbox]').uncheck();await count(15);
+  assert(!await q('.study-portfolio a').isVisible(),'Hide portfolio at 15');
+  await q('[type=checkbox]').check();await count(16);
+  await q('.study-portfolio a').press('Enter');
+  await t.locator('#pf-draft').waitFor();
+  assert(await t.locator('#pf-save').isDisabled()&&await t.locator('#pf-report').inputValue()==='','Empty device portfolio');
+  await go('dashboard');await count(16);
   for(const width of [320,1440]){
     await t.setViewportSize({width,height:820});
     for(let i=1;i<=16;i++){
