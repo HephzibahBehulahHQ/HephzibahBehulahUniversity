@@ -32,7 +32,11 @@ async function verifyElectoral(t) {
     check(await t.locator('#seat-scope p').isVisible(),'source reveal');
     await go('Count the votes twice',2);
     await t.locator('#seat-total summary').press('Enter');
-    check(await t.locator('#seat-total p').isVisible(),'keyboard reveal');
+    const rounds = t.locator('#seat-total ol > li');
+    check(await t.locator('#seat-total ol').isVisible() && await rounds.count()===3,'keyboard reveal');
+    for (const [j,expected] of ['B leads with 127','A wins','C wins'].entries()) {
+      check(await rounds.nth(j).isVisible() && (await rounds.nth(j).innerText()).includes(expected),'round '+(j+1));
+    }
     await go('Add list seats',3);
     await t.click('#seat-lab button');
     check(!await t.innerText('#seat-results'),'empty lab');
