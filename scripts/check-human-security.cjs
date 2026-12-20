@@ -46,6 +46,13 @@ async function verifyHumanSecurity(t) {
     await fit();
     await record('#hsec-results','statements',['6/6 statements','Sun Yard','This documents a reported expectation.']);
     await go('Check your reasoning',4);
+    check((await t.innerText('article.lesson')).includes('exactly one primary travel mode'),'survey definition');
+    const extension = t.locator('#hsec-extension');
+    check((await extension.innerText()).includes('Compare expectations with arrivals'),'independent task');
+    await extension.locator('summary').press('Enter');
+    const reasoning = extension.locator('details p');
+    check(await reasoning.isVisible() && (await reasoning.innerText()).includes('81.25%'),'independent reasoning');
+    await fit();
     for (const [j,k] of [2,0,2,1,2].entries()) await pick('q'+j,k);
     await t.fill('#hsec-quiz textarea','   ');
     await t.click('#hsec-quiz button');
@@ -59,7 +66,7 @@ async function verifyHumanSecurity(t) {
     check(!await t.innerText('#hsec-feedback'),'stale feedback');
     await t.click('#hsec-quiz button');
     await fit();
-    await record('#hsec-feedback','answers',['5/5 choices','Unscored brief',note]);
+    await record('#hsec-feedback','answers',['5/5 choices','Unscored brief',note,'Independent work','51 of the original 60 cart users']);
     await t.fill('#hsec-quiz textarea','Revised');
     check(!await t.innerText('#hsec-feedback'),'stale brief');
     await go('Review the human impact',1);
