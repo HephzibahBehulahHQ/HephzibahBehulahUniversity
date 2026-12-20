@@ -27,7 +27,7 @@ async function verifyNeedsStudy(t) {
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
-    await t.evaluate(()=>location.hash='/course/EV101');
+    await t.evaluate(()=>location.hash='/course/EV104');
     await go('Start the needs study',1);
     await t.locator('#evn-open').waitFor({state:'attached'});
     check(await t.locator('#evn-open a').count()===3 && await t.locator('article video').count()===0,'Three sources without film');
@@ -62,7 +62,7 @@ async function verifyNeedsStudy(t) {
     await fit();
     await t.click('#evn-retry');
     check(!await feedback() && await t.locator('#evn-study input:checked').count()===0,'Clear choices');
-    check(await t.inputValue('#evn-study textarea')===note,'Keep passage study');
+    check(await t.inputValue('#evn-study textarea')===note,'Keep service proposal');
     await fill([2,1,0,2,1]);
     await submit();
     check((await feedback()).includes('5/5') && (await feedback()).includes('unscored'),'Assessment retry');
