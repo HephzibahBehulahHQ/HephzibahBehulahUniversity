@@ -1,0 +1,82 @@
+async function verifyNeighbour(t) {
+  const check = (v,m) => { if (!v) throw Error(m); };
+  const fit = async () => check(await t.evaluate(() =>
+    document.documentElement.scrollWidth <= innerWidth &&
+    [...document.querySelectorAll('.lesson, #ev-study fieldset, #ev-feedback')].every(e=>e.scrollWidth<=e.clientWidth+1)
+  ), 'Overflow on '+t.url());
+  const go = async (label,n) => {
+    await t.getByRole('link',{name:label+' →',exact:true}).click();
+    await t.waitForFunction(i=>location.hash==='#/lesson/EV101/EV101-M3-L'+i,n);
+    await t.locator('article h1').first().waitFor();
+    await fit();
+  };
+  const pick = async (j,k) => t.locator('#ev-study input[name="ev-q'+j+'"]').nth(k).check();
+  const fill = async answers => { for (const [j,k] of answers.entries()) await pick(j,k); };
+  const submit = async () => t.locator('#ev-study button').click();
+  const feedback = async () => t.innerText('#ev-feedback');
+  const save = async name => {
+    const [download] = await Promise.all([t.waitForEvent('download'), t.click('#ev-save')]);
+    check(download.suggestedFilename()==='EV101-M3-'+name+'.txt' && !await download.failure(), 'Download '+name);
+    const stream = await download.createReadStream();
+    let content = '';
+    stream.setEncoding('utf8');
+    for await (const chunk of stream) content += chunk;
+    check(content.includes('World English Bible Classic') && content.includes('No credit') &&
+      content.includes('EV101-M3-L'+(name==='assessment'?4:3)) && content.includes('5/5'), 'Record metadata');
+    if(name==='assessment') check(content.includes('Bandages in 34, payment in 35.') && content.includes('Unscored reading note'), 'Record evidence');
+  };
+  for (const width of [320,1440]) {
+    await t.setViewportSize({width,height:900});
+    await t.evaluate(()=>location.hash='/course/EV101');
+    await go('Start module 3',1);
+    await t.locator('article video').first().waitFor({state:'attached'});
+    check((await t.innerText('article')).includes('Whose question is it?'), 'Film companion');
+    await go('Trace the four scenes',2);
+    const summary=t.locator('#ev-case summary').nth(2);
+    await summary.press('Enter');
+    check((await t.locator('#ev-case details[open]').innerText()).includes('two denarii'),'Keyboard reveal');
+    await fit();
+    await go('Sort the claims',3);
+    await submit();
+    check(!await feedback(),'Incomplete classification');
+    await fill([0,0,1,2,1]);
+    await submit();
+    check((await feedback()).includes('4/5') && (await feedback()).includes('no timetable'),'Practice explanation');
+    await fit();
+    await pick(1,2);
+    check(!await feedback(),'Stale practice');
+    await submit();
+    check((await feedback()).includes('5/5'),'Practice revision');
+    await save('practice');
+    await go('Test your close reading',4);
+    await fill([1,0,1,1,2]);
+    await t.fill('#ev-study textarea','   ');
+    await submit();
+    check(!await feedback(),'Whitespace note');
+    const note='Bandages in 34, payment in 35. The question changes from identity to action.';
+    await t.fill('#ev-study textarea',note);
+    await submit();
+    check((await feedback()).includes('4/5') && (await feedback()).includes('Oil and bandages'),'Road versus later care');
+    await fit();
+    await t.click('#ev-retry');
+    check(!await feedback() && await t.locator('#ev-study input:checked').count()===0,'Clear choices');
+    check(await t.inputValue('#ev-study textarea')===note,'Keep reading note');
+    await fill([1,0,2,1,2]);
+    await submit();
+    check((await feedback()).includes('5/5') && (await feedback()).includes('unscored'),'Assessment retry');
+    await save('assessment');
+    await t.fill('#ev-study textarea',note+' Revised.');
+    check(!await feedback(),'Stale download after edit');
+    await go('Return to the parable',1);
+  }
+  return 'EV101-M3 · Four lessons, 320 and 1440 px, keyboard, validation, feedback, retries and text evidence passed';
+}
+const {chromium}=require('playwright-core');
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.PRODUCT_TEST_CHROMIUM||'/usr/bin/chromium',headless:true});
+  try {
+    const page=await browser.newPage();
+    await page.goto(process.env.CAMPUS_BASE_URL||'http://127.0.0.1:4511/proposal/campus.html');
+    console.log(await verifyNeighbour(page));
+  } finally {await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
