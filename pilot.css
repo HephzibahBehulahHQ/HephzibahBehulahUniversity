@@ -182,3 +182,15 @@
 
 footer>div{flex-wrap:wrap;justify-content:center;max-width:100%;row-gap:.3rem}
 footer>div a{display:inline-flex;align-items:center;min-height:32px}
+
+.till-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.till-grid section,#fee-test fieldset{border:1px solid #446275;padding:1rem;border-radius:1rem;min-width:0;margin:0 0 1rem}
+.till-grid dl{display:grid;grid-template-columns:1fr auto;font-variant-numeric:tabular-nums;gap:.45rem}
+.till-grid dd{margin:0;text-align:right}
+.till-grid strong,#score h2{color:#7eead8}
+#till label,#fee-test label{display:block;padding:.6rem 0}
+#till input[type=number],#fee-test textarea{display:block;box-sizing:border-box;width:100%;font:inherit;background:#091925;color:white;padding:.6rem;border:1px solid #6590a5;border-radius:.5rem}
+#fee-test legend{max-width:100%;font-weight:700}
+:is(#fee-test,#score,#till) button{padding:.75rem 1rem;border-radius:1.4rem;background:#80e7d8;color:#081d27;font-weight:700;cursor:pointer;margin:.8rem 0}
+
+.read a.till-link{display:block;margin:.8rem 0}
