@@ -22,10 +22,19 @@ Visual inspection used the Video Understanding skill, with timestamped frames sa
 
 | Source filename | Observed format | What the visuals teach |
 |---|---|---|
-| `exmapless.mp4` | Approximately78seconds;360×640portrait;30fps | Bridge rectifier and switched voltage-doubler comparison. Two circuit diagrams; alternating cyan/green path highlights; moving small characters; capacitor voltage labels; input switching and a final155V+155V=310Villustration. |
-| `example.mp4` | Approximately45seconds;360×640portrait;25fps | Buck converter. Control signal, switching device, inductor, freewheel diode, output capacitor/load; characters and illuminated paths; changing inductor/capacitor indicators; labelled ON/OFF stages. |
+| `WhatsApp Video 2026-12-19 at 6.46.07 PM.mp4` | 78.02 seconds · 360 × 640 · 30 fps | Bridge rectifier and voltage doubler. Around 0:09 and 0:17 the highlighted paths change. Around 0:43–1:09 the input and capacitor indicators show the second configuration. |
+| `example.mp4` | 44.61 seconds · 360 × 640 · 25 fps | Buck converter. At 0:05–0:10 the duck moves toward the coil. Around 0:15 the output glows. At 0:30–0:35 the return path becomes active. |
 
-Representative observed moments: rectifier at≈7.7s/15.4s highlights different paths,≈30.8s shows310Vacross the upper capacitor, and≈61.6–76.9s illustrates the110Vdoubler with155Vstages and combined output. Buck at≈9.1s shows a moving character toward the inductor,≈13.6–22.7s changes charge indicators, and≈31.8–40.9s shows the changing lower return-path activity. This is visual evidence, not a certification of every claim or numeric indicator in the source clip.
+### Mandatory reference gate
+
+Include this table in every film release record. Fill both rows with timestamps from the new export, the observed action and what the learner can infer. Record the reviewer and the exact export reviewed. Any missing evidence or failed row blocks both campus and YouTube publication. Recheck the final cut after edits.
+
+| Required reference | Pass condition |
+|---|---|
+| WhatsApp rectifier clip | A visible change of state redirects the action. The learner can follow the cause and its consequence through the scene. |
+| Buck converter clip | An expressive cartoon character moves with the process and reacts to a meaningful result. Emoji-style expressions support the learning objective. |
+
+Use the same tests for nontechnical subjects through decisions, actions and consequences. The examples establish a visual standard. Verify factual claims independently. Keep the private recordings outside the public repository.
 
 ## The reusable visual grammar
 
