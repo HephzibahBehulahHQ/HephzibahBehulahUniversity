@@ -24,7 +24,7 @@ async function verifyTRAssumptions(t) {
     check(content.includes('GOV.UK · Plan user research') && content.includes('No credit') &&
       content.includes('TR103-M4-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
     check(content.includes('Attempt 2') && content.includes('Previous score '+(name==='assessment'?'4/5':'5/6')), 'Attempt record');
-    if(name==='assessment') check(content.includes('Worked answer') && content.includes('Version A had nine correct and one false-ready error. Revise before advancing.') && content.includes('Unscored delivery plan'), 'Record evidence');
+    if(name==='assessment') check(content.includes('Selected scenario') && content.includes('9 paying shops at €5.00') && content.includes('Weekly result −€3.00') && content.includes('maximum unit cost') && content.includes('Worked answer') && content.includes('Version A had nine correct and one false-ready error. Revise before advancing.') && content.includes('Unscored delivery plan'), 'Record evidence');
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
@@ -54,6 +54,15 @@ async function verifyTRAssumptions(t) {
     check((await feedback()).includes('6/6'),'Practice revision');
     await save('practice');
     await go('Take the assumptions assessment',4);
+    const result=()=>t.innerText('#tra-model');
+    const cost=cents=>t.selectOption('#tra-unit',String(cents));
+    const volume=units=>t.selectOption('#tra-shops',String(units));
+    check((await result()).includes('Weekly result €12.00'),'Original cost');
+    await cost(520);check((await result()).includes('Exactly break-even'),'Capacity threshold');
+    await cost(530);check((await result()).includes('Weekly result −€1.00')&&(await result()).includes('11 shops. Beyond capacity'),'Threshold crossed');
+    await cost(1000);check((await result()).includes('No volume covers'),'Zero contribution');
+    await cost(1100);check((await result()).includes('Weekly result −€58.00'),'Negative contribution');
+    await cost(500);await volume(9);check((await result()).includes('10 shops. Within capacity'),'Whole units');
     await fill([1,0,0,1,0]);
     await t.fill('#tra-study textarea','   ');
     await submit();
@@ -70,6 +79,9 @@ async function verifyTRAssumptions(t) {
     await submit();
     check((await feedback()).includes('5/5') && (await feedback()).includes('unscored'),'Assessment retry');
     await save('assessment');
+    check((await feedback()).includes('no count of paying shops'),'Separate evidence');
+    await volume(8);check(!await feedback(),'Stale scenario export');
+    await submit();check((await feedback()).includes('Attempt 3'),'Revised scenario');
     await t.fill('#tra-study textarea',note+' Revised.');
     check(!await feedback(),'Stale download after edit');
     await go('Return to the message test',1);
