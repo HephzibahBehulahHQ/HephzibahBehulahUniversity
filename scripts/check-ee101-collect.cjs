@@ -8,6 +8,9 @@ async function verifyPortfolioCollection(t){
     trials:[{values:[3.32],prediction:3.28}]};
   let mode='both',logout=0,unexpected=0;
   const reads=[];
+  let release,started;
+  const delayed=new Promise(r=>release=r);
+  const pending=new Promise(r=>started=r);
   await t.route('https://*.supabase.co/**',async route=>{
     const req=route.request(),path=new URL(req.url()).pathname;
     const respond=(json,status=200)=>route.fulfill({status,json,headers:{
@@ -21,6 +24,11 @@ async function verifyPortfolioCollection(t){
     reads.push(body.module);
     if(body.module==='EE101-M1'||mode==='empty'||mode==='partial'&&body.module==='EE101-M4')
       return respond({status:'empty'});
+    if(mode==='delayed'&&body.module==='EE101-M4'){
+      started();
+      await delayed;
+      return respond({status:'ok',document:meter,revision:4}).catch(()=>{});
+    }
     if(mode==='error'&&body.module==='EE101-M4')return respond({},500);
     if(mode==='inactive'&&body.module==='EE101-M4')return respond({},403);
     const doc=body.module==='EE101-M2'||mode==='invalid'?divider:meter;
@@ -80,6 +88,18 @@ async function verifyPortfolioCollection(t){
   await signIn();await check('inactive');
   await q('address').waitFor();
   assert(!await q('collect-download').count()&&!await q('address').inputValue()&&!unexpected,'membership cleared');
-  return 'EE101 · partial, empty, unavailable, invalid, both, logout, manual reopen, inactive and no uploads passed';
+  await t.reload();
+  await signIn();
+  mode='delayed';
+  await q('collect-records').click();
+  await Promise.race([pending,t.waitForTimeout(5000).then(()=>{throw Error('missing delayed read')})]);
+  try{
+    await t.keyboard.press('Escape');
+    await t.waitForFunction(()=>!document.querySelector('#member').open);
+    await t.locator('#app [data-member]').first().click();
+  }finally{release()}
+  await q('address').waitFor();
+  assert(!await q('collect-download').count()&&!await q('address').inputValue()&&!unexpected,'close during second read');
+  return 'EE101 · close during read, partial, empty, unavailable, invalid, both, logout, manual reopen, inactive and no uploads passed';
 }
 module.exports=verifyPortfolioCollection;

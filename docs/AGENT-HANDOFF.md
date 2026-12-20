@@ -1,5 +1,12 @@
 # University handoff
 
+## EE101 device drafts and report revision
+
+#202 adds unscored report revision. On the same fresh campus page run scripts/check-ee101-portfolio-journey.cjs then scripts/check-ee101-report-revision.cjs. Run scripts/check-ee101-collect.cjs separately with synthetic responses and all live account requests blocked. Candidate checks covered both records, partial, missing, invalid and unavailable records, closing during a delayed read, membership expiry, sign-out and manual file selection. The hosted member journey remains untested. No new database or cloud write operation is part of this release.
+
+The #201 deployment passed the live EV104-M4 journey at both widths. See the [Politics record](faculties/po105-public-claims-film.md) for the latest offline review.
+
+
 ## EE101 receipt tests and EV104 assessment
 
 - #194 and #198 merged as an inactive design only. Read [device export checks](EE101-PORTFOLIO-REVIEW-TESTS.md) for the disposable PostgreSQL results. No Supabase migration, new submission route or change in admissions or certificate availability.
