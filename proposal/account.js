@@ -36,8 +36,9 @@
       el('send').onclick=sendCode;
       panel.querySelector('form').onsubmit=e=>{e.preventDefault();verify(el('otp').value)};
     }else{
-      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><button id="receipts">EE101 submission receipts</button><button id="find-review">Review and appeals</button><button id="award">My EE101 certificate</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
+      panel.innerHTML='<p><strong></strong> · Closing clears this tab’s sign-in. Downloads remain on this device.</p><button id="progress">My study progress</button><button id="start-portfolio">Start a portfolio from cloud records</button><button id="receipts">EE101 submission receipts</button><button id="find-review">Review and appeals</button><button id="award">My EE101 certificate</button><label>Electrical Foundations<select id="module">'+[1,2,3,4].map(n=>'<option>EE101-M'+n+'</option>').join('')+'</select></label><button id="read">Check cloud copy</button><div id="copy"></div><button id="exit">Sign out</button>';
       panel.querySelector('strong').textContent=address;
+      el('start-portfolio').onclick=startPortfolio;
       el('award').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected file on this device?'))run(CertificateCheck.mine)};
       el('find-review').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected file on this device?'))findReview()};
       el('receipts').onclick=()=>{if(!el('local')?.files.length||confirm('Leave the selected practice file without uploading it?'))run(send=>receipts(send))};
@@ -50,6 +51,72 @@
     }
     cooldown();
     panel.querySelector('input,select')?.focus();
+  }
+
+  function startPortfolio(){
+    if(request||stage!=='files')return;
+    if(el('local')?.files.length&&!confirm('Leave the selected file on this device without uploading it?'))return;
+    record=revision=null;
+    stage='portfolio';
+    panel.innerHTML='<h3>Start an EE101 portfolio</h3>'+
+      '<p>Check your saved Module 2 divider and Module 4 meter records. You can download the available trials, predictions and notes together. This does not change your cloud files or submit work.</p>'+
+      '<button id="collect-records">Check both cloud records</button><ul id="record-summary"></ul>'+
+      '<div id="draft-actions" hidden><p>Use a private device. Your notes stay in the downloaded file. Add your editable circuit and written report in the portfolio after signing out.</p>'+
+      '<button id="collect-download">Download portfolio draft</button></div>'+
+      '<button id="collect-back">Back to files</button>';
+    note('');
+    el('collect-back').onclick=()=>{stage='files';show();cloud()};
+    el('collect-records').onclick=()=>run(async(post,current)=>{
+      const list=el('record-summary'),actions=el('draft-actions'),save=el('collect-download');
+      list.replaceChildren();actions.hidden=true;save.onclick=null;el('collect-open')?.remove();
+      const records=[],summary=[];
+      for(const number of [2,4]){
+        const reply=await post('/functions/v1/hephzibah-university-practice',
+          {action:'read',module:'EE101-M'+number});
+        if(!reply||!current()||stage!=='portfolio'||!dialog.open)return;
+        if(!reply.ok){
+          if(reply.code===401||reply.code===403){end();show();note('An active University membership and a current sign-in are required.');return}
+          note('Could not check both records. Try again before downloading.');return;
+        }
+        const data=reply.data;
+        if(data?.status==='empty'){records.push(null);summary.push('Module '+number+' · No cloud record');continue}
+        if(data?.status!=='ok'||!data.document||!Number.isSafeInteger(data.revision)||data.revision<1){
+          note('Could not confirm the Module '+number+' record. Check the original file.');return;
+        }
+        records.push(data.document);
+        summary.push('Module '+number+' · Revision '+data.revision);
+      }
+      let draft;
+      try{draft=window.EE101Portfolio.fromRecords(...records)}
+      catch{note('These records could not be opened. Check each module file separately.');return}
+      const counts=[draft.divider?.readings.length,draft.meter?.trials.length];
+      summary.forEach((value,i)=>{
+        const li=document.createElement('li');
+        li.textContent=value+(records[i]?' · '+counts[i]+(counts[i]===1?' trial':' trials'):'');
+        list.append(li);
+      });
+      if(!records.some(Boolean)){note('No records found. Save a Module 2 or Module 4 file first.');return}
+      actions.hidden=false;
+      note(records.every(Boolean)?'Both records are ready.':'One record is available. You can add the other on your device.');
+      save.onclick=()=>{
+        if(!current()||stage!=='portfolio'||!dialog.open||request||Date.now()>=expiresAt)return;
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([JSON.stringify(draft)],{type:'application/json'}));
+        a.download='EE101-portfolio-v1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        note('Download requested. Sign out, open Build a portfolio on this device on the EE101 course page and select your downloaded draft.');
+        if(location.hash!=='#/portfolio/EE101'&&!el('collect-open')){
+          const open=document.createElement('button');
+          open.id='collect-open';open.textContent='Sign out and open portfolio';
+          open.onclick=()=>{
+            if(request||!dialog.open||!current()||stage!=='portfolio'||location.hash==='#/portfolio/EE101')return;
+            dialog.addEventListener('close',()=>{if(!dialog.open&&stage==='email'&&!token)location.hash='#/portfolio/EE101'},{once:true});
+            dialog.close();
+          };
+          actions.append(open);
+        }
+      };
+    });
+    el('collect-records').focus();
   }
 
   function end(){
