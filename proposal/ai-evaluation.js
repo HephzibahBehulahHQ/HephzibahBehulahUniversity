@@ -28,14 +28,43 @@ window.AIEvaluation=(()=>{
  function after(i){
    return '<div class="read">'+(i===1?'<h2>Rebuild the library prediction</h2><p>All four loans are due on day 10. Actual return days are 8, 12, 10 and 13. Only the second and fourth are late. Always predicting on time gets 2/4. Using the actual return day gets 4/4, but the librarian at checkout cannot see it.</p><p>Target leakage means the inputs give away information about the answer that the predictor would lack at decision time. Keep return dates for scoring later. At checkout, use only information already available then.</p>':link(i-1,'Previous lesson'))+link(i===4?1:i+1,['','Read the four-day case','Try six new days','Take the assessment','Revisit the film'][i])+'</div>';
  }
- function metrics(predictions){
+ function counts(predictions){
    let hits=0,correctLeft=0,falseAlarms=0,misses=0;
    days.forEach(([,sold],i)=>{
      if(predictions[i]){if(sold===20)hits++;else falseAlarms++}
      else if(sold===20)misses++;else correctLeft++;
    });
+   return {hits,correctLeft,falseAlarms,misses};
+ }
+ function metrics(predictions){
+   const {hits,correctLeft,falseAlarms,misses}=counts(predictions);
    const correct=hits+correctLeft;
    return correct+'/6 ('+Number((correct*100/6).toFixed(1))+'%) · Correct sellouts '+hits+' · Correct leftovers '+correctLeft+' · False alarms '+falseAlarms+' · Misses '+misses;
+ }
+ function lossFeedback(cutoff,weight){
+   const loss=limit=>{
+     const {falseAlarms,misses}=counts(days.map(([n])=>n>=limit));
+     return {falseAlarms,misses,total:falseAlarms*weight+misses};
+   };
+   const fixed=loss(12),explored=loss(cutoff);
+   const baseline=counts(days.map(()=>false)).misses;
+   const formula=r=>r.falseAlarms+' × '+weight+' + '+r.misses+' × 1 = '+r.total;
+   const verdict=fixed.total===baseline?'The two rules tie on cost.':
+     fixed.total<baseline?'The fixed rule costs less.':'The baseline costs less despite lower accuracy.';
+   return 'False alarm weight '+weight+' · One missed sellout costs 1 unit. '+
+     'Fixed rule · '+formula(fixed)+'. Baseline · 0 × '+weight+' + '+baseline+' × 1 = '+baseline+'. '+verdict+
+     ' Explored cutoff '+cutoff+' · '+formula(explored)+'.';
+ }
+ function costPanel(){
+   return '<h3>Can a more accurate rule cost more?</h3>'+
+     '<p>A warning brings in an extra worker. Assume a missed rush costs one unit and correct decisions have zero cost. These fictional weights let us compare decisions. We have no measured staffing costs.</p>'+
+     '<p>Total loss over six days = false alarms × cost per false alarm + misses × cost per miss. Predict when the fixed rule and baseline will tie, then change the weight.</p>'+
+     '<div class="ai-form"><fieldset><legend>Cost of one false alarm</legend>'+
+     [1,2,3].map(n=>'<label><input type="radio" name="ai-loss" value="'+n+'" '+(n===1?'checked':'')+'> '+n+(n===1?' unit':' units')+'</label>').join('')+
+     '</fieldset></div><p id="ai-loss-feedback" role="status"></p>'+
+     '<details class="ai-day"><summary>Explain the break-even point</summary>'+
+     '<p>Compared with the baseline, the fixed rule prevents two misses but adds one false alarm. The two avoided misses are worth two units together. At two units per false alarm the rules tie. Above two, the baseline costs less even though its accuracy stays at 50%.</p>'+
+     '<p>These are observed costs on six days. Choosing the cutoff after seeing the outcomes turns those days into validation data. Set the cost assumptions from the decision, freeze the selected rule and compare both rules on a later untouched period.</p></details>';
  }
  function download(name,content){
    const a=document.createElement('a');a.download='AI103-M4-'+name+'.txt';
@@ -57,11 +86,17 @@ window.AIEvaluation=(()=>{
        const comparison=retry?'<h3>Practice after reveal · Attempt '+attempts+'</h3><p>'+metrics(mine)+'</p><p>Days changed since the first calls — '+(changed.join(', ')||'none')+'. You have already seen the noon totals. Even a perfect retry cannot establish how well you predict new days.</p>':'';
        result.innerHTML='<h2 tabindex="-1">The noon receipts</h2>'+original+comparison+
        '<p>At checkout the librarian cannot use actual return dates. At 08:00 the baker cannot use noon totals. Keep both outcomes for scoring. The first calls here describe this page visit only, even if you have practised these days before.</p><h3>Current calls by day</h3>'+days.map(([n,total],j)=>'<div class="ai-day"><strong>Day '+(j+1)+' · '+n+' preorders · '+total+' sold</strong><p>You predicted '+outcome(mine[j]).toLowerCase()+'. '+(mine[j]===(total===20)?'Correct.':mine[j]?'False alarm.':'Missed sellout.')+(mine[j]!==(n>=12)?' Check the cutoff. The rule predicts '+outcome(n>=12).toLowerCase()+'.':'')+'</p></div>').join('')+
-       '<h3>Fixed rule · 12 or more</h3><p>'+metrics(days.map(([n])=>n>=12))+'</p><h3>Baseline · always rolls left</h3><p>'+metrics(days.map(()=>false))+'</p><h2>Change one assumption</h2><p>Which day changes if the cutoff rises to 13? Try it. Once you use these outcomes to choose a cutoff, reserve new days for the final test.</p><label>Explore a preorder cutoff after reveal <select>'+Array.from({length:21},(_,n)=>'<option '+(n===12?'selected':'')+'>'+n+'</option>').join('')+'</select></label><p id="explore" role="status"></p><button>Download practice record</button>';
+       '<h3>Fixed rule · 12 or more</h3><p>'+metrics(days.map(([n])=>n>=12))+'</p><h3>Baseline · always rolls left</h3><p>'+metrics(days.map(()=>false))+'</p><h2>Change one assumption</h2><p>Which day changes if the cutoff rises to 13? Try it. Once you use these outcomes to choose a cutoff, reserve new days for the final test.</p><label>Explore a preorder cutoff after reveal <select>'+Array.from({length:21},(_,n)=>'<option '+(n===12?'selected':'')+'>'+n+'</option>').join('')+'</select></label><p id="explore" role="status"></p>'+costPanel()+'<button>Download practice record</button>';
        const field=result.querySelector('select');
+       const updateLoss=()=>{
+         const weight=Number(result.querySelector('input[name="ai-loss"]:checked').value);
+         result.querySelector('#ai-loss-feedback').textContent=lossFeedback(Number(field.value),weight);
+       };
+       result.querySelectorAll('input[name="ai-loss"]').forEach(radio=>radio.onchange=updateLoss);
        field.onchange=()=>{
          const k=Number(field.value),changed=days.flatMap(([n],j)=>(n>=k)!==(n>=12)?[j+1]:[]);
          result.querySelector('#explore').textContent='Exploration after reveal · Cutoff '+k+' · '+metrics(days.map(([n])=>n>=k))+'. Days changed from 12 — '+(changed.join(', ')||'none')+'.';
+         updateLoss();
        };
        field.onchange();result.querySelector('h2').focus();
        result.querySelector('button').onclick=()=>download('practice','AI103 · Six-day practice · Sell 20 rolls by noon\n'+[...result.querySelectorAll('h2,h3,strong,p')].map(el=>el.textContent).join('\n'));
