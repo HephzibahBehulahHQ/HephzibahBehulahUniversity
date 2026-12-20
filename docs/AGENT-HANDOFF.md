@@ -1,5 +1,11 @@
 # University handoff
 
+## Software design and international relations · codex/hbu-software-diplomacy
+
+Pages 50647725480 published #133. Live results included 20 self-study courses and 304 non-EE101 lessons. Verified all 1,098 routes at 320 and 1440 pixels. New AI201 and PO104 add 32 lessons and eight formative assessments. Test the 22 self-study paths including EE101, plus individual module suites. Independent subject review, video coverage and formal evidence remain open.
+
+Before any classroom migration, run scripts/check-classroom-links.cjs with CAMPUS_BASE_URL. Its baseline passed for the HBU link, five faculty links and ten mapped lesson links, video durations and caption references. Check playback and captions separately. Source branding lives in docs/brand. Match each test key to proposal/films/{key}.mp4, .vtt and proposal/assets/{key}.png. Keep the existing public links intact until the destination videos, return links, playlists and artwork have been verified. Update both the test and public mapping together after verification. Never store private account details in this repository.
+
 ## Three further study paths · codex/hbu-automation-media-policy
 
 Pages 50646947691 published #124. The public catalogue showed 17 available courses and all 1,098 routes passed at 320 and 1440 pixels. #123 adds offline EE101 checks. The Node run used the three inputs from b277f98 in memory and passed 108 combinations and six invalid imports. Live account isolation, approved enrolment, independent review and certificate issuance remain outstanding.
