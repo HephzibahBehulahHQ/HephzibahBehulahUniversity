@@ -23,7 +23,8 @@ async function verifyTRCosts(t) {
     for await (const chunk of stream) content += chunk;
     check(content.includes('OpenStax · Unit contribution') && content.includes('No credit') &&
       content.includes('TR103-M3-L'+(name==='assessment'?4:3)) && content.includes(name==='assessment'?'5/5':'6/6'), 'Record metadata');
-    if(name==='assessment') check(content.includes('Eight shop-weeks cover €48 fixed cost at €6 contribution each.') && content.includes('Unscored costed proposal'), 'Record evidence');
+    check(content.includes('Attempt 2') && content.includes('Previous score '+(name==='assessment'?'4/5':'5/6')), 'Attempt record');
+    if(name==='assessment') check(content.includes('Worked answer') && content.includes('Eight shop-weeks cover €48 fixed cost at €6 contribution each.') && content.includes('Unscored costed proposal'), 'Record evidence');
   };
   for (const width of [320,1440]) {
     await t.setViewportSize({width,height:900});
@@ -45,7 +46,7 @@ async function verifyTRCosts(t) {
     check(!await feedback(),'Incomplete classification');
     await fill([2,1,1,2,0,1]);
     await submit();
-    check((await feedback()).includes('5/6') && (await feedback()).includes('Contribution is'),'Practice explanation');
+    check((await feedback()).includes('5/6') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Contribution is'),'Practice explanation');
     await fit();
     await pick(1,0);
     check(!await feedback(),'Stale practice');
@@ -60,7 +61,7 @@ async function verifyTRCosts(t) {
     const note='Eight shop-weeks cover €48 fixed cost at €6 contribution each.';
     await t.fill('#trc-study textarea',note);
     await submit();
-    check((await feedback()).includes('4/5') && (await feedback()).includes('Round up'),'Assessment explanation');
+    check((await feedback()).includes('4/5') && (await feedback()).includes('Attempt 1') && (await feedback()).includes('Round up'),'Assessment explanation');
     await fit();
     await t.click('#trc-retry');
     check(!await feedback() && await t.locator('#trc-study input:checked').count()===0,'Clear choices');

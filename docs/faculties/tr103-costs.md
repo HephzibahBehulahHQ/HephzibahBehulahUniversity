@@ -23,3 +23,11 @@ A cartoon operator stacks €6 tokens against the fixed bill. At seven tokens on
 Load [the study](../../proposal/tr103-costs.js) before campus.js. Allowlist the file in the build. Register `TR103-M3` with `window.TRCosts`. Reuse the standard start, layout, after and mount calls. Extend path coverage and update AGENT-HANDOFF.md at integration.
 
 In-memory tests passed for navigation, disclosures, partial and full scores, whitespace validation, stale results, retry and text evidence. Run `node scripts/check-tr103-costs.cjs` with CAMPUS_BASE_URL and PRODUCT_TEST_CHROMIUM or call `verifyTRCosts(t)`. Browser tests, mobile and keyboard review, accessibility and independent subject review remain pending. Exports are private text records for a text editor. No import, server submission, live service or credit.
+
+## Transfer and review
+
+Keep the higher €6 variable cost and €10 price. An assistant raises capacity from ten to fifteen shops and adds €10 to the weekly fixed bill. Find the smallest feasible volume that covers costs. Compare fourteen and fifteen subscriptions before recommending any test.
+
+Weekly fixed cost becomes €58. Four euros per subscription require 58 ÷ 4 = 14.5, so fifteen whole subscriptions are needed. Fourteen lose €2 and fifteen leave €2. The plan has no spare capacity at the first viable volume. Seek demand evidence and check for additional costs before committing.
+
+Ask for a justified revision and a limitation. Each valid check increments a page-local attempt count. Downloads include the previous score where available and the current feedback. Navigation clears the count. The written response stays ungraded.

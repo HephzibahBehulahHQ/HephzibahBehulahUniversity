@@ -80,6 +80,8 @@ window.TRCosts = (() => {
     ["What is still missing after solving for the threshold?",["Evidence of demand at the proposed price","The ability to promise a return","A reason to ignore costs"],0,"A calculation of required sales cannot show willingness to buy."]
   ];
   const evidence = 'Write a costed proposal using the original shop-week figures. Cite the case, show revenue and costs at a chosen volume, find the threshold, test the higher support cost and explain capacity and demand limits.';
+  const extension = "Keep the higher €6 variable cost and €10 price. An assistant raises capacity from ten to fifteen shops and adds €10 to the weekly fixed bill. Find the smallest feasible volume that covers costs. Compare fourteen and fifteen subscriptions before recommending any test.";
+  const solution = "Weekly fixed cost becomes €58. Four euros per subscription require 58 ÷ 4 = 14.5, so fifteen whole subscriptions are needed. Fourteen lose €2 and fifteen leave €2. The plan has no spare capacity at the first viable volume. Seek demand evidence and check for additional costs before committing.";
   function layout(i) {
     if (i === 1) return opening();
     if (i === 2) return worked();
@@ -91,7 +93,8 @@ window.TRCosts = (() => {
       'Use €10 revenue and €4 variable cost per shop-week, €48 fixed each week and capacity for ten. Change a figure only when asked.';
     return '<h1>' + title + '</h1><div class="read"><p>' + prompt + '</p>' +
       '<details class="ai-day"><summary>Consult the three sources</summary><ul>' + sources.map((_,k)=>'<li>'+source(k)+'</li>').join('') + '</ul></details>' +
-      '<p>Only choices are scored. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Do not recruit people or submit real records. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
+      (test ? '<h2>Does hiring extra support solve the gap?</h2><p>' + extension + '</p><p>Include your reasoning in the written response. Compare it with the worked answer after checking.</p>' : '') +
+      '<p>Only choices are scored. Each valid check counts as one attempt on this page. Leaving resets the count. This exercise carries no credit. Use the fictional exercise only. Keep personal and financial details out. Do not recruit people or submit real records. Leaving the page clears your work. Save a private text record to read later in a text editor.</p>' +
       '<form class="ai-form" id="trc-study" data-lesson="' + i + '" autocomplete="off">' +
       items.map(([q,options],j) => '<fieldset><legend>' + (j+1) + '. ' + q + '</legend>' +
         options.map((o,k) => '<label><input type="radio" name="trc-q' + j + '" value="' + k + '" required> ' + o + '</label>').join('') +
@@ -126,6 +129,8 @@ window.TRCosts = (() => {
     const output = document.getElementById('trc-feedback');
     const note = form.querySelector('textarea');
     const items = note ? assessment : practice;
+    let attempts = 0;
+    let previous = null;
     function clear() {
       if (note) note.setCustomValidity('');
       output.replaceChildren();
@@ -145,21 +150,24 @@ window.TRCosts = (() => {
           (correct ? 'Correct. ' : 'Review. Best answer — ' + options[key] + '. ') + why;
       });
       const heading = score + '/' + items.length + (note ? ' · Self-check' : ' · Practice');
+      attempts += 1;
+      const progress = 'Attempt ' + attempts + (previous === null ? '' : ' · Previous score ' + previous + '/' + items.length);
+      previous = score;
       const rubric = note ? 'Your note is unscored. Check units, fixed cost counted once, unit contribution, capacity and a reason to revise. Label projected sales as assumptions.' :
         'Try a different weekly volume and reconcile revenue minus cost with contribution minus fixed cost.';
       output.innerHTML = '<h2 tabindex="-1"></h2><ol></ol><p></p><button type="button" id="trc-save">Download my record</button> <button type="button" id="trc-retry">Try again</button>';
-      output.querySelector('h2').textContent = heading;
+      output.querySelector('h2').textContent = heading + ' · ' + progress;
       const list = output.querySelector('ol');
       for (const record of records) {
         const li = document.createElement('li');
         li.textContent = record;
         list.append(li);
       }
-      output.querySelector('p').textContent = rubric;
+      output.querySelector('p').textContent = rubric + (note ? ' Worked answer. ' + solution : '');
       output.querySelector('#trc-save').onclick = () => save(note ? 'assessment' : 'practice', [
         'Hephzibah Behulah University · ' + moduleId + '-L' + form.dataset.lesson,
-        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', ...records, rubric,
-        ...(note ? ['Unscored costed proposal', note.value.trim()] : [])
+        ...sources.map(([label,url])=>label+' · '+url), heading + ' · No credit', progress, ...records, rubric,
+        ...(note ? [evidence, extension, 'Worked answer', solution, 'Unscored costed proposal', note.value.trim()] : [])
       ]);
       output.querySelector('#trc-retry').onclick = () => {
         form.querySelectorAll('input').forEach(input => { input.checked = false; });
