@@ -143,6 +143,7 @@
           }
         }
       }
+      if(t<20){const x=left+720*span(5,19);line([[x,401],[x,base]],pale,5);circle(x,base,11,coral,ink,3);}
       if((t>=20&&t<25)||(t>=50&&t<65)){
         const windows=[[0,1],[1,2],[3,3]],j=t<25?Math.min(2,Math.floor(tick/1.667)):beat-10;
         const [i,width]=windows[j],x=left+i*unit,y=base-([24,48,16][j]*scale)-44;
@@ -185,9 +186,9 @@
       }
       const lift=wave(79,89)+wave(99,105);
       const grip=-33-62*lift+20*Math.sin(t*2.7);
-      const mood=[0,8,27,28].includes(beat)?'!':hold||[1,6,18,25,30].includes(beat)?'?':'joy';
+      const mood=[0,8,16,27,28].includes(beat)?'!':hold||[1,6,18,25,30].includes(beat)?'?':'joy';
       const x=238+20*Math.sin(t*1.3),y=1230-10*lift;
-      if(t>=75&&t<=105){
+      if(t>=75&&t<105){
         // A stage hoist links Mina's paw to the transferable area.
         const u=span(81,88),v=span(100,104);
         const mid=424+240*u+60*v;
@@ -202,7 +203,7 @@
     c.save();c.lineJoin='round';c.lineCap='round';scene();
     if(wide){
       mina(267,472,.06,1.04,'!',-80);
-      text('Lower peak.',824,268,88,pale,742);text('Less energy?',824,375,87,amber,712);
+      box(458,204,751,242,42,dark);text('Lower peak.',824,268,88,pale,742);text('Less energy?',824,375,87,amber,712);
       for(const [x,w,h,col] of [[535,105,95,ice],[646,210,210,coral],[862,305,65,jade]])box(x,648-h,w,h,7,col);
     }else{
       const head=t<10?'Lower peak. Less energy?':t<30?'Read the six hours':t<45?'Which average?':t<75?'Count the area':t<105?'Move the session':t<125?'Compare the schedules':t<150?'A hidden peak?':'Test a flat profile';
