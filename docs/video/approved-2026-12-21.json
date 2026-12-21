@@ -42,6 +42,22 @@
     {
       "file": "HBU-PO205-M2-L1-review.zip",
       "sha256": "79f94f3e745f3afedf654cc812800c1d2d0be7d97481f77417713eed26ab4ef8"
+    },
+    {
+      "file": "EE102-M1-L2-review.zip",
+      "sha256": "c22fb7d2ed69beb4bdf9f47fd921ed8903abdc83138d7b234c43a435f1dad32e"
+    },
+    {
+      "file": "AI102-M2-L1-review.zip",
+      "sha256": "781313b4697ee971f50c6ce6a2f9b4b95764ac5a7969c33dcc3ce5694835da1c"
+    },
+    {
+      "file": "TR102-M1-L1-review.zip",
+      "sha256": "e9ece8f6d057531983514134c5e6c65c9f76743a9e65e2a966a96371ec8fffa1"
+    },
+    {
+      "file": "EE103-M2-L2-review.zip",
+      "sha256": "e39c41e997db236618d7d2a1cadbb35a2e698fc31d2e43d96782bc53aef133c4"
     }
   ],
   "queue": [
@@ -110,6 +126,30 @@
       "playlist": "Politics",
       "archive": "HBU-PO205-M2-L1-review.zip",
       "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/PO205/PO205-M2-L1"
+    },
+    {
+      "id": "EE102-M1-L2",
+      "playlist": "Elektroniker",
+      "archive": "EE102-M1-L2-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE102/EE102-M1-L2"
+    },
+    {
+      "id": "AI102-M2-L1",
+      "playlist": "AI",
+      "archive": "AI102-M2-L1-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/AI102/AI102-M2-L1"
+    },
+    {
+      "id": "TR102-M1-L1",
+      "playlist": "Trading",
+      "archive": "TR102-M1-L1-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/TR102/TR102-M1-L1"
+    },
+    {
+      "id": "EE103-M2-L2",
+      "playlist": "Elektroniker",
+      "archive": "EE103-M2-L2-review.zip",
+      "link": "https://hephzibahbehulahuniversity.hephzibahbehulah.com/#/lesson/EE103/EE103-M2-L2"
     }
   ]
 }
