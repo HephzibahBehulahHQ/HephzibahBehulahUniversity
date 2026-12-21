@@ -2,19 +2,19 @@
 
 ## Video production
 
-Keep one contributor dedicated to producing original animated lessons during active production. Start with EE102-M1-L2. Rotate through the least covered faculties after each batch, including Evangelist and Politics. Check existing claims and published films before starting. The coordinator handles release work separately so an upload limit never blocks production.
+Keep one contributor dedicated to producing original animated lessons during active production. Rotate through the least covered faculties after each batch, including Evangelist and Politics. Check existing claims and published films before starting. The coordinator handles release work separately so an upload limit never blocks production.
 
-[Approved batch of 21 December 2026](video/approved-2026-12-21.json) lists eleven films in ten archives. EV104 and PO105 share an archive. Only the welcome film is outside the playlists. Use the specified versions and match archive hashes before extraction. Check Studio drafts and public uploads before uploading. Owner approval covers these versions only. Continue to verify technical quality, rights, captions and the public watch and campus links individually. Keep the GitHub classroom release unpublished.
+[Approved batch of 21 December 2026](video/approved-2026-12-21.json) lists fifteen films in fourteen archives. EV104 and PO105 share an archive. Only the welcome film is outside the playlists. Use the specified versions and match archive hashes before extraction. Check Studio drafts and public uploads before uploading. Owner approval covers these versions only. Continue to verify technical quality, rights, captions and the public watch and campus links individually. Keep the GitHub classroom release unpublished.
 
 ## Active rotation
 
 | Faculty | Contributor | Next sequence |
 |---|---|---|
-| Elektroniker | Electrical contributor | EE101 portfolio draft, reproduction and reviewer preview |
+| Elektroniker | Electrical contributor | EE104-M3-L2 followed by EE105-M4-L2 |
 | Trading | Coordinator, in rotation | TR102 worked examples and film coverage, then next catalogue course |
 | AI | Coordinator, in rotation | AI103 worked examples and film coverage, then next catalogue course |
-| Evangelist | Biblical studies contributor | EV101 caption checks and EV104 classroom references |
-| Politics | Civic studies contributor | PO105 source accessibility, independent review and film coverage |
+| Evangelist | Biblical studies contributor | EV201-M2-L1 intertextual references |
+| Politics | Civic studies contributor | PO203-M2-L1 evaluation design |
 
 This is a work queue. Check main and open PRs for actual completion. The coordinator alternates AI and Trading one faculty at a time and assigns the next available contributor to the least recently covered faculty. Keep shared routing, integration and publishing with that one coordinator.
 
