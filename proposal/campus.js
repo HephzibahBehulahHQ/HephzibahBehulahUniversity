@@ -264,6 +264,19 @@ const facultyPlaylists = {
   "politics": "PLQ4bnZDw_U6w"
 };
 const videoIds = {
+  "AI102-M2-L1": "8b2k6vNHJ9c",
+  "EE102-M1-L2": "KjXmyaPSzV4",
+  "EE103-M2-L2": "jCODaTLIQBQ",
+  "PO205-M2-L1": "kInvWa7saYg",
+  "TR102-M1-L1": "pQPJUeeVo3U",
+  "EV104-M2-L1": "zGt8gcJ1cDE",
+  "PO105-M4-L1": "6tweUxKxBSc",
+  "TR103-M4-L1": "-aOtxa1oukI",
+  "AI103-M3-L1": "PMOBFWk5Lgk",
+  "AI104-M3-L1": "PuhomYgzNNQ",
+  "EV201-M1-L1": "cAoi_LOalDE",
+  "TR104-M2-L1": "oelq1uXtqlo",
+  "EE101-M1-L2": "RYVCPa2Wd1E",
   "EE101-M1-L1": "iqPi6QzjJNc",
   "EE101-M2-L1": "-bDupEVb2YE",
   "EE101-M3-L1": "pyHzyXwxcwY",
@@ -331,7 +344,7 @@ function addLessonPlaylist(lessonId,faculty) {
 function folderRow(items,routeName,selected,deepest) {
   return `<div class="folder-row folders-${routeName}">${items.map(item=>{
     const title=item.brand||item.name||item.id;
-    const sub=item.departments?item.departments.length+' departments':item.title||'';
+    const sub=item.departments?(HBUPlan.faculty(item.id)?.departments.length||item.departments.length)+' departments':item.title||'';
     return `<a class="folder ${deepest?'card':''}" href="#/${routeName}/${item.id}"
       ${item.id===selected?'aria-current="true"':''}><i aria-hidden="true"></i>
       <span>${esc(title)}${sub?'<small>'+esc(sub)+'</small>':''}</span></a>`;
@@ -395,17 +408,15 @@ function facultyHome(f){
     <a class="ee-link" href="#/faculties">← All faculties</a>
     <div class="faculty-intro"><div><div class="tree-label">Faculty of ${esc(f.title)}</div>
       <h1>${f.icon} ${esc(f.brand)}</h1>
-      <p>${description[f.id]}</p><p>${f.departments.length} departments · ${courses.length} courses · ${films.length} ${films.length===1?'film':'films'}</p>
+      <p>${description[f.id]}</p><p>10 departments · 20 courses · ${films.length} ${films.length===1?'film':'films'}</p>
       ${first?'<a class="ee-link" href="#/course/'+first.id+'">Study '+first.id+' · '+esc(first.title)+' →</a>':''}
     </div>
     ${film?'<a class="faculty-film" href="#/lesson/'+film.id.split('-')[0]+'/'+film.id+'"><img src="assets/'+(film.key==='divider'?'EE101':film.key)+'.png" alt=""><span>▶ '+esc(film.title)+'</span></a>':''}</div>
     ${film?`<a class="ee-link" href="#/films/${f.id}">Watch ${esc(f.brand)} films and explore scenes →</a>`:""}
-    <h2>Departments and programmes</h2>
-    <p>Choose a department to see both courses, entry requirements and modules.</p>
-    ${f.departments.map((d,i)=>`<details class="faculty-path" ${i===0?'open':''}><summary><span>0${i+1}</span> ${esc(d.name)}</summary>
-      <a class="ee-link" href="#/department/${d.id}">${esc(d.programme.title)} →</a>
-      <div class="study-choices">${d.courses.map(programmeCourse).join('')}</div>
-    </details>`).join('')}
+    <h2>Departments and courses</h2>
+    <p>Explore the full catalogue of 10 departments and 20 courses in this faculty.</p>
+    ${HBUPlan.departmentRows(f.id)}
+    <p><a class="ee-link" href="#/study-catalogue">Explore existing self-study courses →</a></p>
     <section class="faculty-access"><h2>Registration and study access</h2><p>Start any available self-study lesson without an account. New member registration and formal course enrolment are closed. Independent study carries no academic credit or certificate.</p>
     <a class="ee-link" href="#/dashboard">My study space →</a> <button data-member>Existing member sign-in</button></section>
     <a class="ee-link faculty-video" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=${facultyPlaylists[f.id]}">${esc(f.brand)} on YouTube ↗</a>
@@ -502,7 +513,11 @@ else if(type==='welcome')html=heading('HBU','One Spark. Five Questions.',Gate.tx
 else if(type==='faculties'){html=treeView();}
 else if(type==='faculty'){const f=F.find(x=>x.id===id);if(!f)return missing();html=facultyHome(f);}
 else if(type==='department'){const x=all.find(x=>x.d.id===id);if(!x)return missing();html=treeView(x.f,x.d);}
-else if(type==='catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','Find a course','Choose a course with self-study lessons to begin now, or explore the full catalogue.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Search by course, module or lesson…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><div class="course-modes"><label><input id="self-study" type="checkbox">Available for self-study</label><label><input id="with-film" type="checkbox">Includes video</label><button id="reset-courses" type="button">Clear filters</button></div><p class="muted" id="results-count" role="status"></p><div id="results" class="grid"></div>`;}
+else if(['catalogue','plan-department','plan-course','subject','video-plan'].includes(type)){
+  html=HBUPlan.render(type,id,courseId=>!!find(courseId));
+  if(!html)return missing();
+}
+else if(type==='study-catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','Find a course','Choose a course with self-study lessons to begin now, or explore the full catalogue.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Search by course, module or lesson…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><div class="course-modes"><label><input id="self-study" type="checkbox">Available for self-study</label><label><input id="with-film" type="checkbox">Includes video</label><button id="reset-courses" type="button">Clear filters</button></div><p class="muted" id="results-count" role="status"></p><div id="results" class="grid"></div>`;}
 else if(type==='course'){const x=find(id);if(!x)return missing();html=treeView(x.f,x.d,x.c);}
 else if(type==='module'){const x=find(id),m=x?.c.modules.find(v=>v.id===sub);if(!m)return missing();html=crumbs([[x.f.brand,route('faculty/'+x.f.id)],[x.c.id,route('course/'+id)],[m.id]])+heading(m.id,m.title,m.outcome)+`<div class="split"><div class="box"><h2>Lessons and activities</h2>${m.lessons.map((l,i)=>`<a class="module" href="${route('lesson/'+id+'/'+l.id)}"><b>0${i+1}</b><span style="flex:1;color:var(--text)">${esc(l.title)}<br><small class="muted">${studyKind(l.id)}</small></span><span>Open →</span></a>`).join('')}</div><aside class="box"><h2>Study activity</h2>${units[m.id]?units[m.id].start:''}<p class="muted">Estimated study time · ${m.hours} hours</p><p class="muted">${esc(m.activity)}</p>${id==='EE101'?ModuleStudy.notes(m,x.c.modules.indexOf(m))+'<a class="cta" href="'+ModuleStudy.route(m)+'">Module assessment →</a>':''}</aside></div>`;}
 else if(type==='lesson'){const x=find(id),m=x?.c.modules.find(v=>v.lessons.some(l=>l.id===sub)),l=m?.lessons.find(v=>v.id===sub);if(!l)return missing();const story=window.stories.find(e=>e.id===sub);html=`<button id="skip-outline" class="skip-outline">Skip to lesson</button><section class="study"><aside class="outline"><a href="${route('course/'+id)}">← ${esc(x.c.title)}</a><div class="eyebrow">COURSE OUTLINE</div>${x.c.modules.map(mod=>`<strong>${esc(mod.title)}</strong>${mod.lessons.map(lesson=>`<a href="${route('lesson/'+id+'/'+lesson.id)}">${esc(lesson.title)}</a>`).join('')}`).join('')}</aside><article class="lesson"><div><div class="path"><a href="#/faculty/${x.f.id}">${esc(x.f.brand)}</a> / <a href="#/department/${x.d.id}">${esc(x.d.name)}</a> / <a href="#/course/${id}">${id}</a> / <a href="#/module/${id}/${m.id}">${m.id}</a></div>${id==='EE101'&&m.id==='EE101-M2'?EE101.layout(m.lessons.indexOf(l)):id==='EE101'?ElectricalFoundations.layout(x.c.modules.indexOf(m)+1,m.lessons.indexOf(l)+1)+(sub==='EE101-M3-L3'?window.EE101Parallel.layout():''):units[m.id]&&!story?units[m.id].layout(m.lessons.indexOf(l)+1):story?filmLesson(story):`<h1>${esc(l.title)}</h1><div class="read"><h2>Study outline</h2><p>${esc(m.outcome)}</p><h3>Independent activity</h3><p>${esc(m.activity)}</p><h3>In your notebook</h3><p>${['Define the main terms in your own words. Cite the source you used and give an example.','Choose an example. Show each step and explain how you checked the result.','Change one assumption in your example. Predict what will change, then compare your prediction with the result.','Collect your work and sources. Identify one limitation and describe how you would address it.'][m.lessons.indexOf(l)]}</p><a class="ee-link" href="#/research">Organise your project evidence →</a></div>`}${facultyPractice(sub)}${unitAfter(x.c,m,l)}<a class="cta" href="${route('module/'+id+'/'+m.id)}">Back to module →</a></div></article></section>`;}
@@ -546,7 +561,8 @@ else return missing();
 app.innerHTML=(type==='lesson'||!type)?html:`<section class="container">${html}</section>`;
 if(!type){Gate.mount(second);if(second)HBUEntrance.mount()}
 document.title=!type?(second?'Campus cinema · Hephzibah Behulah University':'Hephzibah Behulah University'):(app.querySelector('h1')?.innerText.replace(/\s+/g,' ').trim()||'Campus')+' · Hephzibah Behulah University';
-if(type==='catalogue')bindCatalogue();
+if(type==='study-catalogue')bindCatalogue();
+if(type==='catalogue')HBUPlan.bind();
 if(type==='assessment'&&id==='EE101')ModuleStudy.mount(find(id).c.modules.findIndex(m=>m.id===sub));
 if(type==='workshop'&&id==='EE101')ModuleStudy.wireWorkshop();
 if(type==='lesson'&&id==='EE101'){
