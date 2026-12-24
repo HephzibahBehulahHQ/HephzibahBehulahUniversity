@@ -23,9 +23,11 @@ jobs:
       - name: Set up Pages
         uses: actions/configure-pages@v5
       - name: Build campus
+        run: node scripts/build-campus.cjs
+      - name: Add custom domain and skip-Jekyll marker
         run: |
-          node scripts/build-campus.cjs
-          cp CNAME .nojekyll public-campus/
+          cp CNAME public-campus/CNAME
+          touch public-campus/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
