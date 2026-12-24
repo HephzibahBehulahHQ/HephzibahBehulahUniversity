@@ -5615,5 +5615,458 @@
       ]
     }
   ],
-  "source": "docs/FOUNDING-ACADEMIC-CATALOGUE.md"
+  "source": "docs/FOUNDING-ACADEMIC-CATALOGUE.md",
+  "sampleCurricula": [
+    {
+      "programmeId": "EL-D03-C01",
+      "title": "BEng in Industrial Automation & Control Engineering",
+      "years": [
+        {
+          "year": 1,
+          "stage": "Foundation stage",
+          "semesters": [
+            {
+              "semester": 1,
+              "term": "Autumn",
+              "subjects": [
+                {
+                  "id": "EL1101",
+                  "title": "DC Circuits and Evidence",
+                  "topics": "Quantities, Ohm's law, series/parallel networks, measurement uncertainty."
+                },
+                {
+                  "id": "EL1102",
+                  "title": "Electrical Drawings and Installation Planning",
+                  "topics": "Symbols, load schedules, protection principles, inspection docs."
+                },
+                {
+                  "id": "EL1103",
+                  "title": "PLC Logic and State Machines",
+                  "topics": "I/O hardware, scan cycles, Boolean logic, latches, timers, fault states."
+                }
+              ]
+            },
+            {
+              "semester": 2,
+              "term": "Spring",
+              "subjects": [
+                {
+                  "id": "EL1201",
+                  "title": "Engineering Mathematics & Linear Algebra",
+                  "topics": "Complex numbers, matrices, differential equations for control systems."
+                },
+                {
+                  "id": "EL1202",
+                  "title": "Digital Electronics & Microprocessor Basics",
+                  "topics": "Logic gates, number systems, ADC/DAC conversion, bus architectures."
+                },
+                {
+                  "id": "EL1203",
+                  "title": "Workshop Practice & Electrical Safety Standards",
+                  "topics": "Panel wiring, lockout/tagout (LOTO), IEC/DIN safety compliance."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "stage": "Applied practice stage",
+          "semesters": [
+            {
+              "semester": 3,
+              "term": "Autumn",
+              "subjects": [
+                {
+                  "id": "EL2101",
+                  "title": "AC Circuits and Signal Analysis",
+                  "topics": "Sinusoids, RMS, impedance, phase, filters, resonance, sampling/aliasing."
+                },
+                {
+                  "id": "EL2102",
+                  "title": "Electrical CAD and Panel Engineering",
+                  "topics": "Schematics, component selection, thermal panel layout, verification."
+                },
+                {
+                  "id": "EL2103",
+                  "title": "Industrial Control System Design",
+                  "topics": "Sequence specs, analogue scaling (4–20mA), fault diagnosis, commissioning."
+                }
+              ]
+            },
+            {
+              "semester": 4,
+              "term": "Spring",
+              "subjects": [
+                {
+                  "id": "EL2201",
+                  "title": "Industrial Communication Protocols & Fieldbuses",
+                  "topics": "Modbus, PROFINET, EtherCAT, OPC UA, deterministic networking."
+                },
+                {
+                  "id": "EL2202",
+                  "title": "Electric Motors, VFDs & Actuators",
+                  "topics": "Three-phase induction motors, variable frequency drives, pneumatics/hydraulics."
+                },
+                {
+                  "id": "EL2203",
+                  "title": "Sensors, Transducers & Industrial Instrumentation",
+                  "topics": "Temperature, pressure, flow, level measurement, calibration & PID loops."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "stage": "Advanced specialization stage",
+          "semesters": [
+            {
+              "semester": 5,
+              "term": "Autumn",
+              "subjects": [
+                {
+                  "id": "EL3101",
+                  "title": "SCADA, HMI Design & Historian Databases",
+                  "topics": "Supervisory architectures, alarm management, operator ergonomics."
+                },
+                {
+                  "id": "EL3102",
+                  "title": "Functional Safety & SIL Engineering (IEC 61508)",
+                  "topics": "Hazard analysis, safety PLCs, emergency stop circuits, redundancy."
+                },
+                {
+                  "id": "EL3103",
+                  "title": "OT Cybersecurity & Industrial Network Defense (Cross-listed with AI-D05)",
+                  "topics": "Air-gapping, firewalling PLCs, anomaly detection."
+                }
+              ]
+            },
+            {
+              "semester": 6,
+              "term": "Spring",
+              "subjects": [
+                {
+                  "id": "EL3201",
+                  "title": "Advanced Control Theory & State-Space Modeling",
+                  "topics": "Feedback stability, Bode/Nyquist plots, discrete-time control."
+                },
+                {
+                  "id": "EL3202",
+                  "title": "Factory Acceptance Testing (FAT) & Commissioning",
+                  "topics": "Live hardware-in-the-loop simulation, client handover protocols."
+                },
+                {
+                  "id": "EL3203",
+                  "title": "Honours Capstone Project & Engineering Thesis",
+                  "topics": "End-to-end design, simulation, and commissioning of an automated plant cell."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "entryPrerequisite": "Arithmetic, Physics & Digital-Literacy Induction"
+    },
+    {
+      "programmeId": "AI-D03-C01",
+      "title": "BSc in Machine Learning",
+      "years": [
+        {
+          "year": 1,
+          "stage": "Foundation stage",
+          "semesters": [
+            {
+              "semester": 1,
+              "term": "Autumn",
+              "subjects": [
+                {
+                  "id": "AI1101",
+                  "title": "Python and Computational Thinking",
+                  "topics": "Values, expressions, conditions, iteration, functions, files, error handling."
+                },
+                {
+                  "id": "AI1102",
+                  "title": "Data Literacy and SQL",
+                  "topics": "Questions, provenance, cleaning, missing values, SQL joins, descriptive statistics."
+                },
+                {
+                  "id": "AI1103",
+                  "title": "Machine Learning Foundations",
+                  "topics": "Problem framing, features, baselines, splits, evaluation, leakage."
+                }
+              ]
+            },
+            {
+              "semester": 2,
+              "term": "Spring",
+              "subjects": [
+                {
+                  "id": "AI1201",
+                  "title": "Mathematics for Machine Learning",
+                  "topics": "Linear algebra, calculus, probability, optimization foundations."
+                },
+                {
+                  "id": "AI1202",
+                  "title": "Algorithms & Data Structures",
+                  "topics": "Complexity, sorting, search, graphs, dynamic programming."
+                },
+                {
+                  "id": "AI1203",
+                  "title": "Responsible AI and Prompt Design",
+                  "topics": "Capabilities, limitations, task specification, grounding, privacy, oversight."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "stage": "Applied practice stage",
+          "semesters": [
+            {
+              "semester": 3,
+              "term": "Autumn",
+              "subjects": [
+                {
+                  "id": "AI2101",
+                  "title": "Software Design and APIs",
+                  "topics": "Interfaces, contracts, validation, version control, integration testing."
+                },
+                {
+                  "id": "AI2102",
+                  "title": "Statistical Investigation",
+                  "topics": "Sampling, bias, uncertainty, intervals, association, confounding, communication."
+                },
+                {
+                  "id": "AI2103",
+                  "title": "Reliable Applied Machine Learning",
+                  "topics": "Error analysis, model comparison, fairness, drift, reproducibility, monitoring."
+                }
+              ]
+            },
+            {
+              "semester": 4,
+              "term": "Spring",
+              "subjects": [
+                {
+                  "id": "AI2201",
+                  "title": "Deep Learning & Neural Networks",
+                  "topics": "Architectures, backpropagation, regularization, CNNs, RNNs, transformers."
+                },
+                {
+                  "id": "AI2202",
+                  "title": "Applied AI Product Engineering",
+                  "topics": "Retrieval, provenance, cost, latency, safety evaluation, human review."
+                },
+                {
+                  "id": "AI2203",
+                  "title": "Data Engineering & Pipelines",
+                  "topics": "ETL, streaming, data warehouses, orchestration, quality assurance."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "stage": "Advanced specialization stage",
+          "semesters": [
+            {
+              "semester": 5,
+              "term": "Autumn",
+              "subjects": [
+                {
+                  "id": "AI3101",
+                  "title": "Advanced Machine Learning",
+                  "topics": "Bayesian methods, causal inference, reinforcement learning, generative models."
+                },
+                {
+                  "id": "AI3102",
+                  "title": "AI Safety, Alignment & Governance (Cross-listed with AI-D10)",
+                  "topics": "Specification gaming, interpretability, red-teaming, policy frameworks."
+                },
+                {
+                  "id": "AI3103",
+                  "title": "MLOps & Production ML Systems",
+                  "topics": "Model deployment, monitoring, CI/CD, feature stores, A/B testing."
+                }
+              ]
+            },
+            {
+              "semester": 6,
+              "term": "Spring",
+              "subjects": [
+                {
+                  "id": "AI3201",
+                  "title": "Special Topics in Machine Learning",
+                  "topics": "Current research frontiers, paper reading, reproduction studies."
+                },
+                {
+                  "id": "AI3202",
+                  "title": "AI Capstone Project & Thesis",
+                  "topics": "End-to-end ML system design, implementation, evaluation, and documentation."
+                },
+                {
+                  "id": "AI3203",
+                  "title": "Professional Practice & Research Ethics",
+                  "topics": "Publication ethics, reproducibility, collaboration, industry standards."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "programmeId": "EV-D01-C01",
+      "title": "BTh in Biblical Studies",
+      "years": [
+        {
+          "year": 1,
+          "stage": "Foundation stage",
+          "semesters": [
+            {
+              "semester": 1,
+              "term": "Autumn",
+              "subjects": [
+                {
+                  "id": "EV1101",
+                  "title": "Reading the Bible in Context",
+                  "topics": "Canon, literary forms, historical context, close reading, comparing interpretations."
+                },
+                {
+                  "id": "EV1102",
+                  "title": "Christian Thought and Ethical Reasoning",
+                  "topics": "Major theological questions, traditions, ethical frameworks, reasoned disagreement."
+                },
+                {
+                  "id": "EV1103",
+                  "title": "Christian History Foundations",
+                  "topics": "Early communities, councils, Reformation movements, global Christian histories."
+                }
+              ]
+            },
+            {
+              "semester": 2,
+              "term": "Spring",
+              "subjects": [
+                {
+                  "id": "EV1201",
+                  "title": "Biblical Hebrew I",
+                  "topics": "Alphabet, grammar, vocabulary, reading prose."
+                },
+                {
+                  "id": "EV1202",
+                  "title": "Biblical Greek I",
+                  "topics": "Alphabet, grammar, vocabulary, reading prose."
+                },
+                {
+                  "id": "EV1203",
+                  "title": "Communication and Community Service",
+                  "topics": "Listening, boundaries, needs assessment, safeguarding, referral."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "stage": "Applied practice stage",
+          "semesters": [
+            {
+              "semester": 3,
+              "term": "Autumn",
+              "subjects": [
+                {
+                  "id": "EV2101",
+                  "title": "Advanced Biblical Interpretation",
+                  "topics": "Genre, rhetoric, intertextuality, translation comparison, interpretive research."
+                },
+                {
+                  "id": "EV2102",
+                  "title": "Biblical Hebrew II",
+                  "topics": "Poetry, prophecy, exegesis, textual criticism."
+                },
+                {
+                  "id": "EV2103",
+                  "title": "Biblical Greek II",
+                  "topics": "Epistles, narrative, exegesis, textual criticism."
+                }
+              ]
+            },
+            {
+              "semester": 4,
+              "term": "Spring",
+              "subjects": [
+                {
+                  "id": "EV2201",
+                  "title": "Old Testament Theology",
+                  "topics": "Creation, covenant, law, prophecy, wisdom, exile, restoration."
+                },
+                {
+                  "id": "EV2202",
+                  "title": "New Testament Theology",
+                  "topics": "Kingdom, Christology, pneumatology, ecclesiology, eschatology."
+                },
+                {
+                  "id": "EV2203",
+                  "title": "Theology and Contemporary Life",
+                  "topics": "Human dignity, work, stewardship, technology, comparative ethics."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "stage": "Advanced specialization stage",
+          "semesters": [
+            {
+              "semester": 5,
+              "term": "Autumn",
+              "subjects": [
+                {
+                  "id": "EV3101",
+                  "title": "Advanced Hermeneutical Theory",
+                  "topics": "Reader-response, canonical criticism, postcolonial readings, theological interpretation."
+                },
+                {
+                  "id": "EV3102",
+                  "title": "Biblical Theology & Canon",
+                  "topics": "Unity and diversity, covenant theology, typology, biblical theology methods."
+                },
+                {
+                  "id": "EV3103",
+                  "title": "Research Methods in Biblical Studies",
+                  "topics": "Source criticism, form criticism, redaction criticism, literary approaches."
+                }
+              ]
+            },
+            {
+              "semester": 6,
+              "term": "Spring",
+              "subjects": [
+                {
+                  "id": "EV3201",
+                  "title": "Special Topics in Biblical Studies",
+                  "topics": "Current research, scholarly debates, emerging methodologies."
+                },
+                {
+                  "id": "EV3202",
+                  "title": "Honours Thesis in Biblical Studies",
+                  "topics": "Original research, exegesis, argumentation, academic writing."
+                },
+                {
+                  "id": "EV3203",
+                  "title": "Professional Practice & Publication Ethics",
+                  "topics": "Academic publishing, peer review, research integrity, public engagement."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

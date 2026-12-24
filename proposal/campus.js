@@ -468,12 +468,22 @@ function degreeCatalogue(){
   const faculties=data.faculties;
   return crumbs([['Academic catalogue']])+heading('ACADEMIC CATALOGUE','Degree programmes','Browse programme titles by faculty and department.')+
     `<p class="muted">Degree enrolment is not currently available.</p>`+
-    `<div class="filters"><input id="degree-query" type="search" aria-label="Search proposed programmes" placeholder="Search faculty, department or programme"><select id="degree-faculty" aria-label="Filter by faculty"><option value="">All five faculties</option>${faculties.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></div><p id="degree-count" class="muted" role="status"></p><div id="degree-results" class="grid"></div>`;
+    `<div class="filters"><input id="degree-query" type="search" aria-label="Search degree programmes" placeholder="Search faculty, department or programme"><select id="degree-faculty" aria-label="Filter by faculty"><option value="">All five faculties</option>${faculties.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></div><p id="degree-count" class="muted" role="status"></p><div id="degree-results" class="grid"></div>`;
+}
+function degreeProgrammePage(id){
+  const data=window.HBU_DEGREE_PROSPECTUS;
+  const f=data.faculties.find(x=>x.departments.some(d=>d.programmes.some(p=>p.id===id)));
+  const d=f?.departments.find(x=>x.programmes.some(p=>p.id===id));
+  const p=d?.programmes.find(x=>x.id===id);
+  const plan=data.sampleCurricula.find(x=>x.programmeId===id);
+  if(!f||!d||!p||!plan)return missing();
+  const years=plan.years.map(y=>`<section class="box"><h2>Year ${y.year} · ${esc(y.stage)}</h2>${y.semesters.map(term=>`<section><h3>Semester ${term.semester} · ${esc(term.term)}</h3><ol>${term.subjects.map(subject=>`<li><strong>${esc(subject.title)}</strong>${subject.topics?`<p>${esc(subject.topics)}</p>`:''}</li>`).join('')}</ol></section>`).join('')}</section>`).join('');
+  return crumbs([['Academic catalogue','#/degree-catalogue'],[p.title]])+heading('DEGREE PROGRAMME',p.title,`${f.name} · ${d.name}`)+`<p class="muted">Three years · six semesters · 18 subjects. Degree enrolment is not currently available.</p><p><strong>Entry prerequisite</strong> · ${esc(plan.entryPrerequisite)}</p>`+years;
 }
 function bindDegreeCatalogue(){
   const input=document.querySelector('#degree-query'),select=document.querySelector('#degree-faculty'),out=document.querySelector('#degree-results'),count=document.querySelector('#degree-count');
   const rows=window.HBU_DEGREE_PROSPECTUS.faculties.flatMap(f=>f.departments.flatMap(d=>d.programmes.map(p=>({f,d,p}))));
-  function update(){const q=input.value.trim().toLowerCase(),fid=select.value;const matches=rows.filter(x=>(!fid||x.f.id===fid)&&(!q||[x.f.name,x.d.name,x.p.id,x.p.title].some(t=>t.toLowerCase().includes(q))));count.textContent=matches.length>120?`Showing the first 120 of ${matches.length} matching programmes. Refine the search to narrow the list.`:`Showing ${matches.length} programme titles`;out.innerHTML=matches.slice(0,120).map(x=>`<article class="card"><small>${esc(x.f.name)} · ${esc(x.d.name)}</small><h2>${esc(x.p.title)}</h2></article>`).join('')+(matches.length>120?'<p class="muted">Refine the search to see more entries.</p>':'')||'<p>No proposed programmes match those filters.</p>';}
+  function update(){const q=input.value.trim().toLowerCase(),fid=select.value;const matches=rows.filter(x=>(!fid||x.f.id===fid)&&(!q||[x.f.name,x.d.name,x.p.id,x.p.title].some(t=>t.toLowerCase().includes(q))));count.textContent=matches.length>120?`Showing the first 120 of ${matches.length} matching programmes. Refine the search to narrow the list.`:`Showing ${matches.length} programme titles`;out.innerHTML=matches.slice(0,120).map(x=>{const sample=window.HBU_DEGREE_PROSPECTUS.sampleCurricula.some(c=>c.programmeId===x.p.id);return `<article class="card"><small>${esc(x.f.name)} · ${esc(x.d.name)}</small><h2>${esc(x.p.title)}</h2>${sample?`<a class="ee-link" href="#/degree-programme/${x.p.id}">View programme subjects →</a>`:''}</article>`}).join('')+(matches.length>120?'<p class="muted">Refine the search to see more entries.</p>':'')||'<p>No proposed programmes match those filters.</p>';}
   input.oninput=update;select.onchange=update;update();
 }
 function readyModules(c){
@@ -532,6 +542,7 @@ else if(['catalogue','plan-department','plan-course','subject','video-plan'].inc
   if(!html)return missing();
 }
 else if(type==='degree-catalogue'){html=degreeCatalogue();}
+else if(type==='degree-programme'){html=degreeProgrammePage(id);}
 else if(type==='study-catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','Find a course','Choose a course with self-study lessons to begin now, or explore the full catalogue.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Search by course, module or lesson…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><div class="course-modes"><label><input id="self-study" type="checkbox">Available for self-study</label><label><input id="with-film" type="checkbox">Includes video</label><button id="reset-courses" type="button">Clear filters</button></div><p class="muted" id="results-count" role="status"></p><div id="results" class="grid"></div>`;}
 else if(type==='course'){const x=find(id);if(!x)return missing();html=treeView(x.f,x.d,x.c);}
 else if(type==='module'){const x=find(id),m=x?.c.modules.find(v=>v.id===sub);if(!m)return missing();html=crumbs([[x.f.brand,route('faculty/'+x.f.id)],[x.c.id,route('course/'+id)],[m.id]])+heading(m.id,m.title,m.outcome)+`<div class="split"><div class="box"><h2>Lessons and activities</h2>${m.lessons.map((l,i)=>`<a class="module" href="${route('lesson/'+id+'/'+l.id)}"><b>0${i+1}</b><span style="flex:1;color:var(--text)">${esc(l.title)}<br><small class="muted">${studyKind(l.id)}</small></span><span>Open →</span></a>`).join('')}</div><aside class="box"><h2>Study activity</h2>${units[m.id]?units[m.id].start:''}<p class="muted">Estimated study time · ${m.hours} hours</p><p class="muted">${esc(m.activity)}</p>${id==='EE101'?ModuleStudy.notes(m,x.c.modules.indexOf(m))+'<a class="cta" href="'+ModuleStudy.route(m)+'">Module assessment →</a>':''}</aside></div>`;}
