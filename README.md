@@ -18,14 +18,15 @@ EE101 module 2 offers a worked case, an interactive lab and a downloadable pract
 
 The original proposal below is retained and extended by the [one integrated University plan](docs/INTEGRATED-UNIVERSITY-PLAN.md). The new prospectus consistently uses **faculty → department → programme → course → module → lesson → lab → assessment**. “School” in the original documents means the same broad faculty level.
 
-**Five faculties ·25 departments ·50 initial course designs ·200 module plans ·800 lesson briefs.** These are explicit curriculum designs, not50 finished courses, recorded videos or an operating university. Each department has a foundation and an applied course. Qualified teaching, real recordings, assessment services and institutional approvals remain required.
+**Founding academic proposal: five faculties · 50 departments · 750 proposed degree-programme titles.** Only three programmes currently have detailed 18-subject examples; the remaining subject maps are unwritten. This proposal is not open for enrolment and carries no approved credits, awards or accreditation. The existing catalogue of 50 foundation/applied self-study course designs and the separate 5,000-video production plan remain distinct inventories.
 
 ![New clean campus entrance](proposal/assets/pilot-landing.jpg)
 
 ### See the complete experience
 
-- [New interactive campus](proposal/campus.html): clean moving entrance → faculty → department → course → module → lesson, searchable catalogue, learner dashboard, library and project/thesis publication journey.
-- [Complete curriculum map](docs/CURRICULUM-MAP.md) and [machine-readable catalogue](curriculum/catalogue.json): named subjects/modules, prerequisites, hours, portfolio evidence, assessment and content-readiness gaps.
+- [New interactive campus](proposal/campus.html): clean moving entrance → faculty → department → proposed degree programme or self-study course → module → lesson, searchable catalogue, learner dashboard, library and project/thesis publication journey.
+- [Founding academic catalogue](docs/FOUNDING-ACADEMIC-CATALOGUE.md) and [proposed degree directory data](curriculum/degree-prospectus.json): 5 faculties, 50 departments and 750 proposed programme titles, with completion limits and governance notes.
+- [Current self-study curriculum map](docs/CURRICULUM-MAP.md) and [machine-readable course catalogue](curriculum/catalogue.json): the separate 50 foundation/applied course designs, modules, lesson briefs and readiness gaps.
 - [Compact account and private learning-record contract](docs/ACCOUNT-AND-LEARNING-RECORDS.md): consistent small account steps, clear save destinations, server-enforced user separation and real acceptance tests.
 - [Animated teaching direction](docs/ANIMATED-VIDEO-STYLE.md): timestamped review of the owner’s two circuit examples and original animated formats for every brand.
 - [YouTube Channel Ideas](docs/YOUTUBE-CHANNEL-IDEAS-README.md): five short concepts plus five brief animated explainers daily across the brands, a 70-release weekly topic calendar, first-day scripts and a realistic review/publishing pipeline.

@@ -15,18 +15,19 @@ The intended destination is a genuine teaching and research institution with qua
 | University | Governing institution, academic regulations, records, library and student services | Hephzibah Behulah University, proposed institutional identity |
 | Faculty / school | Broad academic family; use **Faculty** consistently in the new campus | ⚡ Faculty of Elektroniker |
 | Department | Subject team responsible for curricula and assessment | Automation & Control |
-| Programme / learning path | Sequenced study with entry requirements and defined completion outcomes | PLC Foundation to Applied Practice |
+| Degree programme | Proposed multi-year award pathway; no programme is approved or open for enrolment | One of 750 proposed titles in [Founding Academic Catalogue](FOUNDING-ACADEMIC-CATALOGUE.md) |
+| Self-study course | Current short course with lessons and practice; no academic credit | EE101 Electrical Foundations |
 | Course / subject | A versioned unit with prerequisites, workload and assessment | EE103 PLC Logic and State Machines |
 | Module | A coherent topic block within a course | Scan cycle and Boolean logic |
 | Lesson | A specific teaching session and study activity | Explanation, worked case, guided practice or evidence check |
 | Lab / tutorial | Practical activity, supported exercise or discussion | Trace a latching circuit in the native PLC studio |
 | Assessment | Evidence judged against published outcomes and rubric | Native project, scan trace, explanation and human review |
 
-A short pathway is not a degree. Foundation and Applied are the initial progression levels; later specialist/advanced courses require their own full design and review. A degree programme would additionally need authorised award rules, complete level progression, credit framework, admissions, progression regulations, supervised research and external review.
+A short self-study course is not a degree. The proposed 750-title programme directory is a separate design inventory. Its three sample curricula do not complete the other 747 maps. Award rules, jurisdiction, credit framework, admissions, progression, supervision and external review remain undecided and require approval.
 
 ## Five faculties and 25 founding departments
 
-The authoritative initial curriculum design is [catalogue.json](../curriculum/catalogue.json). The original three60-hour founding pathways and DC-course syllabus remain in [Academic blueprint](ACADEMIC-BLUEPRINT.md); EE101 retains its original12 hour workload. The wider course pathways are expansion designs and are not silently added to the60 hour pilots. The50 course designs below are the expansion prospectus, not50ready-to-teach courses.
+The founding degree architecture is [FOUNDING-ACADEMIC-CATALOGUE.md](FOUNDING-ACADEMIC-CATALOGUE.md), with structured data in [degree-prospectus.json](../curriculum/degree-prospectus.json). The separate current self-study course design remains [catalogue.json](../curriculum/catalogue.json). The original three60-hour founding pathways and DC-course syllabus remain in [Academic blueprint](ACADEMIC-BLUEPRINT.md); EE101 retains its original12 hour workload. The wider course pathways are expansion designs and are not silently added to the60 hour pilots. The 50 course designs are self-study expansion designs, not degree programmes and not 50 ready-to-teach courses. The new proposed degree directory contains 750 programme titles across 50 departments; these counts describe different layers.
 
 | Faculty | Departments |
 |---|---|
@@ -36,7 +37,7 @@ The authoritative initial curriculum design is [catalogue.json](../curriculum/ca
 | ✝️ Evangelist | Biblical Studies; Theology & Ethics; Church History & World Christianity; Ministry & Community Care; Worship, Languages & Media |
 | 🏛️ Politics | Civic Education & Institutions; Political Thought & Ethics; Public Policy & Administration; International Relations & Peace; Governance, Law & Public Evidence |
 
-Every department has a proposed foundation course and an applied course, each with four named modules and four lesson-production briefs per module. That is50 course designs,200 module designs and800 lesson briefs—not800written lessons or recorded lectures. Catalogue entries include outcomes, hours, prerequisites, portfolio evidence, assessment rubric, video storyboard format and readiness gaps. [Curriculum map](CURRICULUM-MAP.md) exposes the complete list for academic review.
+The separate self-study catalogue has two course designs per department: 50 course designs, 200 module designs and 800 lesson briefs—not 800 written lessons or recorded lectures. The proposed degree catalogue has 15 title slots per department; only three programme examples currently have detailed subject maps. Catalogue entries include outcomes, hours, prerequisites, portfolio evidence, assessment rubric, video storyboard format and readiness gaps. [Curriculum map](CURRICULUM-MAP.md) exposes the complete list for academic review.
 
 All games remain in Trading. EplanAI is electrical CAD and stays in Elektroniker. CabinLighting concerns aircraft interior design; PowerLab concerns electrical power and energy. Cross-faculty learning does not change official product ownership. No invented Politics product is required: that faculty starts with reviewed sources, structured discussions and evidence-based policy work.
 
@@ -129,7 +130,7 @@ University identity, enrolments, work and learning records are separate from pro
 
 ## Delivery order and release gates
 
-1. **This proposal:** reconcile existing documents; concrete5 faculty/25department prospectus;50 course designs; navigable interface; review package. No production LMS deployment or registration implied.
+1. **This proposal:** reconcile existing documents; five-faculty/50-department/750-title proposed degree catalogue; separate 50 self-study course designs; navigable interface; review package. No production LMS deployment or registration implied.
 2. **Foundation decisions:** legal seat/name/operator; recognition strategy; academic owners; adult pilot audience; budget, privacy/hosting and support responsibilities.
 3. **One real course journey:** fully author/review Electrical Foundations; real account/enrolment; lesson/recording/transcript; native lab; evidence storage; marking/moderation; completion record; export and backup restore. Finish this before mass expansion.
 4. **Controlled pilot:** existing three pilot pathways only when ready; bounded cohort, operational support, measured learning evidence and defect review.

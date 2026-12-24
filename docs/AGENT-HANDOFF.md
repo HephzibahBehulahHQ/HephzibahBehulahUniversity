@@ -435,3 +435,12 @@ The browser checks used in-memory routes with the branch assets. The campus brow
 The configured host is [University](https://hephzibahbehulahuniversity.hephzibahbehulah.com/). It returned a GitHub Pages 404 before release. The owner made this repository public. Use the dedicated `gh-pages` branch and preserve the root CNAME and .nojekyll files. Use `node scripts/build-campus.cjs` in a clean checkout and publish only the contents of `public-campus` alongside those two files. The output is an allowlist of 36 public files. Validate the public entrance, lesson deep link and media before recording a successful launch.
 
 The next infrastructure milestone needs private student accounts and server-side record isolation. Follow the [learning record contract](ACCOUNT-AND-LEARNING-RECORDS.md). Test with two isolated users before accepting real data. Then maintain the verified YouTube playlists, complete Electrical Foundations, add product labs and establish reviewed assessment, progress and certificates before faculty expansion. Never substitute practice feedback for a grade.
+
+
+## Founding degree catalogue update · 24 December 2026
+
+- Source of truth: `docs/FOUNDING-ACADEMIC-CATALOGUE.md`, derived from the owner-provided founding architecture.
+- Structured data: `curriculum/degree-prospectus.json` and the campus-facing `proposal/degree-prospectus.js`. Five faculties, 50 departments and 750 proposed programme-title IDs are represented; 76 missing source titles are marked draft.
+- Completion is explicit: three programme examples contain 54 named subject entries; 747 programmes still lack their 18-subject maps (13,446 unwritten slots). No credits, award authority, admissions, accreditation, staff, placements or graduate outcomes are claimed.
+- The 50 self-study course designs and 5,000 proposed video briefs remain separate inventories. `#/degree-catalogue` is the proposed degree browse route.
+- Validation and release: pending in this handoff entry until checks, commit, PR/merge and live verification are completed. Preserve pre-existing untracked owner work.

@@ -1,6 +1,6 @@
 # Delivery gates and operating reality
 
-The [integrated plan](INTEGRATED-UNIVERSITY-PLAN.md) expands the prospectus to25 departments and50 course designs. Existing effort/budget figures below refer to the bounded pilot assumptions, **not** to producing and operating all50 courses or the10 video/day channel. Re-estimate department teaching/review capacity and the separate [video production workload](YOUTUBE-CHANNEL-IDEAS-README.md) before committing to that scale. Implement and verify one complete course journey before expanding.
+The [integrated plan](INTEGRATED-UNIVERSITY-PLAN.md) defines 50 departments and 750 proposed degree titles, separately from the 50 self-study course designs. Existing effort/budget figures below refer to the bounded pilot assumptions, **not** to producing and operating all50 courses or the10 video/day channel. Re-estimate department teaching/review capacity and the separate [video production workload](YOUTUBE-CHANNEL-IDEAS-README.md) before committing to that scale. Implement and verify one complete course journey before expanding.
 
 Dates below are planning ranges after approval and staffing—not promises that recognition or production can be completed in a few days.
 

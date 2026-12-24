@@ -1,6 +1,6 @@
 # Prospectus and future campus content map
 
-The [integrated University plan](INTEGRATED-UNIVERSITY-PLAN.md) is the combined current plan. `proposal/campus.html` now demonstrates hash-navigation for faculties, a faculty, a department, course catalogue, course, module, lesson, dashboard, library, research and support. Production routes below remain implementation proposals. The original Studio is retained separately.
+The [integrated University plan](INTEGRATED-UNIVERSITY-PLAN.md) is the combined current plan. `proposal/campus.html` now demonstrates hash-navigation for faculties, proposed degree catalogue, a faculty, a department, self-study course catalogue, course, module, lesson, dashboard, library, research and support. Production routes below remain implementation proposals. The original Studio is retained separately.
 
 Added academic routes: `/faculties`, `/faculties/<brand>`, `/departments/<id>`, `/modules/<course>/<id>`, `/lessons/<course>/<id>`. A department page defines its programme/pathway and the foundation→applied sequence. New canonical display term is Faculty; legacy `/schools` can redirect during implementation.
 

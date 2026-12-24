@@ -2,7 +2,7 @@
 
 ## Expanded academic structure
 
-This original blueprint is now part of the [integrated University plan](INTEGRATED-UNIVERSITY-PLAN.md). Use **Faculty** consistently in the new campus; “school” below is the original equivalent term. The [complete curriculum map](CURRICULUM-MAP.md) adds25 departments,50 foundation/applied course designs and200named modules, with800 lesson briefs in the [catalogue](../curriculum/catalogue.json). It does not claim that those lessons or videos are finished. The original three60 hour pilots, assessment principles and12 hour EE101 syllabus below remain the first teaching foundation. Expansion courses do not automatically change or multiply their workload.
+This original blueprint is now part of the [integrated University plan](INTEGRATED-UNIVERSITY-PLAN.md). Use **Faculty** consistently in the new campus; “school” below is the original equivalent term. The [founding academic catalogue](FOUNDING-ACADEMIC-CATALOGUE.md) now defines the proposed 5-faculty, 50-department, 750-title degree directory. Separately, the [self-study curriculum map](CURRICULUM-MAP.md) holds 50 foundation/applied course designs and 200 named modules, with 800 lesson briefs in [catalogue.json](../curriculum/catalogue.json). It does not claim that those lessons or videos are finished. The original three60 hour pilots, assessment principles and12 hour EE101 syllabus below remain the first teaching foundation. Expansion courses do not automatically change or multiply their workload.
 
 ## The idea: a university of working systems
 

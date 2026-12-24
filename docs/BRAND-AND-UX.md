@@ -2,7 +2,7 @@
 
 ## Integrated campus extension
 
-The new [campus preview](../proposal/campus.html) extends rather than deletes the original Studio: clean locally drawn animated entrance, five faculty links,25department pages, course/module/lesson hierarchy, search/filters, dashboard layout, library and project/research publishing view. Motion pause and reduced-motion support are included. Background animation is original CSS atmosphere, not a finished teaching video. Real lectures and genuine product footage require the production workflow in [YouTube Channel Ideas](YOUTUBE-CHANNEL-IDEAS-README.md).
+The new [campus preview](../proposal/campus.html) extends rather than deletes the original Studio: clean locally drawn animated entrance, five faculty links, 50 proposed degree departments, a separate self-study course/module/lesson hierarchy, search/filters, dashboard layout, library and project/research publishing view. Motion pause and reduced-motion support are included. Background animation is original CSS atmosphere, not a finished teaching video. Real lectures and genuine product footage require the production workflow in [YouTube Channel Ideas](YOUTUBE-CHANNEL-IDEAS-README.md).
 
 Details belong on their relevant academic pages, not an overloaded entrance. The new interface is English; the original interface's four-language preview remains intact. Do not claim translated lesson content or a language control the new interface does not implement. Compact accounts use [this contract](ACCOUNT-AND-LEARNING-RECORDS.md); no credentials are collected by the proposal.
 
