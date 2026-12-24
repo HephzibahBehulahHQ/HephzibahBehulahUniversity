@@ -24,7 +24,7 @@ The original proposal below is retained and extended by the [one integrated Univ
 
 ### See the complete experience
 
-- [New interactive campus](proposal/campus.html): clean moving entrance → faculty → department → proposed degree programme or self-study course → module → lesson, searchable catalogue, learner dashboard, library and project/thesis publication journey.
+- [New interactive campus](proposal/campus.html): clean moving entrance → faculty → department → proposed degree programme or self-study course → module → lesson, searchable catalogue, learner dashboard, library and project/thesis publication journey. GitHub Actions builds and publishes the campus through [deploy-pages.yml](.github/workflows/deploy-pages.yml).
 - [Founding academic catalogue](docs/FOUNDING-ACADEMIC-CATALOGUE.md) and [proposed degree directory data](curriculum/degree-prospectus.json): 5 faculties, 50 departments and 750 proposed programme titles, with completion limits and governance notes.
 - [Current self-study curriculum map](docs/CURRICULUM-MAP.md) and [machine-readable course catalogue](curriculum/catalogue.json): the separate 50 foundation/applied course designs, modules, lesson briefs and readiness gaps.
 - [Compact account and private learning-record contract](docs/ACCOUNT-AND-LEARNING-RECORDS.md): consistent small account steps, clear save destinations, server-enforced user separation and real acceptance tests.

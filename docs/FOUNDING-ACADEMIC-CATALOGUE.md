@@ -298,7 +298,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EL-D08-C15`: BSc in Telecom Leadership
 
 
-3. `EL-D08-C03`: Draft programme title for Telecommunications & RF Engineering — track 03 *(new draft title; academic review required)*
+3. `EL-D08-C03`: BEng in Telecommunications & RF Engineering — Signal Processing & Engineering Analysis *(new draft title; academic review required)*
 **EL-D09: High-Voltage & Smart Grid Infrastructure**
 1. `EL-D09-C01`: BEng in High-Voltage Engineering *(Flagship)*
 2. `EL-D09-C02`: BEng in Smart Grid Infrastructure
@@ -389,7 +389,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `TR-D03-C15`: BSc in Operations Leadership
 
 
-3. `TR-D03-C03`: Draft programme title for Enterprise & Operations Management — track 03 *(new draft title; academic review required)*
+3. `TR-D03-C03`: BSc in Enterprise & Operations Management — Markets, Modelling & Research *(new draft title; academic review required)*
 **TR-D04: Interactive Games & Logistics Simulation**
 1. `TR-D04-C01`: BSc in Interactive Systems & Simulation *(Flagship)*
 2. `BSc in Game Design & Development`
@@ -408,8 +408,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `TR-D04-C15`: BSc in Interactive Systems Leadership
 
 
-2. `TR-D04-C02`: Draft programme title for Interactive Games & Logistics Simulation — track 02 *(new draft title; academic review required)*
-3. `TR-D04-C03`: Draft programme title for Interactive Games & Logistics Simulation — track 03 *(new draft title; academic review required)*
+2. `TR-D04-C02`: BSc in Interactive Games & Logistics Simulation — Applied Practice & Analytics *(new draft title; academic review required)*
+3. `TR-D04-C03`: BSc in Interactive Games & Logistics Simulation — Markets, Modelling & Research *(new draft title; academic review required)*
 **TR-D05: Decision Design & Technical Communication**
 1. `TR-D05-C01`: BSc in Decision Science *(Flagship)*
 2. `BSc in Technical Communication`
@@ -428,8 +428,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `TR-D05-C15`: BSc in Communication Leadership
 
 
-2. `TR-D05-C02`: Draft programme title for Decision Design & Technical Communication — track 02 *(new draft title; academic review required)*
-3. `TR-D05-C03`: Draft programme title for Decision Design & Technical Communication — track 03 *(new draft title; academic review required)*
+2. `TR-D05-C02`: BSc in Decision Design & Technical Communication — Applied Practice & Analytics *(new draft title; academic review required)*
+3. `TR-D05-C03`: BSc in Decision Design & Technical Communication — Markets, Modelling & Research *(new draft title; academic review required)*
 **TR-D06: Quantitative Finance & Algorithmic Modelling**
 1. `TR-D06-C01`: BSc in Quantitative Finance *(Flagship)*
 2. `BSc in Algorithmic Trading`
@@ -448,8 +448,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `TR-D06-C15`: BSc in Quantitative Leadership
 
 
-2. `TR-D06-C02`: Draft programme title for Quantitative Finance & Algorithmic Modelling — track 02 *(new draft title; academic review required)*
-3. `TR-D06-C03`: Draft programme title for Quantitative Finance & Algorithmic Modelling — track 03 *(new draft title; academic review required)*
+2. `TR-D06-C02`: BSc in Quantitative Finance & Algorithmic Modelling — Applied Practice & Analytics *(new draft title; academic review required)*
+3. `TR-D06-C03`: BSc in Quantitative Finance & Algorithmic Modelling — Markets, Modelling & Research *(new draft title; academic review required)*
 **TR-D07: Global Supply Chain & Maritime Logistics**
 1. `TR-D07-C01`: BSc in Supply Chain & Logistics *(Flagship)*
 2. `BSc in Maritime Logistics`
@@ -468,8 +468,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `TR-D07-C15`: BSc in Supply Chain Leadership
 
 
-2. `TR-D07-C02`: Draft programme title for Global Supply Chain & Maritime Logistics — track 02 *(new draft title; academic review required)*
-3. `TR-D07-C03`: Draft programme title for Global Supply Chain & Maritime Logistics — track 03 *(new draft title; academic review required)*
+2. `TR-D07-C02`: BSc in Global Supply Chain & Maritime Logistics — Applied Practice & Analytics *(new draft title; academic review required)*
+3. `TR-D07-C03`: BSc in Global Supply Chain & Maritime Logistics — Markets, Modelling & Research *(new draft title; academic review required)*
 **TR-D08: Behavioural Economics & Game Theory**
 1. `TR-D08-C01`: BSc in Behavioural Economics *(Flagship)*
 2. `BSc in Game Theory & Strategic Decision`
@@ -488,8 +488,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `TR-D08-C15`: BSc in Behavioural Science Leadership
 
 
-2. `TR-D08-C02`: Draft programme title for Behavioural Economics & Game Theory — track 02 *(new draft title; academic review required)*
-3. `TR-D08-C03`: Draft programme title for Behavioural Economics & Game Theory — track 03 *(new draft title; academic review required)*
+2. `TR-D08-C02`: BSc in Behavioural Economics & Game Theory — Applied Practice & Analytics *(new draft title; academic review required)*
+3. `TR-D08-C03`: BSc in Behavioural Economics & Game Theory — Markets, Modelling & Research *(new draft title; academic review required)*
 **TR-D09: Entrepreneurship & Venture Scaling**
 1. `TR-D09-C01`: BSc in Entrepreneurship *(Flagship)*
 2. `BSc in Venture Creation & Scaling`
@@ -508,8 +508,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `TR-D09-C15`: BSc in Venture Leadership
 
 
-2. `TR-D09-C02`: Draft programme title for Entrepreneurship & Venture Scaling — track 02 *(new draft title; academic review required)*
-3. `TR-D09-C03`: Draft programme title for Entrepreneurship & Venture Scaling — track 03 *(new draft title; academic review required)*
+2. `TR-D09-C02`: BSc in Entrepreneurship & Venture Scaling — Applied Practice & Analytics *(new draft title; academic review required)*
+3. `TR-D09-C03`: BSc in Entrepreneurship & Venture Scaling — Markets, Modelling & Research *(new draft title; academic review required)*
 **TR-D10: Financial Regulation, Audit & Compliance**
 1. `TR-D10-C01`: BSc in Financial Regulation *(Flagship)*
 2. `BSc in Financial Audit`
@@ -532,8 +532,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 #### 🤖 Faculty 3: AI — 10 Departments × 15 Courses = 150 Courses
 
 
-2. `TR-D10-C02`: Draft programme title for Financial Regulation, Audit & Compliance — track 02 *(new draft title; academic review required)*
-3. `TR-D10-C03`: Draft programme title for Financial Regulation, Audit & Compliance — track 03 *(new draft title; academic review required)*
+2. `TR-D10-C02`: BSc in Financial Regulation, Audit & Compliance — Applied Practice & Analytics *(new draft title; academic review required)*
+3. `TR-D10-C03`: BSc in Financial Regulation, Audit & Compliance — Markets, Modelling & Research *(new draft title; academic review required)*
 **AI-D01: Programming & Software Engineering**
 1. `AI-D01-C01`: BSc in Computer Science *(Flagship)*
 2. `BSc in Software Engineering`
@@ -552,8 +552,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `AI-D01-C15`: BSc in Software Leadership
 
 
-2. `AI-D01-C02`: Draft programme title for Programming & Software Engineering — track 02 *(new draft title; academic review required)*
-3. `AI-D01-C03`: Draft programme title for Programming & Software Engineering — track 03 *(new draft title; academic review required)*
+2. `AI-D01-C02`: BSc in Programming & Software Engineering — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D01-C03`: BSc in Programming & Software Engineering — Methods, Evaluation & Research *(new draft title; academic review required)*
 **AI-D02: Data Analytics & Applied Statistics**
 1. `AI-D02-C01`: BSc in Data Science *(Flagship)*
 2. `BSc in Applied Statistics`
@@ -572,8 +572,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `AI-D02-C15`: BSc in Data Leadership
 
 
-2. `AI-D02-C02`: Draft programme title for Data Analytics & Applied Statistics — track 02 *(new draft title; academic review required)*
-3. `AI-D02-C03`: Draft programme title for Data Analytics & Applied Statistics — track 03 *(new draft title; academic review required)*
+2. `AI-D02-C02`: BSc in Data Analytics & Applied Statistics — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D02-C03`: BSc in Data Analytics & Applied Statistics — Methods, Evaluation & Research *(new draft title; academic review required)*
 **AI-D03: Machine Learning & Statistical Models**
 1. `AI-D03-C01`: BSc in Machine Learning *(Flagship)*
 2. `BSc in Deep Learning`
@@ -592,8 +592,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `AI-D03-C15`: BSc in ML Leadership
 
 
-2. `AI-D03-C02`: Draft programme title for Machine Learning & Statistical Models — track 02 *(new draft title; academic review required)*
-3. `AI-D03-C03`: Draft programme title for Machine Learning & Statistical Models — track 03 *(new draft title; academic review required)*
+2. `AI-D03-C02`: BSc in Machine Learning & Statistical Models — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D03-C03`: BSc in Machine Learning & Statistical Models — Methods, Evaluation & Research *(new draft title; academic review required)*
 **AI-D04: AI Systems, Alignment & Human Interaction**
 1. `AI-D04-C01`: BSc in AI Systems *(Flagship)*
 2. `BSc in AI Alignment & Safety`
@@ -612,8 +612,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `AI-D04-C15`: BSc in AI Systems Leadership
 
 
-2. `AI-D04-C02`: Draft programme title for AI Systems, Alignment & Human Interaction — track 02 *(new draft title; academic review required)*
-3. `AI-D04-C03`: Draft programme title for AI Systems, Alignment & Human Interaction — track 03 *(new draft title; academic review required)*
+2. `AI-D04-C02`: BSc in AI Systems, Alignment & Human Interaction — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D04-C03`: BSc in AI Systems, Alignment & Human Interaction — Methods, Evaluation & Research *(new draft title; academic review required)*
 **AI-D05: Cybersecurity & Defensive Networks**
 1. `AI-D05-C01`: BSc in Cybersecurity *(Flagship)*
 2. `BSc in Network Security`
@@ -632,8 +632,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `AI-D05-C15`: BSc in Cybersecurity Leadership
 
 
-2. `AI-D05-C02`: Draft programme title for Cybersecurity & Defensive Networks — track 02 *(new draft title; academic review required)*
-3. `AI-D05-C03`: Draft programme title for Cybersecurity & Defensive Networks — track 03 *(new draft title; academic review required)*
+2. `AI-D05-C02`: BSc in Cybersecurity & Defensive Networks — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D05-C03`: BSc in Cybersecurity & Defensive Networks — Methods, Evaluation & Research *(new draft title; academic review required)*
 **AI-D06: Natural Language Processing & Foundation Models**
 1. `AI-D06-C01`: BSc in NLP *(Flagship)*
 2. `BSc in Foundation Models & LLMs`
@@ -652,8 +652,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `AI-D06-C15`: BSc in NLP Leadership
 
 
-2. `AI-D06-C02`: Draft programme title for Natural Language Processing & Foundation Models — track 02 *(new draft title; academic review required)*
-3. `AI-D06-C03`: Draft programme title for Natural Language Processing & Foundation Models — track 03 *(new draft title; academic review required)*
+2. `AI-D06-C02`: BSc in Natural Language Processing & Foundation Models — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D06-C03`: BSc in Natural Language Processing & Foundation Models — Methods, Evaluation & Research *(new draft title; academic review required)*
 **AI-D07: Computer Vision & Spatial Computing**
 1. `AI-D07-C01`: BSc in Computer Vision *(Flagship)*
 2. `BSc in Spatial Computing & AR/VR`
@@ -672,8 +672,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `AI-D07-C15`: BSc in Vision Systems Leadership
 
 
-2. `AI-D07-C02`: Draft programme title for Computer Vision & Spatial Computing — track 02 *(new draft title; academic review required)*
-3. `AI-D07-C03`: Draft programme title for Computer Vision & Spatial Computing — track 03 *(new draft title; academic review required)*
+2. `AI-D07-C02`: BSc in Computer Vision & Spatial Computing — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D07-C03`: BSc in Computer Vision & Spatial Computing — Methods, Evaluation & Research *(new draft title; academic review required)*
 **AI-D08: Cloud Infrastructure & Distributed Systems**
 1. `AI-D08-C01`: BSc in Cloud Computing *(Flagship)*
 2. `BSc in Distributed Systems`
@@ -692,8 +692,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `AI-D08-C15`: BSc in Cloud Leadership
 
 
-2. `AI-D08-C02`: Draft programme title for Cloud Infrastructure & Distributed Systems — track 02 *(new draft title; academic review required)*
-3. `AI-D08-C03`: Draft programme title for Cloud Infrastructure & Distributed Systems — track 03 *(new draft title; academic review required)*
+2. `AI-D08-C02`: BSc in Cloud Infrastructure & Distributed Systems — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D08-C03`: BSc in Cloud Infrastructure & Distributed Systems — Methods, Evaluation & Research *(new draft title; academic review required)*
 **AI-D09: Digital Forensics & Incident Response**
 1. `AI-D09-C01`: BSc in Digital Forensics *(Flagship)*
 2. `BSc in Incident Response`
@@ -712,8 +712,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `AI-D09-C15`: BSc in Forensics Leadership
 
 
-2. `AI-D09-C02`: Draft programme title for Digital Forensics & Incident Response — track 02 *(new draft title; academic review required)*
-3. `AI-D09-C03`: Draft programme title for Digital Forensics & Incident Response — track 03 *(new draft title; academic review required)*
+2. `AI-D09-C02`: BSc in Digital Forensics & Incident Response — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D09-C03`: BSc in Digital Forensics & Incident Response — Methods, Evaluation & Research *(new draft title; academic review required)*
 **AI-D10: AI Governance, Safety & Privacy Engineering**
 1. `AI-D10-C01`: BSc in AI Governance *(Flagship)*
 2. `BSc in AI Safety Engineering`
@@ -736,8 +736,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 #### ✝️ Faculty 4: Evangelist — 10 Departments × 15 Courses = 150 Courses
 
 
-2. `AI-D10-C02`: Draft programme title for AI Governance, Safety & Privacy Engineering — track 02 *(new draft title; academic review required)*
-3. `AI-D10-C03`: Draft programme title for AI Governance, Safety & Privacy Engineering — track 03 *(new draft title; academic review required)*
+2. `AI-D10-C02`: BSc in AI Governance, Safety & Privacy Engineering — Applied Computing Systems *(new draft title; academic review required)*
+3. `AI-D10-C03`: BSc in AI Governance, Safety & Privacy Engineering — Methods, Evaluation & Research *(new draft title; academic review required)*
 **EV-D01: Biblical Studies & Hermeneutics**
 1. `EV-D01-C01`: BTh in Biblical Studies *(Flagship)*
 2. `BA in Hermeneutics`
@@ -756,8 +756,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EV-D01-C15`: BA in Biblical Studies Leadership
 
 
-2. `EV-D01-C02`: Draft programme title for Biblical Studies & Hermeneutics — track 02 *(new draft title; academic review required)*
-3. `EV-D01-C03`: Draft programme title for Biblical Studies & Hermeneutics — track 03 *(new draft title; academic review required)*
+2. `EV-D01-C02`: BTh in Biblical Studies & Hermeneutics — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D01-C03`: BTh in Biblical Studies & Hermeneutics — Texts, Ethics & Research *(new draft title; academic review required)*
 **EV-D02: Systematic Theology & Christian Ethics**
 1. `EV-D02-C01`: BTh in Systematic Theology *(Flagship)*
 2. `BA in Christian Ethics`
@@ -776,8 +776,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EV-D02-C15`: BA in Theological Leadership
 
 
-2. `EV-D02-C02`: Draft programme title for Systematic Theology & Christian Ethics — track 02 *(new draft title; academic review required)*
-3. `EV-D02-C03`: Draft programme title for Systematic Theology & Christian Ethics — track 03 *(new draft title; academic review required)*
+2. `EV-D02-C02`: BTh in Systematic Theology & Christian Ethics — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D02-C03`: BTh in Systematic Theology & Christian Ethics — Texts, Ethics & Research *(new draft title; academic review required)*
 **EV-D03: Church History & World Christianity**
 1. `EV-D03-C01`: BA in Church History *(Flagship)*
 2. `BA in World Christianity`
@@ -796,8 +796,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EV-D03-C15`: BA in Church History Leadership
 
 
-2. `EV-D03-C02`: Draft programme title for Church History & World Christianity — track 02 *(new draft title; academic review required)*
-3. `EV-D03-C03`: Draft programme title for Church History & World Christianity — track 03 *(new draft title; academic review required)*
+2. `EV-D03-C02`: BTh in Church History & World Christianity — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D03-C03`: BTh in Church History & World Christianity — Texts, Ethics & Research *(new draft title; academic review required)*
 **EV-D04: Pastoral Care & Community Service**
 1. `EV-D04-C01`: BA in Pastoral Studies *(Flagship)*
 2. `BA in Community Service & Development`
@@ -816,8 +816,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EV-D04-C15`: BA in Pastoral Leadership
 
 
-2. `EV-D04-C02`: Draft programme title for Pastoral Care & Community Service — track 02 *(new draft title; academic review required)*
-3. `EV-D04-C03`: Draft programme title for Pastoral Care & Community Service — track 03 *(new draft title; academic review required)*
+2. `EV-D04-C02`: BTh in Pastoral Care & Community Service — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D04-C03`: BTh in Pastoral Care & Community Service — Texts, Ethics & Research *(new draft title; academic review required)*
 **EV-D05: Worship, Biblical Languages & Sacred Media**
 1. `EV-D05-C01`: BA in Worship Studies *(Flagship)*
 2. `BA in Biblical Languages`
@@ -836,8 +836,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EV-D05-C15`: BA in Worship & Media Leadership
 
 
-2. `EV-D05-C02`: Draft programme title for Worship, Biblical Languages & Sacred Media — track 02 *(new draft title; academic review required)*
-3. `EV-D05-C03`: Draft programme title for Worship, Biblical Languages & Sacred Media — track 03 *(new draft title; academic review required)*
+2. `EV-D05-C02`: BTh in Worship, Biblical Languages & Sacred Media — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D05-C03`: BTh in Worship, Biblical Languages & Sacred Media — Texts, Ethics & Research *(new draft title; academic review required)*
 **EV-D06: Old Testament & Ancient Near Eastern Studies**
 1. `EV-D06-C01`: BA in Old Testament Studies *(Flagship)*
 2. `BA in Ancient Near Eastern Studies`
@@ -856,8 +856,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EV-D06-C15`: BA in OT Studies Leadership
 
 
-2. `EV-D06-C02`: Draft programme title for Old Testament & Ancient Near Eastern Studies — track 02 *(new draft title; academic review required)*
-3. `EV-D06-C03`: Draft programme title for Old Testament & Ancient Near Eastern Studies — track 03 *(new draft title; academic review required)*
+2. `EV-D06-C02`: BTh in Old Testament & Ancient Near Eastern Studies — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D06-C03`: BTh in Old Testament & Ancient Near Eastern Studies — Texts, Ethics & Research *(new draft title; academic review required)*
 **EV-D07: New Testament & Early Christian Literature**
 1. `EV-D07-C01`: BA in New Testament Studies *(Flagship)*
 2. `BA in Early Christian Literature`
@@ -876,8 +876,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EV-D07-C15`: BA in NT Studies Leadership
 
 
-2. `EV-D07-C02`: Draft programme title for New Testament & Early Christian Literature — track 02 *(new draft title; academic review required)*
-3. `EV-D07-C03`: Draft programme title for New Testament & Early Christian Literature — track 03 *(new draft title; academic review required)*
+2. `EV-D07-C02`: BTh in New Testament & Early Christian Literature — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D07-C03`: BTh in New Testament & Early Christian Literature — Texts, Ethics & Research *(new draft title; academic review required)*
 **EV-D08: African & Global South Christian Movements**
 1. `EV-D08-C01`: BA in African Christianity *(Flagship)*
 2. `BA in Global South Christianity`
@@ -896,8 +896,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EV-D08-C15`: BA in African Christianity Leadership
 
 
-2. `EV-D08-C02`: Draft programme title for African & Global South Christian Movements — track 02 *(new draft title; academic review required)*
-3. `EV-D08-C03`: Draft programme title for African & Global South Christian Movements — track 03 *(new draft title; academic review required)*
+2. `EV-D08-C02`: BTh in African & Global South Christian Movements — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D08-C03`: BTh in African & Global South Christian Movements — Texts, Ethics & Research *(new draft title; academic review required)*
 **EV-D09: Faith, Technology & Bioethics**
 1. `EV-D09-C01`: BA in Faith & Technology *(Flagship)*
 2. `BA in Bioethics`
@@ -916,8 +916,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `EV-D09-C15`: BA in Bioethics Leadership
 
 
-2. `EV-D09-C02`: Draft programme title for Faith, Technology & Bioethics — track 02 *(new draft title; academic review required)*
-3. `EV-D09-C03`: Draft programme title for Faith, Technology & Bioethics — track 03 *(new draft title; academic review required)*
+2. `EV-D09-C02`: BTh in Faith, Technology & Bioethics — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D09-C03`: BTh in Faith, Technology & Bioethics — Texts, Ethics & Research *(new draft title; academic review required)*
 **EV-D10: Non-Profit Leadership & Humanitarian Chaplaincy**
 1. `EV-D10-C01`: BA in Non-Profit Leadership *(Flagship)*
 2. `BA in Humanitarian Chaplaincy`
@@ -940,8 +940,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 #### 🏛️ Faculty 5: Politics — 10 Departments × 15 Courses = 150 Courses
 
 
-2. `EV-D10-C02`: Draft programme title for Non-Profit Leadership & Humanitarian Chaplaincy — track 02 *(new draft title; academic review required)*
-3. `EV-D10-C03`: Draft programme title for Non-Profit Leadership & Humanitarian Chaplaincy — track 03 *(new draft title; academic review required)*
+2. `EV-D10-C02`: BTh in Non-Profit Leadership & Humanitarian Chaplaincy — Ministry & Scholarly Practice *(new draft title; academic review required)*
+3. `EV-D10-C03`: BTh in Non-Profit Leadership & Humanitarian Chaplaincy — Texts, Ethics & Research *(new draft title; academic review required)*
 **PO-D01: Civic Education & Comparative Institutions**
 1. `PO-D01-C01`: BA in Politics *(Flagship)*
 2. `BA in Comparative Politics`
@@ -960,8 +960,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `PO-D01-C15`: BA in Civic Leadership
 
 
-2. `PO-D01-C02`: Draft programme title for Civic Education & Comparative Institutions — track 02 *(new draft title; academic review required)*
-3. `PO-D01-C03`: Draft programme title for Civic Education & Comparative Institutions — track 03 *(new draft title; academic review required)*
+2. `PO-D01-C02`: BA in Civic Education & Comparative Institutions — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D01-C03`: BA in Civic Education & Comparative Institutions — Institutions, Evidence & Research *(new draft title; academic review required)*
 **PO-D02: Political Philosophy & Public Ethics**
 1. `PO-D02-C01`: BA in Political Philosophy *(Flagship)*
 2. `BA in Public Ethics`
@@ -980,8 +980,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `PO-D02-C15`: BA in Public Ethics Leadership
 
 
-2. `PO-D02-C02`: Draft programme title for Political Philosophy & Public Ethics — track 02 *(new draft title; academic review required)*
-3. `PO-D02-C03`: Draft programme title for Political Philosophy & Public Ethics — track 03 *(new draft title; academic review required)*
+2. `PO-D02-C02`: BA in Political Philosophy & Public Ethics — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D02-C03`: BA in Political Philosophy & Public Ethics — Institutions, Evidence & Research *(new draft title; academic review required)*
 **PO-D03: Public Policy & State Administration**
 1. `PO-D03-C01`: BA in Public Policy *(Flagship)*
 2. `BA in Public Administration`
@@ -1000,8 +1000,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `PO-D03-C15`: BA in Public Policy Leadership
 
 
-2. `PO-D03-C02`: Draft programme title for Public Policy & State Administration — track 02 *(new draft title; academic review required)*
-3. `PO-D03-C03`: Draft programme title for Public Policy & State Administration — track 03 *(new draft title; academic review required)*
+2. `PO-D03-C02`: BA in Public Policy & State Administration — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D03-C03`: BA in Public Policy & State Administration — Institutions, Evidence & Research *(new draft title; academic review required)*
 **PO-D04: International Relations & Peace Studies**
 1. `PO-D04-C01`: BA in International Relations *(Flagship)*
 2. `BA in Peace & Conflict Studies`
@@ -1020,8 +1020,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `PO-D04-C15`: BA in Diplomatic Leadership
 
 
-2. `PO-D04-C02`: Draft programme title for International Relations & Peace Studies — track 02 *(new draft title; academic review required)*
-3. `PO-D04-C03`: Draft programme title for International Relations & Peace Studies — track 03 *(new draft title; academic review required)*
+2. `PO-D04-C02`: BA in International Relations & Peace Studies — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D04-C03`: BA in International Relations & Peace Studies — Institutions, Evidence & Research *(new draft title; academic review required)*
 **PO-D05: Constitutional Law & Public Evidence**
 1. `PO-D05-C01`: BA in Constitutional Law *(Flagship)*
 2. `BA in Public Law & Accountability`
@@ -1040,8 +1040,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `PO-D05-C15`: BA in Legal Leadership
 
 
-2. `PO-D05-C02`: Draft programme title for Constitutional Law & Public Evidence — track 02 *(new draft title; academic review required)*
-3. `PO-D05-C03`: Draft programme title for Constitutional Law & Public Evidence — track 03 *(new draft title; academic review required)*
+2. `PO-D05-C02`: BA in Constitutional Law & Public Evidence — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D05-C03`: BA in Constitutional Law & Public Evidence — Institutions, Evidence & Research *(new draft title; academic review required)*
 **PO-D06: Public Finance & Economic Governance**
 1. `PO-D06-C01`: BA in Public Finance *(Flagship)*
 2. `BA in Economic Governance`
@@ -1060,8 +1060,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `PO-D06-C15`: BA in Public Finance Leadership
 
 
-2. `PO-D06-C02`: Draft programme title for Public Finance & Economic Governance — track 02 *(new draft title; academic review required)*
-3. `PO-D06-C03`: Draft programme title for Public Finance & Economic Governance — track 03 *(new draft title; academic review required)*
+2. `PO-D06-C02`: BA in Public Finance & Economic Governance — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D06-C03`: BA in Public Finance & Economic Governance — Institutions, Evidence & Research *(new draft title; academic review required)*
 **PO-D07: Diplomacy, Mediation & Conflict Resolution**
 1. `PO-D07-C01`: BA in Diplomacy *(Flagship)*
 2. `BA in Mediation & Conflict Resolution`
@@ -1080,8 +1080,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `PO-D07-C15`: BA in Diplomatic Leadership
 
 
-2. `PO-D07-C02`: Draft programme title for Diplomacy, Mediation & Conflict Resolution — track 02 *(new draft title; academic review required)*
-3. `PO-D07-C03`: Draft programme title for Diplomacy, Mediation & Conflict Resolution — track 03 *(new draft title; academic review required)*
+2. `PO-D07-C02`: BA in Diplomacy, Mediation & Conflict Resolution — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D07-C03`: BA in Diplomacy, Mediation & Conflict Resolution — Institutions, Evidence & Research *(new draft title; academic review required)*
 **PO-D08: Civic Data, Transparency & Media Integrity**
 1. `PO-D08-C01`: BA in Civic Data & Transparency *(Flagship)*
 2. `BA in Media Integrity & Information Policy`
@@ -1100,8 +1100,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `PO-D08-C15`: BA in Civic Data Leadership
 
 
-2. `PO-D08-C02`: Draft programme title for Civic Data, Transparency & Media Integrity — track 02 *(new draft title; academic review required)*
-3. `PO-D08-C03`: Draft programme title for Civic Data, Transparency & Media Integrity — track 03 *(new draft title; academic review required)*
+2. `PO-D08-C02`: BA in Civic Data, Transparency & Media Integrity — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D08-C03`: BA in Civic Data, Transparency & Media Integrity — Institutions, Evidence & Research *(new draft title; academic review required)*
 **PO-D09: Urban Governance & Municipal Infrastructure**
 1. `PO-D09-C01`: BA in Urban Governance *(Flagship)*
 2. `BA in Municipal Infrastructure Policy`
@@ -1120,8 +1120,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 15. `PO-D09-C15`: BA in Urban Governance Leadership
 
 
-2. `PO-D09-C02`: Draft programme title for Urban Governance & Municipal Infrastructure — track 02 *(new draft title; academic review required)*
-3. `PO-D09-C03`: Draft programme title for Urban Governance & Municipal Infrastructure — track 03 *(new draft title; academic review required)*
+2. `PO-D09-C02`: BA in Urban Governance & Municipal Infrastructure — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D09-C03`: BA in Urban Governance & Municipal Infrastructure — Institutions, Evidence & Research *(new draft title; academic review required)*
 **PO-D10: Human Rights & International Law**
 1. `PO-D10-C01`: BA in Human Rights *(Flagship)*
 2. `BA in International Law`
@@ -1139,8 +1139,8 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 14. `PO-D10-C14`: BA in Human Rights Research
 15. `PO-D10-C15`: BA in Human Rights Leadership
 
-2. `PO-D10-C02`: Draft programme title for Human Rights & International Law — track 02 *(new draft title; academic review required)*
-3. `PO-D10-C03`: Draft programme title for Human Rights & International Law — track 03 *(new draft title; academic review required)*
+2. `PO-D10-C02`: BA in Human Rights & International Law — Civic Practice & Policy Analysis *(new draft title; academic review required)*
+3. `PO-D10-C03`: BA in Human Rights & International Law — Institutions, Evidence & Research *(new draft title; academic review required)*
 
 ---
 
