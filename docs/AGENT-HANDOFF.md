@@ -1,3 +1,15 @@
+## Expanded production catalogue · 24 December 2026
+
+The campus Courses page and faculty pages now expose the README production hierarchy of 5 faculties, 50 departments, 100 courses, 400 subjects and 5,000 proposed video briefs. Existing self-study courses and published lesson links remain separate and available from matching course pages. Proposed videos have no watch link until published.
+
+Run python scripts/build-production-catalogue.py and node scripts/check-production-catalogue.cjs to reproduce and verify the catalogue. The checks cover unique IDs, all detail routes, filtering and static build assets. Verify the merged Cloudflare deployment at /#/catalogue and /#/faculties.
+
+## 24 December 2026 · YouTube queue release
+
+Five previously prepared lessons were published to University HQ with English captions. The IDs and public links are recorded in work/hbu-upload/publication-log.json and mapped in proposal/campus.js. The batch covers Elektroniker (2), AI (1), Trading (1) and Politics (1). Evangelist remains outstanding for today's five-per-faculty request.
+
+YouTube Studio confirmed Public status. Signed-out playback, faculty playlist ordering and public campus deployment remain to be verified. No new narrated films were generated because the required audio-generation plugin was unavailable. The 25-new-film request remains open. Preserve existing published videos and apply the reference and narration gates to future films.
+
 # University handoff
 
 ## codex/hbu-localized-catalogue · Course directory and study navigation
