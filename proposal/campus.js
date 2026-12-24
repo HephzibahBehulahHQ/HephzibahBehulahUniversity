@@ -408,15 +408,15 @@ function facultyHome(f){
     <a class="ee-link" href="#/faculties">← All faculties</a>
     <div class="faculty-intro"><div><div class="tree-label">Faculty of ${esc(f.title)}</div>
       <h1>${f.icon} ${esc(f.brand)}</h1>
-      <p>${description[f.id]}</p><p>10 departments · 20 courses · ${films.length} ${films.length===1?'film':'films'}</p>
+      <p>${description[f.id]}</p><p>10 departments · 150 degree programme titles · ${films.length} ${films.length===1?'film':'films'}</p>
       ${first?'<a class="ee-link" href="#/course/'+first.id+'">Study '+first.id+' · '+esc(first.title)+' →</a>':''}
     </div>
     ${film?'<a class="faculty-film" href="#/lesson/'+film.id.split('-')[0]+'/'+film.id+'"><img src="assets/'+(film.key==='divider'?'EE101':film.key)+'.png" alt=""><span>▶ '+esc(film.title)+'</span></a>':''}</div>
     ${film?`<a class="ee-link" href="#/films/${f.id}">Watch ${esc(f.brand)} films and explore scenes →</a>`:""}
-    <h2>Departments and courses</h2>
-    <p>Explore the full catalogue of 10 departments and 20 courses in this faculty.</p>
-    ${HBUPlan.departmentRows(f.id)}
-    <p><a class="ee-link" href="#/study-catalogue">Explore existing self-study courses →</a></p>
+    <h2>Departments and degree programmes</h2>
+    <p>Explore the 10 departments and 150 degree programme titles in this faculty.</p>
+    <div class="grid">${(window.HBU_DEGREE_PROSPECTUS.faculties.find(x=>x.id===f.id)?.departments||[]).map(d=>`<a class="card" href="#/academic-department/${d.id}"><h3>${esc(d.name)}</h3><p>15 degree programmes →</p></a>`).join('')}</div>
+    <p><a class="ee-link" href="#/study-catalogue">Browse current self-study courses →</a></p>
     <section class="faculty-access"><h2>Registration and study access</h2><p>Start any available self-study lesson without an account. New member registration and formal course enrolment are closed. Independent study carries no academic credit or certificate.</p>
     <a class="ee-link" href="#/dashboard">My study space →</a> <button data-member>Existing member sign-in</button></section>
     <a class="ee-link faculty-video" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=${facultyPlaylists[f.id]}">${esc(f.brand)} on YouTube ↗</a>
@@ -470,6 +470,13 @@ function degreeCatalogue(){
     `<p class="muted">Degree enrolment is not currently available.</p>`+
     `<div class="filters"><input id="degree-query" type="search" aria-label="Search degree programmes" placeholder="Search faculty, department or programme"><select id="degree-faculty" aria-label="Filter by faculty"><option value="">All five faculties</option>${faculties.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></div><p id="degree-count" class="muted" role="status"></p><div id="degree-results" class="grid"></div>`;
 }
+function degreeDepartmentPage(id){
+  const data=window.HBU_DEGREE_PROSPECTUS;
+  const f=data.faculties.find(x=>x.departments.some(d=>d.id===id));
+  const d=f?.departments.find(x=>x.id===id);
+  if(!f||!d)return missing();
+  return crumbs([['Academic catalogue','#/catalogue'],[f.name,'#/faculty/'+f.id],[d.name]])+heading('DEPARTMENT',d.name,f.name)+`<div class="grid">${d.programmes.map(p=>{const sample=data.sampleCurricula.some(c=>c.programmeId===p.id);return `<article class="card"><h2>${esc(p.title)}</h2>${sample?`<a class="ee-link" href="#/degree-programme/${p.id}">View programme subjects →</a>`:''}</article>`}).join('')}</div>`;
+}
 function degreeProgrammePage(id){
   const data=window.HBU_DEGREE_PROSPECTUS;
   const f=data.faculties.find(x=>x.departments.some(d=>d.programmes.some(p=>p.id===id)));
@@ -483,7 +490,7 @@ function degreeProgrammePage(id){
 function bindDegreeCatalogue(){
   const input=document.querySelector('#degree-query'),select=document.querySelector('#degree-faculty'),out=document.querySelector('#degree-results'),count=document.querySelector('#degree-count');
   const rows=window.HBU_DEGREE_PROSPECTUS.faculties.flatMap(f=>f.departments.flatMap(d=>d.programmes.map(p=>({f,d,p}))));
-  function update(){const q=input.value.trim().toLowerCase(),fid=select.value;const matches=rows.filter(x=>(!fid||x.f.id===fid)&&(!q||[x.f.name,x.d.name,x.p.id,x.p.title].some(t=>t.toLowerCase().includes(q))));count.textContent=matches.length>120?`Showing the first 120 of ${matches.length} matching programmes. Refine the search to narrow the list.`:`Showing ${matches.length} programme titles`;out.innerHTML=matches.slice(0,120).map(x=>{const sample=window.HBU_DEGREE_PROSPECTUS.sampleCurricula.some(c=>c.programmeId===x.p.id);return `<article class="card"><small>${esc(x.f.name)} · ${esc(x.d.name)}</small><h2>${esc(x.p.title)}</h2>${sample?`<a class="ee-link" href="#/degree-programme/${x.p.id}">View programme subjects →</a>`:''}</article>`}).join('')+(matches.length>120?'<p class="muted">Refine the search to see more entries.</p>':'')||'<p>No proposed programmes match those filters.</p>';}
+  function update(){const q=input.value.trim().toLowerCase(),fid=select.value;const matches=rows.filter(x=>(!fid||x.f.id===fid)&&(!q||[x.f.name,x.d.name,x.p.id,x.p.title].some(t=>t.toLowerCase().includes(q))));count.textContent=matches.length>120?`Showing the first 120 of ${matches.length} matching programmes. Refine the search to narrow the list.`:`Showing ${matches.length} programme titles`;out.innerHTML=matches.slice(0,120).map(x=>{const sample=window.HBU_DEGREE_PROSPECTUS.sampleCurricula.some(c=>c.programmeId===x.p.id);return `<article class="card"><small><a href="#/academic-department/${x.d.id}">${esc(x.f.name)} · ${esc(x.d.name)} →</a></small><h2>${esc(x.p.title)}</h2>${sample?`<a class="ee-link" href="#/degree-programme/${x.p.id}">View programme subjects →</a>`:''}</article>`}).join('')+(matches.length>120?'<p class="muted">Refine the search to see more entries.</p>':'')||'<p>No proposed programmes match those filters.</p>';}
   input.oninput=update;select.onchange=update;update();
 }
 function readyModules(c){
@@ -537,11 +544,12 @@ else if(type==='welcome')html=heading('HBU','One Spark. Five Questions.',Gate.tx
 else if(type==='faculties'){html=treeView();}
 else if(type==='faculty'){const f=F.find(x=>x.id===id);if(!f)return missing();html=facultyHome(f);}
 else if(type==='department'){const x=all.find(x=>x.d.id===id);if(!x)return missing();html=treeView(x.f,x.d);}
-else if(['catalogue','plan-department','plan-course','subject','video-plan'].includes(type)){
+else if(['plan-department','plan-course','subject','video-plan'].includes(type)){
   html=HBUPlan.render(type,id,courseId=>!!find(courseId));
   if(!html)return missing();
 }
-else if(type==='degree-catalogue'){html=degreeCatalogue();}
+else if(type==='catalogue'||type==='degree-catalogue'){html=degreeCatalogue();}
+else if(type==='academic-department'){html=degreeDepartmentPage(id);}
 else if(type==='degree-programme'){html=degreeProgrammePage(id);}
 else if(type==='study-catalogue'){html=crumbs([['Courses']])+heading('COURSE EXPLORER','Find a course','Choose a course with self-study lessons to begin now, or explore the full catalogue.')+`<div class="filters"><input id="query" type="search" aria-label="Search courses" placeholder="Search by course, module or lesson…"><select id="faculty-filter" aria-label="Filter by faculty"><option value="">All faculties</option>${F.map(f=>`<option value="${f.id}">${f.brand}</option>`).join('')}</select><select id="level-filter" aria-label="Filter by level"><option value="">All levels</option><option>Foundation</option><option>Applied</option></select></div><div class="course-modes"><label><input id="self-study" type="checkbox">Available for self-study</label><label><input id="with-film" type="checkbox">Includes video</label><button id="reset-courses" type="button">Clear filters</button></div><p class="muted" id="results-count" role="status"></p><div id="results" class="grid"></div>`;}
 else if(type==='course'){const x=find(id);if(!x)return missing();html=treeView(x.f,x.d,x.c);}
@@ -588,8 +596,7 @@ app.innerHTML=(type==='lesson'||!type)?html:`<section class="container">${html}<
 if(!type){Gate.mount(second);if(second)HBUEntrance.mount()}
 document.title=!type?(second?'Campus cinema · Hephzibah Behulah University':'Hephzibah Behulah University'):(app.querySelector('h1')?.innerText.replace(/\s+/g,' ').trim()||'Campus')+' · Hephzibah Behulah University';
 if(type==='study-catalogue')bindCatalogue();
-if(type==='degree-catalogue')bindDegreeCatalogue();
-if(type==='catalogue')HBUPlan.bind();
+if(type==='catalogue'||type==='degree-catalogue')bindDegreeCatalogue();
 if(type==='assessment'&&id==='EE101')ModuleStudy.mount(find(id).c.modules.findIndex(m=>m.id===sub));
 if(type==='workshop'&&id==='EE101')ModuleStudy.wireWorkshop();
 if(type==='lesson'&&id==='EE101'){
