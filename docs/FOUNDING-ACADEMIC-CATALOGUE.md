@@ -1,6 +1,6 @@
 # 🎓 Founding Academic Catalogue & Degree Architecture
 
-> **Status:** Design Inventory & Governance Blueprint (Not Open for Enrolment)
+> **Document class:** Internal founding academic catalogue and policy proposal
 > **Academic reference:** Oxford and European/UK frameworks are comparative references only. No credit framework, degree-awarding authority or external alignment is approved.
 > **Reference Document:** [Integrated University Plan](INTEGRATED-UNIVERSITY-PLAN.md)
 
@@ -1151,7 +1151,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 **Faculty:** ⚡ Elektroniker | **Department:** Automation & Control (EL-D03)
 **Duration:** 3 Years (6 Semesters) | **Total Subjects:** 18 | **Entry Prerequisite:** Arithmetic, Physics & Digital-Literacy Induction
 
-#### 📘 YEAR 1: Foundation Level (Level 4 — 60 ECTS)
+#### 📘 YEAR 1: Foundation stage (draft; no credits assigned)
 
 **Semester 1 (Autumn)**
 - `EL1101` · DC Circuits and Evidence (v1.0 Core) — Quantities, Ohm's law, series/parallel networks, measurement uncertainty.
@@ -1163,7 +1163,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 - `EL1202` · Digital Electronics & Microprocessor Basics — Logic gates, number systems, ADC/DAC conversion, bus architectures.
 - `EL1203` · Workshop Practice & Electrical Safety Standards — Panel wiring, lockout/tagout (LOTO), IEC/DIN safety compliance.
 
-#### 📗 YEAR 2: Applied Practice Level (Level 5 — 60 ECTS)
+#### 📗 YEAR 2: Applied practice stage (draft; no credits assigned)
 
 **Semester 3 (Autumn)**
 - `EL2101` · AC Circuits and Signal Analysis (v1.0 Applied) — Sinusoids, RMS, impedance, phase, filters, resonance, sampling/aliasing.
@@ -1175,7 +1175,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 - `EL2202` · Electric Motors, VFDs & Actuators — Three-phase induction motors, variable frequency drives, pneumatics/hydraulics.
 - `EL2203` · Sensors, Transducers & Industrial Instrumentation — Temperature, pressure, flow, level measurement, calibration & PID loops.
 
-#### 📕 YEAR 3: Honours & Specialization Level (Level 6 — 60 ECTS)
+#### 📕 YEAR 3: Advanced specialization stage (draft; no credits assigned)
 
 **Semester 5 (Autumn)**
 - `EL3101` · SCADA, HMI Design & Historian Databases — Supervisory architectures, alarm management, operator ergonomics.
@@ -1192,7 +1192,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 **Faculty:** 🤖 AI | **Department:** Machine Learning & Statistical Models (AI-D03)
 **Duration:** 3 Years (6 Semesters) | **Total Subjects:** 18
 
-#### 📘 YEAR 1: Foundation Level (Level 4 — 60 ECTS)
+#### 📘 YEAR 1: Foundation stage (draft; no credits assigned)
 
 **Semester 1 (Autumn)**
 - `AI1101` · Python and Computational Thinking (v1.0 Core) — Values, expressions, conditions, iteration, functions, files, error handling.
@@ -1204,7 +1204,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 - `AI1202` · Algorithms & Data Structures — Complexity, sorting, search, graphs, dynamic programming.
 - `AI1203` · Responsible AI and Prompt Design (v1.0 Core) — Capabilities, limitations, task specification, grounding, privacy, oversight.
 
-#### 📗 YEAR 2: Applied Practice Level (Level 5 — 60 ECTS)
+#### 📗 YEAR 2: Applied practice stage (draft; no credits assigned)
 
 **Semester 3 (Autumn)**
 - `AI2101` · Software Design and APIs (v1.0 Applied) — Interfaces, contracts, validation, version control, integration testing.
@@ -1216,7 +1216,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 - `AI2202` · Applied AI Product Engineering (v1.0 Applied) — Retrieval, provenance, cost, latency, safety evaluation, human review.
 - `AI2203` · Data Engineering & Pipelines — ETL, streaming, data warehouses, orchestration, quality assurance.
 
-#### 📕 YEAR 3: Honours & Specialization Level (Level 6 — 60 ECTS)
+#### 📕 YEAR 3: Advanced specialization stage (draft; no credits assigned)
 
 **Semester 5 (Autumn)**
 - `AI3101` · Advanced Machine Learning — Bayesian methods, causal inference, reinforcement learning, generative models.
@@ -1233,7 +1233,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 **Faculty:** ✝️ Evangelist | **Department:** Biblical Studies & Hermeneutics (EV-D01)
 **Duration:** 3 Years (6 Semesters) | **Total Subjects:** 18
 
-#### 📘 YEAR 1: Foundation Level (Level 4 — 60 ECTS)
+#### 📘 YEAR 1: Foundation stage (draft; no credits assigned)
 
 **Semester 1 (Autumn)**
 - `EV1101` · Reading the Bible in Context (v1.0 Core) — Canon, literary forms, historical context, close reading, comparing interpretations.
@@ -1245,7 +1245,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 - `EV1202` · Biblical Greek I — Alphabet, grammar, vocabulary, reading prose.
 - `EV1203` · Communication and Community Service (v1.0 Core) — Listening, boundaries, needs assessment, safeguarding, referral.
 
-#### 📗 YEAR 2: Applied Practice Level (Level 5 — 60 ECTS)
+#### 📗 YEAR 2: Applied practice stage (draft; no credits assigned)
 
 **Semester 3 (Autumn)**
 - `EV2101` · Advanced Biblical Interpretation (v1.0 Applied) — Genre, rhetoric, intertextuality, translation comparison, interpretive research.
@@ -1257,7 +1257,7 @@ The directory enumerates **750 proposed degree-programme titles** across the 50 
 - `EV2202` · New Testament Theology — Kingdom, Christology, pneumatology, ecclesiology, eschatology.
 - `EV2203` · Theology and Contemporary Life (v1.0 Applied) — Human dignity, work, stewardship, technology, comparative ethics.
 
-#### 📕 YEAR 3: Honours & Specialization Level (Level 6 — 60 ECTS)
+#### 📕 YEAR 3: Advanced specialization stage (draft; no credits assigned)
 
 **Semester 5 (Autumn)**
 - `EV3101` · Advanced Hermeneutical Theory — Reader-response, canonical criticism, postcolonial readings, theological interpretation.
@@ -1417,4 +1417,4 @@ Potential career areas for future research; no graduates or outcomes are claimed
 
 ---
 
-*This catalogue is a design inventory and governance blueprint. It is not open for enrolment. All instructors, full lesson production, and subject review remain pending. See [INTEGRATED-UNIVERSITY-PLAN.md](INTEGRATED-UNIVERSITY-PLAN.md).*
+*Internal planning record: this proposal contains no approved credit framework or award. Subject maps, teaching teams and governance arrangements require future development and review.*
