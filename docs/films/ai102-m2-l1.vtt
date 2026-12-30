@@ -1,0 +1,158 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Is a zero-minute wait
+the same as a missing time?
+
+2
+00:00:05.000 --> 00:00:10.000
+I’m Tess.
+Let’s help Dot fix our report.
+
+3
+00:00:10.000 --> 00:00:15.000
+Our fictional repair desk
+sent seven rows on Monday.
+
+4
+00:00:15.000 --> 00:00:20.000
+Each ticket records one request
+and its wait for a first reply.
+
+5
+00:00:20.000 --> 00:00:25.000
+Look closely.
+Ticket three appears twice.
+
+6
+00:00:25.000 --> 00:00:30.000
+The retry log confirms
+the same record was sent again.
+
+7
+00:00:30.000 --> 00:00:35.000
+Keep both in the original file.
+Count just one in our analysis.
+
+8
+00:00:35.000 --> 00:00:40.000
+What if those copies showed
+six and sixteen minutes?
+
+9
+00:00:40.000 --> 00:00:45.000
+[Time to think]
+
+10
+00:00:45.000 --> 00:00:50.000
+Keep both for review.
+We can’t guess which time is right.
+
+11
+00:00:50.000 --> 00:00:55.000
+Back to our confirmed retry.
+Six requests remain.
+
+12
+00:00:55.000 --> 00:01:00.000
+Dot’s ticket got an immediate reply.
+Zero is a measurement.
+
+13
+00:01:00.000 --> 00:01:05.000
+Ticket six has no recorded time.
+We call that value null.
+
+14
+00:01:05.000 --> 00:01:10.000
+Which ticket belongs
+in the average of measured waits?
+
+15
+00:01:10.000 --> 00:01:15.000
+[Time to think]
+
+16
+00:01:15.000 --> 00:01:20.000
+Count Dot’s zero.
+Leave the unknown time out.
+
+17
+00:01:20.000 --> 00:01:25.000
+Add zero, four, six,
+ten and forty minutes.
+
+18
+00:01:25.000 --> 00:01:30.000
+Sixty minutes divided by five
+gives twelve minutes.
+
+19
+00:01:30.000 --> 00:01:35.000
+Check the database.
+Count star counts all six rows.
+
+20
+00:01:35.000 --> 00:01:40.000
+Count minutes finds five values.
+Zero counts too.
+
+21
+00:01:40.000 --> 00:01:45.000
+Average minutes uses
+those five recorded times.
+
+22
+00:01:45.000 --> 00:01:50.000
+To find the missing entry,
+test whether minutes is null.
+
+23
+00:01:50.000 --> 00:01:55.000
+What if we filled the gap
+with another zero?
+
+24
+00:01:55.000 --> 00:02:00.000
+[Time to think]
+
+25
+00:02:00.000 --> 00:02:05.000
+Now sixty divided by six
+gives ten minutes.
+
+26
+00:02:05.000 --> 00:02:10.000
+That assumes an immediate reply
+we never observed.
+
+27
+00:02:10.000 --> 00:02:15.000
+Drop the real zero instead,
+and only four times remain.
+
+28
+00:02:15.000 --> 00:02:20.000
+Sixty divided by four gives fifteen.
+Dot deserves to count.
+
+29
+00:02:20.000 --> 00:02:25.000
+One last challenge.
+What if we kept the retry?
+
+30
+00:02:25.000 --> 00:02:30.000
+[Time to think]
+
+31
+00:02:30.000 --> 00:02:35.000
+Sixty-six divided by six
+gives eleven minutes.
+
+32
+00:02:35.000 --> 00:02:40.000
+Try lesson three.
+Record which rows you counted and why.
+
