@@ -1,0 +1,389 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Can two library branches improve
+while their combined rate falls?
+
+2
+00:00:06.000 --> 00:00:12.000
+Help Ada write a notice for
+our fictional council service.
+
+3
+00:00:12.000 --> 00:00:18.000
+She has two months of plans,
+April and May twenty twenty-six.
+
+4
+00:00:18.000 --> 00:00:21.000
+Each ticket stands for
+one planned workshop,
+
+5
+00:00:21.000 --> 00:00:24.000
+regardless of audience size.
+
+6
+00:00:24.000 --> 00:00:30.000
+A workshop counts as held
+if it ran as scheduled.
+
+7
+00:00:30.000 --> 00:00:36.000
+Watch the planned counter when
+she feeds in a cancelled workshop.
+
+8
+00:00:36.000 --> 00:00:42.000
+Two planned, one held. What
+share ran as scheduled?
+
+9
+00:00:42.000 --> 00:00:45.000
+One half. Removing the
+cancellation would make
+
+10
+00:00:45.000 --> 00:00:48.000
+that look like a perfect record.
+
+11
+00:00:48.000 --> 00:00:54.000
+But can we trust every
+ticket in the May drawer?
+
+12
+00:00:54.000 --> 00:00:57.000
+The first export
+says ninety held out
+
+13
+00:00:57.000 --> 00:01:00.000
+of a hundred and
+twenty-six May rows.
+
+14
+00:01:00.000 --> 00:01:03.000
+Two tickets have
+matching identifiers,
+
+15
+00:01:03.000 --> 00:01:06.000
+dates, branches and statuses.
+
+16
+00:01:06.000 --> 00:01:09.000
+The register confirms one workshop.
+
+17
+00:01:09.000 --> 00:01:12.000
+A repeated import
+made a second copy.
+
+18
+00:01:12.000 --> 00:01:18.000
+Six Quay workshops appear twice.
+Four ran and two were cancelled.
+
+19
+00:01:18.000 --> 00:01:24.000
+How many rows should leave
+each counter? Try both numbers.
+
+20
+00:01:30.000 --> 00:01:36.000
+Subtract four from held
+and all six from planned.
+
+21
+00:01:36.000 --> 00:01:42.000
+That leaves eighty-six held out
+of a hundred and twenty planned.
+
+22
+00:01:42.000 --> 00:01:48.000
+Now compare branches using
+that correction. Start at Hill.
+
+23
+00:01:48.000 --> 00:01:51.000
+In April, Hill held
+seventy-two of eighty
+
+24
+00:01:51.000 --> 00:01:54.000
+planned workshops. Ninety percent.
+
+25
+00:01:54.000 --> 00:02:00.000
+In May it held thirty-eight
+of forty. Ninety-five percent.
+
+26
+00:02:00.000 --> 00:02:03.000
+Fewer workshops ran at Hill, yet its
+
+27
+00:02:03.000 --> 00:02:06.000
+rate rose five percentage points.
+
+28
+00:02:06.000 --> 00:02:12.000
+At Quay, ten of twenty ran
+in April. Fifty percent.
+
+29
+00:02:12.000 --> 00:02:15.000
+May brought forty-eight of eighty.
+
+30
+00:02:15.000 --> 00:02:18.000
+Sixty percent, up ten
+percentage points.
+
+31
+00:02:18.000 --> 00:02:24.000
+Which way did the whole service
+move? Make your prediction.
+
+32
+00:02:30.000 --> 00:02:36.000
+Pool the counts. April had
+seventy-two plus ten workshops held.
+
+33
+00:02:36.000 --> 00:02:42.000
+Eighty plus twenty were planned.
+That gives eighty-two percent.
+
+34
+00:02:42.000 --> 00:02:45.000
+Add thirty-eight and
+forty-eight held.
+
+35
+00:02:45.000 --> 00:02:48.000
+Add forty and eighty planned.
+
+36
+00:02:48.000 --> 00:02:51.000
+Eighty-six over a
+hundred and twenty.
+
+37
+00:02:51.000 --> 00:02:54.000
+About seventy-one
+point seven percent.
+
+38
+00:02:54.000 --> 00:02:56.400
+Four more workshops ran.
+
+39
+00:02:56.400 --> 00:03:00.000
+The rate fell about ten point
+three percentage points.
+
+40
+00:03:00.000 --> 00:03:02.300
+Both branches improved,
+
+41
+00:03:02.300 --> 00:03:06.000
+yet the combined rate fell.
+That's Simpson's paradox.
+
+42
+00:03:06.000 --> 00:03:12.000
+Ada spots a shortcut. Why not
+average the two May percentages?
+
+43
+00:03:12.000 --> 00:03:15.000
+Ninety-five and sixty average to
+
+44
+00:03:15.000 --> 00:03:18.000
+seventy-seven point five percent.
+
+45
+00:03:18.000 --> 00:03:21.000
+That gives each branch
+half the influence.
+
+46
+00:03:21.000 --> 00:03:24.000
+Did they plan equal numbers?
+
+47
+00:03:24.000 --> 00:03:27.000
+Hill planned forty. Quay planned
+
+48
+00:03:27.000 --> 00:03:30.000
+eighty. Quay needs twice the weight.
+
+49
+00:03:30.000 --> 00:03:33.000
+Use shares of plans. Shares of held
+
+50
+00:03:33.000 --> 00:03:36.000
+workshops would answer
+a different question.
+
+51
+00:03:36.000 --> 00:03:42.000
+In April only one fifth of
+all plans came from Quay.
+
+52
+00:03:42.000 --> 00:03:48.000
+In May, Quay supplied
+two thirds of the plans.
+
+53
+00:03:48.000 --> 00:03:54.000
+Quay improved, but its rate was
+still lower. Its weight grew.
+
+54
+00:03:54.000 --> 00:04:00.000
+Can we isolate the change in
+rates? Lock the plan mix to April.
+
+55
+00:04:00.000 --> 00:04:06.000
+Imagine a hundred plans. Eighty
+go to Hill and twenty to Quay.
+
+56
+00:04:06.000 --> 00:04:09.000
+Use May rates. How many would each
+
+57
+00:04:09.000 --> 00:04:12.000
+branch contribute to our hundred?
+
+58
+00:04:18.000 --> 00:04:24.000
+Ninety-five percent of eighty
+gives seventy-six at Hill.
+
+59
+00:04:24.000 --> 00:04:30.000
+Sixty percent of twenty
+gives twelve at Quay.
+
+60
+00:04:30.000 --> 00:04:33.000
+Together that's
+eighty-eight percent,
+
+61
+00:04:33.000 --> 00:04:36.000
+six percentage points above April.
+
+62
+00:04:36.000 --> 00:04:39.000
+Keep May's branch rates fixed.
+
+63
+00:04:39.000 --> 00:04:42.000
+Now slide back to May's actual mix.
+
+64
+00:04:42.000 --> 00:04:48.000
+Watch the pointer fall as
+Quay takes a larger share.
+
+65
+00:04:48.000 --> 00:04:51.000
+Here, changing the
+mix lowers the rate
+
+66
+00:04:51.000 --> 00:04:54.000
+by about sixteen point three points.
+
+67
+00:04:54.000 --> 00:04:57.700
+Six points up, then about
+sixteen point three down.
+
+68
+00:04:57.700 --> 00:05:00.000
+The arithmetic balances.
+
+69
+00:05:00.000 --> 00:05:06.000
+Would the split look different
+if we started with May's mix?
+
+70
+00:05:12.000 --> 00:05:18.000
+One part ninety plus two
+parts fifty, divided by three.
+
+71
+00:05:18.000 --> 00:05:21.000
+That's about sixty-three
+point three percent
+
+72
+00:05:21.000 --> 00:05:24.000
+at April rates with May weights.
+
+73
+00:05:24.000 --> 00:05:26.300
+Now change the rates.
+
+74
+00:05:26.300 --> 00:05:30.000
+The gain is about eight point
+three percentage points.
+
+75
+00:05:30.000 --> 00:05:33.000
+Same endpoints, different steps.
+
+76
+00:05:33.000 --> 00:05:36.000
+Always name which
+weights you held fixed.
+
+77
+00:05:36.000 --> 00:05:39.000
+Can Ada say why the
+schedule changed,
+
+78
+00:05:39.000 --> 00:05:42.000
+or how many people attended?
+
+79
+00:05:42.000 --> 00:05:45.000
+Neither. Ask for scheduling records
+
+80
+00:05:45.000 --> 00:05:48.000
+and separate attendance evidence.
+
+81
+00:05:48.000 --> 00:05:50.400
+Her notice reads, “More
+
+82
+00:05:50.400 --> 00:05:54.000
+workshops ran, but a
+smaller share went ahead.”
+
+83
+00:05:54.000 --> 00:05:57.000
+Try equal weights
+in guided practice.
+
+84
+00:05:57.000 --> 00:06:00.000
+What question does that answer?
